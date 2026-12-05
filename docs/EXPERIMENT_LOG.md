@@ -62,3 +62,11 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
 - **Hallazgos:**
   - n estable exacto: 3.883 (m = 1) y 10.593 (m = 100), con pago 0,80 y δ = 0,02;
   - DEFF por solapamiento: 3,78 (300 s) y 10,99 (900 s); empírico (BTC): 3,69 y 9,84.
+
+---
+
+## EXP-0003 — Velas spot de 1 s frente a operaciones exactas
+- **Estado:** DISEÑO REGISTRADO y publicado en GitHub antes de descargar las velas de 1 s y de ejecutar (2026-12-05).
+- **Script:** `experiments/exp_0003_one_second_klines.py` (diseño completo y criterio de adopción en el docstring) · **Resultado previsto:** `experiments/results/EXP-0003.json`.
+- **Datos:** solo `METHODOLOGY_SANDBOX_2024W01` (velas de 1 s diarias de BTCUSDT y ETHUSDT + aggTrades ya auditados).
+- **Criterio de adopción fijado de antemano:** 0 discrepancias de OHLC y número de operaciones por segundo, y acuerdo de resultados ≥ 99,9 % en todas las celdas activo × horizonte × latencia, por referencia (FIRST / LAST).
