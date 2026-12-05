@@ -79,3 +79,9 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
   - LAST falla con latencia 0 (acuerdo 98,66 % a 60 s en BTC y ETH). Causa: en ~75 % de los inicios de minuto hay operaciones exactamente en el milisegundo de la frontera, que "última ≤ T" incluye y la vela del segundo anterior no. Con latencias de 1, 2 y 5 s, todas las celdas LAST ≥ 99,98 %.
   - FIRST: acuerdo de resultados del 100 % en todas las celdas, pero el estado evaluable de ETH a 60 s con latencias de 1, 2 y 5 s es del 99,77–99,80 %. Causa: **error de diseño**. El docstring afirma que usar el inicio de la vela como instante de observación es conservador, y para FIRST no lo es: la vela parece fresca cuando la operación real llegó más tarde del umbral de antigüedad.
 - **Hallazgo de microestructura (sandbox):** actividad concentrada en el milisegundo exacto de cada inicio de minuto. Con decisiones alineadas al minuto, la convención inclusiva o exclusiva del precio de referencia importa mucho.
+
+## EXP-0003b — Referencias estrictas y antigüedad en segundos enteros (motivado por EXP-0003)
+- **Estado:** DISEÑO REGISTRADO y publicado antes de ejecutar. **Diseñado después de ver EXP-0003**: no es confirmatorio y no altera el veredicto de EXP-0003.
+- **Script:** `experiments/exp_0003b_strict_references.py` · **Resultado previsto:** `experiments/results/EXP-0003b.json`.
+- **Criterio:** equivalencia exacta (100 %) entre etiquetas desde operaciones y desde velas de 1 s, para LAST_STRICT (< T) y FIRST_SECONDS, en todas las celdas.
+- **Alcance de la conclusión:** si se cumple, las velas de 1 s son una base válida *para esas definiciones*. Cambiar el contrato de referencia (DEC-007) es una decisión de la Fase 2 (propuesta DEC-027).
