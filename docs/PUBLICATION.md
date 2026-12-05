@@ -78,6 +78,20 @@ Cada push es fast-forward sobre el anterior. Horas tomadas del servidor (`gh api
   - `size` pasó a 330 KB después.
 - **Causa.** `size` es un valor que GitHub calcula de forma diferida. La ausencia de etiquetas se debe a que el proxy de la sesión rechazó su push (HTTP 403, ver arriba). Ningún commit faltaba.
 
+## Publicación 3 — 2026-12-05: prerregistro de ORACLE-SR-01 (EXP-0004)
+
+| Campo | Valor |
+|---|---|
+| Commit | `31db72d136e1a191339cb8198812b78da2a5674d` (árbol `274c1d102b6c92103c373c789d9844bd4b0b2a37`), hijo de `0116690` |
+| Push (hora del servidor de GitHub) | **2026-12-05T22:10:41Z** (`/activity`: push `dcd9799` → `31db72d`) |
+| Verificación | `git ls-remote origin` → `refs/heads/main = 31db72d…` = HEAD local. La API devuelve el mismo árbol. El blob de `docs/PREREGISTRATION_ORACLE_SR01.md` (`6768c79b…`) es idéntico al local |
+| Contenido anclado | Prerregistro con huellas del código (combinada `a6e170fc…`, `src/oracle` `22d572a2…`), `uv.lock` (`88590fb2…`) e insumos (`20b31cdd…`); H-016 REGISTRADA (spec `484e9a9b…`, eventos 15 y 16 del registro, 22:10:30Z) |
+| Prospectiva | Publicado antes de 2026-12-06T00:00:00Z: el inicio prospectivo **se mantiene** |
+
+Ejecución posterior:
+- H-016 pasa a EN_INVESTIGACION (evento 17) en el commit siguiente, que no cambia ningún archivo congelado.
+- EXP-0004 se ejecuta sobre ese commit con el árbol limpio.
+
 ## Recomendaciones al titular del repositorio
 1. **Proteger `main`** (Settings → Rules → Rulesets, o Branch protection): bloquear force push, bloquear la eliminación de la rama y exigir pull request para los cambios. Hoy el repositorio no tiene reglas (`/rulesets` vacío).
 2. Publicar las etiquetas desde su equipo (comandos arriba) y protegerlas contra borrado (ruleset de etiquetas `prereg/*`, `audit/*`).
