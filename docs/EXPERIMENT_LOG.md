@@ -35,3 +35,30 @@ Cada entrada indica: tipo, pregunta, diseño fijado antes de ejecutar, datos, ve
 - **Estado:** DISEÑO REGISTRADO (2026-12-05, antes de ejecutar).
 - **Script:** `experiments/exp_0002_power_analysis.py` · **Resultado previsto:** `experiments/results/EXP-0002.json`
 - **Nota de diseño:** la verificación empírica calcula solo retardos SOLAPADOS; los no solapados (información predictiva) se omiten a propósito.
+
+---
+
+## Resultados y correcciones (2026-12-05, tras la ejecución)
+
+### Nota de corrección sobre EXP-0001 (v1)
+El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtiene de nuevo 40 discrepancias el 2024-01-02 a 60 s. Su n difiere en 1 (1.439 frente a 1.438) por incluir el extremo final de la rejilla. **Su conclusión, en cambio, se corrige**: la discrepancia no se debe a la resolución de las velas, sino a la latencia de 1 s y a la regla de selección del precio. Además, un único día subestimaba la magnitud semanal. La entrada original se mantiene sin cambios.
+
+### EXP-0001-v2 — RESULTADO
+- **Estado:** EJECUTADO.
+- **Versión de código:** `32b1942` (limpio). Una primera ejecución con cambios solo de documentación sin confirmar dio resultados idénticos bit a bit (`logs/EXP-0001-v2_run1_dirty.json`, no versionado).
+- **Resultado:** `experiments/results/EXP-0001-v2.json`. Resumen en `FASE_0_VIABILIDAD.md` §C (v1.1).
+- **Hallazgos:**
+  1. Componente de representación (apertura de vela frente a primera operación ≥ t, 0 s): 0 discrepancias en 60.432 decisiones.
+  2. Efecto de la latencia (0 frente a 1 s) a 60 s: 4,14 % (BTC) y 3,66 % (ETH).
+  3. Efecto de la regla de selección: 1,36 % y 1,13 %.
+  4. Sensibilidad a otras referencias a 60 s: 1,6–9,6 %.
+  5. Efecto sobre estrategias no informativas: ≤ 0,6 pp (significativo solo con el índice a 60 s).
+  6. Discrepancias concentradas en movimientos < 1 pb.
+- **Holdout:** no accedido (solo sandbox).
+
+### EXP-0002 — RESULTADO
+- **Estado:** EJECUTADO sobre `32b1942`. El marcador `+dirty` del JSON se debe únicamente a un archivo de resultados aún no confirmado; el código coincide con `32b1942`.
+- **Resultado:** `experiments/results/EXP-0002.json`; resumen en `FASE_0_VIABILIDAD.md` §D.
+- **Hallazgos:**
+  - n estable exacto: 3.883 (m = 1) y 10.593 (m = 100), con pago 0,80 y δ = 0,02;
+  - DEFF por solapamiento: 3,78 (300 s) y 10,99 (900 s); empírico (BTC): 3,69 y 9,84.

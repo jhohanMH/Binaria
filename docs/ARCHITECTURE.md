@@ -1,52 +1,67 @@
 # Arquitectura
 
-Estado: Fase 0 completada; núcleo de la Fase 1 implementado. Principio rector: construir solo lo que tiene uso y pruebas hoy.
+**Versión:** 1.1 (2026-12-05, post-auditoría) · v1.0 en `docs/history/v1.0/ARCHITECTURE.md`.
+
+**Cambios respecto a v1.0:**
+- ventanas protegidas múltiples con propósito de acceso;
+- guarda en la ingesta;
+- registro de licencias;
+- futuros USD-M;
+- módulos `audit` y `stats`;
+- esquema 1.1.0.
 
 ## Flujo de datos
 
 ```text
-fuente (data.binance.vision)          [OTC: sin fuente legítima — bloqueado]
-   │  HTTPS + .CHECKSUM (SHA-256)
+fuente (data.binance.vision)                       [OTC: sin método de acceso verificado]
+   │  1. licencia: licenses.check(fuente, uso)      (denegar por defecto)
+   │  2. ventanas: holdout.check_range(...)         (holdout/exclusión/prospectiva → autorización)
+   │  3. HTTPS + .CHECKSUM SHA-256
    ▼
 RawStore  ── bytes originales, solo lectura, manifiesto de procedencia
-   │  parse_* (sin reordenar ni rellenar)
+   │  parse_* (sin reordenar; excepción verificada: bookTicker, DEC-020)
    ▼
-validators.assess ── informe de calidad (marca, no corrige)
-   │
+validators.assess ── informe de calidad (marca, no corrige; sellado si la ventana es protegida)
    ▼
-DatasetStore ── Parquet direccionado por contenido + manifiesto (+ historial de calidad)
-   │  load(): verifica huella + esquema + HoldoutPolicy
+DatasetStore ── Parquet direccionado por contenido + manifiesto + historial de calidad anexo
+   │  load(purpose, use, holdout, allow_windows): licencia + huella + esquema + ventanas
    ▼
-labels.contract ── etiquetas contractuales con resolución declarada y [label_start, label_end]
-   │
+labels.contract ── etiquetas con resolución y [label_start, label_end]; outcomes_from_prices
    ▼
-decision.expected_value ── EV con empates/pago/costes, intervalos, tamaño muestral
+decision.expected_value · stats.power ── EV, intervalos, potencia exacta, DEFF
+   ▼
+audit.integrity ── re-derivación desde RAW, recuentos esperados, controles cruzados
 ```
 
 ## Módulos (`src/oracle/`)
 
 | Módulo | Responsabilidad |
 |---|---|
-| `domain.py` | Enumeraciones cerradas: mercado, tipos de precio y volumen, resultados, reglas de empate y selección |
-| `config.py` | Carga y validación estricta de `config/*.yaml` (claves desconocidas = error; sin ejecución real) |
-| `schemas.py` | Esquemas por tabla y dominio; `validate_frame` |
-| `quality/validators.py` | Comprobaciones de integridad e informe serializable |
+| `domain.py` | Enumeraciones cerradas; nuevas en v1.1: `WindowKind`, `UseCase` |
+| `config.py` | Validación estricta: `ProtectedWindow` (UTC, sin solapes, prospectiva registrada antes de su primer dato), registro de licencias obligatorio para fuentes VERIFIED |
+| `licensing.py` | `LicenseRegistry.check(fuente, uso)`; ninguna licencia puede permitir `LIVE_EXECUTION` |
+| `schemas.py` | Esquemas 1.1.0: `real_bars`, `real_trades`, `real_quotes` (clave `asset, seq`), `real_funding`, `otc_quotes`, `otc_contracts` |
+| `quality/validators.py` | Comprobaciones; `outlier_mask` pública (AUD-0004) |
 | `storage/raw_store.py` | Capa RAW inmutable |
-| `storage/datasets.py` | Datasets versionados, verificación, historial de calidad, conexión DuckDB por dominio |
-| `storage/holdout.py` | Protección y auditoría de la prueba final reservada |
-| `ingestion/binance_vision.py` | Cliente HTTP cortés, verificación de sumas, parsers de klines y aggTrades |
-| `ingestion/pipeline.py` | Fuente → RAW → normalizado |
-| `labels/contract.py` | Contratos de referencia y etiquetado |
-| `decision/expected_value.py` | Expectativa, equilibrio, intervalos, potencia |
-| `research/hypothesis_registry.py` | Registro de hipótesis con prerregistro y cadena de hashes |
-| `workspace.py` | Construcción de componentes desde la configuración |
-| `cli.py` | `oracle doctor | fetch-binance | datasets | reassess | label-summary | hypotheses | sample-size` |
+| `storage/datasets.py` | Datasets versionados; carga con propósito, uso y ventanas; DuckDB por dominio y propósito |
+| `storage/holdout.py` | `HoldoutPolicy` v2: ventanas múltiples, autorización nominal, numeración de accesos, `check_range` para la ingesta |
+| `ingestion/binance_vision.py` | Spot y USD-M: klines (diarios/mensuales), aggTrades, fundingRate, índice, marca, bookTicker |
+| `ingestion/pipeline.py` | `ingest_binance` (spot) e `ingest_binance_um` (perpetuos) con guarda de licencia y ventanas |
+| `labels/contract.py` | Etiquetado contractual; `outcomes_from_prices` para análisis de sensibilidad |
+| `decision/expected_value.py` | EV, equilibrio, intervalos, tamaño muestral aproximado |
+| `stats/power.py` | Prueba binomial exacta, n estable, DEFF por solapamiento y AR(1), empates |
+| `audit/integrity.py` | Auditoría de integridad y cruce velas–operaciones |
+| `research/hypothesis_registry.py` | Prerregistro con cadena de hashes |
+| `cli.py` | `doctor`, `fetch-binance` (`--allow-window`, `--reason`), `datasets`, `reassess`, `label-summary`, `hypotheses`, `sample-size` |
 
-## Separación REAL/OTC
-Cinco capas independientes (DEC-004): configuración, esquema por fila, árbol de almacenamiento, manifiesto y conexión de consulta por dominio.
+## Propósitos de acceso
+- `research`: todas las ventanas son vinculantes, incluido el sandbox.
+- `methodology`: el sandbox no es vinculante; holdout, exclusión y prospectiva sí.
 
-## Pendiente por fase (no creado a propósito)
-- **Fase 2:** `features/` (anatomía de velas, volatilidad, momentum, caída y recuperación), `knowledge/` (fichas) y definiciones matemáticas de hipótesis.
-- **Fase 3:** `models/` (baselines, calibración) y registro de modelos.
-- **Fase 4:** `validation/` (walk-forward, purga y embargo con `label_start`/`label_end`, bootstrap por bloques, corrección por pruebas múltiples, PBO, DSR).
-- **Fase 6:** `simulation/`, `risk/` (código), `audit/trade_ledger`, `dashboard/`, fuente en tiempo real con licencia compatible.
+## Directorios fuera del paquete
+- `audits/` — informes, scripts y evidencias de auditoría.
+- `experiments/` — scripts y resultados de experimentos.
+- `docs/history/` — versiones archivadas de documentos.
+
+## Pendiente por fase
+Sin cambios respecto a v1.0: `features/` (Fase 2), `models/` (3), `validation/` (4; ahora con la puerta DEC-024), `simulation/`, `risk/` y `dashboard/` (6).

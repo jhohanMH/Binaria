@@ -1,39 +1,84 @@
 # Estado del proyecto
 
-**Última actualización:** 2026-12-05
+**Versión:** 1.1 · **Última actualización:** 2026-12-05 (tras la auditoría adversarial AUD-0001…0006) · v1.0 en `docs/history/v1.0/PROJECT_STATUS.md`.
 
 ## Fases
 | Fase | Estado |
 |---|---|
-| 0 — Auditoría y viabilidad | ✅ Completada con bloqueos documentados (`FASE_0_VIABILIDAD.md`) |
-| 1 — Núcleo de datos | 🟡 Núcleo implementado y probado; falta ingesta del periodo de desarrollo y fuente Forex |
-| 2 — Biblioteca y laboratorio | ⏳ 15 hipótesis en PROPUESTA; sin definiciones matemáticas |
+| 0 — Viabilidad | ✅ Completada; informe corregido a v1.1 |
+| 1 — Núcleo de datos | 🟡 Infraestructura auditada y corregida; **falta** el periodo de desarrollo 2022–2025 en alta frecuencia y una fuente Forex |
+| 2 — Biblioteca y laboratorio | 🟡 **Autorizada solo la especificación** (ver matriz). Evaluación con datos: no autorizada |
 | 3–7 | ⏳ No iniciadas |
 
-## Entorno detectado
-Contenedor Linux en la nube (Ubuntu 24.04.5, kernel 6.18, x86_64, 4 CPU, 15 GiB RAM). Python 3.11/3.12/3.13 disponibles; se usa 3.12 vía uv 0.11. git 2.43. **No es Windows 11** (DEC-001). Repositorio git local **sin remoto**.
+## Matriz de la auditoría
 
-## Hecho en esta sesión
-- Investigación de viabilidad con fuentes primarias (CNMV, ASIC, ESMA, Binance, CMF).
-- Paquete `oracle` (config, esquemas, calidad, RAW, datasets, holdout, etiquetas, EV, hipótesis, importador, CLI).
-- Datos reales (enero de 2024): 7 días de klines de 1 minuto de BTCUSDT y ETHUSDT y 1 día de aggTrades de BTCUSDT (1.735.137 operaciones), todos verificados por SHA-256.
-- EXP-0001: discrepancia entre etiquetas con velas y exactas (2,78 % a 60 s).
-- Defecto DEF-001 detectado con datos reales y corregido (detector de saltos en ticks).
-- 93 pruebas sin red + 1 con red en verde; ruff y mypy estricto sin errores.
+| # | Problema | Resultado | Evidencia | Estado |
+|---|---|---|---|---|
+| 1 | ¿Cuándo se registró el holdout? | `settings.yaml` escrito a las 13:06:58 UTC, antes de cualquier descarga; primer commit a las 13:27:45 | AUD-0001, registro de sesión | ✅ Verificado (solo localmente) |
+| 2 | ¿Accedió algún proceso a datos del holdout? | 0 de 31 llamadas de red con fechas ≥ 2026; RAW y datasets sin filas de 2026; 0 accesos registrados | `AUD-0001_session_network_access.json` | ✅ Sin accesos |
+| 3 | Holdout presentado como prueba final | Reetiquetado como HISTORICAL_BLIND_HOLDOUT (mismas fechas); nueva PROSPECTIVE_TEST desde 2026-12-06 y EXCLUSION 1–6 dic | DEC-014, `config/settings.yaml` | ✅ Corregido |
+| 4 | DEF-002: la ingesta podía leer el holdout y mostrar precios en el informe de calidad | Guarda en la ingesta, autorización nominal, informes sellados | DEC-015, pruebas | ✅ Corregido (crítico, latente) |
+| 5 | DEF-003/004/005: autorización genérica, sin ventana prospectiva, sandbox reutilizable | Ventanas múltiples con propósito y numeración de accesos | `storage/holdout.py` v2, pruebas | ✅ Corregido |
+| 6 | Preregistro sin anclaje externo | Solo verificable con git local y registro de sesión | AUD-0001 §1 | ⚠️ **Abierto** (requiere remoto o sello de tiempo) |
+| 7 | Conocimiento previo del investigador (ene–jun 2026) | No evitable; informe separado por tramos | AUD-0001 §5 | ⚠️ Mitigado |
+| 8 | EXP-0001: interpretación de la discrepancia | Representación = 0 %; la causa es la latencia (4,1 %) y la regla (1,4 %); la v1 subestimaba la magnitud semanal | EXP-0001-v2 | ✅ Corregido (C2, DEC-024) |
+| 9 | ¿Discrepancia = sesgo de acierto? | No para estrategias no informativas (≤ 0,6 pp; cota cumplida); riesgo de amplificación con señales informativas | EXP-0001-v2 | ✅ Cuantificado |
+| 10 | Sensibilidad a referencias de precio | 1,6–9,6 % de resultados distintos a 60 s; 0,4–2,1 % a 900 s | EXP-0001-v2 | ✅ Cuantificado → puerta DEC-024 |
+| 11 | Latencia no medida | 1 s cambia el 4,1 % de los resultados a 60 s | EXP-0001-v2 | ⚠️ **Abierto** (medir antes de la Fase 6; barrido obligatorio) |
+| 12 | "10.080 velas" | 10.080 **por activo** (BTC y ETH): 20.160 en total | AUD-0003 | ✅ Aclarado |
+| 13 | Integridad de las series | 14/14 completas, sin duplicados ni huecos; hashes y re-derivación correctos; 249/249 sumas re-verificadas hoy; velas = operaciones | AUD-0003 | ✅ Verificado |
+| 14 | Filtro de atípicos (267.927 → 47) | Detecta errores ≥ 10 pb sin falsos positivos inyectados, pero marca barridos reales cortos (40× en el desplome); la caracterización de la v1 era incorrecta | AUD-0004 | ✅ Corregido (DEC-022: nunca excluye datos) |
+| 15 | Datos desordenados o duplicados | `time_sorted` y `unique_key` FAIL → no se registran | AUD-0004, pruebas | ✅ Verificado |
+| 16 | bookTicker no cronológico en origen | 180.806 retrocesos; orden único confirmado por `update_id` | DEC-020 | ✅ Tratado |
+| 17 | Clave de `real_quotes` rechazaba actualizaciones legítimas | Esquema 1.1.0 con `seq` | DEC-019 | ✅ Corregido |
+| 18 | Paquete subido (perpetuos) | 15m y funding idénticos a Binance; 1h idéntica a Binance | AUD-0006, AUD-0006b | ✅ Verificado |
+| 19 | Binance 1h ≠ suma de 15m (4 horas) | Inconsistencia del proveedor | AUD-0006b, DEC-023 | ⚠️ Abierto (arbitrar con aggTrades; impacto bajo) |
+| 20 | Versión de la licencia de Binance | "Last Updated 2026-08-26", SHA-256 `99c4921d…`, obtenida dos veces idéntica; commit no fijado | DEC-016 | ✅ / ⚠️ commit pendiente |
+| 21 | Usos no autorizados | LIVE_EXECUTION, SIGNAL/COMMERCIAL/MODEL_DISTRIBUTION y PAPER_TRADING bloqueados por código | `licensing.py`, pruebas | ✅ Aplicado |
+| 22 | Quotex: 403 presentado como imposibilidad | Se distinguen tres ausencias; OTC sigue bloqueado | FASE_0 v1.1 §A.5 | ✅ Corregido |
+| 23 | Regulatorio Chile | CMF: páginas leídas sin mención; buscador no consultado; conclusiones jurídicas no establecibles | FASE_0 v1.1 §A.2–A.3 | ⚠️ Pendiente para el usuario |
+| 24 | Potencia (3.800 / 10.500) | Exacto 3.883 / 10.593; DEFF 3,8–11 con solapamiento; segmentación 90 pruebas → 10.436 por segmento | EXP-0002 | ✅ Corregido (C4) |
+| 25 | Datos de desarrollo de alta frecuencia | Solo la semana sandbox (no utilizable para hipótesis); 2022–2025 solo en 15m de perpetuo | AUD-0003 | ⚠️ **Abierto: bloquea la evaluación de hipótesis** |
+| 26 | Persistencia del trabajo | Repositorio sin remoto en un contenedor efímero | — | ⚠️ **Abierto** (decisión del usuario) |
 
-## Defectos
+**Defectos críticos sin resolver en el código:** ninguno.
+**Riesgos abiertos que bloquean la evaluación con datos:** #11, #25 y, para la credibilidad del preregistro, #6/#26.
+
+## Condiciones para la Fase 2
+
+**Autorizado ahora** (no toca conjuntos de prueba ni datos de evaluación):
+- Biblioteca de conocimiento: fichas por fuente.
+- Definiciones matemáticas parametrizadas de H-001…H-014.
+- Módulo `features/` con pruebas de no anticipación sobre datos sintéticos.
+- Script de ingesta de velas de 1 s y medición de latencia.
+
+**No autorizado todavía:**
+- **Registrar** hipótesis (congelar especificaciones): esperar a anclar el preregistro externamente (#6/#26) y a disponer de los datos de desarrollo (#25), para que el registro incluya un tamaño muestral factible.
+- **Evaluar** hipótesis con datos, sea cual sea el periodo.
+- Cualquier acceso al holdout o a la prueba prospectiva.
+- Cualquier trabajo OTC.
+
+**Para autorizar la evaluación:**
+1. Periodo de desarrollo de alta frecuencia ingerido y auditado (mismos controles que AUD-0003).
+2. Puerta DEC-024 implementada en la librería de validación.
+3. Preregistro anclado fuera del contenedor.
+
+## Próxima tarea de mayor valor
+**Validar y adoptar las velas spot de 1 s de Binance como base de etiquetas para 2022–2025.** Existen mensuales desde 2017-08 para BTCUSDT y ETHUSDT. El trabajo consiste en:
+1. Experimento metodológico en el sandbox: comprobar que la apertura y el cierre de las velas de 1 s reproducen exactamente las referencias "primera ≥ t" y "última ≤ t" de aggTrades en segundos enteros, como ya ocurre con las de 1 min (EXP-0001-v2).
+2. Si se confirma, ingerir 2022–2025 con auditoría de integridad. Es mucho más ligero que aggTrades (~15× menos filas).
+
+Esto desbloquea el riesgo #25. Las referencias con ventana (mediana, VWAP) seguirán requiriendo aggTrades en muestras.
+
+## Registro de defectos
 | Id | Estado | Descripción |
 |---|---|---|
-| DEF-001 | Cerrado | `abnormal_jumps` marcaba el 15 % de las operaciones (MAD = 0 con retornos de tick nulos). Sustituido por `outlier_prints` (DEC-012). Afectaba solo al informe de calidad del dataset `real_trades.BTCUSDT.a3c8b28bad6f70d9`, reevaluado por anexión. No invalida ningún otro resultado. |
-
-## Bloqueos
-1. **OTC/Quotex:** sin vía legítima de datos contractuales (DEC-010).
-2. **Forex:** sin fuente bid/ask verificada.
-3. **Persistencia:** el contenedor es efímero y el repositorio no tiene remoto.
-
-## Próximas tareas (por valor)
-1. Publicar el repositorio en un remoto (requiere decisión del usuario).
-2. Ingerir el periodo de desarrollo cripto (2022–2025, aggTrades + klines 1m, BTCUSDT y ETHUSDT) con informes de calidad.
-3. Decidir la referencia de precio robusta del contrato REAL (DEC-007), con un experimento metodológico análogo a EXP-0001.
-4. Evaluar términos y formato de Dukascopy, TrueFX y HistData para Forex.
-5. Fase 2: definiciones matemáticas parametrizadas de H-001…H-014 y registro antes de evaluar datos.
+| DEF-001 | Cerrado (v1.0); caracterización corregida en DEC-022 | Detector de saltos inadecuado para ticks |
+| DEF-002 | Cerrado | Ingesta sin guarda del holdout |
+| DEF-003 | Cerrado | Autorización genérica de acceso al holdout |
+| DEF-004 | Cerrado | Sin protección para datos futuros |
+| DEF-005 | Cerrado | Semana examinada reutilizable para hipótesis |
+| DEF-006 | Cerrado (documental) | Atribución errónea en EXP-0001 |
+| DEF-007 | Cerrado (documental) | Caracterización errónea de las marcas de atípicos |
+| DEF-008 | Cerrado | Clave de `real_quotes` |
+| DEF-009 | Cerrado | Tamaño muestral aproximado sin DEFF |

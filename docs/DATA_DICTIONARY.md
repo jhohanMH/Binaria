@@ -1,6 +1,14 @@
 # Diccionario de datos
 
-Versión de esquema: `1.0.0` (`oracle.schemas.SCHEMA_VERSION`). Todos los instantes son `Datetime(us, UTC)`.
+**Versión del documento:** 1.1 (2026-12-05) · v1.0 en `docs/history/v1.0/DATA_DICTIONARY.md`.
+Versión de esquema: `1.1.0` (`oracle.schemas.SCHEMA_VERSION`). Todos los instantes son `Datetime(us, UTC)`.
+
+**Cambios 1.0.0 → 1.1.0 (DEC-019):**
+- `real_quotes` añade `seq` y su clave pasa a `(asset, seq)`;
+- nueva tabla `real_funding`;
+- nuevos activos de futuros USD-M (`*_PERP`, `*_PERP_INDEX`, `*_PERP_MARK`).
+
+No había datasets 1.0.0 de cotizaciones que migrar.
 Cada fila lleva su procedencia (`market`, `source`/`platform`, `asset`) para detectar mezclas.
 
 ## Capas de almacenamiento
@@ -42,8 +50,27 @@ El cierre de una vela **no** es un precio de liquidación.
 | first_trade_id, last_trade_id | i64 | Rango de operaciones individuales agregadas |
 | is_buyer_maker | bool | `True` ⇒ el agresor fue vendedor |
 
-### `real_quotes` — clave (`asset`, `ts`, `bid`, `ask`)
-`ts, bid, ask, bid_size, ask_size` (+ procedencia). Para Forex. `mid = (bid+ask)/2` y `spread = ask−bid` se derivan; no se almacenan. Sin fuente verificada todavía.
+### `real_quotes` — clave (`asset`, `seq`) [1.1.0]
+`ts, seq, bid, ask, bid_size, ask_size` (+ procedencia).
+- `seq` = secuencia del proveedor (`update_id` en bookTicker) u orden en el archivo si no existe. Las actualizaciones del libro que solo cambian cantidades pueden repetir `(ts, bid, ask)`.
+- `mid = (bid+ask)/2` y `spread = ask−bid` se derivan; no se almacenan.
+- Fuente actual: bookTicker de futuros USD-M (un día, BTCUSDT_PERP). Forex sigue sin fuente.
+
+### `real_funding` — clave (`asset`, `ts`) [1.1.0]
+| Columna | Tipo | Significado |
+|---|---|---|
+| ts | ts | Instante de cálculo del cobro (`calc_time`) |
+| funding_interval_hours | i32 | Horas entre cobros (8 en 2022–2025) |
+| funding_rate | f64 | Tasa por periodo (0.0001 = 0,01 %); positiva: los largos pagan a los cortos |
+| market, source, venue, asset | str | Procedencia |
+
+### Activos del dominio REAL (1.1.0)
+| Activo | Venue | price_type | Nota |
+|---|---|---|---|
+| BTCUSDT, ETHUSDT | BINANCE_SPOT | LAST_TRADE | Base de los contratos de referencia |
+| BTCUSDT_PERP, ETHUSDT_PERP | BINANCE_USDM_FUTURES | LAST_TRADE | Perpetuo: instrumento distinto; nunca se mezcla con el spot |
+| *_PERP_INDEX | BINANCE_USDM_FUTURES | REFERENCE | Índice de precio de Binance (vela de 1 min); `volume_type NONE` |
+| *_PERP_MARK | BINANCE_USDM_FUTURES | REFERENCE | Precio de marca del perpetuo (vela de 1 min) |
 
 ## Tablas del dominio OTC
 
@@ -81,7 +108,8 @@ Los precios son los **acreditados por la plataforma**; nunca se sustituyen por p
 | bar_bounds / bar_alignment | bars | FAIL | Límites y alineación con el intervalo |
 | bar_gaps | bars | WARN | Velas ausentes (se cuentan, no se rellenan) |
 | abnormal_jumps | bars | WARN | \|z robusto\| de log-retornos > 15 |
-| outlier_prints | trades, quotes, otc_quotes | WARN | \|p − mediana local(51)\| > 10·MAD local + 5 pb·mediana |
+| outlier_prints | trades, quotes, otc_quotes | WARN | \|p − mediana local(51)\| > 10·MAD local + 5 pb·mediana. **Informativa (DEC-022):** detecta errores aislados ≥ 10 pb, pero también barridos legítimos de ≤ 25 operaciones; nunca justifica excluir datos |
+| funding_rate_bounds | funding | WARN | \|tasa\| > 5 % por periodo |
 | trade_id_sequence | trades | FAIL / WARN | Ids no crecientes / ausentes |
 | staleness | trades, quotes, otc_quotes | WARN | Hueco entre observaciones > umbral (60 s en trades) |
 | bid_le_ask | quotes | FAIL / WARN | Cruces > 0,1 % / esporádicos; bloqueos bid = ask |
@@ -89,3 +117,10 @@ Los precios son los **acreditados por la plataforma**; nunca se sustituyen por p
 | contract_* / credited_vs_prices | otc_contracts | FAIL | Orden temporal, dirección, pago y coherencia entre resultado y precios acreditados |
 
 Un dataset con calidad FAIL no se registra para investigación.
+
+## Registro de accesos a ventanas protegidas (`logs/holdout_access.jsonl`)
+`ts, market, window, kind, target (dataset o contexto de ingesta), purpose (research | methodology | ingestion), rows_in_window, access_number, reason, blind_status (BLIND_FIRST_ACCESS | NO_LONGER_BLIND | null)`.
+
+## Incidencias conocidas de la fuente
+- **bookTicker USD-M:** archivos diarios en bloques no cronológicos. Se reordenan solo si `update_id` lo confirma (DEC-020).
+- **Velas USD-M:** las de 1h no coinciden con la suma de las de 15m en 2023-11-10 15:00–16:00 (BTC) y 2025-01-29 01:00–02:00 (BTC y ETH) (DEC-023). Arbitraje pendiente.

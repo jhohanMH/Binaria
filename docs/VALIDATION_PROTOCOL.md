@@ -1,38 +1,62 @@
 # Protocolo de validación
 
-Estado: los elementos marcados **[vigente]** ya están implementados; los **[Fase 4]** son compromisos de diseño.
+**Versión:** 1.1 (2026-12-05, post-auditoría) · v1.0 en `docs/history/v1.0/VALIDATION_PROTOCOL.md`.
+**[vigente]** = implementado y probado · **[Fase 4]** = compromiso de diseño.
 
-## 1. Datos reservados [vigente]
-- Holdout REAL `[2026-01-01, 2026-12-01)`, fijado el 2026-12-05 sin haber analizado datos (DEC-006).
-- Carga bloqueada por defecto; los accesos autorizados quedan registrados y se informan en cualquier resultado final.
-- OTC: sin holdout ⇒ sin investigación.
+**Cambios respecto a v1.0:**
+- §1 ventanas protegidas múltiples y regla prospectiva;
+- §3 puerta de sensibilidad de etiquetas;
+- §6 potencia con DEFF y segmentación;
+- §7 prohibición de excluir datos por marcas de calidad.
+
+## 1. Conjuntos protegidos [vigente]
+
+| Ventana | Tipo | Rango (UTC) | Uso permitido |
+|---|---|---|---|
+| METHODOLOGY_SANDBOX_2024W01 | Sandbox | [2024-01-01, 2024-01-08) | Solo experimentos de método; excluida de la evaluación de hipótesis |
+| HISTORICAL_BLIND_HOLDOUT | Holdout histórico ciego | [2026-01-01, 2026-12-01) | Una única evaluación final; acceso nominal y registrado. **No es prospectivo** |
+| EXCLUSION_2026_12_01_TO_06 | Cuarentena | [2026-12-01, 2026-12-06) | Ninguno |
+| PROSPECTIVE_TEST | Prospectiva | [2026-12-06, abierta) | Evaluación en puntos de control predeclarados |
+
+- **Desarrollo:** solo datos < 2026-01-01 y fuera del sandbox.
+- **Regla prospectiva:** para cada hipótesis o modelo, solo cuenta como prospectivo el tramo posterior a su propio registro o congelamiento (fecha del commit). Los puntos de control y el tamaño muestral se fijan al registrar la hipótesis.
+- **Ingesta:** descargar datos de ventanas protegidas exige autorización nominal; el informe de calidad queda sellado.
+- **Informe del holdout:** resultados por separado de enero–junio (posible conocimiento previo del investigador) y julio–noviembre de 2026 (AUD-0001 §5).
+- **Accesos:** a partir del segundo acceso, el holdout queda registrado como `NO_LONGER_BLIND`.
 
 ## 2. Particiones cronológicas [Fase 4]
-- Desarrollo ≤ 2025-12-31, dividido cronológicamente (punto de partida 60/20/20 dentro del desarrollo, ajustado a regímenes).
-- Walk-forward con reentrenamiento periódico.
-- **Purga y embargo:** cada etiqueta trae `[label_start, label_end]`; se excluyen del entrenamiento las observaciones cuyo intervalo se solapa con el de prueba, más un embargo de al menos un horizonte.
-- Nunca partición aleatoria simple.
+Sin cambios: walk-forward, purga con `[label_start, label_end]`, embargo ≥ 1 horizonte y nunca una partición aleatoria.
 
-## 3. Etiquetas [vigente]
-- Contrato explícito: selección de precio, redondeo, antigüedad máxima, latencia.
-- `NOT_EVALUABLE` nunca se rellena ni se descarta en silencio.
-- Resolución declarada; `APPROXIMATE_BAR` no valida 60 s.
+## 3. Etiquetas [vigente + nueva puerta]
+- Contrato explícito; `NOT_EVALUABLE` nunca se rellena; resolución declarada.
+- **Puerta de sensibilidad (DEC-024):** cada resultado se recalcula con latencias {0,5; 1; 2; 5} s y con las referencias último negociado, mediana de 1 s y VWAP de 5 s. Se rechaza si el límite inferior del intervalo de EV ≤ 0 en cualquiera de ellas.
+- Las etiquetas de un proveedor representan **su** referencia y no la liquidación de una plataforma OTC.
 
 ## 4. Métricas obligatorias [Fase 3–4]
-Acierto, nº de operaciones, cobertura, expectativa neta con su intervalo, Brier, log loss, ECE y diagramas de fiabilidad, precisión/recall, drawdown de la secuencia, profit factor, ROI; desglose por activo, horizonte, régimen, franja horaria y nivel de pago.
+Sin cambios respecto a v1.0.
 
 ## 5. Controles de sobreajuste [Fase 4]
-Holm-Bonferroni/FDR sobre el total de pruebas registradas; bootstrap por bloques; Probability of Backtest Overfitting; Deflated Sharpe Ratio cuando aplique; análisis de sensibilidad y estabilidad temporal.
+- Holm-Bonferroni/FDR sobre **todas** las pruebas registradas (cada combinación hipótesis × activo × horizonte cuenta como una).
+- Bootstrap por bloques (bloque ≥ horizonte; EXP-0001-v2 usa bloques de 60 decisiones).
+- PBO y DSR cuando apliquen.
 
-## 6. Puertas de aprobación
-1. EV neta > 0 con **límite inferior** del intervalo > 0 (no basta el valor puntual).
-2. Calibración adecuada (ECE y fiabilidad por tramos).
-3. Calidad de datos sin FAIL y etiquetas `EXACT_TICK` para el horizonte evaluado.
-4. Pruebas de fuga superadas.
-5. Consistencia en periodos no usados para entrenar y en el holdout (un único acceso).
-6. Robustez ante cambios razonables de parámetros.
-7. Tamaño muestral suficiente según potencia (`oracle sample-size`), corregido por dependencia.
-8. Evidencia prospectiva (paper trading) antes de cualquier otra consideración.
+## 6. Potencia y tamaño muestral [vigente: `oracle.stats.power`]
+- Prueba binomial exacta unilateral; se usa el **n estable**.
+- n_operaciones = n_independiente × DEFF / (1 − p_empate). DEFF de solapamiento con la fórmula (2/π)·asin(f), contrastada empíricamente (EXP-0002). La autocorrelación no solapada se estima solo dentro de los pliegues de entrenamiento.
+- Referencia (pago 0,80, δ = 0,02, potencia 0,8): 3.883 independientes con m = 1; 10.593 con m = 100; 10.436 por segmento con m = 90 (2 activos × 3 horizontes × 15 hipótesis).
+- Ninguna hipótesis se acepta si el n efectivo es inferior al requerido para su m.
 
-## 7. Pruebas de software [vigente]
-`uv run pytest` (sin red) y `uv run pytest -m network` (descarga real). Cubren fugas (propiedad `test_no_lookahead`), alineación temporal, etiquetas, duplicados, huecos, empates, pago variable, separación OTC/REAL, inmutabilidad y versionado de datos, y la integridad del registro de hipótesis. **Las pruebas unitarias no son validación predictiva.**
+## 7. Datos [vigente]
+- Las marcas de calidad (`abnormal_jumps`, `outlier_prints`) **no** excluyen datos (DEC-022).
+- No se mezclan resoluciones del proveedor (DEC-023).
+
+## 8. Puertas de aprobación
+Las de v1.0, más:
+- 9. Supera la puerta de sensibilidad de etiquetas (§3).
+- 10. n efectivo ≥ n requerido (§6).
+- 11. Licencia de los datos compatible con el uso (`LicenseRegistry`).
+
+## 9. Pruebas de software [vigente]
+- `uv run pytest`: 120 pruebas sin red.
+- `uv run pytest -m network`: 1 prueba con red.
+- **Las pruebas unitarias no son validación predictiva.**

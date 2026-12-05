@@ -125,3 +125,25 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
 - **Decisión:** activos `BTCUSDT_PERP`, `ETHUSDT_PERP` y referencias `*_PERP_INDEX` y `*_PERP_MARK` (venue `BINANCE_USDM_FUTURES`). Nunca se mezclan con el spot.
 - **Paquete subido:** se verifica contra los originales de Binance (AUD-0006). Solo se usan los datasets normalizados desde los originales, no los CSV del paquete.
 - **Uso previsto:** contexto (regímenes, funding) y análisis de sensibilidad. Sus velas de 15 minutos o más son `APPROXIMATE_BAR` y no validan contratos de 60/300/900 s.
+
+## DEC-022 — Las marcas de calidad nunca excluyen datos automáticamente
+- **Corrige:** la caracterización de DEC-012 ("operaciones legítimas de tamaño mínimo"), que era una generalización incorrecta.
+- **Decisión:** `abnormal_jumps` y `outlier_prints` son informativas. Ningún proceso de investigación puede excluir filas por esas marcas sin una revisión manual documentada y una decisión registrada.
+- **Evidencia (AUD-0004):**
+  - Sobre errores sintéticos el filtro funciona bien: detecta el 0 % de los errores aislados de 1–2 pb, el 22 % de los de 5 pb, el 99,5 % de los de 10 pb y el 100 % desde 25 pb; ninguna marca nueva fuera de lo inyectado ni ante un cambio de régimen de +1 %.
+  - Pero marca el 100 % de las excursiones de ≤ 25 operaciones y ninguna de ≥ 26 (media ventana).
+  - En datos reales, la tasa de marcas durante el desplome del 2024-01-03 (0,81 %) es 40× la del resto (0,02 %). El nocional mediano de lo marcado es 293 USDT frente a 55 del total.
+  - En Binance cada operación es un cruce real, así que la inmensa mayoría de marcas corresponde probablemente a barridos legítimos y rápidos del libro. Excluirlas sesgaría contra los periodos volátiles.
+
+## DEC-023 — No mezclar resoluciones del proveedor
+- **Decisión:** las velas de resoluciones mayores se derivan de una única base (operaciones o la menor resolución verificada). No se combinan archivos de distintas resoluciones del mismo proveedor.
+- **Evidencia (AUD-0006b):** las velas de 1h de Binance USD-M no coinciden con la suma de sus velas de 15m en 2023-11-10 15:00–16:00 (BTC: 153.509 frente a 17.319 operaciones) y en 2025-01-29 01:00–02:00 (BTC y ETH).
+- **Pendiente:** arbitrar con aggTrades cuál es correcta y marcar esas horas.
+
+## DEC-024 — Puerta de sensibilidad de etiquetas (latencia y referencia)
+- **Corrige:** la atribución de DEC-008 (la discrepancia no se debe a la resolución de las velas, sino a la latencia y a la regla de selección). La conclusión práctica de DEC-008 se mantiene: las velas no pueden representar el precio en instantes no alineados a su apertura.
+- **Decisión:**
+  - Toda hipótesis o modelo de 60/300/900 s debe evaluarse con latencias {0,5; 1; 2; 5} s y con al menos tres referencias de precio (último negociado, mediana de 1 s y VWAP de 5 s).
+  - Una ventaja que no sobreviva en todas ellas, con el límite inferior de EV > 0, se rechaza.
+  - La latencia real se medirá antes de la Fase 6.
+- **Evidencia (EXP-0001-v2):** 1 s de latencia cambia el 4,14 % de los resultados a 60 s (BTC); según la referencia, entre el 1,6 % y el 9,6 %.
