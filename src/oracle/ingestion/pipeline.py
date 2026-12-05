@@ -10,6 +10,7 @@ Versión 2 (AUD-0001/DEC-015, DEC-016):
 
 from __future__ import annotations
 
+import functools
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, time, timedelta
@@ -258,3 +259,61 @@ def ingest_binance_um(
             "si el origen no es cronológico y la secuencia lo confirma (DEC-020)",
         )
     return _run(ws, plan, asset, sealed, client)
+
+
+def _month_end(m: date) -> date:
+    return date(m.year + (m.month == 12), m.month % 12 + 1, 1) - timedelta(days=1)
+
+
+def ingest_binance_klines_monthly(
+    ws: Workspace,
+    *,
+    symbol: str,
+    interval: str,
+    start: date,
+    end: date,
+    client: bv.HttpClient | None = None,
+) -> list[DatasetManifest]:
+    """Spot klines con UN dataset por mes natural (memoria acotada; DEV_DATA_PLAN §5).
+
+    Los meses completos usan el archivo mensual de Binance Vision; los meses parciales del rango
+    usan los archivos diarios. Cada mes pasa por la misma guarda de licencia y ventanas.
+    """
+    asset_cfg = ws.cfg.markets.get(Market.REAL, symbol)
+    if asset_cfg.source != bv.SOURCE or asset_cfg.venue != bv.VENUE:
+        raise ValueError(f"{symbol} no está configurado como spot de {bv.SOURCE}")
+    if interval not in bv.INTERVAL_SECONDS:
+        raise ValueError(f"intervalo no soportado: {interval}")
+    manifests: list[DatasetManifest] = []
+    for m in _months(start, end):
+        first, last = max(start, m), min(end, _month_end(m))
+        sealed = _guard(
+            ws,
+            first_day=first,
+            last_day=last,
+            context=f"ingest_binance_klines_monthly {symbol} {interval} {m:%Y-%m}",
+            allow_windows=(),
+            reason=None,
+        )
+        if first == m and last == _month_end(m):
+            urls = [
+                f"{bv.BASE_URL}/spot/monthly/klines/{symbol}/{interval}/"
+                f"{symbol}-{interval}-{m:%Y-%m}.zip"
+            ]
+        else:
+            urls = [bv.klines_url(symbol, interval, d) for d in bv.days(first, last)]
+        plan = _Plan(
+            REAL_BARS,
+            f"spot_klines_{interval}",
+            urls,
+            functools.partial(bv.parse_klines, symbol=symbol, interval=interval),
+            QualityParams(),
+            f"binance_vision.parse_klines(interval={interval}) v1; un dataset por mes "
+            f"({first.isoformat()}..{last.isoformat()})",
+        )
+        manifests.append(_run(ws, plan, symbol, sealed, client))
+        log.info(
+            "month_ingested",
+            extra={"symbol": symbol, "month": f"{m:%Y-%m}", "dataset_id": manifests[-1].dataset_id},
+        )
+    return manifests

@@ -16,7 +16,7 @@ import pytest
 from oracle.config import NetworkCfg
 from oracle.domain import QualityStatus
 from oracle.ingestion import binance_vision as bv
-from oracle.ingestion.pipeline import ingest_binance
+from oracle.ingestion.pipeline import ingest_binance, ingest_binance_klines_monthly
 from oracle.quality.validators import assess
 from oracle.schemas import REAL_BARS, REAL_TRADES
 from oracle.storage.holdout import HoldoutAccessError
@@ -235,3 +235,55 @@ def test_book_ticker_interleaved_blocks_are_reordered_only_if_sequence_confirms(
     incoherent = [(3, DAY_MS + 1000), (1, DAY_MS + 3000), (2, DAY_MS + 2000)]
     with pytest.raises(IntegrityError, match="secuencia"):
         bv.parse_book_ticker(_zip(_book_rows(incoherent)), "BTCUSDT_PERP")
+
+
+def test_monthly_ingestion_one_dataset_per_month(project: Path) -> None:
+    """Mes completo → archivo mensual; mes parcial → archivos diarios; un dataset por mes."""
+    t_mar = 1709251200000  # 2024-03-01T00:00Z (ms)
+    month_url = f"{bv.BASE_URL}/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2024-03.zip"
+    rows_mar = (
+        "\n".join(
+            f"{t_mar + i * 3_600_000},100.0,101.0,99.5,100.5,2.0,{t_mar + (i + 1) * 3_600_000 - 1},"
+            "200.0,15,1.0,100.0,0"
+            for i in range(31 * 24)
+        )
+        + "\n"
+    )
+    files = {
+        month_url: _zip(rows_mar),
+        month_url
+        + ".CHECKSUM": f"{sha256_bytes(_zip(rows_mar))}  BTCUSDT-1h-2024-03.zip\n".encode(),
+    }
+    for k, day in enumerate((date(2024, 4, 1), date(2024, 4, 2))):
+        t0 = t_mar + (31 + k) * 86_400_000
+        rows = (
+            "\n".join(
+                f"{t0 + i * 3_600_000},100.0,101.0,99.5,100.5,2.0,"
+                f"{t0 + (i + 1) * 3_600_000 - 1},200.0,15,1.0,100.0,0"
+                for i in range(24)
+            )
+            + "\n"
+        )
+        url = bv.klines_url("BTCUSDT", "1h", day)
+        files[url] = _zip(rows)
+        files[url + ".CHECKSUM"] = f"{sha256_bytes(_zip(rows))}  {url.rsplit('/', 1)[1]}\n".encode()
+    ws = Workspace.open(project)
+    ms = ingest_binance_klines_monthly(
+        ws,
+        symbol="BTCUSDT",
+        interval="1h",
+        start=date(2024, 3, 1),
+        end=date(2024, 4, 2),
+        client=FakeClient(files),
+    )  # type: ignore[arg-type]
+    assert [m.n_rows for m in ms] == [744, 48]
+    assert ms[0].time_start.startswith("2024-03-01") and ms[1].time_end.startswith("2024-04-02T23")
+    with pytest.raises(HoldoutAccessError):  # nunca puede entrar en el holdout
+        ingest_binance_klines_monthly(
+            ws,
+            symbol="BTCUSDT",
+            interval="1h",
+            start=date(2026, 1, 1),
+            end=date(2026, 1, 2),
+            client=FakeClient({}),
+        )  # type: ignore[arg-type]
