@@ -52,6 +52,7 @@ audit.integrity ── re-derivación desde RAW, recuentos esperados, controles 
 | `stats/power.py` | Prueba binomial exacta, n estable, DEFF por solapamiento y AR(1), empates |
 | `audit/integrity.py` | Auditoría de integridad y cruce velas–operaciones |
 | `research/hypothesis_registry.py` | Prerregistro con cadena de hashes |
+| `features/` (v1.2) | Variables sin anticipación: `candles` (anatomía y 10 patrones parametrizados), `volatility_momentum` (rv, ATR, compresión, ROC, RSI, MACD, aceleración, persistencia), `recovery` (caída y recuperación, §7.E), `engine` (`available_at`, calentamiento, `join_features`). Verificado por invariancia de prefijo |
 | `cli.py` | `doctor`, `fetch-binance` (`--allow-window`, `--reason`), `datasets`, `reassess`, `label-summary`, `hypotheses`, `sample-size` |
 
 ## Propósitos de acceso
@@ -64,4 +65,4 @@ audit.integrity ── re-derivación desde RAW, recuentos esperados, controles 
 - `docs/history/` — versiones archivadas de documentos.
 
 ## Pendiente por fase
-Sin cambios respecto a v1.0: `features/` (Fase 2), `models/` (3), `validation/` (4; ahora con la puerta DEC-024), `simulation/`, `risk/` y `dashboard/` (6).
+`features/` ya existe (v1.2, Fase 2 especificación). Pendiente: régimen y volumen relativo (Fase 2), `models/` (3), `validation/` (4; ahora con la puerta DEC-024), `simulation/`, `risk/` y `dashboard/` (6).

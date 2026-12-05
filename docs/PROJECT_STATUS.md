@@ -7,7 +7,7 @@
 |---|---|
 | 0 — Viabilidad | ✅ Completada; informe corregido a v1.1 |
 | 1 — Núcleo de datos | 🟡 Infraestructura auditada y corregida; **falta** el periodo de desarrollo 2022–2025 en alta frecuencia y una fuente Forex |
-| 2 — Biblioteca y laboratorio | 🟡 **Autorizada solo la especificación** (ver matriz). Evaluación con datos: no autorizada |
+| 2 — Biblioteca y laboratorio | 🟡 Especificación en curso: módulo `features/` con pruebas de no anticipación (132 pruebas en verde) y borrador `knowledge/hypotheses/drafts/SPEC_DRAFT_v0.md` (no registrado). Evaluación con datos: no autorizada |
 | 3–7 | ⏳ No iniciadas |
 
 ## Matriz de la auditoría
@@ -63,7 +63,21 @@
 2. Puerta DEC-024 implementada en la librería de validación.
 3. Preregistro anclado fuera del contenedor.
 
-## Próxima tarea de mayor valor
+## Actualización tras la publicación (2026-12-05, 19:2x–20:xx UTC)
+- **Repositorio:** https://github.com/jhohanMH/Binaria, rama `main`. Anclaje con hora del servidor de GitHub: 2026-12-05T19:21:52Z (`docs/PUBLICATION.md`).
+- **Prueba prospectiva:** inicio confirmado `2026-12-06T00:00:00Z` (DEC-026).
+- **Experimentos (prerregistros publicados antes de ejecutar):**
+  - EXP-0003 → velas de 1 s **no adoptadas** con el criterio prerregistrado;
+  - EXP-0003b (post hoc) → equivalencia exacta con referencias estrictas (propuesta DEC-027).
+- **Ingesta 2022–2025:** viable con condiciones; no ejecutada (`docs/DEV_DATA_PLAN.md`).
+- **Defectos:** DEF-010 (marca de saltos en velas de 1 s) corregido.
+
+## Próxima tarea de mayor valor (actualizada)
+1. **Decidir DEC-027** (contrato estricto) y publicarlo antes de cualquier evaluación.
+2. Implementar la ingesta mensual (un dataset por mes) e ingerir velas de 1 s del 2022-01-01 al 2025-02-18, con auditoría AUD-0003.
+3. Completar la Fase 2: módulos de régimen y volumen relativo, y valores de parámetros por razonamiento previo. Después, registrar las hipótesis.
+
+## Próxima tarea de mayor valor (versión anterior, conservada)
 **Validar y adoptar las velas spot de 1 s de Binance como base de etiquetas para 2022–2025.** Existen mensuales desde 2017-08 para BTCUSDT y ETHUSDT. El trabajo consiste en:
 1. Experimento metodológico en el sandbox: comprobar que la apertura y el cierre de las velas de 1 s reproducen exactamente las referencias "primera ≥ t" y "última ≤ t" de aggTrades en segundos enteros, como ya ocurre con las de 1 min (EXP-0001-v2).
 2. Si se confirma, ingerir 2022–2025 con auditoría de integridad. Es mucho más ligero que aggTrades (~15× menos filas).
