@@ -174,3 +174,7 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
 - **Pendiente para adoptarla:**
   - revisar el efecto sobre la puerta DEC-024 (la latencia de 0,5 s exige operaciones);
   - publicar la decisión antes de cualquier evaluación.
+
+## DEC-028 — Corrección DEF-010 (velas de menos de 1 minuto)
+- **Decisión:** para velas con intervalo < 60 s, la marca de calidad de saltos usa la mediana local sobre las velas con operaciones (como `outlier_prints`) en lugar del z robusto de retornos, que degenera con retornos casi siempre nulos.
+- **Evidencia:** velas de 1 s del sandbox: marcas de 150.522 → 251 (BTC) y de 60.258 → 114 (ETH), tras reevaluar por anexión.

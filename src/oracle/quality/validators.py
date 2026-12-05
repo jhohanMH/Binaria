@@ -520,7 +520,11 @@ def assess(
             check_bar_bounds(df, p),
             check_bar_alignment(df, p),
             check_bar_gaps(df, p),
-            check_jumps(df, "close", ts, p),
+            # DEF-010: con velas de menos de 1 min los retornos son casi siempre nulos y la
+            # escala robusta degenera (como DEF-001 con operaciones); se usa la mediana local.
+            check_jumps(df, "close", ts, p)
+            if int(df.get_column("interval_seconds")[0]) >= 60
+            else check_outlier_prints(df.filter(pl.col("n_trades") > 0), "close", ts, p),
             check_single_provenance(df, ["source", "venue", "asset", "interval_seconds"], p),
         ]
     elif schema is REAL_TRADES:

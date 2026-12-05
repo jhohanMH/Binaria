@@ -239,3 +239,31 @@ def test_disordered_and_duplicated_trades_fail_before_any_use() -> None:
     rep2 = assess(dup, REAL_TRADES)
     assert rep2.check("unique_key").status is QualityStatus.FAIL
     assert rep2.status is QualityStatus.FAIL  # un dataset FAIL no se registra
+
+
+def test_sub_minute_bars_use_local_median_not_return_scale() -> None:
+    """DEF-010: velas de 1 s con precios casi constantes no deben marcarse en masa."""
+    n = 3000
+    df = (
+        make_bars(n)
+        .with_columns(
+            pl.Series("open", [44000.0 + (0.01 if i % 7 == 0 else 0.0) for i in range(n)]),
+        )
+        .with_columns(
+            pl.col("open").alias("close"),
+            pl.col("open").alias("high"),
+            pl.col("open").alias("low"),
+            pl.Series("ts_open", [utc(2024, 1, 2) + timedelta(seconds=i) for i in range(n)]).cast(
+                pl.Datetime("us", "UTC")
+            ),
+            pl.lit(1, dtype=pl.Int32).alias("interval_seconds"),
+        )
+        .with_columns(
+            (pl.col("ts_open") + pl.duration(seconds=1) - pl.duration(microseconds=1)).alias(
+                "ts_close"
+            )
+        )
+    )
+    rep = assess(df, REAL_BARS)
+    assert "outlier_prints" in {c.name for c in rep.checks}
+    assert rep.check("outlier_prints").status is QualityStatus.PASS

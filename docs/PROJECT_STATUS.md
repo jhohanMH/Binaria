@@ -82,3 +82,5 @@ Esto desbloquea el riesgo #25. Las referencias con ventana (mediana, VWAP) segui
 | DEF-007 | Cerrado (documental) | Caracterización errónea de las marcas de atípicos |
 | DEF-008 | Cerrado | Clave de `real_quotes` |
 | DEF-009 | Cerrado | Tamaño muestral aproximado sin DEFF |
+| DEF-010 | Cerrado | Marca de saltos degenerada en velas de 1 s (DEC-028) |
+| DEF-011 | Cerrado (documental) | Diseño de EXP-0003: el inicio de la vela como instante de observación no es conservador para FIRST (veredicto de EXP-0003 mantenido) |
