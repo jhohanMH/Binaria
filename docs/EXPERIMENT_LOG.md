@@ -85,3 +85,8 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
 - **Script:** `experiments/exp_0003b_strict_references.py` · **Resultado previsto:** `experiments/results/EXP-0003b.json`.
 - **Criterio:** equivalencia exacta (100 %) entre etiquetas desde operaciones y desde velas de 1 s, para LAST_STRICT (< T) y FIRST_SECONDS, en todas las celdas.
 - **Alcance de la conclusión:** si se cumple, las velas de 1 s son una base válida *para esas definiciones*. Cambiar el contrato de referencia (DEC-007) es una decisión de la Fase 2 (propuesta DEC-027).
+
+### EXP-0003b — RESULTADO
+- **Estado:** EJECUTADO sobre `24c0c5e` (limpio). Resultado: `experiments/results/EXP-0003b.json`.
+- **Equivalencia exacta:** 0 desacuerdos de resultado o de estado evaluable en 483.456 comparaciones (BTC y ETH × 60/300/900 s × latencias 0/1/2/5 s × LAST_STRICT / FIRST_SECONDS).
+- **Conclusión acotada:** para las referencias estrictas con antigüedad en segundos enteros, las velas spot de 1 s de Binance son una base exacta equivalente a las operaciones. Para "última ≤ T" (DEC-007 vigente) no lo son (EXP-0003). Latencias no enteras y referencias con ventana (mediana, VWAP) siguen requiriendo operaciones.

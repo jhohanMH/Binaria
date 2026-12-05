@@ -1,0 +1,350 @@
+{
+  "experiment": "EXP-0003b",
+  "motivated_by": "EXP-0003 (post hoc; no confirmatorio)",
+  "run_at": "2026-12-05T19:28:20.679678+00:00",
+  "code_version": "24c0c5e28b59d1dde4d803236e595fc908c8c0e3",
+  "criterion": "equivalencia exacta (100 %) en todas las celdas",
+  "exact_equivalence": true,
+  "results": {
+    "BTCUSDT": {
+      "h60_lat0_LAST_STRICT": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h60_lat0_FIRST_SECONDS": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h60_lat1_LAST_STRICT": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h60_lat1_FIRST_SECONDS": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h60_lat2_LAST_STRICT": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h60_lat2_FIRST_SECONDS": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h60_lat5_LAST_STRICT": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h60_lat5_FIRST_SECONDS": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat0_LAST_STRICT": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat0_FIRST_SECONDS": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat1_LAST_STRICT": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat1_FIRST_SECONDS": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat2_LAST_STRICT": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat2_FIRST_SECONDS": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat5_LAST_STRICT": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat5_FIRST_SECONDS": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat0_LAST_STRICT": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat0_FIRST_SECONDS": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat1_LAST_STRICT": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat1_FIRST_SECONDS": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat2_LAST_STRICT": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat2_FIRST_SECONDS": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat5_LAST_STRICT": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat5_FIRST_SECONDS": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      }
+    },
+    "ETHUSDT": {
+      "h60_lat0_LAST_STRICT": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h60_lat0_FIRST_SECONDS": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h60_lat1_LAST_STRICT": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h60_lat1_FIRST_SECONDS": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 26,
+        "not_evaluable_klines": 26
+      },
+      "h60_lat2_LAST_STRICT": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h60_lat2_FIRST_SECONDS": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 39,
+        "not_evaluable_klines": 39
+      },
+      "h60_lat5_LAST_STRICT": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h60_lat5_FIRST_SECONDS": {
+        "decisions": 10078,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 28,
+        "not_evaluable_klines": 28
+      },
+      "h300_lat0_LAST_STRICT": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat0_FIRST_SECONDS": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat1_LAST_STRICT": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat1_FIRST_SECONDS": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat2_LAST_STRICT": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat2_FIRST_SECONDS": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 2,
+        "not_evaluable_klines": 2
+      },
+      "h300_lat5_LAST_STRICT": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h300_lat5_FIRST_SECONDS": {
+        "decisions": 10074,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat0_LAST_STRICT": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat0_FIRST_SECONDS": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat1_LAST_STRICT": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat1_FIRST_SECONDS": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat2_LAST_STRICT": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat2_FIRST_SECONDS": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat5_LAST_STRICT": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      },
+      "h900_lat5_FIRST_SECONDS": {
+        "decisions": 10064,
+        "agreement_incl_status": 1.0,
+        "disagreements": 0,
+        "not_evaluable_trades": 0,
+        "not_evaluable_klines": 0
+      }
+    }
+  }
+}

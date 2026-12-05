@@ -162,3 +162,15 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
 ## DEC-026 — Inicio de la prueba prospectiva confirmado
 - **Decisión:** se mantiene `2026-12-06T00:00:00Z`, la primera medianoche UTC posterior a la publicación externa verificable (19:21:52Z del 2026-12-05).
 - **Regla:** cualquier cambio futuro del protocolo de validación vuelve a exigir publicación antes de evaluar con datos posteriores a ese cambio. Para cada hipótesis cuenta como prospectivo solo el tramo posterior a su propia publicación.
+
+## DEC-027 — PROPUESTA (no adoptada): contrato de referencia estricto en segundos enteros
+- **Estado:** propuesta para decidir en la Fase 2, antes de registrar hipótesis. DEC-007 sigue vigente.
+- **Propuesta:**
+  - Entrada y liquidación = última operación con ts < T (LAST_STRICT) o primera con ts ≥ T (FIRST_SECONDS).
+  - Evaluable solo si hay alguna operación en [T−s, T) o [T, T+s), con s entero en segundos.
+  - Latencias enteras.
+- **Justificación independiente de la comodidad:** "≤ T" incluye operaciones con el mismo milisegundo que T, cuyo orden respecto de la decisión es ambiguo. En el sandbox ocurre en ~75 % de los inicios de minuto (EXP-0003).
+- **Consecuencia práctica:** las velas de 1 s reproducen exactamente estas etiquetas (EXP-0003b: 0/483.456 desacuerdos). Eso permitiría ingerir 2022–2025 en velas de 1 s, con ~1/15 de las filas de aggTrades.
+- **Pendiente para adoptarla:**
+  - revisar el efecto sobre la puerta DEC-024 (la latencia de 0,5 s exige operaciones);
+  - publicar la decisión antes de cualquier evaluación.
