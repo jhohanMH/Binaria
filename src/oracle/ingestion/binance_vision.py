@@ -229,9 +229,19 @@ def parse_klines(
     open_us, unit = _epoch_to_us(raw.get_column("open_time"))
     close_us = raw.get_column("close_time") * (1000 if unit == "ms" else 1)
     tick = 1000 if unit == "ms" else 1
-    bad = (close_us != open_us + secs * 1_000_000 - tick).sum()
+    incoherent = close_us != open_us + secs * 1_000_000 - tick
+    # DEC-029: se toleran SOLO velas sin operaciones con close_time truncado (observado en
+    # interrupciones del exchange, p. ej. BTCUSDT 1s 2023-03-24 12:39:41Z). No contienen ningún
+    # precio negociado; su ts_close se normaliza por convención y se registran en el log.
+    bad = int((incoherent & (raw.get_column("n_trades") > 0)).sum())
     if bad:
         raise IntegrityError(f"{bad} velas con close_time incoherente con el intervalo {interval}")
+    tolerated = int(incoherent.sum())
+    if tolerated:
+        log.warning(
+            "empty_bars_with_truncated_close_time",
+            extra={"symbol": symbol, "interval": interval, "count": tolerated},
+        )
     df = (
         pl.DataFrame(
             {

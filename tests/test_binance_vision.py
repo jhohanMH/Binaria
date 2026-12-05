@@ -287,3 +287,18 @@ def test_monthly_ingestion_one_dataset_per_month(project: Path) -> None:
             end=date(2026, 1, 2),
             client=FakeClient({}),
         )  # type: ignore[arg-type]
+
+
+def test_truncated_close_time_tolerated_only_without_trades() -> None:
+    """DEC-029: vela truncada SIN operaciones (interrupción) se tolera; CON operaciones, no."""
+    rows = _kline_rows(DAY_MS, 1000, 3).splitlines()
+    parts = rows[1].split(",")
+    parts[6] = str(int(parts[0]) + 646)  # close_time truncado
+    empty = parts.copy()
+    empty[8] = "0"  # n_trades = 0
+    ok = "\n".join([rows[0], ",".join(empty), rows[2]]) + "\n"
+    df = bv.parse_klines(_zip(ok), "BTCUSDT", "1m")
+    assert df.height == 3  # la vela se conserva; ts_close por convención
+    bad = "\n".join([rows[0], ",".join(parts), rows[2]]) + "\n"
+    with pytest.raises(IntegrityError, match="close_time"):
+        bv.parse_klines(_zip(bad), "BTCUSDT", "1m")

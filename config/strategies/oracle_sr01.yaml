@@ -1,0 +1,53 @@
+# ORACLE-SR-01 — Volatility-Normalized Shock & Recovery Reversal (H-016)
+# Configuración CONGELADA por el prerregistro (docs/PREREGISTRATION_ORACLE_SR01.md).
+# Cualquier cambio de un parámetro define una estrategia NUEVA con otro identificador.
+strategy_id: ORACLE-SR-01
+version: 1.0.0
+hypothesis_id: H-016
+assets: [BTCUSDT, ETHUSDT]           # resultados SIEMPRE separados por activo
+bar_seconds: 60                      # velas de 1 min construidas SOLO desde velas de 1 s
+sigma_window_returns: 60             # sigma_pre = std(r_{t-64} .. r_{t-5}), ddof = 1
+shock_bars: 5                        # velas t-4 .. t
+shock_z_threshold: 2.0               # down_shock_z <= -2.0 (CALL) / up_shock_z >= 2.0 (PUT)
+recovery_threshold: 0.35             # recovery_fraction / retracement_fraction >= 0.35
+require_confirmation_bar: true       # C_t > C_{t-1} (CALL) / C_t < C_{t-1} (PUT)
+
+horizons_seconds: [60, 300, 900]
+primary_horizon_seconds: 300
+
+timing:                              # DEC-027 (adoptada para SR-01)
+  primary_latency_seconds: 1
+  latency_sensitivity_seconds: [0, 2, 5]
+  entry_reference: FIRST_AT_OR_AFTER        # primera operación con ts >= T_entrada
+  entry_max_age_seconds: 5                  # debe existir operación en [T_e, T_e + 5 s)
+  settlement_reference: LAST_STRICTLY_BEFORE # última operación con ts < T_vencimiento
+  settlement_max_age_seconds: {60: 5, 300: 10, 900: 20}  # operación en [T_x − s, T_x)
+  reference_sensitivity: VWAP_5S            # entrada VWAP [T_e, T_e+5 s); liquidación VWAP [T_x−5 s, T_x)
+  price_decimals: 2                         # redondeo para la regla de igualdad
+
+selection:
+  policy: NON_OVERLAPPING_FIRST_COME   # máx. 1 contrato activo por activo y horizonte
+  secondary_full_frequency: true       # evaluación secundaria con todas las señales
+
+payout:
+  scenarios_net: [0.60, 0.70, 0.75, 0.80, 0.85, 0.90]   # escenarios matemáticos, no condiciones de Quotex
+  primary_net: 0.80
+  tie_rules: [REFUND, LOSS]            # sin regla contractual verificada: ambos escenarios
+  primary_tie_rule: REFUND
+
+regime:                                # solo para análisis (no filtra la versión primaria)
+  window_days: 30                      # percentil de sigma_pre frente a observaciones ANTERIORES
+  min_coverage_fraction: 0.5           # si hay menos del 50 % de la ventana: UNKNOWN
+  bounds_percentile: {LOW: 20, NORMAL: 80, HIGH: 95}   # > 95: EXTREME
+
+periods:                               # fechas UTC inclusivas por instante de señal
+  DEVELOPMENT: ["2022-01-01", "2023-12-31"]
+  VALIDATION: ["2024-01-01", "2024-12-31"]     # se excluye METHODOLOGY_SANDBOX_2024W01
+  ADDITIONAL: ["2025-01-01", "2025-02-18"]
+
+statistics:
+  alpha_familywise: 0.05
+  family: "2 activos x 3 horizontes (latencia 1 s, referencias estrictas, sin solapes, VALIDATION)"
+  correction: HOLM
+  bootstrap: {unit: DAY, replications: 2000, seed: 20261205}
+  random_benchmark_replications: 1000
