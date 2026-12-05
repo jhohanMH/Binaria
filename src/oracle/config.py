@@ -10,13 +10,22 @@ Principios:
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from itertools import pairwise
 from pathlib import Path
 from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from oracle.domain import Market, PriceType, QualityStatus, VerificationStatus, VolumeType
+from oracle.domain import (
+    Market,
+    PriceType,
+    QualityStatus,
+    VerificationStatus,
+    VolumeType,
+    WindowKind,
+)
+from oracle.licensing import LicenseRegistry
 
 
 class ConfigError(ValueError):
@@ -38,24 +47,53 @@ class LoggingCfg(_Strict):
     level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
 
-class HoldoutWindow(_Strict):
-    """Ventana de prueba final reservada: [start, end)."""
+def _require_utc(v: datetime, what: str) -> datetime:
+    if v.tzinfo is None or v.utcoffset() != UTC.utcoffset(None):
+        raise ValueError(f"{what} debe estar en UTC explícito (sufijo Z)")
+    return v
 
+
+class ProtectedWindow(_Strict):
+    """Ventana temporal protegida [start, end). ``end = None`` significa abierta."""
+
+    name: str = Field(pattern=r"^[A-Z0-9_]+$")
+    kind: WindowKind
     start: datetime
-    end: datetime
+    end: datetime | None
+    registered_at: datetime
+    rationale: str = Field(min_length=20)
+    evidence: list[str] = Field(default_factory=list)
 
-    @field_validator("start", "end")
+    @field_validator("start", "end", "registered_at")
     @classmethod
-    def _must_be_utc(cls, v: datetime) -> datetime:
-        if v.tzinfo is None or v.utcoffset() != UTC.utcoffset(None):
-            raise ValueError("los límites del holdout deben estar en UTC explícito (sufijo Z)")
-        return v
+    def _utc(cls, v: datetime | None) -> datetime | None:
+        return None if v is None else _require_utc(v, "los límites de la ventana")
 
     @model_validator(mode="after")
-    def _ordered(self) -> HoldoutWindow:
-        if not self.start < self.end:
-            raise ValueError("holdout.start debe ser anterior a holdout.end")
+    def _consistent(self) -> ProtectedWindow:
+        if self.end is not None and not self.start < self.end:
+            raise ValueError(f"{self.name}: start debe ser anterior a end")
+        if self.end is None and self.kind is not WindowKind.PROSPECTIVE_TEST:
+            raise ValueError(f"{self.name}: solo una ventana PROSPECTIVE_TEST puede ser abierta")
+        if self.kind is WindowKind.PROSPECTIVE_TEST and not self.registered_at < self.start:
+            raise ValueError(
+                f"{self.name}: una prueba prospectiva debe registrarse antes de su primer dato"
+            )
         return self
+
+    def contains_range(self, first: datetime, last: datetime) -> bool:
+        """¿Se solapa con datos cuyo primer y último instante (inclusive) son first/last?"""
+        return last >= self.start and (self.end is None or first < self.end)
+
+
+def _check_windows(windows: list[ProtectedWindow]) -> None:
+    names = [w.name for w in windows]
+    if len(set(names)) != len(names):
+        raise ValueError(f"nombres de ventana repetidos: {names}")
+    ordered = sorted(windows, key=lambda w: w.start)
+    for a, b in pairwise(ordered):
+        if a.end is None or a.end > b.start:
+            raise ValueError(f"las ventanas {a.name} y {b.name} se solapan")
 
 
 class NetworkCfg(_Strict):
@@ -71,17 +109,22 @@ class Settings(_Strict):
     random_seed: int
     paths: Paths
     logging: LoggingCfg
-    holdout: dict[Market, HoldoutWindow | None]
+    protected_windows: dict[Market, list[ProtectedWindow] | None]
     network: NetworkCfg
 
-    @field_validator("holdout")
+    @field_validator("protected_windows")
     @classmethod
     def _both_domains(
-        cls, v: dict[Market, HoldoutWindow | None]
-    ) -> dict[Market, HoldoutWindow | None]:
+        cls, v: dict[Market, list[ProtectedWindow] | None]
+    ) -> dict[Market, list[ProtectedWindow] | None]:
         missing = set(Market) - set(v)
         if missing:
-            raise ValueError(f"holdout debe declarar ambos dominios; faltan: {sorted(missing)}")
+            raise ValueError(
+                f"protected_windows debe declarar ambos dominios; faltan {sorted(missing)}"
+            )
+        for windows in v.values():
+            if windows:
+                _check_windows(windows)
         return v
 
 
@@ -192,6 +235,19 @@ class OracleConfig(_Strict):
     markets: MarketsCfg
     expirations: ExpirationsCfg
     risk: RiskCfg
+    licenses: LicenseRegistry
+
+    @model_validator(mode="after")
+    def _verified_sources_are_licensed(self) -> OracleConfig:
+        for a in [*self.markets.REAL, *self.markets.OTC]:
+            if (
+                a.verification is VerificationStatus.VERIFIED
+                and a.source not in self.licenses.sources
+            ):
+                raise ValueError(
+                    f"{a.asset}: la fuente {a.source!r} no tiene licencia en licenses.yaml"
+                )
+        return self
 
     def path(self, which: Literal["data_dir", "knowledge_dir", "logs_dir"]) -> Path:
         p: Path = getattr(self.settings.paths, which)
@@ -222,6 +278,7 @@ def load_config(root: Path | str) -> OracleConfig:
             markets=MarketsCfg.model_validate(_read_yaml(cfg_dir / "markets.yaml")),
             expirations=ExpirationsCfg.model_validate(_read_yaml(cfg_dir / "expirations.yaml")),
             risk=RiskCfg.model_validate(_read_yaml(cfg_dir / "risk.yaml")),
+            licenses=LicenseRegistry.model_validate(_read_yaml(cfg_dir / "licenses.yaml")),
         )
     except ValueError as exc:  # pydantic.ValidationError hereda de ValueError
         if isinstance(exc, ConfigError):

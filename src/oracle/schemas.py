@@ -18,7 +18,7 @@ import polars as pl
 
 from oracle.domain import Market
 
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"  # 1.1.0: real_quotes.seq y tabla real_funding (DEC-019)
 
 TS = pl.Datetime("us", "UTC")
 
@@ -99,13 +99,30 @@ REAL_QUOTES = TableSchema(
     market=Market.REAL,
     columns={
         "ts": TS,
+        "seq": pl.Int64,  # secuencia del proveedor (update_id) u orden en el archivo si no existe
         "bid": pl.Float64,
         "ask": pl.Float64,
         "bid_size": pl.Float64,  # nulo si el proveedor no lo publica
         "ask_size": pl.Float64,
         **_META_REAL,
     },
-    key=("asset", "ts", "bid", "ask"),
+    key=("asset", "seq"),
+    time_column="ts",
+)
+
+REAL_FUNDING = TableSchema(
+    name="real_funding",
+    market=Market.REAL,
+    columns={
+        "ts": TS,  # instante de cálculo del cobro (calc_time)
+        "funding_interval_hours": pl.Int32,
+        "funding_rate": pl.Float64,  # 0.0001 = 0,01 %; positivo: los largos pagan a los cortos
+        "market": pl.String,
+        "source": pl.String,
+        "venue": pl.String,
+        "asset": pl.String,
+    },
+    key=("asset", "ts"),
     time_column="ts",
 )
 
@@ -152,7 +169,8 @@ OTC_CONTRACTS = TableSchema(
 )
 
 ALL_SCHEMAS: dict[str, TableSchema] = {
-    s.name: s for s in (REAL_BARS, REAL_TRADES, REAL_QUOTES, OTC_QUOTES, OTC_CONTRACTS)
+    s.name: s
+    for s in (REAL_BARS, REAL_TRADES, REAL_QUOTES, REAL_FUNDING, OTC_QUOTES, OTC_CONTRACTS)
 }
 
 

@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -21,11 +22,12 @@ from typing import Any
 import duckdb
 import polars as pl
 
-from oracle.domain import Market, QualityStatus
+from oracle.domain import Market, QualityStatus, UseCase
+from oracle.licensing import LicenseRegistry
 from oracle.logging_setup import get_logger
 from oracle.quality.validators import QualityReport
 from oracle.schemas import ALL_SCHEMAS, SCHEMA_VERSION, TableSchema, validate_frame
-from oracle.storage.holdout import HoldoutMode, HoldoutPolicy
+from oracle.storage.holdout import HoldoutMode, HoldoutPolicy, Purpose
 from oracle.storage.raw_store import (
     ImmutabilityError,
     IntegrityError,
@@ -101,10 +103,15 @@ class DatasetManifest:
 
 class DatasetStore:
     def __init__(
-        self, data_root: Path, holdout: HoldoutPolicy, repo_root: Path | None = None
+        self,
+        data_root: Path,
+        holdout: HoldoutPolicy,
+        licenses: LicenseRegistry,
+        repo_root: Path | None = None,
     ) -> None:
         self.root = Path(data_root) / "normalized"
         self.holdout = holdout
+        self.licenses = licenses
         self.repo_root = repo_root
 
     # ------------------------------------------------------------------ escritura
@@ -238,10 +245,18 @@ class DatasetStore:
         return sha256_file(self.root / m.relpath) == m.sha256
 
     def load(
-        self, dataset_id: str, *, holdout: HoldoutMode = "forbid", reason: str | None = None
+        self,
+        dataset_id: str,
+        *,
+        holdout: HoldoutMode = "forbid",
+        reason: str | None = None,
+        purpose: Purpose = "research",
+        allow_windows: Sequence[str] = (),
+        use: UseCase = UseCase.HISTORICAL_RESEARCH,
     ) -> pl.DataFrame:
-        """Carga verificando huella, esquema, dominio y política de holdout."""
+        """Carga verificando licencia, huella, esquema, dominio y ventanas protegidas."""
         m = self.manifest(dataset_id)
+        self.licenses.check(m.source, use)
         path = self.root / m.relpath
         raw = path.read_bytes()
         if sha256_bytes(raw) != m.sha256:
@@ -255,15 +270,18 @@ class DatasetStore:
             mode=holdout,
             dataset_id=dataset_id,
             reason=reason,
+            purpose=purpose,
+            allow_windows=allow_windows,
         )
 
-    def domain_connection(self, market: Market) -> duckdb.DuckDBPyConnection:
+    def domain_connection(
+        self, market: Market, purpose: Purpose = "research"
+    ) -> duckdb.DuckDBPyConnection:
         """Conexión DuckDB en memoria con vistas SOLO del dominio indicado.
 
-        Los datasets que se solapan con el holdout se exponen recortados (sin filas de la ventana).
+        Las filas dentro de ventanas vinculantes para el propósito indicado no se exponen.
         """
         con = duckdb.connect(":memory:")
-        win = self.holdout.window(market)
         for m in self.manifests(market):
             if m.market is not market:  # defensa adicional
                 raise IntegrityError(
@@ -271,10 +289,8 @@ class DatasetStore:
                 )
             path = (self.root / m.relpath).as_posix()
             view = re.sub(r"[^A-Za-z0-9_]", "_", m.dataset_id)
-            tcol = m.schema.time_column
-            con.execute(
-                f"CREATE VIEW {view} AS SELECT * FROM read_parquet('{path}') "
-                f"WHERE {tcol} < TIMESTAMPTZ '{win.start.isoformat()}' "
-                f"OR {tcol} >= TIMESTAMPTZ '{win.end.isoformat()}'"
-            )
+            where = self.holdout.outside_sql(m.schema.time_column, market, purpose)
+            con.execute(f"CREATE VIEW {view} AS SELECT * FROM read_parquet('{path}') WHERE {where}")
+        # Un dominio sin ventanas declaradas no expone nada.
+        self.holdout.windows_for(market)
         return con

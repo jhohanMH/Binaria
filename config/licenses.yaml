@@ -1,0 +1,28 @@
+# Licencias de las fuentes de datos. Denegar por defecto: una fuente sin entrada no puede usarse.
+# Las entradas registran la versión exacta de los términos obtenida y su hash (DEC-016).
+sources:
+  binance_vision:
+    title: "Binance Vision Dataset Terms (TERMS_AND_CONDITIONS.md, repositorio binance/binance-public-data)"
+    url: "https://raw.githubusercontent.com/binance/binance-public-data/master/TERMS_AND_CONDITIONS.md"
+    last_updated: 2026-08-26          # "Last Updated: August 26, 2026" en el propio texto
+    retrieved_at: "2026-12-05T13:04:23Z"
+    sha256: 99c4921dbe023cd68c1a447775707d621453cc78aec6ac0bfe2e6c06a5114ee0
+    license: "CC BY-NC-SA 4.0 + Vision Dataset Terms (prevalece la obligación más estricta, §3.3)"
+    scope: >-
+      Todos los archivos de data.binance.vision descargados por ORACLE el 2026-12-05
+      (spot klines/aggTrades; futuros USD-M klines, fundingRate, indexPriceKlines,
+      markPriceKlines y bookTicker). Uso personal, no productivo y no comercial (§4.1).
+    permitted_uses: [METHODOLOGY, HISTORICAL_RESEARCH]
+    prohibited_uses: [LIVE_EXECUTION, SIGNAL_DISTRIBUTION, COMMERCIAL_DISTRIBUTION, MODEL_DISTRIBUTION]
+    conditions:
+      - "§4.1: solo investigación académica, proyectos educativos no monetizados, backtesting histórico personal no productivo y evaluaciones de código abierto no comerciales."
+      - "§4.2: prohibido el uso para ejecución de trading propietario en vivo, generación automatizada de órdenes comerciales o distribución remunerada de señales."
+      - "§4.3: prohibido licenciar, vender, alojar o explotar comercialmente los datos o feeds derivados."
+      - "§4.5: cualquier obra derivada redistribuida debe atribuir a Binance Vision y mantener CC BY-NC-SA 4.0."
+      - "§7.2: prohibido el scraping o consultas automatizadas que eludan límites de tasa."
+    verification_notes:
+      - "Texto obtenido a las 13:04:23 UTC y de nuevo a las 14:0x UTC del 2026-12-05: idéntico byte a byte (mismo SHA-256)."
+      - "No se pudo fijar el commit de git del archivo: la API de GitHub no está habilitada en esta sesión."
+      - "PAPER_TRADING no se autoriza: §4.1 cubre backtesting histórico; la predicción prospectiva requiere datos en vivo sujetos a otros términos (pendiente)."
+      - "MODEL_DISTRIBUTION se prohíbe por prudencia: no está claro si un modelo entrenado es obra derivada (§4.5); requiere análisis legal."
+      - "El README del repositorio indica licencia MIT: se refiere al código del repositorio, no a los datasets (§3.1)."

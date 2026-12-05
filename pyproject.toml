@@ -49,6 +49,11 @@ src = ["src", "tests"]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "PL"]
 ignore = ["PLR0913", "PLR2004", "RUF001", "RUF002", "RUF003"]
 
+[tool.ruff.lint.per-file-ignores]
+# Scripts de análisis: clausuras usadas dentro de la misma iteración y notación matemática (T).
+"experiments/*" = ["B023", "N803", "N806", "E501", "PLR0915", "PLR0912", "PLR0914"]
+"audits/*" = ["B023", "N803", "N806", "E501", "PLR0915", "PLR0912", "PLR0914"]
+
 [tool.mypy]
 python_version = "3.12"
 strict = true

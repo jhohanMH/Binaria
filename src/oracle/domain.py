@@ -98,3 +98,24 @@ class VerificationStatus(StrEnum):
     VERIFIED = "VERIFIED"
     PENDING = "PENDING"
     BLOCKED = "BLOCKED"
+
+
+class WindowKind(StrEnum):
+    """Tipos de ventana temporal protegida (ver DEC-014 y VALIDATION_PROTOCOL)."""
+
+    HISTORICAL_BLIND_HOLDOUT = "HISTORICAL_BLIND_HOLDOUT"  # histórica, reservada antes de verla
+    EXCLUSION = "EXCLUSION"  # cuarentena: no se usa ni para desarrollo ni para evaluación
+    PROSPECTIVE_TEST = "PROSPECTIVE_TEST"  # datos posteriores al congelamiento del protocolo
+    METHODOLOGY_SANDBOX = "METHODOLOGY_SANDBOX"  # ya usada en experimentos metodológicos
+
+
+class UseCase(StrEnum):
+    """Usos de un dataset sujetos a licencia (ver config/licenses.yaml)."""
+
+    METHODOLOGY = "METHODOLOGY"  # experimentos de calidad de datos y método
+    HISTORICAL_RESEARCH = "HISTORICAL_RESEARCH"  # investigación y backtesting históricos
+    PAPER_TRADING = "PAPER_TRADING"  # predicción prospectiva simulada
+    LIVE_EXECUTION = "LIVE_EXECUTION"  # órdenes reales
+    SIGNAL_DISTRIBUTION = "SIGNAL_DISTRIBUTION"  # entrega de señales a terceros
+    COMMERCIAL_DISTRIBUTION = "COMMERCIAL_DISTRIBUTION"  # venta/licencia de datos o derivados
+    MODEL_DISTRIBUTION = "MODEL_DISTRIBUTION"  # distribución de modelos entrenados

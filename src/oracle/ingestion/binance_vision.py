@@ -28,7 +28,7 @@ import polars as pl
 from oracle.config import NetworkCfg
 from oracle.domain import Market, PriceType, VolumeType
 from oracle.logging_setup import get_logger
-from oracle.schemas import REAL_BARS, REAL_TRADES, DType, validate_frame
+from oracle.schemas import REAL_BARS, REAL_FUNDING, REAL_QUOTES, REAL_TRADES, DType, validate_frame
 from oracle.storage.raw_store import IntegrityError, sha256_bytes
 
 log = get_logger("ingestion.binance_vision")
@@ -36,7 +36,20 @@ log = get_logger("ingestion.binance_vision")
 BASE_URL = "https://data.binance.vision/data"
 SOURCE = "binance_vision"
 VENUE = "BINANCE_SPOT"
-INTERVAL_SECONDS = {"1s": 1, "1m": 60, "3m": 180, "5m": 300, "15m": 900, "1h": 3600}
+VENUE_UM = "BINANCE_USDM_FUTURES"  # perpetuos USDⓈ-M: instrumento distinto del spot
+INTERVAL_SECONDS = {
+    "1s": 1,
+    "1m": 60,
+    "3m": 180,
+    "5m": 300,
+    "15m": 900,
+    "30m": 1800,
+    "1h": 3600,
+    "2h": 7200,
+    "4h": 14400,
+    "8h": 28800,
+    "1d": 86400,
+}
 _US_THRESHOLD = 10**14  # epoch en µs (~1.7e15) vs ms (~1.7e12)
 
 
@@ -193,8 +206,20 @@ def _read(csv: bytes, cols: dict[str, DType]) -> pl.DataFrame:
     return pl.read_csv(io.BytesIO(csv), has_header=False, skip_rows=skip, schema=pl.Schema(cols))
 
 
-def parse_klines(zip_bytes: bytes, symbol: str, interval: str) -> pl.DataFrame:
-    """Normaliza un ZIP diario de klines al esquema ``real_bars``.
+def parse_klines(
+    zip_bytes: bytes,
+    symbol: str,
+    interval: str,
+    *,
+    venue: str = VENUE,
+    price_type: PriceType = PriceType.LAST_TRADE,
+    volume_type: VolumeType = VolumeType.EXCHANGE_TRADED_BASE,
+) -> pl.DataFrame:
+    """Normaliza un ZIP (diario o mensual) de klines al esquema ``real_bars``.
+
+    ``symbol`` es el identificador de activo de ORACLE (p. ej. ``BTCUSDT_PERP``), que puede
+    diferir del símbolo de Binance. Para klines de índice o de precio de marca use
+    ``price_type=REFERENCE`` y ``volume_type=NONE``.
 
     ``ts_close`` se normaliza a ``ts_open + intervalo - 1 µs``. Se verifica que el ``close_time``
     original sea coherente con la convención de la fuente (-1 ms en datos en ms, -1 µs en µs).
@@ -229,10 +254,10 @@ def parse_klines(zip_bytes: bytes, symbol: str, interval: str) -> pl.DataFrame:
             pl.lit(secs, dtype=pl.Int32).alias("interval_seconds"),
             pl.lit(Market.REAL.value).alias("market"),
             pl.lit(SOURCE).alias("source"),
-            pl.lit(VENUE).alias("venue"),
+            pl.lit(venue).alias("venue"),
             pl.lit(symbol).alias("asset"),
-            pl.lit(PriceType.LAST_TRADE.value).alias("price_type"),
-            pl.lit(VolumeType.EXCHANGE_TRADED_BASE.value).alias("volume_type"),
+            pl.lit(price_type.value).alias("price_type"),
+            pl.lit(volume_type.value).alias("volume_type"),
         )
         .select(list(REAL_BARS.columns))
     )
@@ -274,6 +299,80 @@ def parse_aggtrades(zip_bytes: bytes, symbol: str) -> pl.DataFrame:
         .select(list(REAL_TRADES.columns))
     )
     validate_frame(df, REAL_TRADES)
+    return df
+
+
+_FUNDING_COLS: dict[str, DType] = {
+    "calc_time": pl.Int64,
+    "funding_interval_hours": pl.Int32,
+    "last_funding_rate": pl.Float64,
+}
+
+
+def parse_funding(zip_bytes: bytes, asset: str) -> pl.DataFrame:
+    """Normaliza un ZIP mensual ``fundingRate`` de futuros USD-M al esquema ``real_funding``."""
+    raw = _read(_single_csv(zip_bytes), _FUNDING_COLS)
+    ts_us, _ = _epoch_to_us(raw.get_column("calc_time"))
+    df = (
+        pl.DataFrame(
+            {
+                "ts": ts_us.cast(pl.Datetime("us")).dt.replace_time_zone("UTC"),
+                "funding_interval_hours": raw["funding_interval_hours"],
+                "funding_rate": raw["last_funding_rate"],
+            }
+        )
+        .with_columns(
+            pl.lit(Market.REAL.value).alias("market"),
+            pl.lit(SOURCE).alias("source"),
+            pl.lit(VENUE_UM).alias("venue"),
+            pl.lit(asset).alias("asset"),
+        )
+        .select(list(REAL_FUNDING.columns))
+    )
+    validate_frame(df, REAL_FUNDING)
+    return df
+
+
+_BOOK_COLS: dict[str, DType] = {
+    "update_id": pl.Int64,
+    "best_bid_price": pl.Float64,
+    "best_bid_qty": pl.Float64,
+    "best_ask_price": pl.Float64,
+    "best_ask_qty": pl.Float64,
+    "transaction_time": pl.Int64,
+    "event_time": pl.Int64,
+}
+
+
+def parse_book_ticker(zip_bytes: bytes, asset: str) -> pl.DataFrame:
+    """Normaliza un ZIP diario ``bookTicker`` de futuros USD-M al esquema ``real_quotes``.
+
+    El instante es ``transaction_time`` (momento de la actualización en el motor).
+    """
+    raw = _read(_single_csv(zip_bytes), _BOOK_COLS)
+    ts_us, _ = _epoch_to_us(raw.get_column("transaction_time"))
+    df = (
+        pl.DataFrame(
+            {
+                "ts": ts_us.cast(pl.Datetime("us")).dt.replace_time_zone("UTC"),
+                "seq": raw["update_id"],
+                "bid": raw["best_bid_price"],
+                "ask": raw["best_ask_price"],
+                "bid_size": raw["best_bid_qty"],
+                "ask_size": raw["best_ask_qty"],
+            }
+        )
+        .with_columns(
+            pl.lit(Market.REAL.value).alias("market"),
+            pl.lit(SOURCE).alias("source"),
+            pl.lit(VENUE_UM).alias("venue"),
+            pl.lit(asset).alias("asset"),
+            pl.lit(PriceType.MID.value).alias("price_type"),
+            pl.lit(VolumeType.QUOTED_LIQUIDITY.value).alias("volume_type"),
+        )
+        .select(list(REAL_QUOTES.columns))
+    )
+    validate_frame(df, REAL_QUOTES)
     return df
 
 

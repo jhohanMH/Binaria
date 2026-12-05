@@ -48,6 +48,63 @@ REAL:
     verification: PENDING
     license: null
 
+  # Perpetuo USDⓈ-M: instrumento distinto del spot (financiación, base). Nunca se mezcla con BTCUSDT.
+  - asset: BTCUSDT_PERP
+    display: BTC/USDT perpetuo USD-M
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 1
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+  - asset: BTCUSDT_PERP_INDEX
+    display: BTC/USDT índice de precio de Binance (referencia del perpetuo)
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: REFERENCE
+    volume_type: NONE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+  - asset: BTCUSDT_PERP_MARK
+    display: BTC/USDT precio de marca del perpetuo
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: REFERENCE
+    volume_type: NONE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+  # Perpetuo USDⓈ-M: instrumento distinto del spot (financiación, base). Nunca se mezcla con ETHUSDT.
+  - asset: ETHUSDT_PERP
+    display: ETH/USDT perpetuo USD-M
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 2
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+  - asset: ETHUSDT_PERP_INDEX
+    display: ETH/USDT índice de precio de Binance (referencia del perpetuo)
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: REFERENCE
+    volume_type: NONE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+  - asset: ETHUSDT_PERP_MARK
+    display: ETH/USDT precio de marca del perpetuo
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: REFERENCE
+    volume_type: NONE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
 OTC:
   - asset: EURUSD_OTC
     display: EUR/USD (OTC)

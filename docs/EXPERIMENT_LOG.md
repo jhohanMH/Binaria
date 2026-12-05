@@ -22,3 +22,16 @@ Cada entrada indica: tipo, pregunta, diseño fijado antes de ejecutar, datos, ve
 - **Conclusión:** las etiquetas con velas no son aptas para validar contratos de 60 s (DEC-008).
 - **Limitaciones:** un día, un activo, una fuente. Magnitud orientativa, no estimación general.
 - **Versión de código:** la indicada en el JSON de resultados.
+
+---
+
+## EXP-0001-v2 — Descomposición y sensibilidad a referencias de precio (amplía EXP-0001)
+- **Estado:** DISEÑO REGISTRADO (2026-12-05, antes de ejecutar). EXP-0001 (v1) y su resultado no se modifican.
+- **Script:** `experiments/exp_0001_v2_label_reference_sensitivity.py` (el diseño completo está en su docstring) · **Resultado previsto:** `experiments/results/EXP-0001-v2.json`
+- **Datos:** semana 2024-01-01..07 (`METHODOLOGY_SANDBOX_2024W01`), BTCUSDT/ETHUSDT spot, índice, precio de marca y bid/ask del perpetuo (1 día, BTC).
+- **Control:** debe reproducir la cifra de v1 (BTCUSDT 2024-01-02, 60 s: 40/1.438).
+
+## EXP-0002 — Potencia estadística formal
+- **Estado:** DISEÑO REGISTRADO (2026-12-05, antes de ejecutar).
+- **Script:** `experiments/exp_0002_power_analysis.py` · **Resultado previsto:** `experiments/results/EXP-0002.json`
+- **Nota de diseño:** la verificación empírica calcula solo retardos SOLAPADOS; los no solapados (información predictiva) se omiten a propósito.

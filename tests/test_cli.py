@@ -13,7 +13,9 @@ def test_doctor(project: Path, capsys: pytest.CaptureFixture[str]) -> None:
     out = json.loads(capsys.readouterr().out)
     assert out["live_trading_enabled"] is False
     assert out["assets"]["OTC"] == {"EURUSD_OTC": "BLOCKED"}
-    assert out["holdout"]["OTC"] is None
+    assert out["protected_windows"]["OTC"] is None
+    assert out["protected_windows"]["REAL"]["HISTORICAL_BLIND_HOLDOUT"][3] == 0  # sin accesos
+    assert out["licensed_sources"]["binance_vision"] == ["METHODOLOGY", "HISTORICAL_RESEARCH"]
 
 
 def test_sample_size(project: Path, capsys: pytest.CaptureFixture[str]) -> None:

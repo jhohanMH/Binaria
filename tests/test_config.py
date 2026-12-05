@@ -23,7 +23,17 @@ def test_repository_config_is_valid(project: Path) -> None:
     otc = {a.asset for a in cfg.markets.OTC}
     assert real.isdisjoint(otc)
     assert cfg.expirations.horizons_seconds == [60, 300, 900]
-    assert cfg.settings.holdout[Market.OTC] is None
+    assert cfg.settings.protected_windows[Market.OTC] is None
+    windows = {w.name: w for w in cfg.settings.protected_windows[Market.REAL] or []}
+    holdout = windows["HISTORICAL_BLIND_HOLDOUT"]
+    # La reserva original (v1.0) se conserva con las mismas fechas.
+    assert (holdout.start.isoformat(), holdout.end.isoformat() if holdout.end else None) == (
+        "2026-01-01T00:00:00+00:00",
+        "2026-12-01T00:00:00+00:00",
+    )
+    prospective = windows["PROSPECTIVE_TEST"]
+    assert prospective.end is None and prospective.registered_at < prospective.start
+    assert set(cfg.licenses.sources) == {"binance_vision"}
     # Ninguna fuente OTC está verificada: no existe vía legítima comprobada.
     assert all(a.verification is not VerificationStatus.VERIFIED for a in cfg.markets.OTC)
 
@@ -76,11 +86,55 @@ def test_verified_source_requires_license(project: Path) -> None:
         load_config(project)
 
 
-def test_holdout_requires_explicit_utc(project: Path) -> None:
+def test_windows_require_explicit_utc(project: Path) -> None:
     _patch(
-        project, "settings.yaml", lambda d: d["holdout"]["REAL"].update(start="2026-01-01T00:00:00")
+        project,
+        "settings.yaml",
+        lambda d: d["protected_windows"]["REAL"][1].update(start="2026-01-01T00:00:00"),
     )
     with pytest.raises(ConfigError):
+        load_config(project)
+
+
+def test_overlapping_windows_rejected(project: Path) -> None:
+    _patch(
+        project,
+        "settings.yaml",
+        lambda d: d["protected_windows"]["REAL"][2].update(start="2026-11-15T00:00:00Z"),
+    )
+    with pytest.raises(ConfigError, match="solapan"):
+        load_config(project)
+
+
+def test_prospective_window_must_be_registered_before_its_data(project: Path) -> None:
+    _patch(
+        project,
+        "settings.yaml",
+        lambda d: d["protected_windows"]["REAL"][3].update(registered_at="2026-12-07T00:00:00Z"),
+    )
+    with pytest.raises(ConfigError, match="antes de su primer dato"):
+        load_config(project)
+
+
+def test_only_prospective_window_may_be_open(project: Path) -> None:
+    _patch(project, "settings.yaml", lambda d: d["protected_windows"]["REAL"][1].update(end=None))
+    with pytest.raises(ConfigError, match="abierta"):
+        load_config(project)
+
+
+def test_license_cannot_permit_live_execution(project: Path) -> None:
+    _patch(
+        project,
+        "licenses.yaml",
+        lambda d: d["sources"]["binance_vision"]["permitted_uses"].append("LIVE_EXECUTION"),
+    )
+    with pytest.raises(ConfigError):
+        load_config(project)
+
+
+def test_verified_source_must_be_licensed(project: Path) -> None:
+    _patch(project, "licenses.yaml", lambda d: d.update(sources={}))
+    with pytest.raises(ConfigError, match="licencia"):
         load_config(project)
 
 

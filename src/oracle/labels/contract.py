@@ -26,6 +26,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Literal
 
+import numpy as np
 import polars as pl
 
 from oracle.domain import LabelResolution, Market, Outcome, PriceSelectionRule
@@ -209,3 +210,26 @@ def outcome_counts(labels: pl.DataFrame) -> dict[str, int]:
     for row in labels.group_by("outcome").len().iter_rows():
         counts[str(row[0])] = int(row[1])
     return counts
+
+
+def outcomes_from_prices(
+    entry: np.ndarray, settle: np.ndarray, decimals: int
+) -> tuple[np.ndarray, np.ndarray]:
+    """Resultado contractual a partir de precios ya seleccionados (NaN ⇒ NOT_EVALUABLE).
+
+    Misma regla de redondeo y comparación que ``label_contracts``; para análisis de sensibilidad
+    con referencias de precio alternativas (mediana, VWAP...), que NO son liquidaciones.
+    """
+    e = np.asarray(entry, dtype=float)
+    s = np.asarray(settle, dtype=float)
+    if e.shape != s.shape:
+        raise ValueError("entry y settle deben tener la misma forma")
+    scale = 10.0**decimals
+    ok = np.isfinite(e) & np.isfinite(s)
+    move = np.full(e.shape, np.nan)
+    move[ok] = np.round(s[ok] * scale) - np.round(e[ok] * scale)
+    out = np.full(e.shape, Outcome.NOT_EVALUABLE.value, dtype=object)
+    out[ok & (move > 0)] = Outcome.CALL_WIN.value
+    out[ok & (move < 0)] = Outcome.PUT_WIN.value
+    out[ok & (move == 0)] = Outcome.TIE.value
+    return out, move

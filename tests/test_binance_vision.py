@@ -19,6 +19,7 @@ from oracle.ingestion import binance_vision as bv
 from oracle.ingestion.pipeline import ingest_binance
 from oracle.quality.validators import assess
 from oracle.schemas import REAL_BARS, REAL_TRADES
+from oracle.storage.holdout import HoldoutAccessError
 from oracle.storage.raw_store import IntegrityError, sha256_bytes
 from oracle.workspace import Workspace
 from tests.conftest import utc
@@ -167,7 +168,9 @@ def test_pipeline_end_to_end_and_raw_reuse(project: Path) -> None:
         client=client,
     )  # type: ignore[arg-type]
     assert m2.dataset_id == m.dataset_id and len(client.calls) == 4  # reutiliza RAW verificado
-    df = ws.datasets.load(m.dataset_id)
+    with pytest.raises(HoldoutAccessError, match="SANDBOX"):
+        ws.datasets.load(m.dataset_id)  # 2024-01-02 está en el sandbox metodológico
+    df = ws.datasets.load(m.dataset_id, purpose="methodology")
     assert df.get_column("ts_open").is_sorted()
     with pytest.raises(ValueError, match="no está configurado"):
         ingest_binance(
@@ -188,5 +191,29 @@ def test_real_download_one_day(project: Path) -> None:
         ws, symbol="BTCUSDT", data_type="klines", start=date(2024, 1, 2), end=date(2024, 1, 2)
     )
     assert m.n_rows == 1440
-    df = ws.datasets.load(m.dataset_id)
+    df = ws.datasets.load(m.dataset_id, purpose="methodology")
     assert isinstance(df, pl.DataFrame)
+
+
+def test_ingestion_inside_protected_window_is_blocked_then_sealed(project: Path) -> None:
+    """AUD-0001: descargar/evaluar datos del holdout es un acceso; sin autorización no ocurre."""
+    ws = Workspace.open(project)
+    day = date(2026, 3, 2)  # dentro de HISTORICAL_BLIND_HOLDOUT
+    t0 = 1772409600000  # 2026-03-02T00:00:00Z en ms
+    client = FakeClient(_serve_kline_day(day, t0))
+    with pytest.raises(HoldoutAccessError, match="autorización"):
+        ingest_binance(ws, symbol="BTCUSDT", data_type="klines", start=day, end=day, client=client)  # type: ignore[arg-type]
+    assert client.calls == []  # ni siquiera se descargó
+    m = ingest_binance(
+        ws,
+        symbol="BTCUSDT",
+        data_type="klines",
+        start=day,
+        end=day,
+        client=client,
+        allow_windows=["HISTORICAL_BLIND_HOLDOUT"],
+        reason="prueba unitaria del sellado de informes",
+    )  # type: ignore[arg-type]
+    assert "SELLADO" in m.transform
+    assert all(c["examples"] == [] for c in m.quality["checks"])
+    assert ws.holdout.access_count("HISTORICAL_BLIND_HOLDOUT") == 1

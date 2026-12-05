@@ -25,6 +25,7 @@ from oracle.schemas import (
     OTC_CONTRACTS,
     OTC_QUOTES,
     REAL_BARS,
+    REAL_FUNDING,
     REAL_QUOTES,
     REAL_TRADES,
     SchemaError,
@@ -268,6 +269,31 @@ def check_jumps(df: pl.DataFrame, price_col: str, ts: str, p: QualityParams) -> 
     return _ok("abnormal_jumps")
 
 
+def outlier_mask(prices: pl.Series, p: QualityParams) -> pl.Series:
+    """Máscara booleana de impresiones atípicas (ver ``check_outlier_prints``)."""
+    k = p.outlier_window
+    if prices.len() < k:
+        return pl.Series("outlier", [False] * prices.len())
+    df = pl.DataFrame({"p": prices})
+    med = pl.col("p").rolling_median(window_size=k, center=True, min_samples=k // 2 + 1)
+    out = (
+        df.with_columns(med.alias("_med"))
+        .with_columns((pl.col("p") - pl.col("_med")).abs().alias("_dev"))
+        .with_columns(
+            (
+                pl.col("_dev").rolling_median(window_size=k, center=True, min_samples=k // 2 + 1)
+                * 1.4826
+            ).alias("_mad")
+        )
+        .select(
+            (pl.col("_dev") > p.outlier_z * pl.col("_mad") + p.outlier_gamma_rel * pl.col("_med"))
+            .fill_null(False)
+            .alias("outlier")
+        )
+    )
+    return out.get_column("outlier")
+
+
 def check_outlier_prints(
     df: pl.DataFrame, price_col: str, ts: str, p: QualityParams
 ) -> CheckResult:
@@ -281,17 +307,15 @@ def check_outlier_prints(
     k = p.outlier_window
     if df.height < k:
         return _ok("outlier_prints", f"menos de {k} observaciones")
-    med = pl.col(price_col).rolling_median(window_size=k, center=True, min_samples=k // 2 + 1)
-    tmp = df.select(ts, price_col).with_columns(med.alias("_med"))
-    tmp = tmp.with_columns((pl.col(price_col) - pl.col("_med")).abs().alias("_dev"))
-    tmp = tmp.with_columns(
-        (
-            pl.col("_dev").rolling_median(window_size=k, center=True, min_samples=k // 2 + 1)
-            * 1.4826
-        ).alias("_mad")
-    )
-    flagged = tmp.filter(
-        pl.col("_dev") > p.outlier_z * pl.col("_mad") + p.outlier_gamma_rel * pl.col("_med")
+    mask = outlier_mask(df.get_column(price_col), p)
+    flagged = (
+        df.select(ts, price_col)
+        .with_columns(
+            pl.col(price_col)
+            .rolling_median(window_size=k, center=True, min_samples=k // 2 + 1)
+            .alias("_med")
+        )
+        .filter(mask)
     )
     if flagged.height:
         return CheckResult(
@@ -518,6 +542,22 @@ def assess(
         ]
         mid = df.select(((pl.col("bid") + pl.col("ask")) / 2).alias("mid"), ts)
         checks.append(check_outlier_prints(mid, "mid", ts, p))
+    elif schema is REAL_FUNDING:
+        checks += [
+            check_nulls(df, ["ts", "funding_rate", "funding_interval_hours"], p),
+            check_single_provenance(df, ["source", "venue", "asset"], p),
+        ]
+        extreme = df.filter(pl.col("funding_rate").abs() > 0.05)
+        checks.append(
+            CheckResult(
+                "funding_rate_bounds",
+                QualityStatus.WARN,
+                extreme.height,
+                "|funding_rate| > 5 % por periodo (inusual; marcado, no eliminado)",
+            )
+            if extreme.height
+            else _ok("funding_rate_bounds")
+        )
     elif schema is OTC_QUOTES:
         checks += [
             check_nulls(df, ["ts", "quote"], p),

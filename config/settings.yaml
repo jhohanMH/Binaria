@@ -11,14 +11,53 @@ paths:
 logging:
   level: INFO
 
-# Ventanas de PRUEBA FINAL RESERVADA, fijadas el 2026-12-05 ANTES de analizar ningún dato.
-# Ningún dataset que se solape con estas ventanas puede cargarse para investigación sin una
-# autorización explícita que queda registrada (ver oracle.storage.holdout). Ver DEC-006.
-holdout:
+# Ventanas temporales PROTEGIDAS (DEC-014, AUD-0001). Ningún dato dentro de una ventana
+# vinculante puede cargarse para investigación sin autorización explícita registrada en
+# logs/holdout_access.jsonl. Historial: la versión 1.0 de este archivo (commit d63d0c3) definía
+# un único `holdout` REAL [2026-01-01, 2026-12-01); se conserva idéntico como
+# HISTORICAL_BLIND_HOLDOUT.
+protected_windows:
   REAL:
-    start: "2026-01-01T00:00:00Z"
-    end: "2026-12-01T00:00:00Z"   # extremo exclusivo
-  OTC: null                        # pendiente: se fijará antes del primer análisis de datos OTC
+    - name: METHODOLOGY_SANDBOX_2024W01
+      kind: METHODOLOGY_SANDBOX
+      start: "2024-01-01T00:00:00Z"
+      end: "2024-01-08T00:00:00Z"
+      registered_at: "2026-12-05T14:07:07Z"
+      rationale: >-
+        Semana ya examinada en EXP-0001 y en las auditorías de datos (recuentos de resultados,
+        discrepancias, saltos). Se reserva para experimentos metodológicos y queda excluida de la
+        evaluación de hipótesis para evitar reutilizar datos ya vistos.
+      evidence: ["EXP-0001", "AUD-0003"]
+    - name: HISTORICAL_BLIND_HOLDOUT
+      kind: HISTORICAL_BLIND_HOLDOUT
+      start: "2026-01-01T00:00:00Z"
+      end: "2026-12-01T00:00:00Z"
+      registered_at: "2026-12-05T13:06:58Z"
+      rationale: >-
+        Reserva original escrita en settings.yaml a las 13:06:58 UTC del 2026-12-05, antes de
+        cualquier descarga de datos de mercado; ningún proceso de ORACLE accedió a sus
+        observaciones (AUD-0001). No es una prueba prospectiva: los datos ya existían.
+      evidence: ["AUD-0001", "commit d63d0c3", "audits/evidence/AUD-0001_session_network_access.json"]
+    - name: EXCLUSION_2026_12_01_TO_06
+      kind: EXCLUSION
+      start: "2026-12-01T00:00:00Z"
+      end: "2026-12-06T00:00:00Z"
+      registered_at: "2026-12-05T14:07:07Z"
+      rationale: >-
+        Datos anteriores al congelamiento del protocolo pero posteriores al holdout: no son ni
+        ciegos verificables ni prospectivos. Cuarentena permanente.
+      evidence: ["AUD-0001"]
+    - name: PROSPECTIVE_TEST
+      kind: PROSPECTIVE_TEST
+      start: "2026-12-06T00:00:00Z"
+      end: null                     # abierta; se evalúa solo en puntos de control predeclarados
+      registered_at: "2026-12-05T14:07:07Z"
+      rationale: >-
+        Primer instante UTC completo posterior al congelamiento del protocolo de la auditoría
+        post-Fase 0. Para cada hipótesis o modelo solo cuenta como prospectivo el tramo posterior
+        a su propio registro o congelamiento.
+      evidence: ["AUD-0001", "DEC-014"]
+  OTC: null                        # sin ventanas: investigación OTC bloqueada
 
 # Cortesía de red: acceso no agresivo a fuentes públicas (Binance Vision Terms §7.2).
 network:

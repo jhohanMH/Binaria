@@ -23,7 +23,7 @@ from pathlib import Path
 import yaml
 
 from oracle.decision.expected_value import PayoffSpec, breakeven_win_probability, required_trades
-from oracle.domain import Market, TieRule
+from oracle.domain import Market, TieRule, UseCase
 from oracle.ingestion.pipeline import ingest_binance
 from oracle.labels.contract import (
     ContractSpec,
@@ -50,11 +50,26 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
         "packages": pkgs,
         "project_root": str(ws.cfg.root),
         "live_trading_enabled": ws.cfg.risk.live_trading_enabled,
-        "holdout": {
-            k.value: (None if v is None else [v.start.isoformat(), v.end.isoformat()])
-            for k, v in ws.cfg.settings.holdout.items()
+        "protected_windows": {
+            k.value: (
+                None
+                if v is None
+                else {
+                    w.name: [
+                        w.kind.value,
+                        w.start.isoformat(),
+                        w.end.isoformat() if w.end else None,
+                        ws.holdout.access_count(w.name),
+                    ]
+                    for w in v
+                }
+            )
+            for k, v in ws.cfg.settings.protected_windows.items()
         },
-        "holdout_accesses_logged": ws.holdout.access_count(),
+        "protected_window_accesses_logged": ws.holdout.access_count(),
+        "licensed_sources": {
+            k: [u.value for u in t.permitted_uses] for k, t in ws.cfg.licenses.sources.items()
+        },
         "assets": {
             m.value: {a.asset: a.verification.value for a in getattr(ws.cfg.markets, m.value)}
             for m in Market
@@ -77,6 +92,8 @@ def _cmd_fetch_binance(args: argparse.Namespace) -> int:
         start=date.fromisoformat(args.start),
         end=date.fromisoformat(args.end),
         interval=args.interval,
+        allow_windows=args.allow_window,
+        reason=args.reason,
     )
     print(
         json.dumps(
@@ -115,7 +132,8 @@ def _cmd_reassess(args: argparse.Namespace) -> int:
     ws = Workspace.open(args.root)
     m = ws.datasets.manifest(args.dataset)
     # Lectura de auditoría de calidad: no es análisis predictivo, pero se registra igualmente.
-    df = ws.datasets.load(args.dataset, holdout="exclude")
+    # Auditoría de calidad: propósito metodológico; las ventanas protegidas siguen vinculando.
+    df = ws.datasets.load(args.dataset, purpose="methodology", use=UseCase.METHODOLOGY)
     params = QualityParams(stale_seconds=60.0) if m.table == "real_trades" else QualityParams()
     report = assess(df, m.schema, params)
     ws.datasets.add_quality_assessment(args.dataset, report, args.reason)
@@ -137,7 +155,8 @@ def _cmd_label_summary(args: argparse.Namespace) -> int:
 
     ws = Workspace.open(args.root)
     man = ws.datasets.manifest(args.dataset)
-    df = ws.datasets.load(args.dataset)  # holdout="forbid" por defecto
+    # Recuento descriptivo: propósito metodológico (las ventanas protegidas siguen vinculando).
+    df = ws.datasets.load(args.dataset, purpose="methodology", use=UseCase.METHODOLOGY)
     series = price_series(df, man.schema)
     asset_cfg = ws.cfg.markets.get(man.market, man.asset)
     exp = ws.cfg.expirations
@@ -247,6 +266,13 @@ def build_parser() -> argparse.ArgumentParser:
     f.add_argument("--start", required=True)
     f.add_argument("--end", required=True)
     f.add_argument("--interval", default="1m")
+    f.add_argument(
+        "--allow-window",
+        action="append",
+        default=[],
+        help="autoriza explícitamente una ventana protegida (repetible; queda registrado)",
+    )
+    f.add_argument("--reason", default=None, help="motivo obligatorio si se autoriza una ventana")
     f.set_defaults(fn=_cmd_fetch_binance)
 
     d = sub.add_parser("datasets", help="lista datasets y verifica su huella")

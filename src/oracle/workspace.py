@@ -24,12 +24,14 @@ class Workspace:
     def open(cls, root: Path | str | None = None) -> Workspace:
         cfg = load_config(root if root is not None else find_project_root())
         data = cfg.path("data_dir")
-        holdout = HoldoutPolicy(cfg.settings.holdout, cfg.path("logs_dir") / "holdout_access.jsonl")
+        holdout = HoldoutPolicy(
+            cfg.settings.protected_windows, cfg.path("logs_dir") / "holdout_access.jsonl"
+        )
         return cls(
             cfg=cfg,
             raw=RawStore(data / "raw"),
             holdout=holdout,
-            datasets=DatasetStore(data, holdout, repo_root=cfg.root),
+            datasets=DatasetStore(data, holdout, cfg.licenses, repo_root=cfg.root),
             hypotheses=HypothesisRegistry(
                 cfg.path("knowledge_dir") / "hypotheses" / "registry.jsonl"
             ),
