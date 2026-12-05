@@ -1,0 +1,542 @@
+{
+  "experiment": "EXP-0003",
+  "type": "methodology (no predictive hypothesis)",
+  "run_at": "2026-12-05T19:26:29.702485+00:00",
+  "code_version": "80d6accbc7c35ec3d659b59e37fe56aac06bdf66+dirty",
+  "inputs": {
+    "aggTrades": {
+      "BTCUSDT": "real_trades.BTCUSDT.a2a6a2cf8f9ae8d0",
+      "ETHUSDT": "real_trades.ETHUSDT.2947c2d5c1f93871"
+    },
+    "klines_1s": {
+      "BTCUSDT": "real_bars.BTCUSDT.02f1fadbd402b456",
+      "ETHUSDT": "real_bars.ETHUSDT.118ce8ba02ae2104"
+    }
+  },
+  "criterion": "cruce por segundo sin discrepancias de OHLC/n_trades y acuerdo >= 99,9 % en todas las celdas",
+  "crosscheck_all_ok": true,
+  "adoption_decision": {
+    "FIRST": false,
+    "LAST": false
+  },
+  "results": {
+    "BTCUSDT": {
+      "crosscheck_per_second": {
+        "klines_1s": 604800,
+        "seconds_with_trades": 583284,
+        "compared": 583284,
+        "trade_seconds_without_kline": 0,
+        "klines_without_trades": 21516,
+        "klines_with_zero_trades": 21516,
+        "open_mismatches": 0,
+        "high_mismatches": 0,
+        "low_mismatches": 0,
+        "close_mismatches": 0,
+        "n_trades_mismatches": 0,
+        "volume_base_mismatches_rel1e-9": 0,
+        "taker_buy_base_mismatches_rel1e-9": 0
+      },
+      "cells": {
+        "h60_lat0_FIRST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 7540
+        },
+        "h60_lat0_LAST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 0.9866044850168684,
+          "outcome_disagreements": 135,
+          "entry_price_equal_rate": 0.6205596348481842,
+          "entry_targets_with_trades_exactly_at_T": 7540
+        },
+        "h60_lat1_FIRST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 91
+        },
+        "h60_lat1_LAST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 0.9998015479261758,
+          "outcome_disagreements": 2,
+          "entry_price_equal_rate": 0.9952371502282199,
+          "entry_targets_with_trades_exactly_at_T": 91
+        },
+        "h60_lat2_FIRST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 67
+        },
+        "h60_lat2_LAST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 0.999900773963088,
+          "outcome_disagreements": 1,
+          "entry_price_equal_rate": 0.9972216709664616,
+          "entry_targets_with_trades_exactly_at_T": 67
+        },
+        "h60_lat5_FIRST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 74
+        },
+        "h60_lat5_LAST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9963286366342529,
+          "entry_targets_with_trades_exactly_at_T": 74
+        },
+        "h300_lat0_FIRST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 7536
+        },
+        "h300_lat0_LAST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 0.9986102838991463,
+          "outcome_disagreements": 14,
+          "entry_price_equal_rate": 0.6207067699027199,
+          "entry_targets_with_trades_exactly_at_T": 7536
+        },
+        "h300_lat1_FIRST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 91
+        },
+        "h300_lat1_LAST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9952352590827874,
+          "entry_targets_with_trades_exactly_at_T": 91
+        },
+        "h300_lat2_FIRST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 67
+        },
+        "h300_lat2_LAST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9972205677982926,
+          "entry_targets_with_trades_exactly_at_T": 67
+        },
+        "h300_lat5_FIRST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 74
+        },
+        "h300_lat5_LAST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9963271788763153,
+          "entry_targets_with_trades_exactly_at_T": 74
+        },
+        "h900_lat0_FIRST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 7528
+        },
+        "h900_lat0_LAST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 0.9996025437201908,
+          "outcome_disagreements": 4,
+          "entry_price_equal_rate": 0.6206279809220986,
+          "entry_targets_with_trades_exactly_at_T": 7528
+        },
+        "h900_lat1_FIRST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 91
+        },
+        "h900_lat1_LAST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9952305246422893,
+          "entry_targets_with_trades_exactly_at_T": 91
+        },
+        "h900_lat2_FIRST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 66
+        },
+        "h900_lat2_LAST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9972178060413355,
+          "entry_targets_with_trades_exactly_at_T": 66
+        },
+        "h900_lat5_FIRST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 74
+        },
+        "h900_lat5_LAST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9963235294117647,
+          "entry_targets_with_trades_exactly_at_T": 74
+        }
+      }
+    },
+    "ETHUSDT": {
+      "crosscheck_per_second": {
+        "klines_1s": 604800,
+        "seconds_with_trades": 503721,
+        "compared": 503721,
+        "trade_seconds_without_kline": 0,
+        "klines_without_trades": 101079,
+        "klines_with_zero_trades": 101079,
+        "open_mismatches": 0,
+        "high_mismatches": 0,
+        "low_mismatches": 0,
+        "close_mismatches": 0,
+        "n_trades_mismatches": 0,
+        "volume_base_mismatches_rel1e-9": 0,
+        "taker_buy_base_mismatches_rel1e-9": 0
+      },
+      "cells": {
+        "h60_lat0_FIRST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 7452
+        },
+        "h60_lat0_LAST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 0.9866044850168684,
+          "outcome_disagreements": 135,
+          "entry_price_equal_rate": 0.6213534431434808,
+          "entry_targets_with_trades_exactly_at_T": 7452
+        },
+        "h60_lat1_FIRST": {
+          "decisions": 10078,
+          "evaluable_trades": 10052,
+          "evaluable_klines": 10072,
+          "evaluable_status_agreement": 0.9980154792617583,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9990077396308792,
+          "entry_targets_with_trades_exactly_at_T": 36
+        },
+        "h60_lat1_LAST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 0.999900773963088,
+          "outcome_disagreements": 1,
+          "entry_price_equal_rate": 0.997717801151022,
+          "entry_targets_with_trades_exactly_at_T": 36
+        },
+        "h60_lat2_FIRST": {
+          "decisions": 10078,
+          "evaluable_trades": 10039,
+          "evaluable_klines": 10062,
+          "evaluable_status_agreement": 0.997717801151022,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.998809287557055,
+          "entry_targets_with_trades_exactly_at_T": 49
+        },
+        "h60_lat2_LAST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9972216709664616,
+          "entry_targets_with_trades_exactly_at_T": 49
+        },
+        "h60_lat5_FIRST": {
+          "decisions": 10078,
+          "evaluable_trades": 10050,
+          "evaluable_klines": 10070,
+          "evaluable_status_agreement": 0.9980154792617583,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9990077396308792,
+          "entry_targets_with_trades_exactly_at_T": 45
+        },
+        "h60_lat5_LAST": {
+          "decisions": 10078,
+          "evaluable_trades": 10078,
+          "evaluable_klines": 10078,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9978170271879341,
+          "entry_targets_with_trades_exactly_at_T": 45
+        },
+        "h300_lat0_FIRST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 7450
+        },
+        "h300_lat0_LAST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 0.9961286480047647,
+          "outcome_disagreements": 39,
+          "entry_price_equal_rate": 0.6213023625173715,
+          "entry_targets_with_trades_exactly_at_T": 7450
+        },
+        "h300_lat1_FIRST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 36
+        },
+        "h300_lat1_LAST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.997716894977169,
+          "entry_targets_with_trades_exactly_at_T": 36
+        },
+        "h300_lat2_FIRST": {
+          "decisions": 10074,
+          "evaluable_trades": 10072,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 0.9998014691284495,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9999007345642248,
+          "entry_targets_with_trades_exactly_at_T": 49
+        },
+        "h300_lat2_LAST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9972205677982926,
+          "entry_targets_with_trades_exactly_at_T": 49
+        },
+        "h300_lat5_FIRST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 45
+        },
+        "h300_lat5_LAST": {
+          "decisions": 10074,
+          "evaluable_trades": 10074,
+          "evaluable_klines": 10074,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 0.9999007345642248,
+          "outcome_disagreements": 1,
+          "entry_price_equal_rate": 0.9978161604129442,
+          "entry_targets_with_trades_exactly_at_T": 45
+        },
+        "h900_lat0_FIRST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 7441
+        },
+        "h900_lat0_LAST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 0.9986089030206677,
+          "outcome_disagreements": 14,
+          "entry_price_equal_rate": 0.6218203497615262,
+          "entry_targets_with_trades_exactly_at_T": 7441
+        },
+        "h900_lat1_FIRST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 36
+        },
+        "h900_lat1_LAST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.997714626391097,
+          "entry_targets_with_trades_exactly_at_T": 36
+        },
+        "h900_lat2_FIRST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 49
+        },
+        "h900_lat2_LAST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9972178060413355,
+          "entry_targets_with_trades_exactly_at_T": 49
+        },
+        "h900_lat5_FIRST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 1.0,
+          "entry_targets_with_trades_exactly_at_T": 45
+        },
+        "h900_lat5_LAST": {
+          "decisions": 10064,
+          "evaluable_trades": 10064,
+          "evaluable_klines": 10064,
+          "evaluable_status_agreement": 1.0,
+          "outcome_agreement": 1.0,
+          "outcome_disagreements": 0,
+          "entry_price_equal_rate": 0.9978139904610492,
+          "entry_targets_with_trades_exactly_at_T": 45
+        }
+      }
+    }
+  }
+}

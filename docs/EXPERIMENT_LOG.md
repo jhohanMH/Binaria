@@ -70,3 +70,12 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
 - **Script:** `experiments/exp_0003_one_second_klines.py` (diseño completo y criterio de adopción en el docstring) · **Resultado previsto:** `experiments/results/EXP-0003.json`.
 - **Datos:** solo `METHODOLOGY_SANDBOX_2024W01` (velas de 1 s diarias de BTCUSDT y ETHUSDT + aggTrades ya auditados).
 - **Criterio de adopción fijado de antemano:** 0 discrepancias de OHLC y número de operaciones por segundo, y acuerdo de resultados ≥ 99,9 % en todas las celdas activo × horizonte × latencia, por referencia (FIRST / LAST).
+
+### EXP-0003 — RESULTADO
+- **Estado:** EJECUTADO sobre `80d6acc` (el marcador `+dirty` se debe solo a `experiments/results/EXP-0003_inputs.json`, aún no confirmado; el código coincide).
+- **Insumos:** `real_bars.BTCUSDT.02f1fadbd402b456` y `real_bars.ETHUSDT.118ce8ba02ae2104` (velas de 1 s, 604.800 filas cada una = 7 × 86.400: Binance publica también los segundos sin operaciones, con 0 operaciones: 21.516 en BTC y 101.079 en ETH).
+- **Cruce por segundo:** 0 discrepancias de OHLC, número de operaciones y volúmenes en 583.284 (BTC) + 503.721 (ETH) segundos con operaciones; 0 segundos con operaciones sin vela.
+- **Veredicto según el criterio prerregistrado: NO SE ADOPTAN** las velas de 1 s, ni para FIRST ni para LAST.
+  - LAST falla con latencia 0 (acuerdo 98,66 % a 60 s en BTC y ETH). Causa: en ~75 % de los inicios de minuto hay operaciones exactamente en el milisegundo de la frontera, que "última ≤ T" incluye y la vela del segundo anterior no. Con latencias de 1, 2 y 5 s, todas las celdas LAST ≥ 99,98 %.
+  - FIRST: acuerdo de resultados del 100 % en todas las celdas, pero el estado evaluable de ETH a 60 s con latencias de 1, 2 y 5 s es del 99,77–99,80 %. Causa: **error de diseño**. El docstring afirma que usar el inicio de la vela como instante de observación es conservador, y para FIRST no lo es: la vela parece fresca cuando la operación real llegó más tarde del umbral de antigüedad.
+- **Hallazgo de microestructura (sandbox):** actividad concentrada en el milisegundo exacto de cada inicio de minuto. Con decisiones alineadas al minuto, la convención inclusiva o exclusiva del precio de referencia importa mucho.
