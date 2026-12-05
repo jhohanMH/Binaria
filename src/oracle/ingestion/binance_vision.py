@@ -350,6 +350,16 @@ def parse_book_ticker(zip_bytes: bytes, asset: str) -> pl.DataFrame:
     El instante es ``transaction_time`` (momento de la actualización en el motor).
     """
     raw = _read(_single_csv(zip_bytes), _BOOK_COLS)
+    # DEC-020: los archivos bookTicker de Binance Vision pueden venir en bloques intercalados
+    # (no cronológicos). Se ordena por (transaction_time, update_id) SOLO si, tras ordenar, la
+    # secuencia del proveedor queda estrictamente creciente: entonces el orden es único y
+    # verificable. Si no, el archivo se rechaza.
+    backward = int((raw.get_column("transaction_time").diff().drop_nulls() < 0).sum())
+    if backward:
+        raw = raw.sort(["transaction_time", "update_id"], maintain_order=True)
+        if not (raw.get_column("update_id").diff().drop_nulls() > 0).all():
+            raise IntegrityError("bookTicker desordenado sin un orden de secuencia coherente")
+        log.warning("book_ticker_reordered", extra={"asset": asset, "backward_steps": backward})
     ts_us, _ = _epoch_to_us(raw.get_column("transaction_time"))
     df = (
         pl.DataFrame(

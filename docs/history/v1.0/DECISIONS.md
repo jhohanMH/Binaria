@@ -1,0 +1,74 @@
+# Registro de decisiones (ADR)
+
+Cada decisión registra: decisión, justificación, alternativas descartadas, evidencia y consecuencias.
+Las decisiones no se reescriben: si cambian, se añade una nueva que sustituye a la anterior.
+
+---
+
+## DEC-001 — Entorno de ejecución y versión de Python
+- **Fecha:** 2026-12-05
+- **Decisión:** Python 3.12 gestionado con `uv` (`.python-version`, `uv.lock`). Código portable entre Linux y Windows.
+- **Justificación:** el encargo indica Windows 11, pero la sesión se ejecuta en un contenedor Linux (Ubuntu 24.04, ver `PROJECT_STATUS.md`). Python 3.12 es la versión más reciente con soporte amplio de ruedas binarias en Windows para las librerías de fases posteriores (LightGBM, XGBoost, PyTorch). `uv` existe para Windows y reproduce el mismo `uv.lock`.
+- **Alternativas descartadas:** Python 3.13 (también disponible; menor cobertura de ruedas para ML en Windows al momento de decidir — **pendiente de verificación**); conda (no instalado, más pesado).
+- **Evidencia:** auditoría de entorno; `uv sync` correcto.
+- **Consecuencias:** el código usa `pathlib`, `os.replace` y permisos de solo lectura compatibles con Windows, pero **no se ha ejecutado en Windows**: primera tarea al migrar.
+
+## DEC-002 — Stack mínimo de la Fase 1
+- **Decisión:** polars, duckdb, Parquet (zstd), numpy, scipy, pydantic, pyyaml. Pruebas: pytest + hypothesis; calidad: ruff, mypy estricto.
+- **Justificación:** suficiente para ingesta, validación, etiquetado y cálculo de expectativa. Sin datos etiquetados no hay nada que modelar.
+- **Alternativas descartadas por ahora:** scikit-learn, LightGBM, XGBoost, PyTorch (Fase 3+); MLflow (los manifiestos JSON + git cubren la trazabilidad actual; se reevaluará cuando haya modelos); servidor de base de datos (DuckDB + Parquet bastan).
+- **Consecuencias:** cero dependencias sin uso.
+
+## DEC-003 — Estructura del repositorio
+- **Decisión:** paquete `src/oracle/` con subpaquetes `storage`, `quality`, `ingestion`, `labels`, `decision`, `research`. Se adapta el árbol propuesto (§18) sin crear módulos vacíos.
+- **No creados todavía (sin función real hoy):** `ingestion/otc_feed.py` (no hay fuente OTC legítima), `ingestion/market_feed.py` y `timestamp_sync.py` (no hay feed en tiempo real), `models/`, `validation/`, `simulation/`, `risk/` (código), `dashboard/`.
+- **Consecuencias:** cada módulo existente tiene pruebas.
+
+## DEC-004 — Separación estricta REAL/OTC en cinco capas
+1. Configuración: un activo pertenece a un único dominio; los activos OTC llevan sufijo `_OTC` y solo admiten `PLATFORM_QUOTE`.
+2. Esquema: cada fila lleva `market`; `validate_frame` rechaza cualquier mezcla.
+3. Almacenamiento: árboles `raw/real_market` y `raw/otc`, `normalized/real_market` y `normalized/otc`.
+4. Manifiestos: dominio explícito por dataset.
+5. Consulta: `DatasetStore.domain_connection(market)` expone en DuckDB solo un dominio.
+- **Evidencia:** `tests/test_schemas.py`, `tests/test_storage.py::test_domain_connection_isolation`, `tests/test_config.py`.
+
+## DEC-005 — RAW inmutable y datasets direccionados por contenido
+- **Decisión:** los bytes originales se guardan sin alterar, en solo lectura, con manifiesto (URL, SHA-256, suma publicada verificada, fecha). Los datasets normalizados se identifican por la huella SHA-256 del Parquet; el manifiesto registra padres RAW, transformación, versión de código, esquema e informe de calidad. Las reevaluaciones de calidad se **anexan** en `*.quality_history.jsonl` sin reescribir el manifiesto.
+- **Alternativas descartadas:** DVC/lakeFS (sobreingeniería para el volumen actual).
+- **Evidencia:** `tests/test_storage.py`.
+
+## DEC-006 — Prueba final reservada fijada antes de analizar datos
+- **Decisión:** holdout REAL = `[2026-01-01T00:00Z, 2026-12-01T00:00Z)`. El desarrollo usa datos hasta 2025-12-31. OTC: sin holdout ⇒ **investigación OTC bloqueada** hasta fijarlo, siempre antes del primer análisis.
+- **Justificación:** se fija hoy, sin haber mirado ningún dato. Once meses recientes cubren varios regímenes de volatilidad; los datos posteriores al 2026-12-01 quedan para validación prospectiva.
+- **Mecanismo:** `HoldoutPolicy` rechaza por defecto cargas que se solapan; `exclude` recorta; `allow` exige motivo y lo registra en `logs/holdout_access.jsonl`.
+- **Limitación:** salvaguarda de proceso, no de seguridad (los Parquet pueden leerse fuera del paquete). Ver `KNOWN_LIMITATIONS.md`.
+
+## DEC-007 — Contrato de referencia del dominio REAL (supuesto inicial)
+- **Decisión:** en mercado real no hay contrato; se define un contrato de referencia de investigación: precio = último precio negociado (`LAST_AT_OR_BEFORE`), latencia decisión→entrada 1 s, precisión 2 decimales (BTC/ETH en USDT), antigüedad máxima 5/10/20 s para 60/300/900 s. Sin dato válido ⇒ `NOT_EVALUABLE` (nunca se rellena).
+- **Riesgo detectado:** el último precio negociado puede fijarlo una operación de tamaño mínimo (EXP-0001 y análisis de DEF-001: impresiones de ~8 USD a ~7 pb de la mediana local). Alternativas a evaluar en Fase 2 **antes** de registrar hipótesis: mid-price (requiere bid/ask), mediana o VWAP de una ventana corta.
+- **Consecuencias:** un resultado en REAL **no dice nada** sobre ninguna plataforma OTC.
+
+## DEC-008 — Las etiquetas construidas con velas no validan horizontes cortos
+- **Decisión:** las etiquetas `APPROXIMATE_BAR` no se usarán para aceptar ni rechazar hipótesis de 60 s; para 300/900 s solo como exploración.
+- **Evidencia:** EXP-0001 (BTCUSDT, 2024-01-02): discrepancia velas-vs-operaciones de 2,78 % (60 s), 1,46 % (300 s) y 0,98 % (900 s), del mismo orden que la ventaja que se pretende detectar (~2 puntos sobre el equilibrio).
+
+## DEC-009 — Fuente REAL inicial: Binance Public Data, solo investigación
+- **Decisión:** `data.binance.vision` (klines y aggTrades spot) es la única fuente REAL verificada. Uso exclusivamente histórico y no comercial.
+- **Evidencia:** términos `TERMS_AND_CONDITIONS.md` (Last Updated: August 26, 2026), leídos el 2026-12-05: CC BY-NC-SA 4.0 (§3.1); §4.1 permite "algorithmic historical backtesting for purely personal non-production research"; §4.2 prohíbe "live proprietary trading execution"; §7.2 prohíbe eludir límites de tasa.
+- **Consecuencias:** el paper trading prospectivo (Fase 6) necesitará otra fuente con licencia compatible. La API REST de Binance responde HTTP 451 (restricción geográfica) desde este contenedor. Los datos no se versionan en git.
+
+## DEC-010 — Dominio OTC bloqueado; sin vías no autorizadas
+- **Decisión:** no se usarán librerías no oficiales que reproducen el protocolo privado de Quotex (p. ej. `pyquotex`, que según su propia documentación se basa en comunicación websocket no documentada), ni scraping, ni automatización del navegador sobre la plataforma.
+- **Justificación:** reglas 4 y 16 del encargo; no existe API pública documentada verificable; los términos no pudieron leerse (HTTP 403).
+- **Alternativa legítima a evaluar con el usuario:** registro manual o exportación de su propio historial, si los términos lo permiten (pendiente).
+
+## DEC-011 — Sin expectativa con reglas contractuales no verificadas
+- **Decisión:** `PayoffSpec` rechaza `TieRule.UNVERIFIED`. El esquema OTC registra la regla aplicada por contrato.
+
+## DEC-012 — Detector de impresiones atípicas para datos tick a tick (corrige DEF-001)
+- **Decisión:** en operaciones/cotizaciones se usa la desviación respecto de la mediana local (ventana centrada de 51 observaciones, z = 10, γ = 5 pb). Las velas siguen usando el z robusto de retornos.
+- **Evidencia:** reevaluación del dataset `real_trades.BTCUSDT.a3c8b28bad6f70d9`: de 267.927 marcas (15 %) a 47 marcas en 7 minutos; inspección manual: operaciones legítimas de tamaño mínimo.
+
+## DEC-013 — Registro de hipótesis con prerregistro y cadena de hashes
+- **Decisión:** `knowledge/hypotheses/registry.jsonl` de solo anexión. Las 15 hipótesis del encargo se proponen sin definición matemática: se definirán y congelarán en la Fase 2 antes de evaluar datos.
+- **Evidencia:** `tests/test_hypothesis_registry.py` (alteraciones y borrados detectados).

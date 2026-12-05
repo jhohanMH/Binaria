@@ -253,6 +253,8 @@ def ingest_binance_um(
             ],
             lambda c: bv.parse_book_ticker(c, asset),
             QualityParams(stale_seconds=60.0),
-            "binance_vision.parse_book_ticker v1; diaria",
+            "binance_vision.parse_book_ticker v1; diaria; reordenado por "
+            "(transaction_time, update_id) "
+            "si el origen no es cronológico y la secuencia lo confirma (DEC-020)",
         )
     return _run(ws, plan, asset, sealed, client)

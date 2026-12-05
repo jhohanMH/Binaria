@@ -217,3 +217,21 @@ def test_ingestion_inside_protected_window_is_blocked_then_sealed(project: Path)
     assert "SELLADO" in m.transform
     assert all(c["examples"] == [] for c in m.quality["checks"])
     assert ws.holdout.access_count("HISTORICAL_BLIND_HOLDOUT") == 1
+
+
+def _book_rows(rows: list[tuple[int, int]]) -> str:
+    head = (
+        "update_id,best_bid_price,best_bid_qty,best_ask_price,best_ask_qty,"
+        "transaction_time,event_time\n"
+    )
+    return head + "".join(f"{u},100.0,1.0,100.1,1.0,{t},{t + 5}\n" for u, t in rows)
+
+
+def test_book_ticker_interleaved_blocks_are_reordered_only_if_sequence_confirms() -> None:
+    """DEC-020: bloques intercalados (como en el archivo real del 2024-01-02) se reordenan."""
+    rows = [(3, DAY_MS + 3000), (4, DAY_MS + 4000), (1, DAY_MS + 1000), (2, DAY_MS + 2000)]
+    df = bv.parse_book_ticker(_zip(_book_rows(rows)), "BTCUSDT_PERP")
+    assert df["seq"].to_list() == [1, 2, 3, 4] and df["ts"].is_sorted()
+    incoherent = [(3, DAY_MS + 1000), (1, DAY_MS + 3000), (2, DAY_MS + 2000)]
+    with pytest.raises(IntegrityError, match="secuencia"):
+        bv.parse_book_ticker(_zip(_book_rows(incoherent)), "BTCUSDT_PERP")
