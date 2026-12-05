@@ -1,0 +1,62 @@
+# Publicación y anclaje externo
+
+Registro de cada publicación del repositorio. El objetivo es disponer de un anclaje externo verificable, no afirmar una inmutabilidad absoluta: quien controle la cuenta podría reescribir la rama si no está protegida. Ver las recomendaciones al final.
+
+## Publicación 1 — 2026-12-05
+
+| Campo | Valor |
+|---|---|
+| Repositorio | https://github.com/jhohanMH/Binaria (público) |
+| Remoto | `origin` = `https://github.com/jhohanMH/Binaria.git` |
+| Estado previo del remoto | Vacío: sin referencias (`git ls-remote` sin salida; clon "empty repository") |
+| Rama publicada | `main` (rama por defecto del repositorio) |
+| Método | `git push -u origin main`, sin force push; historial local intacto (sin reinicializar ni reescribir) |
+| Commit publicado (HEAD) | `cd17d78f575727f0344d081521da35d882f5cc9a` |
+| Hora registrada por GitHub (servidor) | **2026-12-05T19:21:52Z** (`/repos/jhohanMH/Binaria/activity`: `branch_creation refs/heads/main`, before `0000…`, after `cd17d78…`; `pushed_at` del repositorio idéntico) |
+
+### Commits anclados (verificados en el servidor con la API de GitHub: mismo hash de commit y mismo árbol)
+
+| Commit | Árbol | Significado |
+|---|---|---|
+| `d63d0c3d4206eed272ee63385919815c8053a847` | `9901b87b…` | Registro original del holdout [2026-01-01, 2026-12-01) |
+| `7695c80bb1ad08b1bed1a613618ddbc5e413a5f0` | `e15b8e47…` | **Prerregistro** de EXP-0001-v2, EXP-0002 y AUD-0003/0004/0006; ventanas protegidas v2 |
+| `6205ca388e944270c7a4e12a2d62093ed1300921` | `ed23659c…` | **Estado de auditoría v1.1** |
+| `cd17d78f575727f0344d081521da35d882f5cc9a` | `bc47d237…` | Aviso de datos y licencias (previo a la publicación pública) |
+
+Verificación: `git ls-remote origin` → `refs/heads/main = cd17d78…` = `git rev-parse main` local. `config/settings.yaml` publicado: blob `6236bb30…`, idéntico al local.
+
+### Etiquetas anotadas (creadas en local; NO publicadas)
+
+| Etiqueta | Objeto de etiqueta | Commit |
+|---|---|---|
+| `prereg/EXP-0001-v2` | `b2e28ab05ce41989664b2248b73b7a4d5a275aa3` | `7695c80…` |
+| `audit/v1.1` | `e3c5d589138a674f6b0954c345400f16c82f9d89` | `6205ca3…` |
+| `prereg/holdout-original` | `8b26935928ef258a2125ea78cceff010f6951db0` | `d63d0c3…` |
+
+`git push origin refs/tags/...` fue rechazado con **HTTP 403 por el proxy de salida de la sesión**, en los 4 intentos. La rama sí se aceptó. Según la política del entorno, un 403 del proxy no se reintenta ni se rodea: las etiquetas **no** se crearon por otras vías (API de GitHub o ramas que las imiten). El anclaje de los commits no depende de las etiquetas: los hashes ya están en el servidor con hora registrada por GitHub. Para publicar las etiquetas desde un equipo con acceso:
+
+```bash
+git fetch origin && git tag -a prereg/EXP-0001-v2 7695c80bb1ad08b1bed1a613618ddbc5e413a5f0 -m "Prerregistro de EXP-0001-v2 (ver docs/PUBLICATION.md)"
+git tag -a audit/v1.1 6205ca388e944270c7a4e12a2d62093ed1300921 -m "Estado de auditoría v1.1"
+git tag -a prereg/holdout-original d63d0c3d4206eed272ee63385919815c8053a847 -m "Registro original del holdout"
+git push origin prereg/EXP-0001-v2 audit/v1.1 prereg/holdout-original
+```
+
+(Los objetos de etiqueta creados en otro equipo tendrán otro hash; los commits a los que apuntan son los mismos.)
+
+### Archivos excluidos de la publicación (auditados antes de publicar)
+- Nunca versionados en ningún commit del historial: `data/` (RAW de Binance, Parquet, paquete subido por el usuario, copia de los términos), `logs/`, `.venv/` y cachés. No hay ningún `.parquet`, `.duckdb`, `.zip`, `.csv`, `.env`, `.key` ni `.pem`.
+- Búsqueda de secretos en todo el historial (`git log --all -p`): 0 tokens de GitHub, AWS, OpenAI o Anthropic, Slack o Google; 0 claves privadas, JWT, asignaciones de secretos, URL con credenciales o IP privadas. Las únicas "direcciones de correo" son falsos positivos (`@pytest`). Autoría de los commits: `Claude <noreply@anthropic.com>`.
+- Los resultados publicados (`experiments/results/`, `audits/evidence/`) son estadísticos agregados, sin series de precios. Se publican con atribución a Binance Vision y bajo CC BY-NC-SA 4.0 (`DATA_NOTICE.md`), conforme a los Vision Dataset Terms §4.5.
+- Los datos locales necesarios para la investigación se conservan en el contenedor (no se eliminó nada).
+
+### Prueba prospectiva
+- Inicio definido: `2026-12-06T00:00:00Z` (registrado el 2026-12-05T14:07:07Z; publicado en `cd17d78`).
+- Publicación externa verificable: 2026-12-05T19:21:52Z, anterior al inicio. La primera medianoche UTC posterior a la publicación es **2026-12-06T00:00:00Z**: **la fecha se mantiene**.
+- Ninguna observación anterior al inicio pertenece al conjunto prospectivo: [2026-12-01, 2026-12-06) es la ventana de exclusión y [2026-01-01, 2026-12-01) el holdout histórico.
+
+## Recomendaciones al titular del repositorio
+1. **Proteger `main`** (Settings → Rules → Rulesets, o Branch protection): bloquear force push, bloquear la eliminación de la rama y exigir pull request para los cambios. Hoy el repositorio no tiene reglas (`/rulesets` vacío).
+2. Publicar las etiquetas desde su equipo (comandos arriba) y protegerlas contra borrado (ruleset de etiquetas `prereg/*`, `audit/*`).
+3. Decidir una licencia para el código fuente (ahora sin licencia explícita).
+4. Opcional: sellar en el tiempo los hashes de los commits con un servicio independiente (p. ej. OpenTimestamps).

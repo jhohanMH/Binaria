@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Versión:** 1.1 · **Última actualización:** 2026-12-05 (tras la auditoría adversarial AUD-0001…0006) · v1.0 en `docs/history/v1.0/PROJECT_STATUS.md`.
+**Versión:** 1.1 · **Última actualización:** 2026-12-05 (auditoría AUD-0001…0006 y publicación en GitHub, DEC-025) · v1.0 en `docs/history/v1.0/PROJECT_STATUS.md`.
 
 ## Fases
 | Fase | Estado |
@@ -19,7 +19,7 @@
 | 3 | Holdout presentado como prueba final | Reetiquetado como HISTORICAL_BLIND_HOLDOUT (mismas fechas); nueva PROSPECTIVE_TEST desde 2026-12-06 y EXCLUSION 1–6 dic | DEC-014, `config/settings.yaml` | ✅ Corregido |
 | 4 | DEF-002: la ingesta podía leer el holdout y mostrar precios en el informe de calidad | Guarda en la ingesta, autorización nominal, informes sellados | DEC-015, pruebas | ✅ Corregido (crítico, latente) |
 | 5 | DEF-003/004/005: autorización genérica, sin ventana prospectiva, sandbox reutilizable | Ventanas múltiples con propósito y numeración de accesos | `storage/holdout.py` v2, pruebas | ✅ Corregido |
-| 6 | Preregistro sin anclaje externo | Solo verificable con git local y registro de sesión | AUD-0001 §1 | ⚠️ **Abierto** (requiere remoto o sello de tiempo) |
+| 6 | Preregistro sin anclaje externo | **Publicado en GitHub** (hora del servidor 2026-12-05T19:21:52Z; hashes verificados). Etiquetas no publicadas (403 del proxy) | `docs/PUBLICATION.md`, DEC-025 | ✅ Anclado (⚠️ etiquetas y protección de rama pendientes del titular) |
 | 7 | Conocimiento previo del investigador (ene–jun 2026) | No evitable; informe separado por tramos | AUD-0001 §5 | ⚠️ Mitigado |
 | 8 | EXP-0001: interpretación de la discrepancia | Representación = 0 %; la causa es la latencia (4,1 %) y la regla (1,4 %); la v1 subestimaba la magnitud semanal | EXP-0001-v2 | ✅ Corregido (C2, DEC-024) |
 | 9 | ¿Discrepancia = sesgo de acierto? | No para estrategias no informativas (≤ 0,6 pp; cota cumplida); riesgo de amplificación con señales informativas | EXP-0001-v2 | ✅ Cuantificado |
@@ -39,7 +39,7 @@
 | 23 | Regulatorio Chile | CMF: páginas leídas sin mención; buscador no consultado; conclusiones jurídicas no establecibles | FASE_0 v1.1 §A.2–A.3 | ⚠️ Pendiente para el usuario |
 | 24 | Potencia (3.800 / 10.500) | Exacto 3.883 / 10.593; DEFF 3,8–11 con solapamiento; segmentación 90 pruebas → 10.436 por segmento | EXP-0002 | ✅ Corregido (C4) |
 | 25 | Datos de desarrollo de alta frecuencia | Solo la semana sandbox (no utilizable para hipótesis); 2022–2025 solo en 15m de perpetuo | AUD-0003 | ⚠️ **Abierto: bloquea la evaluación de hipótesis** |
-| 26 | Persistencia del trabajo | Repositorio sin remoto en un contenedor efímero | — | ⚠️ **Abierto** (decisión del usuario) |
+| 26 | Persistencia del trabajo | `origin` = github.com/jhohanMH/Binaria; `main` publicada y verificada | DEC-025 | ✅ Resuelto (datos locales no versionados: siguen solo en el contenedor) |
 
 **Defectos críticos sin resolver en el código:** ninguno.
 **Riesgos abiertos que bloquean la evaluación con datos:** #11, #25 y, para la credibilidad del preregistro, #6/#26.

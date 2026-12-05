@@ -5,11 +5,12 @@ Marcas: **[nueva]** detectada en la auditoría · **[resuelta]** · **[vigente]*
 
 ## Entorno
 - [vigente] No es Windows 11: contenedor Linux; código portable, no probado en Windows.
-- [vigente] **Contenedor efímero y repositorio sin remoto.** Todo el trabajo, incluido el preregistro, se pierde si el contenedor se recicla.
-- [vigente] Red desde este entorno: Binance REST (451), Dukascopy (429), Quotex (desafío de Cloudflare, 403), API de GitHub no habilitada.
+- [resuelta parcialmente] **Contenedor efímero:** el código y la documentación están publicados en GitHub (DEC-025). Los datos descargados (`data/`, varios GB) no se versionan y se perderían con el contenedor; son reproducibles desde la fuente con los scripts.
+- [nueva] **Etiquetas de anclaje no publicadas:** el proxy de la sesión rechaza el push de etiquetas (HTTP 403); la rama `main` no tiene protección contra force push.
+- [vigente] Red desde este entorno: Binance REST (451), Dukascopy (429), Quotex (desafío de Cloudflare, 403). API de GitHub habilitada solo para `jhohanMH/Binaria` (no para `binance/binance-public-data`); push de etiquetas denegado por el proxy (403).
 
 ## Gobernanza de datos protegidos
-- [nueva] **Preregistro solo verificable localmente** (registro de sesión y git local, sin anclaje externo).
+- [resuelta] Preregistro sin anclaje externo: anclado en GitHub el 2026-12-05T19:21:52Z (hora del servidor). Sigue siendo reescribible por el titular mientras `main` no esté protegida.
 - [nueva] **Conocimiento previo del investigador:** el modelo tiene datos de entrenamiento hasta ~junio de 2026; el holdout no es ciego respecto de su conocimiento general de enero–junio de 2026.
 - [resuelta] Ingesta sin guarda del holdout (DEF-002).
 - [resuelta] Autorización genérica sin nombrar ventana (DEF-003).

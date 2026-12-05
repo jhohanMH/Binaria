@@ -147,3 +147,18 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
   - Una ventaja que no sobreviva en todas ellas, con el límite inferior de EV > 0, se rechaza.
   - La latencia real se medirá antes de la Fase 6.
 - **Evidencia (EXP-0001-v2):** 1 s de latencia cambia el 4,14 % de los resultados a 60 s (BTC); según la referencia, entre el 1,6 % y el 9,6 %.
+
+---
+
+# Decisiones de la publicación (2026-12-05)
+
+## DEC-025 — Remoto oficial y anclaje externo
+- **Decisión:** `origin` = https://github.com/jhohanMH/Binaria (público), rama `main`. Historial publicado sin reescritura ni force push.
+- **Anclaje:** hora registrada por GitHub 2026-12-05T19:21:52Z para `main` → `cd17d78`. Hashes de commit y árbol verificados en el servidor para `d63d0c3`, `7695c80`, `6205ca3` y `cd17d78`.
+- **Etiquetas:** `prereg/EXP-0001-v2`, `audit/v1.1` y `prereg/holdout-original` creadas en local. Su publicación fue rechazada (HTTP 403, política del proxy); no se rodeó la denegación.
+- **Licencia de los resultados publicados:** CC BY-NC-SA 4.0 con atribución a Binance Vision (`DATA_NOTICE.md`).
+- **Evidencia:** `docs/PUBLICATION.md`.
+
+## DEC-026 — Inicio de la prueba prospectiva confirmado
+- **Decisión:** se mantiene `2026-12-06T00:00:00Z`, la primera medianoche UTC posterior a la publicación externa verificable (19:21:52Z del 2026-12-05).
+- **Regla:** cualquier cambio futuro del protocolo de validación vuelve a exigir publicación antes de evaluar con datos posteriores a ese cambio. Para cada hipótesis cuenta como prospectivo solo el tramo posterior a su propia publicación.
