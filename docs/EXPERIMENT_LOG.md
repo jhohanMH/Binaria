@@ -102,3 +102,41 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
   - reglas SUPPORTED / REFUTED / INCONCLUSIVE de `docs/strategies/ORACLE-SR-01_VALIDATION.md` §5.
 - **Comparaciones:** aleatorio, momentum de 5 min y reversión simple; placebo de 24 h; sensibilidades de latencia (0/1/2/5 s), VWAP de 5 s, pagos y empates; desgloses por régimen, dirección y fase del reloj; concentración temporal.
 
+### EXP-0004 — RESULTADO
+- **Ejecución:** de 22:11:25Z a 22:17:49Z sobre `05941d1`, con el árbol limpio al empezar y al terminar.
+  - `05941d1` solo añade a `31db72d` el evento EN_INVESTIGACION y `PUBLICATION.md`: los archivos congelados son idénticos (huella combinada `a6e170fc…` verificada antes de ejecutar).
+  - Huella de los insumos: `20b31cdd…`, igual a la del prerregistro.
+- **Datos:** 1.638.568 velas de 1 min por activo (2022-01-01 … 2025-02-18, sin la semana sandbox); 93,7 M (BTC) y 79,6 M (ETH) segundos con operaciones.
+- **Actividad:**
+  - 31–50 candidatos al día por activo;
+  - abstención del 96,6–97,9 % de las ventanas válidas;
+  - 0–130 ventanas inválidas por periodo, por huecos de origen.
+- **Veredicto según las reglas prerregistradas: REFUTED en las 6 celdas** (BTCUSDT y ETHUSDT × 60/300/900 s).
+  - En todas, el límite superior del IC 95 % de EV(0,80) en VALIDATION es < 0.
+  - Celdas primarias (300 s, VALIDATION):
+    - BTC: acierto 51,94 % (n = 7.881), EV −0,065 [−0,085, −0,044];
+    - ETH: acierto 52,55 % (n = 8.315), EV −0,054 [−0,073, −0,034].
+  - **H-016 → RECHAZADA** (evento 18 del registro).
+- **Lo que sí muestran los datos (descriptivo, no confirmatorio):**
+  - existe una reversión pequeña y estable a 300/900 s: acierto de 51,2–54,6 % según activo, horizonte y periodo;
+  - supera el percentil 97,5 del benchmark aleatorio (51,1–51,3 %), el placebo de 24 h (49–50 %) y el momentum de 5 min (48,5–49,6 %);
+  - a 60 s no hay ventaja: 49,8–50,6 % en VALIDATION, sin superar al aleatorio;
+  - el pago neto de equilibrio observado es 0,86–0,93: muy por encima de 0,80.
+- **Robustez del resultado negativo:**
+  - EV(0,80) < 0 con latencias 0/1/2/5 s y con VWAP de 5 s (diferencias ≤ 0,011);
+  - también < 0 sin los 5 mejores días, dejando fuera cualquier mes y en casi todos los trimestres;
+  - mismo patrón con extremos de los cierres de 1 s.
+- **Frente a la reversión simple:** la confirmación de recuperación no mejora en BTC (52,3 % frente a 51,9 % a 300 s) y mejora poco en ETH (52,6 % frente a 52,0 %).
+- **Escenario de pago 0,90 (sensibilidad prerregistrada, no confirmatoria; 6 pagos × 6 celdas):**
+  - ETH 900 s: EV +0,021 en VALIDATION (IC [−0,002, +0,043]) y +0,019 en ALL (IC [+0,006, +0,031]).
+  - El resto, ≈ 0 o negativo.
+  - **No es evidencia de rentabilidad:**
+    - no hay corrección por multiplicidad;
+    - no se sabe si alguna plataforma ofrece ese pago ni si liquida con una referencia equivalente.
+  - Cualquier hipótesis derivada de aquí es nueva y requiere datos no usados (DEC-032).
+- **Desgloses descriptivos (muchas categorías; sin inferencia):**
+  - régimen EXTREME a 300/900 s con acierto de 54–56 % (n = 246–377);
+  - fase M15 en ETH a 900 s: 59,4 % (n = 318);
+  - en BTC a 300 s, CALL tras caídas acierta más (53,0 %) que PUT tras subidas (50,6 %); en ETH no hay asimetría.
+- **Salidas:** `experiments/results/EXP-0004.json`, `docs/strategies/ORACLE-SR-01_RESULTS.md`.
+

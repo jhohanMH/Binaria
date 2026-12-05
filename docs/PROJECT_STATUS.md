@@ -1,14 +1,27 @@
 # Estado del proyecto
 
-**Versión:** 1.1 · **Última actualización:** 2026-12-05 (auditoría AUD-0001…0006 y publicación en GitHub, DEC-025) · v1.0 en `docs/history/v1.0/PROJECT_STATUS.md`.
+**Versión:** 1.3 · **Última actualización:** 2026-12-05 22:30Z (Mission 001: ORACLE-SR-01 prerregistrada, evaluada y RECHAZADA) · v1.0 en `docs/history/v1.0/PROJECT_STATUS.md`.
 
 ## Fases
 | Fase | Estado |
 |---|---|
 | 0 — Viabilidad | ✅ Completada; informe corregido a v1.1 |
-| 1 — Núcleo de datos | 🟡 Infraestructura auditada y corregida; **falta** el periodo de desarrollo 2022–2025 en alta frecuencia y una fuente Forex |
+| 1 — Núcleo de datos | 🟢 Velas spot de 1 s de BTCUSDT y ETHUSDT 2022-01-01 … 2025-02-18 ingeridas (38 meses por activo, SHA-256). Falta una fuente Forex; después de 2025-02-18 hay que reconstruir desde aggTrades |
 | 2 — Biblioteca y laboratorio | 🟡 Especificación en curso: módulo `features/` con pruebas de no anticipación (132 pruebas en verde) y borrador `knowledge/hypotheses/drafts/SPEC_DRAFT_v0.md` (no registrado). Evaluación con datos: no autorizada |
-| 3–7 | ⏳ No iniciadas |
+| SR-01 (Mission 001) | 🔴 **Estrategia RECHAZADA** con la regla prerregistrada (EXP-0004): REFUTED en 6/6 celdas con pago 0,80. Hay reversión real pero pequeña (acierto de 51,2–54,6 % a 300/900 s según periodo), muy por debajo del 55,6 % de equilibrio. El motor, las pruebas y el prerregistro quedan como infraestructura reutilizable |
+| 3–7 | ⏳ No iniciadas. Diseño de un experimento de aprendizaje automático en `docs/strategies/EXP-0005_ML_DESIGN.md` (no ejecutado) |
+
+## Mission 001 — ORACLE-SR-01 (2026-12-05)
+| Elemento | Estado | Evidencia |
+|---|---|---|
+| Diseño de la estrategia | ✅ Hecho | `docs/strategies/ORACLE-SR-01.md`, `config/strategies/oracle_sr01.yaml` v1.0.0 |
+| Implementación | ✅ Hecho | `src/oracle/strategies/`, `src/oracle/simulation/`, `src/oracle/features/regime.py` |
+| Pruebas automáticas | ✅ 179 pasan; ruff y mypy strict sin incidencias | `tests/test_oracle_sr01.py`, `tests/test_exp_0004_pipeline.py`, `tests/test_sr01_audit_regressions.py` |
+| Auditoría adversarial previa | ✅ Sin errores críticos; 7 hallazgos corregidos | `docs/strategies/ORACLE-SR-01_AUDIT.md` |
+| Prerregistro | ✅ Publicado antes de ejecutar (GitHub 22:10:41Z, `31db72d`) | `docs/PREREGISTRATION_ORACLE_SR01.md`, `docs/PUBLICATION.md` |
+| Prueba histórica | ✅ Ejecutada: **REFUTED 6/6**; H-016 RECHAZADA | `experiments/results/EXP-0004.json`, `docs/strategies/ORACLE-SR-01_RESULTS.md` |
+| Prueba prospectiva | ⏳ No ejecutada; empieza el 2026-12-06 con puntos de control 2027-03-06 y 2027-06-06 | `docs/strategies/ORACLE-SR-01_VALIDATION.md` §6 |
+| Aprendizaje automático | 📝 Solo diseño | `docs/strategies/EXP-0005_ML_DESIGN.md` |
 
 ## Matriz de la auditoría
 

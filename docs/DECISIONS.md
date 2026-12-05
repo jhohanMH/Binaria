@@ -221,3 +221,14 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
 - **Propuesta:** reservarlo como periodo intacto, sea para la confirmación de EXP-0005 (aprendizaje automático, `docs/strategies/EXP-0005_ML_DESIGN.md`) o para una réplica adicional de SR-01. El uso debe decidirse **antes** de analizarlo: no puede servir a ambos si uno se diseña después de ver el otro.
 - **Estado:** pendiente de decisión del usuario. Mientras tanto, ningún experimento lo usa.
 
+## DEC-032 — H-016 (ORACLE-SR-01) RECHAZADA; hipótesis derivadas solo con nuevo prerregistro
+- **Decisión:** aplicar la regla prerregistrada. Las dos celdas primarias (y las 6 de la familia) son REFUTED en EXP-0004, así que H-016 pasa a RECHAZADA.
+- **Sin cambios a posteriori:** no se modifican parámetros, umbrales ni reglas de SR-01 v1.0.0.
+- **Observaciones que generan hipótesis (no registradas, no confirmatorias):**
+  - (a) el acierto de 52–54 % a 300/900 s implica un pago de equilibrio de ≈ 0,86–0,93;
+  - (b) mejor acierto en el régimen EXTREME;
+  - (c) la fase M15 en ETH a 900 s.
+- **Condiciones para estudiarlas:** cualquiera de ellas sería una hipótesis nueva con su propio prerregistro, evaluable solo en datos que no la motivaron (prueba prospectiva o el tramo reservado de DEC-031) y con corrección por multiplicidad.
+- **Prohibido:** presentar el escenario de pago 0,90 como rentabilidad.
+- **Prueba prospectiva:** SR-01 v1.0.0 sigue congelada y puede evaluarse en los puntos de control previstos como **confirmación de la refutación**. No se ejecuta dinero real ni se distribuyen señales.
+
