@@ -1,0 +1,237 @@
+{
+  "audit": "AUD-0004",
+  "run_at": "2026-12-05T14:26:52.189279+00:00",
+  "code_version": "32b1942d48ef056526689f770a30cf1ff6f0a6f5+dirty",
+  "results": {
+    "params": {
+      "jump_robust_z": 15.0,
+      "outlier_window": 51,
+      "outlier_z": 10.0,
+      "outlier_gamma_rel": 0.0005,
+      "max_crossed_fraction": 0.001,
+      "stale_seconds": null,
+      "max_examples": 5
+    },
+    "BTCUSDT": {
+      "trades": 9412349,
+      "flags": 5105,
+      "flag_rate": 0.0005423725788323404,
+      "per_day": [
+        {
+          "day": "2024-01-01",
+          "trades": 863403,
+          "flags": 0
+        },
+        {
+          "day": "2024-01-02",
+          "trades": 1735137,
+          "flags": 47
+        },
+        {
+          "day": "2024-01-03",
+          "trades": 2071461,
+          "flags": 3671
+        },
+        {
+          "day": "2024-01-04",
+          "trades": 1423548,
+          "flags": 302
+        },
+        {
+          "day": "2024-01-05",
+          "trades": 1642400,
+          "flags": 1078
+        },
+        {
+          "day": "2024-01-06",
+          "trades": 780511,
+          "flags": 3
+        },
+        {
+          "day": "2024-01-07",
+          "trades": 895889,
+          "flags": 4
+        }
+      ],
+      "crash_2024_01_03_1150_1230": {
+        "trades": 402519,
+        "flags": 3271,
+        "flag_rate": 0.008126324471639848,
+        "price_range_pct": 8.81960736196319
+      },
+      "outside_crash_flag_rate": 0.00020355544999184225,
+      "notional_all_usdt": {
+        "p5": 7.41711088,
+        "p25": 30.9022776,
+        "p50": 54.79674899999999,
+        "p75": 316.28793,
+        "p95": 6947.473426679999
+      },
+      "notional_flagged_usdt": {
+        "p5": 8.545914,
+        "p25": 48.4506,
+        "p50": 293.2751016,
+        "p75": 1167.051234,
+        "p95": 7089.637758400005
+      },
+      "share_notional_lt_100_all": 0.624418410324564,
+      "share_notional_lt_100_flagged": 0.34906953966699317,
+      "flagged_buyer_maker_share": 0.38041136141038195
+    },
+    "ETHUSDT": {
+      "trades": 4066543,
+      "flags": 1024,
+      "flag_rate": 0.00025181093621781447,
+      "per_day": [
+        {
+          "day": "2024-01-01",
+          "trades": 401155,
+          "flags": 0
+        },
+        {
+          "day": "2024-01-02",
+          "trades": 751813,
+          "flags": 14
+        },
+        {
+          "day": "2024-01-03",
+          "trades": 987297,
+          "flags": 887
+        },
+        {
+          "day": "2024-01-04",
+          "trades": 591674,
+          "flags": 3
+        },
+        {
+          "day": "2024-01-05",
+          "trades": 583957,
+          "flags": 115
+        },
+        {
+          "day": "2024-01-06",
+          "trades": 353251,
+          "flags": 5
+        },
+        {
+          "day": "2024-01-07",
+          "trades": 397396,
+          "flags": 0
+        }
+      ],
+      "crash_2024_01_03_1150_1230": {
+        "trades": 216425,
+        "flags": 826,
+        "flag_rate": 0.0038165646297793694,
+        "price_range_pct": 11.042380952380949
+      },
+      "outside_crash_flag_rate": 5.1426995224561947e-05,
+      "notional_all_usdt": {
+        "p5": 8.044641,
+        "p25": 31.952216,
+        "p50": 98.52375599999999,
+        "p75": 779.3010079999999,
+        "p95": 7490.3026107999995
+      },
+      "notional_flagged_usdt": {
+        "p5": 10.5574797,
+        "p25": 62.270084250000004,
+        "p50": 281.252423,
+        "p75": 1270.95411925,
+        "p95": 7731.835174999985
+      },
+      "share_notional_lt_100_all": 0.5072264082784812,
+      "share_notional_lt_100_flagged": 0.3369140625,
+      "flagged_buyer_maker_share": 0.3134765625
+    },
+    "injection_BTCUSDT_2024-01-02": {
+      "n_trades": 1735137,
+      "baseline_flags": 47,
+      "isolated_errors": {
+        "1bp": {
+          "recall": 0.0,
+          "new_flags_elsewhere": 0,
+          "lost_baseline_flags": 0
+        },
+        "2bp": {
+          "recall": 0.0,
+          "new_flags_elsewhere": 0,
+          "lost_baseline_flags": 0
+        },
+        "5bp": {
+          "recall": 0.22,
+          "new_flags_elsewhere": 0,
+          "lost_baseline_flags": 0
+        },
+        "10bp": {
+          "recall": 0.995,
+          "new_flags_elsewhere": 0,
+          "lost_baseline_flags": 0
+        },
+        "25bp": {
+          "recall": 1.0,
+          "new_flags_elsewhere": 0,
+          "lost_baseline_flags": 0
+        },
+        "50bp": {
+          "recall": 1.0,
+          "new_flags_elsewhere": 0,
+          "lost_baseline_flags": 0
+        },
+        "100bp": {
+          "recall": 1.0,
+          "new_flags_elsewhere": 0,
+          "lost_baseline_flags": 0
+        },
+        "500bp": {
+          "recall": 1.0,
+          "new_flags_elsewhere": 0,
+          "lost_baseline_flags": 0
+        },
+        "x10": {
+          "recall": 1.0,
+          "new_flags_elsewhere": 0,
+          "lost_baseline_flags": 0
+        },
+        "div10": {
+          "recall": 1.0,
+          "new_flags_elsewhere": 0,
+          "lost_baseline_flags": 0
+        }
+      },
+      "excursions_50bp": {
+        "1": {
+          "fraction_of_excursion_points_flagged": 1.0
+        },
+        "5": {
+          "fraction_of_excursion_points_flagged": 1.0
+        },
+        "10": {
+          "fraction_of_excursion_points_flagged": 1.0
+        },
+        "20": {
+          "fraction_of_excursion_points_flagged": 1.0
+        },
+        "25": {
+          "fraction_of_excursion_points_flagged": 1.0
+        },
+        "26": {
+          "fraction_of_excursion_points_flagged": 0.0
+        },
+        "30": {
+          "fraction_of_excursion_points_flagged": 0.0
+        },
+        "50": {
+          "fraction_of_excursion_points_flagged": 0.0
+        },
+        "100": {
+          "fraction_of_excursion_points_flagged": 0.0
+        }
+      },
+      "level_shift_plus1pct_new_flags": 0,
+      "disordered_sample_status": "FAIL",
+      "duplicated_sample_status": "FAIL",
+      "duplicated_unique_key_count": 20
+    }
+  }
+}

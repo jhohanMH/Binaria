@@ -1,0 +1,59 @@
+{
+  "audit": "AUD-0006b",
+  "preregistered": false,
+  "run_at": "2026-12-05T14:28:12.848484+00:00",
+  "code_version": "32b1942d48ef056526689f770a30cf1ff6f0a6f5+dirty",
+  "results": {
+    "BTCUSDT_2023-11": {
+      "binance_1h_raw": "real_market/binance_vision/BTCUSDT_PERP/um_monthly_klines_1h/BTCUSDT-1h-2023-11.zip",
+      "rows_compared": 720,
+      "user_vs_binance_1h_mismatches": 0,
+      "binance_1h_vs_binance_15m_sum_mismatches": [
+        {
+          "hour_utc": "2023-11-10 15:00:00+00:00",
+          "trades_1h": 153509,
+          "trades_15m_sum": 17319
+        },
+        {
+          "hour_utc": "2023-11-10 16:00:00+00:00",
+          "trades_1h": 263031,
+          "trades_15m_sum": 70614
+        }
+      ]
+    },
+    "BTCUSDT_2025-01": {
+      "binance_1h_raw": "real_market/binance_vision/BTCUSDT_PERP/um_monthly_klines_1h/BTCUSDT-1h-2025-01.zip",
+      "rows_compared": 744,
+      "user_vs_binance_1h_mismatches": 0,
+      "binance_1h_vs_binance_15m_sum_mismatches": [
+        {
+          "hour_utc": "2025-01-29 01:00:00+00:00",
+          "trades_1h": 94041,
+          "trades_15m_sum": 84140
+        },
+        {
+          "hour_utc": "2025-01-29 02:00:00+00:00",
+          "trades_1h": 90435,
+          "trades_15m_sum": 87123
+        }
+      ]
+    },
+    "ETHUSDT_2025-01": {
+      "binance_1h_raw": "real_market/binance_vision/ETHUSDT_PERP/um_monthly_klines_1h/ETHUSDT-1h-2025-01.zip",
+      "rows_compared": 744,
+      "user_vs_binance_1h_mismatches": 0,
+      "binance_1h_vs_binance_15m_sum_mismatches": [
+        {
+          "hour_utc": "2025-01-29 01:00:00+00:00",
+          "trades_1h": 125506,
+          "trades_15m_sum": 110707
+        },
+        {
+          "hour_utc": "2025-01-29 02:00:00+00:00",
+          "trades_1h": 121324,
+          "trades_15m_sum": 116394
+        }
+      ]
+    }
+  }
+}

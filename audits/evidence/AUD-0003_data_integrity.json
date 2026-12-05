@@ -1,0 +1,569 @@
+{
+  "audit": "AUD-0003",
+  "run_at": "2026-12-05T14:26:38.284625+00:00",
+  "code_version": "32b1942d48ef056526689f770a30cf1ff6f0a6f5+dirty",
+  "v1_datasets_still_present_and_identical": {
+    "real_bars.BTCUSDT.a8b84e2188a27755": true,
+    "real_bars.ETHUSDT.68b1e788548817c8": true,
+    "real_trades.BTCUSDT.a3c8b28bad6f70d9": true
+  },
+  "v1_klines_rebuild_same_id": {
+    "BTCUSDT": true,
+    "ETHUSDT": true
+  },
+  "upstream_checksums_rechecked": 249,
+  "series": {
+    "real_bars.BTCUSDT.a8b84e2188a27755": {
+      "dataset_id": "real_bars.BTCUSDT.a8b84e2188a27755",
+      "table": "real_bars",
+      "asset": "BTCUSDT",
+      "source": "binance_vision",
+      "venue": "BINANCE_SPOT",
+      "actual_rows": 10080,
+      "first_ts": "2024-01-01T00:00:00+00:00",
+      "last_ts": "2024-01-07T23:59:00+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "a8b84e2188a277558daa9a4afba7edf37a10f3183f0a263baf63c68b2447cbb4",
+      "sha256_recomputed": "a8b84e2188a277558daa9a4afba7edf37a10f3183f0a263baf63c68b2447cbb4",
+      "raw_files": 7,
+      "raw_files_hash_ok": 7,
+      "raw_upstream_checksum_verified_at_download": 7,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2024-01-01",
+        "2024-01-07"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-01-01.zip",
+        "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2024-01-07.zip"
+      ],
+      "quality_at_ingestion": "WARN",
+      "quality_latest": "WARN",
+      "quality_flags": {
+        "abnormal_jumps": 13
+      },
+      "code_version_at_ingestion": "unknown",
+      "interval_seconds": 60,
+      "expected_rows": 10080,
+      "missing_rows": 0,
+      "gaps": 0,
+      "upstream_rechecked": 7,
+      "upstream_mismatches": []
+    },
+    "real_bars.BTCUSDT_PERP.2de2a4e46139d79d": {
+      "dataset_id": "real_bars.BTCUSDT_PERP.2de2a4e46139d79d",
+      "table": "real_bars",
+      "asset": "BTCUSDT_PERP",
+      "source": "binance_vision",
+      "venue": "BINANCE_USDM_FUTURES",
+      "actual_rows": 140256,
+      "first_ts": "2022-01-01T00:00:00+00:00",
+      "last_ts": "2025-12-31T23:45:00+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "2de2a4e46139d79df1d9d2216bf1f5ee685e8783f580cfd77826870ac2ce9dff",
+      "sha256_recomputed": "2de2a4e46139d79df1d9d2216bf1f5ee685e8783f580cfd77826870ac2ce9dff",
+      "raw_files": 48,
+      "raw_files_hash_ok": 48,
+      "raw_upstream_checksum_verified_at_download": 48,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2022-01",
+        "2025-12"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2022-01.zip",
+        "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2025-12.zip"
+      ],
+      "quality_at_ingestion": "WARN",
+      "quality_latest": "WARN",
+      "quality_flags": {
+        "abnormal_jumps": 91
+      },
+      "code_version_at_ingestion": "7695c80bb1ad08b1bed1a613618ddbc5e413a5f0+dirty",
+      "interval_seconds": 900,
+      "expected_rows": 140256,
+      "missing_rows": 0,
+      "gaps": 0,
+      "upstream_rechecked": 48,
+      "upstream_mismatches": []
+    },
+    "real_bars.BTCUSDT_PERP_INDEX.197bcdf90ce29a58": {
+      "dataset_id": "real_bars.BTCUSDT_PERP_INDEX.197bcdf90ce29a58",
+      "table": "real_bars",
+      "asset": "BTCUSDT_PERP_INDEX",
+      "source": "binance_vision",
+      "venue": "BINANCE_USDM_FUTURES",
+      "actual_rows": 10080,
+      "first_ts": "2024-01-01T00:00:00+00:00",
+      "last_ts": "2024-01-07T23:59:00+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "197bcdf90ce29a587d68f54055c3a68b51a3586f09306b4441208d57cd34466d",
+      "sha256_recomputed": "197bcdf90ce29a587d68f54055c3a68b51a3586f09306b4441208d57cd34466d",
+      "raw_files": 7,
+      "raw_files_hash_ok": 7,
+      "raw_upstream_checksum_verified_at_download": 7,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2024-01-01",
+        "2024-01-07"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/futures/um/daily/indexPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2024-01-01.zip",
+        "https://data.binance.vision/data/futures/um/daily/indexPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2024-01-07.zip"
+      ],
+      "quality_at_ingestion": "WARN",
+      "quality_latest": "WARN",
+      "quality_flags": {
+        "abnormal_jumps": 15
+      },
+      "code_version_at_ingestion": "7695c80bb1ad08b1bed1a613618ddbc5e413a5f0+dirty",
+      "interval_seconds": 60,
+      "expected_rows": 10080,
+      "missing_rows": 0,
+      "gaps": 0,
+      "upstream_rechecked": 7,
+      "upstream_mismatches": []
+    },
+    "real_bars.BTCUSDT_PERP_MARK.b6fa7a248be15665": {
+      "dataset_id": "real_bars.BTCUSDT_PERP_MARK.b6fa7a248be15665",
+      "table": "real_bars",
+      "asset": "BTCUSDT_PERP_MARK",
+      "source": "binance_vision",
+      "venue": "BINANCE_USDM_FUTURES",
+      "actual_rows": 10080,
+      "first_ts": "2024-01-01T00:00:00+00:00",
+      "last_ts": "2024-01-07T23:59:00+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "b6fa7a248be15665b51bc663e783151be2a96b5f203a4c342bb0c19ea1de7a59",
+      "sha256_recomputed": "b6fa7a248be15665b51bc663e783151be2a96b5f203a4c342bb0c19ea1de7a59",
+      "raw_files": 7,
+      "raw_files_hash_ok": 7,
+      "raw_upstream_checksum_verified_at_download": 7,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2024-01-01",
+        "2024-01-07"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2024-01-01.zip",
+        "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2024-01-07.zip"
+      ],
+      "quality_at_ingestion": "WARN",
+      "quality_latest": "WARN",
+      "quality_flags": {
+        "abnormal_jumps": 16
+      },
+      "code_version_at_ingestion": "7695c80bb1ad08b1bed1a613618ddbc5e413a5f0+dirty",
+      "interval_seconds": 60,
+      "expected_rows": 10080,
+      "missing_rows": 0,
+      "gaps": 0,
+      "upstream_rechecked": 7,
+      "upstream_mismatches": []
+    },
+    "real_bars.ETHUSDT.68b1e788548817c8": {
+      "dataset_id": "real_bars.ETHUSDT.68b1e788548817c8",
+      "table": "real_bars",
+      "asset": "ETHUSDT",
+      "source": "binance_vision",
+      "venue": "BINANCE_SPOT",
+      "actual_rows": 10080,
+      "first_ts": "2024-01-01T00:00:00+00:00",
+      "last_ts": "2024-01-07T23:59:00+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "68b1e788548817c8858d16928a6e317d27b816ea7090d320fc94e9771013672f",
+      "sha256_recomputed": "68b1e788548817c8858d16928a6e317d27b816ea7090d320fc94e9771013672f",
+      "raw_files": 7,
+      "raw_files_hash_ok": 7,
+      "raw_upstream_checksum_verified_at_download": 7,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2024-01-01",
+        "2024-01-07"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2024-01-01.zip",
+        "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2024-01-07.zip"
+      ],
+      "quality_at_ingestion": "WARN",
+      "quality_latest": "WARN",
+      "quality_flags": {
+        "abnormal_jumps": 11
+      },
+      "code_version_at_ingestion": "unknown",
+      "interval_seconds": 60,
+      "expected_rows": 10080,
+      "missing_rows": 0,
+      "gaps": 0,
+      "upstream_rechecked": 7,
+      "upstream_mismatches": []
+    },
+    "real_bars.ETHUSDT_PERP.a9471ba590afb611": {
+      "dataset_id": "real_bars.ETHUSDT_PERP.a9471ba590afb611",
+      "table": "real_bars",
+      "asset": "ETHUSDT_PERP",
+      "source": "binance_vision",
+      "venue": "BINANCE_USDM_FUTURES",
+      "actual_rows": 140256,
+      "first_ts": "2022-01-01T00:00:00+00:00",
+      "last_ts": "2025-12-31T23:45:00+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "a9471ba590afb6114618b686491272d8e5aa5650f9947a9a38e809a6dac8a64a",
+      "sha256_recomputed": "a9471ba590afb6114618b686491272d8e5aa5650f9947a9a38e809a6dac8a64a",
+      "raw_files": 48,
+      "raw_files_hash_ok": 48,
+      "raw_upstream_checksum_verified_at_download": 48,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2022-01",
+        "2025-12"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2022-01.zip",
+        "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2025-12.zip"
+      ],
+      "quality_at_ingestion": "WARN",
+      "quality_latest": "WARN",
+      "quality_flags": {
+        "abnormal_jumps": 81
+      },
+      "code_version_at_ingestion": "7695c80bb1ad08b1bed1a613618ddbc5e413a5f0+dirty",
+      "interval_seconds": 900,
+      "expected_rows": 140256,
+      "missing_rows": 0,
+      "gaps": 0,
+      "upstream_rechecked": 48,
+      "upstream_mismatches": []
+    },
+    "real_bars.ETHUSDT_PERP_INDEX.ca75043bfe51fc59": {
+      "dataset_id": "real_bars.ETHUSDT_PERP_INDEX.ca75043bfe51fc59",
+      "table": "real_bars",
+      "asset": "ETHUSDT_PERP_INDEX",
+      "source": "binance_vision",
+      "venue": "BINANCE_USDM_FUTURES",
+      "actual_rows": 10080,
+      "first_ts": "2024-01-01T00:00:00+00:00",
+      "last_ts": "2024-01-07T23:59:00+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "ca75043bfe51fc59f783522a98b25a71879eef23ddab578c2ea9048dce863858",
+      "sha256_recomputed": "ca75043bfe51fc59f783522a98b25a71879eef23ddab578c2ea9048dce863858",
+      "raw_files": 7,
+      "raw_files_hash_ok": 7,
+      "raw_upstream_checksum_verified_at_download": 7,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2024-01-01",
+        "2024-01-07"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/futures/um/daily/indexPriceKlines/ETHUSDT/1m/ETHUSDT-1m-2024-01-01.zip",
+        "https://data.binance.vision/data/futures/um/daily/indexPriceKlines/ETHUSDT/1m/ETHUSDT-1m-2024-01-07.zip"
+      ],
+      "quality_at_ingestion": "WARN",
+      "quality_latest": "WARN",
+      "quality_flags": {
+        "abnormal_jumps": 12
+      },
+      "code_version_at_ingestion": "7695c80bb1ad08b1bed1a613618ddbc5e413a5f0+dirty",
+      "interval_seconds": 60,
+      "expected_rows": 10080,
+      "missing_rows": 0,
+      "gaps": 0,
+      "upstream_rechecked": 7,
+      "upstream_mismatches": []
+    },
+    "real_bars.ETHUSDT_PERP_MARK.899fcb4eed44be94": {
+      "dataset_id": "real_bars.ETHUSDT_PERP_MARK.899fcb4eed44be94",
+      "table": "real_bars",
+      "asset": "ETHUSDT_PERP_MARK",
+      "source": "binance_vision",
+      "venue": "BINANCE_USDM_FUTURES",
+      "actual_rows": 10080,
+      "first_ts": "2024-01-01T00:00:00+00:00",
+      "last_ts": "2024-01-07T23:59:00+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "899fcb4eed44be94c27500d4f5162e15c463e5b432f0031ae151f46eb1f0bb3e",
+      "sha256_recomputed": "899fcb4eed44be94c27500d4f5162e15c463e5b432f0031ae151f46eb1f0bb3e",
+      "raw_files": 7,
+      "raw_files_hash_ok": 7,
+      "raw_upstream_checksum_verified_at_download": 7,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2024-01-01",
+        "2024-01-07"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT/1m/ETHUSDT-1m-2024-01-01.zip",
+        "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT/1m/ETHUSDT-1m-2024-01-07.zip"
+      ],
+      "quality_at_ingestion": "WARN",
+      "quality_latest": "WARN",
+      "quality_flags": {
+        "abnormal_jumps": 10
+      },
+      "code_version_at_ingestion": "7695c80bb1ad08b1bed1a613618ddbc5e413a5f0+dirty",
+      "interval_seconds": 60,
+      "expected_rows": 10080,
+      "missing_rows": 0,
+      "gaps": 0,
+      "upstream_rechecked": 7,
+      "upstream_mismatches": []
+    },
+    "real_funding.BTCUSDT_PERP.3b277cf052d57c88": {
+      "dataset_id": "real_funding.BTCUSDT_PERP.3b277cf052d57c88",
+      "table": "real_funding",
+      "asset": "BTCUSDT_PERP",
+      "source": "binance_vision",
+      "venue": "BINANCE_USDM_FUTURES",
+      "actual_rows": 4383,
+      "first_ts": "2022-01-01T00:00:00.006000+00:00",
+      "last_ts": "2025-12-31T16:00:00.001000+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "3b277cf052d57c886db6a42fb6d107659ff5762f479edef5711f321566ebecf0",
+      "sha256_recomputed": "3b277cf052d57c886db6a42fb6d107659ff5762f479edef5711f321566ebecf0",
+      "raw_files": 48,
+      "raw_files_hash_ok": 48,
+      "raw_upstream_checksum_verified_at_download": 48,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2022-01",
+        "2025-12"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-01.zip",
+        "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2025-12.zip"
+      ],
+      "quality_at_ingestion": "PASS",
+      "quality_latest": "PASS",
+      "quality_flags": {},
+      "code_version_at_ingestion": "7695c80bb1ad08b1bed1a613618ddbc5e413a5f0+dirty",
+      "expected_rows": 4383,
+      "missing_rows": 0,
+      "funding_interval_hours": [
+        8
+      ],
+      "upstream_rechecked": 48,
+      "upstream_mismatches": []
+    },
+    "real_funding.ETHUSDT_PERP.4bcd323066bc53e2": {
+      "dataset_id": "real_funding.ETHUSDT_PERP.4bcd323066bc53e2",
+      "table": "real_funding",
+      "asset": "ETHUSDT_PERP",
+      "source": "binance_vision",
+      "venue": "BINANCE_USDM_FUTURES",
+      "actual_rows": 4383,
+      "first_ts": "2022-01-01T00:00:00.006000+00:00",
+      "last_ts": "2025-12-31T16:00:00.001000+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "4bcd323066bc53e2b547a9acdfe88ba76de5b0264c7ae95fb050696f8f5a555a",
+      "sha256_recomputed": "4bcd323066bc53e2b547a9acdfe88ba76de5b0264c7ae95fb050696f8f5a555a",
+      "raw_files": 48,
+      "raw_files_hash_ok": 48,
+      "raw_upstream_checksum_verified_at_download": 48,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2022-01",
+        "2025-12"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-01.zip",
+        "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2025-12.zip"
+      ],
+      "quality_at_ingestion": "PASS",
+      "quality_latest": "PASS",
+      "quality_flags": {},
+      "code_version_at_ingestion": "7695c80bb1ad08b1bed1a613618ddbc5e413a5f0+dirty",
+      "expected_rows": 4383,
+      "missing_rows": 0,
+      "funding_interval_hours": [
+        8
+      ],
+      "upstream_rechecked": 48,
+      "upstream_mismatches": []
+    },
+    "real_quotes.BTCUSDT_PERP.a86fcb91f6d9ffcb": {
+      "dataset_id": "real_quotes.BTCUSDT_PERP.a86fcb91f6d9ffcb",
+      "table": "real_quotes",
+      "asset": "BTCUSDT_PERP",
+      "source": "binance_vision",
+      "venue": "BINANCE_USDM_FUTURES",
+      "actual_rows": 18518655,
+      "first_ts": "2024-01-02T00:00:00.008000+00:00",
+      "last_ts": "2024-01-02T23:59:59.998000+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "a86fcb91f6d9ffcb41493ae2ca5c5068d1af2b954ef6ff3db7b2c8899ce0bb7d",
+      "sha256_recomputed": "a86fcb91f6d9ffcb41493ae2ca5c5068d1af2b954ef6ff3db7b2c8899ce0bb7d",
+      "raw_files": 1,
+      "raw_files_hash_ok": 1,
+      "raw_upstream_checksum_verified_at_download": 1,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2024-01-02",
+        "2024-01-02"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2024-01-02.zip",
+        "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2024-01-02.zip"
+      ],
+      "quality_at_ingestion": "WARN",
+      "quality_latest": "WARN",
+      "quality_flags": {
+        "outlier_prints": 22
+      },
+      "code_version_at_ingestion": "c0962062d09d84cdcf29a2e6be044204d08d3dd3+dirty",
+      "expected_rows": null,
+      "missing_rows": null,
+      "upstream_rechecked": 1,
+      "upstream_mismatches": []
+    },
+    "real_trades.BTCUSDT.a2a6a2cf8f9ae8d0": {
+      "dataset_id": "real_trades.BTCUSDT.a2a6a2cf8f9ae8d0",
+      "table": "real_trades",
+      "asset": "BTCUSDT",
+      "source": "binance_vision",
+      "venue": "BINANCE_SPOT",
+      "actual_rows": 9412349,
+      "first_ts": "2024-01-01T00:00:00+00:00",
+      "last_ts": "2024-01-07T23:59:59.998000+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "a2a6a2cf8f9ae8d0aa19e34a2b99cbe4f0586281899bcbb0e2927abd63a97e94",
+      "sha256_recomputed": "a2a6a2cf8f9ae8d0aa19e34a2b99cbe4f0586281899bcbb0e2927abd63a97e94",
+      "raw_files": 7,
+      "raw_files_hash_ok": 7,
+      "raw_upstream_checksum_verified_at_download": 7,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2024-01-01",
+        "2024-01-07"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-01-01.zip",
+        "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-01-07.zip"
+      ],
+      "quality_at_ingestion": "WARN",
+      "quality_latest": "WARN",
+      "quality_flags": {
+        "outlier_prints": 5105
+      },
+      "code_version_at_ingestion": "7695c80bb1ad08b1bed1a613618ddbc5e413a5f0+dirty",
+      "expected_rows": 9412349,
+      "missing_rows": 0,
+      "gaps": 0,
+      "individual_trades": 11970886,
+      "upstream_rechecked": 7,
+      "upstream_mismatches": []
+    },
+    "real_trades.BTCUSDT.a3c8b28bad6f70d9": {
+      "dataset_id": "real_trades.BTCUSDT.a3c8b28bad6f70d9",
+      "table": "real_trades",
+      "asset": "BTCUSDT",
+      "source": "binance_vision",
+      "venue": "BINANCE_SPOT",
+      "actual_rows": 1735137,
+      "first_ts": "2024-01-02T00:00:00+00:00",
+      "last_ts": "2024-01-02T23:59:59.999000+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "a3c8b28bad6f70d91969a7a0465fef4ea212b0859dc0cec16973627ac3c85c6d",
+      "sha256_recomputed": "a3c8b28bad6f70d91969a7a0465fef4ea212b0859dc0cec16973627ac3c85c6d",
+      "raw_files": 1,
+      "raw_files_hash_ok": 1,
+      "raw_upstream_checksum_verified_at_download": 1,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2024-01-02",
+        "2024-01-02"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-01-02.zip",
+        "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2024-01-02.zip"
+      ],
+      "quality_at_ingestion": "WARN",
+      "quality_latest": "WARN",
+      "quality_flags": {
+        "abnormal_jumps": 267927
+      },
+      "code_version_at_ingestion": "unknown",
+      "expected_rows": 1735137,
+      "missing_rows": 0,
+      "gaps": 0,
+      "individual_trades": 2247532,
+      "upstream_rechecked": 1,
+      "upstream_mismatches": []
+    },
+    "real_trades.ETHUSDT.2947c2d5c1f93871": {
+      "dataset_id": "real_trades.ETHUSDT.2947c2d5c1f93871",
+      "table": "real_trades",
+      "asset": "ETHUSDT",
+      "source": "binance_vision",
+      "venue": "BINANCE_SPOT",
+      "actual_rows": 4066543,
+      "first_ts": "2024-01-01T00:00:00+00:00",
+      "last_ts": "2024-01-07T23:59:59.999000+00:00",
+      "duplicates_on_key": 0,
+      "sha256_manifest": "2947c2d5c1f938715b0e53e089957f066c0a47957a6b65ef782b418e36a4aa8e",
+      "sha256_recomputed": "2947c2d5c1f938715b0e53e089957f066c0a47957a6b65ef782b418e36a4aa8e",
+      "raw_files": 7,
+      "raw_files_hash_ok": 7,
+      "raw_upstream_checksum_verified_at_download": 7,
+      "rederived_from_raw_equal": true,
+      "periods": [
+        "2024-01-01",
+        "2024-01-07"
+      ],
+      "provenance_urls": [
+        "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-01-01.zip",
+        "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2024-01-07.zip"
+      ],
+      "quality_at_ingestion": "WARN",
+      "quality_latest": "WARN",
+      "quality_flags": {
+        "outlier_prints": 1024
+      },
+      "code_version_at_ingestion": "7695c80bb1ad08b1bed1a613618ddbc5e413a5f0+dirty",
+      "expected_rows": 4066543,
+      "missing_rows": 0,
+      "gaps": 0,
+      "individual_trades": 5422816,
+      "upstream_rechecked": 7,
+      "upstream_mismatches": []
+    }
+  },
+  "crosscheck_klines_vs_aggTrades": {
+    "BTCUSDT": {
+      "trades_span": [
+        "2024-01-01 00:00:00+00:00",
+        "2024-01-07 23:59:59.998000+00:00"
+      ],
+      "bars_compared": 10080,
+      "bars_without_trades": 0,
+      "trade_minutes_without_bar": 0,
+      "open_mismatches": 0,
+      "high_mismatches": 0,
+      "low_mismatches": 0,
+      "close_mismatches": 0,
+      "n_trades_mismatches": 0,
+      "volume_base_mismatches_rel1e-09": 0,
+      "volume_base_max_abs_diff": 2.2737367544323206e-13,
+      "taker_buy_base_mismatches_rel1e-09": 0,
+      "taker_buy_base_max_abs_diff": 2.842170943040401e-14
+    },
+    "ETHUSDT": {
+      "trades_span": [
+        "2024-01-01 00:00:00+00:00",
+        "2024-01-07 23:59:59.999000+00:00"
+      ],
+      "bars_compared": 10080,
+      "bars_without_trades": 0,
+      "trade_minutes_without_bar": 0,
+      "open_mismatches": 0,
+      "high_mismatches": 0,
+      "low_mismatches": 0,
+      "close_mismatches": 0,
+      "n_trades_mismatches": 0,
+      "volume_base_mismatches_rel1e-09": 0,
+      "volume_base_max_abs_diff": 1.8189894035458565e-12,
+      "taker_buy_base_mismatches_rel1e-09": 0,
+      "taker_buy_base_max_abs_diff": 2.2737367544323206e-13
+    }
+  }
+}

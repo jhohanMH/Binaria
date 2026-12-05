@@ -1,0 +1,228 @@
+{
+  "audit": "AUD-0006",
+  "run_at": "2026-12-05T14:26:53.953355+00:00",
+  "code_version": "32b1942d48ef056526689f770a30cf1ff6f0a6f5+dirty",
+  "provenance_claim": "LEEME.txt: data.binance.vision USD-M mensual; 576/576 checksums correctos (afirmación del autor del paquete, no verificada por ORACLE)",
+  "results": {
+    "raw_record": "real_market/user_upload/BTC_ETH_PERP_BUNDLE/csv_bundle/BTC_ETH_perpetuo_2022-2025.zip",
+    "zip_sha256": "744c4156b8573ecde0f432e24133c3f37c40d812736e09fbbe4968bf12a0eea6",
+    "files": {
+      "BTCUSDT_perp_15m_2022-2025.csv": {
+        "sha256_matches_leeme": true,
+        "rows_user": 140256,
+        "rows_binance": 140256,
+        "only_in_user": 0,
+        "only_in_binance": 0,
+        "field_mismatches": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "volume": 0,
+          "quote_volume": 0,
+          "trades": 0,
+          "taker_buy_volume": 0,
+          "taker_buy_quote_volume": 0
+        },
+        "research_rows_outside_sandbox": 139584
+      },
+      "BTCUSDT_perp_1d_2022-2025.csv": {
+        "sha256_matches_leeme": true,
+        "rows_user": 1461,
+        "rows_from_15m": 1461,
+        "only_in_user": 0,
+        "only_in_15m": 0,
+        "exact_field_mismatches": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "trades": 4
+        },
+        "volume_mismatches_rel1e9": {
+          "volume": 4,
+          "quote_volume": 4,
+          "taker_buy_volume": 4,
+          "taker_buy_quote_volume": 4
+        }
+      },
+      "BTCUSDT_perp_1h_2022-2025.csv": {
+        "sha256_matches_leeme": true,
+        "rows_user": 35064,
+        "rows_from_15m": 35064,
+        "only_in_user": 0,
+        "only_in_15m": 0,
+        "exact_field_mismatches": {
+          "open": 1,
+          "high": 1,
+          "low": 2,
+          "close": 1,
+          "trades": 4
+        },
+        "volume_mismatches_rel1e9": {
+          "volume": 4,
+          "quote_volume": 4,
+          "taker_buy_volume": 4,
+          "taker_buy_quote_volume": 4
+        }
+      },
+      "BTCUSDT_perp_4h_2022-2025.csv": {
+        "sha256_matches_leeme": true,
+        "rows_user": 8766,
+        "rows_from_15m": 8766,
+        "only_in_user": 0,
+        "only_in_15m": 0,
+        "exact_field_mismatches": {
+          "open": 2,
+          "high": 0,
+          "low": 1,
+          "close": 0,
+          "trades": 3
+        },
+        "volume_mismatches_rel1e9": {
+          "volume": 3,
+          "quote_volume": 3,
+          "taker_buy_volume": 3,
+          "taker_buy_quote_volume": 3
+        }
+      },
+      "BTCUSDT_perp_8h_2022-2025.csv": {
+        "sha256_matches_leeme": true,
+        "rows_user": 4383,
+        "rows_from_15m": 4383,
+        "only_in_user": 0,
+        "only_in_15m": 0,
+        "exact_field_mismatches": {
+          "open": 1,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "trades": 4
+        },
+        "volume_mismatches_rel1e9": {
+          "volume": 4,
+          "quote_volume": 4,
+          "taker_buy_volume": 4,
+          "taker_buy_quote_volume": 4
+        }
+      },
+      "BTCUSDT_perp_funding_2022-2025.csv": {
+        "sha256_matches_leeme": true,
+        "rows_user": 4383,
+        "rows_binance": 4383,
+        "only_in_user": 0,
+        "only_in_binance": 0,
+        "rate_mismatches": 0,
+        "interval_mismatches": 0
+      },
+      "ETHUSDT_perp_15m_2022-2025.csv": {
+        "sha256_matches_leeme": true,
+        "rows_user": 140256,
+        "rows_binance": 140256,
+        "only_in_user": 0,
+        "only_in_binance": 0,
+        "field_mismatches": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "volume": 0,
+          "quote_volume": 0,
+          "trades": 0,
+          "taker_buy_volume": 0,
+          "taker_buy_quote_volume": 0
+        },
+        "research_rows_outside_sandbox": 139584
+      },
+      "ETHUSDT_perp_1d_2022-2025.csv": {
+        "sha256_matches_leeme": true,
+        "rows_user": 1461,
+        "rows_from_15m": 1461,
+        "only_in_user": 0,
+        "only_in_15m": 0,
+        "exact_field_mismatches": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "trades": 3
+        },
+        "volume_mismatches_rel1e9": {
+          "volume": 3,
+          "quote_volume": 3,
+          "taker_buy_volume": 3,
+          "taker_buy_quote_volume": 3
+        }
+      },
+      "ETHUSDT_perp_1h_2022-2025.csv": {
+        "sha256_matches_leeme": true,
+        "rows_user": 35064,
+        "rows_from_15m": 35064,
+        "only_in_user": 0,
+        "only_in_15m": 0,
+        "exact_field_mismatches": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "trades": 2
+        },
+        "volume_mismatches_rel1e9": {
+          "volume": 2,
+          "quote_volume": 2,
+          "taker_buy_volume": 2,
+          "taker_buy_quote_volume": 2
+        }
+      },
+      "ETHUSDT_perp_4h_2022-2025.csv": {
+        "sha256_matches_leeme": true,
+        "rows_user": 8766,
+        "rows_from_15m": 8766,
+        "only_in_user": 0,
+        "only_in_15m": 0,
+        "exact_field_mismatches": {
+          "open": 1,
+          "high": 0,
+          "low": 1,
+          "close": 0,
+          "trades": 2
+        },
+        "volume_mismatches_rel1e9": {
+          "volume": 2,
+          "quote_volume": 2,
+          "taker_buy_volume": 2,
+          "taker_buy_quote_volume": 2
+        }
+      },
+      "ETHUSDT_perp_8h_2022-2025.csv": {
+        "sha256_matches_leeme": true,
+        "rows_user": 4383,
+        "rows_from_15m": 4383,
+        "only_in_user": 0,
+        "only_in_15m": 0,
+        "exact_field_mismatches": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 0,
+          "trades": 3
+        },
+        "volume_mismatches_rel1e9": {
+          "volume": 3,
+          "quote_volume": 3,
+          "taker_buy_volume": 3,
+          "taker_buy_quote_volume": 3
+        }
+      },
+      "ETHUSDT_perp_funding_2022-2025.csv": {
+        "sha256_matches_leeme": true,
+        "rows_user": 4383,
+        "rows_binance": 4383,
+        "only_in_user": 0,
+        "only_in_binance": 0,
+        "rate_mismatches": 0,
+        "interval_mismatches": 0
+      }
+    }
+  }
+}
