@@ -1,0 +1,93 @@
+{
+  "spot_klines_1m_BTCUSDT_2024W01": {
+    "dataset_id": "real_bars.BTCUSDT.a8b84e2188a27755",
+    "rows": 10080,
+    "first": "2024-01-01T00:00:00+00:00",
+    "last": "2024-01-07T23:59:00+00:00",
+    "quality": "WARN"
+  },
+  "spot_aggTrades_BTCUSDT_2024W01": {
+    "dataset_id": "real_trades.BTCUSDT.a2a6a2cf8f9ae8d0",
+    "rows": 9412349,
+    "first": "2024-01-01T00:00:00+00:00",
+    "last": "2024-01-07T23:59:59.998000+00:00",
+    "quality": "WARN"
+  },
+  "um_indexPriceKlines_1m_BTCUSDT_2024W01": {
+    "dataset_id": "real_bars.BTCUSDT_PERP_INDEX.197bcdf90ce29a58",
+    "rows": 10080,
+    "first": "2024-01-01T00:00:00+00:00",
+    "last": "2024-01-07T23:59:00+00:00",
+    "quality": "WARN"
+  },
+  "um_markPriceKlines_1m_BTCUSDT_2024W01": {
+    "dataset_id": "real_bars.BTCUSDT_PERP_MARK.b6fa7a248be15665",
+    "rows": 10080,
+    "first": "2024-01-01T00:00:00+00:00",
+    "last": "2024-01-07T23:59:00+00:00",
+    "quality": "WARN"
+  },
+  "um_klines_15m_BTCUSDT_PERP_2022_2025": {
+    "dataset_id": "real_bars.BTCUSDT_PERP.2de2a4e46139d79d",
+    "rows": 140256,
+    "first": "2022-01-01T00:00:00+00:00",
+    "last": "2025-12-31T23:45:00+00:00",
+    "quality": "WARN"
+  },
+  "um_funding_BTCUSDT_PERP_2022_2025": {
+    "dataset_id": "real_funding.BTCUSDT_PERP.3b277cf052d57c88",
+    "rows": 4383,
+    "first": "2022-01-01T00:00:00.006000+00:00",
+    "last": "2025-12-31T16:00:00.001000+00:00",
+    "quality": "PASS"
+  },
+  "spot_klines_1m_ETHUSDT_2024W01": {
+    "dataset_id": "real_bars.ETHUSDT.68b1e788548817c8",
+    "rows": 10080,
+    "first": "2024-01-01T00:00:00+00:00",
+    "last": "2024-01-07T23:59:00+00:00",
+    "quality": "WARN"
+  },
+  "spot_aggTrades_ETHUSDT_2024W01": {
+    "dataset_id": "real_trades.ETHUSDT.2947c2d5c1f93871",
+    "rows": 4066543,
+    "first": "2024-01-01T00:00:00+00:00",
+    "last": "2024-01-07T23:59:59.999000+00:00",
+    "quality": "WARN"
+  },
+  "um_indexPriceKlines_1m_ETHUSDT_2024W01": {
+    "dataset_id": "real_bars.ETHUSDT_PERP_INDEX.ca75043bfe51fc59",
+    "rows": 10080,
+    "first": "2024-01-01T00:00:00+00:00",
+    "last": "2024-01-07T23:59:00+00:00",
+    "quality": "WARN"
+  },
+  "um_markPriceKlines_1m_ETHUSDT_2024W01": {
+    "dataset_id": "real_bars.ETHUSDT_PERP_MARK.899fcb4eed44be94",
+    "rows": 10080,
+    "first": "2024-01-01T00:00:00+00:00",
+    "last": "2024-01-07T23:59:00+00:00",
+    "quality": "WARN"
+  },
+  "um_klines_15m_ETHUSDT_PERP_2022_2025": {
+    "dataset_id": "real_bars.ETHUSDT_PERP.a9471ba590afb611",
+    "rows": 140256,
+    "first": "2022-01-01T00:00:00+00:00",
+    "last": "2025-12-31T23:45:00+00:00",
+    "quality": "WARN"
+  },
+  "um_funding_ETHUSDT_PERP_2022_2025": {
+    "dataset_id": "real_funding.ETHUSDT_PERP.4bcd323066bc53e2",
+    "rows": 4383,
+    "first": "2022-01-01T00:00:00.006000+00:00",
+    "last": "2025-12-31T16:00:00.001000+00:00",
+    "quality": "PASS"
+  },
+  "um_bookTicker_BTCUSDT_PERP_2024-01-02": {
+    "dataset_id": "real_quotes.BTCUSDT_PERP.a86fcb91f6d9ffcb",
+    "rows": 18518655,
+    "first": "2024-01-02T00:00:00.008000+00:00",
+    "last": "2024-01-02T23:59:59.998000+00:00",
+    "quality": "WARN"
+  }
+}

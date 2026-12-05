@@ -72,3 +72,56 @@ Las decisiones no se reescriben: si cambian, se añade una nueva que sustituye a
 ## DEC-013 — Registro de hipótesis con prerregistro y cadena de hashes
 - **Decisión:** `knowledge/hypotheses/registry.jsonl` de solo anexión. Las 15 hipótesis del encargo se proponen sin definición matemática: se definirán y congelarán en la Fase 2 antes de evaluar datos.
 - **Evidencia:** `tests/test_hypothesis_registry.py` (alteraciones y borrados detectados).
+
+---
+
+# Decisiones de la auditoría adversarial post-Fase 0 (2026-12-05, AUD-0001…0006)
+
+Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las corrige o sustituye, lo indica en "Sustituye/corrige".
+
+## DEC-014 — Ventanas protegidas múltiples; el holdout original pasa a ser HISTORICAL_BLIND_HOLDOUT
+- **Sustituye/corrige:** DEC-006 (el mecanismo; las fechas del holdout se conservan).
+- **Decisión:** `protected_windows` por dominio y tipo:
+  - `METHODOLOGY_SANDBOX_2024W01` [2024-01-01, 2024-01-08);
+  - `HISTORICAL_BLIND_HOLDOUT` [2026-01-01, 2026-12-01);
+  - `EXCLUSION_2026_12_01_TO_06` [2026-12-01, 2026-12-06);
+  - `PROSPECTIVE_TEST` [2026-12-06, abierta).
+- **Justificación:** AUD-0001 confirma que la reserva original se escribió (13:06:58 UTC) antes de cualquier descarga y que ningún proceso accedió a ella. Pero es histórica, no prospectiva. Los datos entre el 1 y el 6 de diciembre no son ni ciegos verificables ni prospectivos. La semana de 2024 ya se examinó.
+- **Regla prospectiva:** para cada hipótesis o modelo solo cuenta como prospectivo el tramo posterior a su propio registro o congelamiento.
+- **Alternativas descartadas:** mover el holdout (destruiría el preregistro); llamarlo "prospectivo" (falso).
+- **Evidencia:** `audits/AUD-0001_holdout.md`, `audits/evidence/AUD-0001_session_network_access.json`, `tests/test_storage.py`, `tests/test_config.py`.
+
+## DEC-015 — La ingesta también es un acceso a datos protegidos (corrige DEF-002)
+- **Decisión:** `ingest_binance*` comprueba licencia y ventanas antes de descargar. Tocar holdout, exclusión o prospectiva exige nombrar cada ventana y un motivo. El acceso queda registrado y el informe de calidad se sella (sin ejemplos de filas).
+- **Evidencia:** `tests/test_binance_vision.py::test_ingestion_inside_protected_window_is_blocked_then_sealed`.
+
+## DEC-016 — Registro de licencias y puerta de usos (denegar por defecto)
+- **Decisión:** `config/licenses.yaml` registra para cada fuente: versión ("Last Updated: August 26, 2026"), fecha y hora de obtención, SHA-256 del texto (`99c4921d…`), usos permitidos (`METHODOLOGY`, `HISTORICAL_RESEARCH`) y prohibidos. `DatasetStore.load(use=…)` lo comprueba. Ninguna licencia puede permitir `LIVE_EXECUTION`.
+- **No autorizados para Binance Vision:**
+  - `PAPER_TRADING`: §4.1 cubre backtesting histórico; la predicción en vivo usa otros términos.
+  - `MODEL_DISTRIBUTION`: no está claro si un modelo entrenado es obra derivada (§4.5).
+  - `SIGNAL_DISTRIBUTION` y `COMMERCIAL_DISTRIBUTION`.
+- **Limitación:** no se pudo fijar el commit de git del texto de términos (la API de GitHub no está habilitada en la sesión). Sí quedó fijado el hash del texto obtenido dos veces, idéntico.
+
+## DEC-017 — Sandbox metodológico
+- **Decisión:** los datos ya examinados en experimentos de método (2024-01-01..07) solo se usan con `purpose="methodology"`. Para `research` son vinculantes como una ventana protegida.
+
+## DEC-018 — Potencia: prueba binomial exacta, efecto de diseño y segmentación
+- **Corrige:** FASE_0 §D (v1.0).
+- **Decisión:** el tamaño muestral se calcula con una prueba binomial exacta unilateral y se informa el n estable. Se multiplica por el DEFF (solapamiento de horizontes, autocorrelación) y se divide por (1 − p_empate). Se distingue entre operaciones y observaciones independientes.
+- **Evidencia:** EXP-0002.
+
+## DEC-019 — Esquema 1.1.0
+- **Decisión:**
+  - `real_quotes` añade `seq` y su clave pasa a `(asset, seq)`. La clave anterior `(asset, ts, bid, ask)` habría rechazado como duplicadas actualizaciones legítimas del libro que solo cambian cantidades en el mismo milisegundo.
+  - Nueva tabla `real_funding`.
+  - No había datasets de cotizaciones previos que migrar.
+
+## DEC-020 — Reordenamiento verificado de bookTicker
+- **Decisión:** excepción a la regla de "no reordenar". Un archivo no cronológico se ordena por `(transaction_time, update_id)` solo si, tras ordenar, la secuencia del proveedor es estrictamente creciente. Si no, se rechaza.
+- **Evidencia:** `BTCUSDT-bookTicker-2024-01-02` (futuros USD-M): 18.518.655 filas en bloques intercalados (180.806 retrocesos de ~24 h). Tras ordenar, `update_id` queda estrictamente creciente. El primer intento de normalización fue rechazado por el validador (`time_sorted` FAIL), como debía.
+
+## DEC-021 — Futuros perpetuos USD-M como instrumento separado
+- **Decisión:** activos `BTCUSDT_PERP`, `ETHUSDT_PERP` y referencias `*_PERP_INDEX` y `*_PERP_MARK` (venue `BINANCE_USDM_FUTURES`). Nunca se mezclan con el spot.
+- **Paquete subido:** se verifica contra los originales de Binance (AUD-0006). Solo se usan los datasets normalizados desde los originales, no los CSV del paquete.
+- **Uso previsto:** contexto (regímenes, funding) y análisis de sensibilidad. Sus velas de 15 minutos o más son `APPROXIMATE_BAR` y no validan contratos de 60/300/900 s.
