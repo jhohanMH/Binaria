@@ -1,0 +1,550 @@
+{
+  "terms_check": {
+    "url": "https://raw.githubusercontent.com/binance/binance-public-data/master/TERMS_AND_CONDITIONS.md",
+    "sha256": "99c4921dbe023cd68c1a447775707d621453cc78aec6ac0bfe2e6c06a5114ee0",
+    "matches_registered": true,
+    "checked_at": "2026-12-05T20:07:10.044740+00:00"
+  },
+  "range": [
+    "2022-01-01",
+    "2025-02-18"
+  ],
+  "assets": {
+    "BTCUSDT": [
+      {
+        "dataset_id": "real_bars.BTCUSDT.d4600fa59ada4a0d",
+        "first": "2022-01-01T00:00:00+00:00",
+        "last": "2022-01-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.a80003346cfc168f",
+        "first": "2022-02-01T00:00:00+00:00",
+        "last": "2022-02-28T23:59:59+00:00",
+        "rows": 2419200,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.db719cb438e0b03d",
+        "first": "2022-03-01T00:00:00+00:00",
+        "last": "2022-03-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.5e9b5f7082d2e009",
+        "first": "2022-04-01T00:00:00+00:00",
+        "last": "2022-04-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.d0dcb3849b9620c9",
+        "first": "2022-05-01T00:00:00+00:00",
+        "last": "2022-05-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.1e563e5f36e78e20",
+        "first": "2022-06-01T00:00:00+00:00",
+        "last": "2022-06-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.2a75ba6d51918004",
+        "first": "2022-07-01T00:00:00+00:00",
+        "last": "2022-07-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.b6b265ae99fc899a",
+        "first": "2022-08-01T00:00:00+00:00",
+        "last": "2022-08-31T23:59:59+00:00",
+        "rows": 2678392,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.6e75feb9958c16ae",
+        "first": "2022-09-01T00:00:00+00:00",
+        "last": "2022-09-30T23:59:59+00:00",
+        "rows": 2591964,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.68ad3291b5fd0329",
+        "first": "2022-10-01T00:00:00+00:00",
+        "last": "2022-10-31T23:59:59+00:00",
+        "rows": 2677841,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.93713af0f264dc4b",
+        "first": "2022-11-01T00:00:00+00:00",
+        "last": "2022-11-30T23:59:59+00:00",
+        "rows": 2590287,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.3047dc759f4f4df9",
+        "first": "2022-12-01T00:00:00+00:00",
+        "last": "2022-12-31T23:59:59+00:00",
+        "rows": 2676494,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.d235a8a7aab4f43f",
+        "first": "2023-01-01T00:00:00+00:00",
+        "last": "2023-01-31T23:59:59+00:00",
+        "rows": 2676454,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.bbe944c383a98b03",
+        "first": "2023-02-01T00:00:00+00:00",
+        "last": "2023-02-28T23:59:59+00:00",
+        "rows": 2418466,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.ebdf7bcfeb862e4a",
+        "first": "2023-03-01T00:00:00+00:00",
+        "last": "2023-03-31T23:59:59+00:00",
+        "rows": 2672309,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.01deb31dfd600941",
+        "first": "2023-04-01T00:00:00+00:00",
+        "last": "2023-04-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.27e518deac0cb627",
+        "first": "2023-05-01T00:00:00+00:00",
+        "last": "2023-05-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.0f5cddd44e37aa32",
+        "first": "2023-06-01T00:00:00+00:00",
+        "last": "2023-06-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.95c00699b6c1a47b",
+        "first": "2023-07-01T00:00:00+00:00",
+        "last": "2023-07-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.0a1644313cd0d602",
+        "first": "2023-08-01T00:00:00+00:00",
+        "last": "2023-08-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.e6c22cc80202c5aa",
+        "first": "2023-09-01T00:00:00+00:00",
+        "last": "2023-09-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.eb424e932ab838c4",
+        "first": "2023-10-01T00:00:00+00:00",
+        "last": "2023-10-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.b850b0a56412a47e",
+        "first": "2023-11-01T00:00:00+00:00",
+        "last": "2023-11-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.8d4a763291ecb58a",
+        "first": "2023-12-01T00:00:00+00:00",
+        "last": "2023-12-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.f8b0dc6113099890",
+        "first": "2024-01-01T00:00:00+00:00",
+        "last": "2024-01-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.a7ec20d0ac1f6ac5",
+        "first": "2024-02-01T00:00:00+00:00",
+        "last": "2024-02-29T23:59:59+00:00",
+        "rows": 2505600,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.3099675db689ab9b",
+        "first": "2024-03-01T00:00:00+00:00",
+        "last": "2024-03-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.6ef5bb5f9d66b291",
+        "first": "2024-04-01T00:00:00+00:00",
+        "last": "2024-04-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.f296064833fa6097",
+        "first": "2024-05-01T00:00:00+00:00",
+        "last": "2024-05-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.5bff5ebd0234bef9",
+        "first": "2024-06-01T00:00:00+00:00",
+        "last": "2024-06-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.c0664a328a20f0d0",
+        "first": "2024-07-01T00:00:00+00:00",
+        "last": "2024-07-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.028a3409b5bfa31f",
+        "first": "2024-08-01T00:00:00+00:00",
+        "last": "2024-08-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.46276321944b3973",
+        "first": "2024-09-01T00:00:00+00:00",
+        "last": "2024-09-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.e589174acb733293",
+        "first": "2024-10-01T00:00:00+00:00",
+        "last": "2024-10-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.6d3a8ed8e42328c3",
+        "first": "2024-11-01T00:00:00+00:00",
+        "last": "2024-11-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.0f1d667799dbd9d6",
+        "first": "2024-12-01T00:00:00+00:00",
+        "last": "2024-12-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.6f758d39ba673188",
+        "first": "2025-01-01T00:00:00+00:00",
+        "last": "2025-01-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.BTCUSDT.42c71f6610b3d0e8",
+        "first": "2025-02-01T00:00:00+00:00",
+        "last": "2025-02-18T23:59:59+00:00",
+        "rows": 1555200,
+        "quality": "WARN"
+      }
+    ],
+    "ETHUSDT": [
+      {
+        "dataset_id": "real_bars.ETHUSDT.36331010368d5a40",
+        "first": "2022-01-01T00:00:00+00:00",
+        "last": "2022-01-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.0d04fa9fa77086fe",
+        "first": "2022-02-01T00:00:00+00:00",
+        "last": "2022-02-28T23:59:59+00:00",
+        "rows": 2419200,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.4acec408fe074ba6",
+        "first": "2022-03-01T00:00:00+00:00",
+        "last": "2022-03-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.e71d5073fd81f70e",
+        "first": "2022-04-01T00:00:00+00:00",
+        "last": "2022-04-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.8c3e622913fdb8e1",
+        "first": "2022-05-01T00:00:00+00:00",
+        "last": "2022-05-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.00b859e299b63023",
+        "first": "2022-06-01T00:00:00+00:00",
+        "last": "2022-06-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.3cfd40fdcfc82ad3",
+        "first": "2022-07-01T00:00:00+00:00",
+        "last": "2022-07-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.5c3e60a033eecff3",
+        "first": "2022-08-01T00:00:00+00:00",
+        "last": "2022-08-31T23:59:59+00:00",
+        "rows": 2678393,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.92f75b9ca4448c4a",
+        "first": "2022-09-01T00:00:00+00:00",
+        "last": "2022-09-30T23:59:59+00:00",
+        "rows": 2591965,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.770b8ebd4c29da3e",
+        "first": "2022-10-01T00:00:00+00:00",
+        "last": "2022-10-31T23:59:59+00:00",
+        "rows": 2677840,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.25aef63c1899a4b9",
+        "first": "2022-11-01T00:00:00+00:00",
+        "last": "2022-11-30T23:59:59+00:00",
+        "rows": 2590290,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.ca58dff60c76dfea",
+        "first": "2022-12-01T00:00:00+00:00",
+        "last": "2022-12-31T23:59:59+00:00",
+        "rows": 2676491,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.0bb391b2b9bafd51",
+        "first": "2023-01-01T00:00:00+00:00",
+        "last": "2023-01-31T23:59:59+00:00",
+        "rows": 2676456,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.97ae8bba3976f046",
+        "first": "2023-02-01T00:00:00+00:00",
+        "last": "2023-02-28T23:59:59+00:00",
+        "rows": 2418465,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.7910cdea85f71498",
+        "first": "2023-03-01T00:00:00+00:00",
+        "last": "2023-03-31T23:59:59+00:00",
+        "rows": 2672308,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.176bc5ef7c97de9b",
+        "first": "2023-04-01T00:00:00+00:00",
+        "last": "2023-04-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.4eb2d4d54e736b1d",
+        "first": "2023-05-01T00:00:00+00:00",
+        "last": "2023-05-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.f1a6e528f2e1b5c7",
+        "first": "2023-06-01T00:00:00+00:00",
+        "last": "2023-06-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.bb2dcc40f6d96719",
+        "first": "2023-07-01T00:00:00+00:00",
+        "last": "2023-07-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.a8c63d792eca3f2b",
+        "first": "2023-08-01T00:00:00+00:00",
+        "last": "2023-08-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.59da4862f2482417",
+        "first": "2023-09-01T00:00:00+00:00",
+        "last": "2023-09-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.9b9ec9d07cd7ae12",
+        "first": "2023-10-01T00:00:00+00:00",
+        "last": "2023-10-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.ef45f67c4507f13d",
+        "first": "2023-11-01T00:00:00+00:00",
+        "last": "2023-11-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.50a1ba30de0799f4",
+        "first": "2023-12-01T00:00:00+00:00",
+        "last": "2023-12-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.5c0dd69b67832bfa",
+        "first": "2024-01-01T00:00:00+00:00",
+        "last": "2024-01-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.876498da0f3bcd41",
+        "first": "2024-02-01T00:00:00+00:00",
+        "last": "2024-02-29T23:59:59+00:00",
+        "rows": 2505600,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.c58743c50e4f7af0",
+        "first": "2024-03-01T00:00:00+00:00",
+        "last": "2024-03-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.333101e08eb9f95f",
+        "first": "2024-04-01T00:00:00+00:00",
+        "last": "2024-04-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.e18dd433773f3082",
+        "first": "2024-05-01T00:00:00+00:00",
+        "last": "2024-05-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.31a847939575986b",
+        "first": "2024-06-01T00:00:00+00:00",
+        "last": "2024-06-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.758a45aea72edcb4",
+        "first": "2024-07-01T00:00:00+00:00",
+        "last": "2024-07-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.a8659f422542a544",
+        "first": "2024-08-01T00:00:00+00:00",
+        "last": "2024-08-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.ef7f7318a1c20502",
+        "first": "2024-09-01T00:00:00+00:00",
+        "last": "2024-09-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.816ccbcdf42568db",
+        "first": "2024-10-01T00:00:00+00:00",
+        "last": "2024-10-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.97a5dbf8ad7d7f34",
+        "first": "2024-11-01T00:00:00+00:00",
+        "last": "2024-11-30T23:59:59+00:00",
+        "rows": 2592000,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.85a919849f9fcbba",
+        "first": "2024-12-01T00:00:00+00:00",
+        "last": "2024-12-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.a7e31d76fecd48af",
+        "first": "2025-01-01T00:00:00+00:00",
+        "last": "2025-01-31T23:59:59+00:00",
+        "rows": 2678400,
+        "quality": "WARN"
+      },
+      {
+        "dataset_id": "real_bars.ETHUSDT.16e9c637461f596c",
+        "first": "2025-02-01T00:00:00+00:00",
+        "last": "2025-02-18T23:59:59+00:00",
+        "rows": 1555200,
+        "quality": "WARN"
+      }
+    ]
+  }
+}

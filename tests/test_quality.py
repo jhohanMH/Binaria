@@ -193,7 +193,7 @@ def test_report_is_serializable() -> None:
 def _noisy_trades(n: int = 4000, seed: int = 7) -> tuple[list[float], list[float]]:
     rng = np.random.default_rng(seed)
     steps = rng.choice([-0.01, 0.0, 0.0, 0.01], size=n)  # paseo aleatorio en ticks de 0,01
-    prices = (44000 + np.cumsum(steps)).round(2).tolist()
+    prices = [float(x) for x in (44000 + np.cumsum(steps)).round(2)]
     return [i * 0.05 for i in range(n)], prices
 
 

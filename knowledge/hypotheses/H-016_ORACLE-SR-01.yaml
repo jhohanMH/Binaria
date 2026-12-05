@@ -1,0 +1,53 @@
+# Especificación de H-016 (ORACLE-SR-01) para el registro de hipótesis (PROPOSE + REGISTER).
+id: H-016
+title: "ORACLE-SR-01 — reversión tras shock normalizado por volatilidad con recuperación"
+description: >-
+  Tras un shock de 5 minutos de |z| >= 2 (extremo intrabarra frente a C_{t-5}, normalizado por la
+  volatilidad de los 60 retornos de 1 min previos al shock) con recuperación >= 35 % y vela de
+  confirmación, la dirección de reversión acierta con probabilidad superior al equilibrio de un pago
+  neto de 0,80 en contratos de 60/300/900 s sobre precios de referencia de Binance spot.
+sources:
+  - {kind: USER_DIRECTIVE, title: "ORACLE — MISSION 001 (2026-12-05), §4–§5"}
+  - {kind: RESEARCHER, title: "docs/strategies/ORACLE-SR-01.md (definiciones y convenciones DEC-027)"}
+rationale: >-
+  Reversión de corto plazo tras movimientos extremos (provisión de liquidez / sobrerreacción),
+  condicionada a que el movimiento ya muestre agotamiento. Se contrasta frente a momentum,
+  reversión simple y dirección aleatoria con las mismas convenciones.
+markets: [REAL]
+assets: [BTCUSDT, ETHUSDT]
+horizons_seconds: [60, 300, 900]
+variables: [sigma_pre, down_shock_z, up_shock_z, recovery_fraction, retracement_fraction, C_t, C_t-1]
+parameters:
+  sigma_window_returns: 60
+  shock_bars: 5
+  shock_z_threshold: 2.0
+  recovery_threshold: 0.35
+  require_confirmation_bar: true
+  primary_horizon_seconds: 300
+  primary_latency_seconds: 1
+  entry_max_age_seconds: 5
+  settlement_max_age_seconds: {"60": 5, "300": 10, "900": 20}
+  price_decimals: 2
+  config_file: config/strategies/oracle_sr01.yaml
+  config_version: 1.0.0
+math_definition: >-
+  r_t=ln(C_t/C_{t-1}); sigma_pre=std(r_{t-64..t-5}, ddof=1); L5=min(L_{t-4..t}); H5=max(H_{t-4..t});
+  dz=ln(L5/C_{t-5})/(sigma_pre*sqrt5); uz=ln(H5/C_{t-5})/(sigma_pre*sqrt5);
+  rec=(C_t-L5)/(C_{t-5}-L5); ret=(H5-C_t)/(H5-C_{t-5}).
+  CALL iff valid & dz<=-2 & rec>=0.35 & C_t>C_{t-1}; PUT iff valid & uz>=2 & ret>=0.35 & C_t<C_{t-1};
+  both or invalid -> ABSTAIN. valid: 66 consecutive 1-min bars t-65..t built only from 1 s klines,
+  sigma_pre finite > 0. Entry: first trade ts>=T_e=close_t+1s within 5 s; settlement: last trade
+  ts<T_x=T_e+h within s_h (5/10/20 s); prices rounded to 0.01; equal -> TIE.
+expected_result: >-
+  P(win | no tie) > 5/9 (pago 0,80) y EV(0,80) > 0 en VALIDATION para la celda primaria de cada
+  activo (300 s); la hipótesis nula (sin ventaja) es el resultado por defecto.
+proposed_test: >-
+  Binomial exacta unilateral sobre no empatadas, H0 p<=5/9; p de decisión = max(p exacto, p de
+  Wald robusto por conglomerados de día CR1); Holm sobre 6 celdas (2 activos x 3 horizontes) en
+  VALIDATION 2024 (sin sandbox), IC de EV por bootstrap de días; reglas
+  SUPPORTED/REFUTED/INCONCLUSIVE de docs/strategies/ORACLE-SR-01_VALIDATION.md §5; benchmarks
+  aleatorio, momentum 5 min y reversión simple; placebo 24 h; sensibilidad a latencia 0/1/2/5 s,
+  VWAP 5 s, pagos 0,60-0,90 y empates.
+data_requirements: >-
+  Velas spot de 1 s de Binance Vision BTCUSDT/ETHUSDT 2022-01-01..2025-02-18 (SHA-256 verificado),
+  sin la semana sandbox; prospectivo: aggTrades diarios desde 2026-12-06 reconstruidos a 1 s.

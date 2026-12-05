@@ -178,3 +178,46 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
 ## DEC-028 — Corrección DEF-010 (velas de menos de 1 minuto)
 - **Decisión:** para velas con intervalo < 60 s, la marca de calidad de saltos usa la mediana local sobre las velas con operaciones (como `outlier_prints`) en lugar del z robusto de retornos, que degenera con retornos casi siempre nulos.
 - **Evidencia:** velas de 1 s del sandbox: marcas de 150.522 → 251 (BTC) y de 60.258 → 114 (ETH), tras reevaluar por anexión.
+
+---
+
+# Decisiones de la misión ORACLE-SR-01 (2026-12-05)
+
+## DEC-027 — RESUELTA: contrato de referencia estricto para nuevos experimentos
+- **Estado:** adoptada el 2026-12-05 para EXP-0004 (ORACLE-SR-01) y experimentos posteriores. DEC-007 se mantiene para los experimentos ya ejecutados (no se reescriben).
+- **Decisión:**
+  - entrada = primera operación con ts ≥ T_e (dentro de 5 s);
+  - liquidación = última operación con ts **<** T_x (dentro de s_h = 5/10/20 s);
+  - latencias enteras en segundos;
+  - igualdad tras redondear a 0,01.
+- **Justificación a priori, independiente de los datos:**
+  1. Causalidad: la liquidación no puede incluir operaciones fechadas en el mismo instante del vencimiento, cuyo orden es ambiguo.
+  2. Ejecución: la entrada no puede ser a un precio anterior a la acción.
+- **Base técnica:** con estas definiciones, las velas de 1 s reproducen exactamente las etiquetas de operaciones (EXP-0003b). EXP-0003b fue post hoc, así que solo se usa como verificación de ingeniería, nunca como evidencia de rendimiento.
+- **Limitaciones aceptadas:**
+  - la latencia de 0,5 s y la mediana de 1 s de DEC-024 no son representables con velas de 1 s; se declaran fuera de la evaluación de SR-01;
+  - la evaluación prospectiva reconstruirá las velas de 1 s desde aggTrades.
+
+## DEC-029 — Velas vacías con close_time truncado
+- **Decisión:** el parser tolera velas con `close_time` incoherente solo si tienen 0 operaciones. Su `ts_close` se normaliza por convención y quedan registradas en el log. Con operaciones, el archivo se rechaza.
+- **Evidencia:** `BTCUSDT-1s-2023-03.zip`:
+  - 2023-03-24 12:39:41 UTC, `close_time` = apertura + 646 ms, 0 operaciones;
+  - el mes tiene 2.672.309 de 2.678.400 segundos, con 1.274 huecos.
+  
+  Es coherente con una interrupción del exchange; la causa no está verificada.
+
+## DEC-030 — Protocolo de ORACLE-SR-01
+- **Decisión:** prerregistro (`docs/PREREGISTRATION_ORACLE_SR01.md`) publicado en GitHub **antes** de ejecutar EXP-0004.
+- **Diseño del contraste:**
+  - familia confirmatoria de 6 celdas en VALIDATION 2024 con Holm;
+  - p de decisión = máx(binomial exacta, Wald robusto por conglomerados de día). Se añadió por el hallazgo 1 de la auditoría adversarial previa al congelamiento (`docs/strategies/ORACLE-SR-01_AUDIT.md`);
+  - 300 s como horizonte primario;
+  - reglas SUPPORTED / REFUTED / INCONCLUSIVE fijadas de antemano;
+  - parámetros de la regla fijados por el encargo, sin ajuste con datos.
+- **Prospectiva:** desde 2026-12-06 (publicación anterior), con puntos de control 2027-03-06 y 2027-06-06.
+
+## DEC-031 — Reserva del tramo 2025-02-19 … 2025-12-31 (PROPUESTA, no adoptada)
+- **Contexto:** Binance Vision no publica velas de 1 s después del 2025-02-18, pero sí aggTrades hasta el 2025-12-31. Ningún análisis ha tocado ese tramo.
+- **Propuesta:** reservarlo como periodo intacto, sea para la confirmación de EXP-0005 (aprendizaje automático, `docs/strategies/EXP-0005_ML_DESIGN.md`) o para una réplica adicional de SR-01. El uso debe decidirse **antes** de analizarlo: no puede servir a ambos si uno se diseña después de ver el otro.
+- **Estado:** pendiente de decisión del usuario. Mientras tanto, ningún experimento lo usa.
+

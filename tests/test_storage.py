@@ -69,7 +69,7 @@ def _store(tmp: Path, **kw: object) -> DatasetStore:
 
 
 def _put(store: RawStore, content: bytes, **kw: object):  # type: ignore[no-untyped-def]
-    args = dict(
+    args: dict[str, object] = dict(
         market=Market.REAL,
         source="test_fixture",
         asset="BTCUSDT",

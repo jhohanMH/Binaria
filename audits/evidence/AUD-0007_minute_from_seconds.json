@@ -1,0 +1,35 @@
+{
+  "audit": "AUD-0007",
+  "run_at": "2026-12-05T20:13:14.596935+00:00",
+  "code_version": "011669061a4496feba1dc481b2230370650f4390+dirty",
+  "results": {
+    "BTCUSDT": {
+      "published_minutes": 10080,
+      "built_minutes": 10080,
+      "compared": 10080,
+      "published_without_built": 0,
+      "built_without_published": 0,
+      "open_mismatches": 0,
+      "high_mismatches": 0,
+      "low_mismatches": 0,
+      "close_mismatches": 0,
+      "n_trades_mismatches": 0,
+      "volume_max_abs_diff": 2.2737367544323206e-13,
+      "published_minutes_with_zero_trades": 0
+    },
+    "ETHUSDT": {
+      "published_minutes": 10080,
+      "built_minutes": 10080,
+      "compared": 10080,
+      "published_without_built": 0,
+      "built_without_published": 0,
+      "open_mismatches": 0,
+      "high_mismatches": 0,
+      "low_mismatches": 0,
+      "close_mismatches": 0,
+      "n_trades_mismatches": 0,
+      "volume_max_abs_diff": 3.637978807091713e-12,
+      "published_minutes_with_zero_trades": 0
+    }
+  }
+}

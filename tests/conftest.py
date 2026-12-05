@@ -31,8 +31,10 @@ def project(tmp_path: Path) -> Path:
     return tmp_path
 
 
-def utc(*args: int) -> datetime:
-    return datetime(*args, tzinfo=UTC)  # type: ignore[misc]
+def utc(  # noqa: PLR0917 (misma firma posicional que datetime)
+    year: int, month: int, day: int, hour: int = 0, minute: int = 0, second: int = 0
+) -> datetime:
+    return datetime(year, month, day, hour, minute, second, tzinfo=UTC)
 
 
 def make_bars(

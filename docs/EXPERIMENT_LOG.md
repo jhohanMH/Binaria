@@ -90,3 +90,15 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
 - **Estado:** EJECUTADO sobre `24c0c5e` (limpio). Resultado: `experiments/results/EXP-0003b.json`.
 - **Equivalencia exacta:** 0 desacuerdos de resultado o de estado evaluable en 483.456 comparaciones (BTC y ETH × 60/300/900 s × latencias 0/1/2/5 s × LAST_STRICT / FIRST_SECONDS).
 - **Conclusión acotada:** para las referencias estrictas con antigüedad en segundos enteros, las velas spot de 1 s de Binance son una base exacta equivalente a las operaciones. Para "última ≤ T" (DEC-007 vigente) no lo son (EXP-0003). Latencias no enteras y referencias con ventana (mediana, VWAP) siguen requiriendo operaciones.
+
+## EXP-0004 — ORACLE-SR-01: evaluación histórica (H-016)
+- **Estado:** DISEÑO PRERREGISTRADO (`docs/PREREGISTRATION_ORACLE_SR01.md`), congelado y publicado antes de ejecutar y antes de ver ningún resultado de la estrategia.
+- **Estrategia:** reversión tras shock normalizado por volatilidad con recuperación (`docs/strategies/ORACLE-SR-01.md`); configuración `config/strategies/oracle_sr01.yaml` v1.0.0.
+- **Script:** `experiments/exp_0004_oracle_sr01.py`. Exige el árbol de trabajo limpio. Resultados: `experiments/results/EXP-0004.json` y `docs/strategies/ORACLE-SR-01_RESULTS.md`.
+- **Datos:** velas spot de 1 s de BTCUSDT y ETHUSDT, 2022-01-01 … 2025-02-18, 38 datasets mensuales por activo (`experiments/results/EXP-0004_inputs.json`). Se cargan con propósito `research` y excluyen la semana sandbox.
+- **Contraste confirmatorio:**
+  - familia de 6 celdas (2 activos × 60/300/900 s) en VALIDATION 2024;
+  - binomial exacta unilateral frente a 5/9 y corrección de Holm con α = 0,05;
+  - reglas SUPPORTED / REFUTED / INCONCLUSIVE de `docs/strategies/ORACLE-SR-01_VALIDATION.md` §5.
+- **Comparaciones:** aleatorio, momentum de 5 min y reversión simple; placebo de 24 h; sensibilidades de latencia (0/1/2/5 s), VWAP de 5 s, pagos y empates; desgloses por régimen, dirección y fase del reloj; concentración temporal.
+

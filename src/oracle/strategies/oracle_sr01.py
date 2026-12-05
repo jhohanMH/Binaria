@@ -166,8 +166,15 @@ def sr01_signals(
             .alias("retracement_fraction"),
         )
     )
+    # Finitud explícita: en polars NaN compara como mayor que cualquier número (NaN >= x es True),
+    # así que un precio NaN podría pasar una condición. Toda magnitud usada debe ser finita.
     valid = (
         pl.col("window_ok")
+        & pl.col("close").is_finite()
+        & pl.col("close").shift(1).is_finite()
+        & pl.col("c_lag5").is_finite()
+        & pl.col("l5").is_finite()
+        & pl.col("h5").is_finite()
         & pl.col("sigma_pre").is_not_null()
         & pl.col("sigma_pre").is_finite()
         & (pl.col("sigma_pre") > 0)
@@ -176,12 +183,10 @@ def sr01_signals(
     ).fill_null(False)
     conf_up = pl.col("conf_up") if cfg.require_confirmation_bar else pl.lit(True)
     conf_dn = pl.col("conf_down") if cfg.require_confirmation_bar else pl.lit(True)
-    call = (
-        valid & (pl.col("down_shock_z") <= -z) & (pl.col("recovery_fraction") >= rho) & conf_up
-    ).fill_null(False)
-    put = (
-        valid & (pl.col("up_shock_z") >= z) & (pl.col("retracement_fraction") >= rho) & conf_dn
-    ).fill_null(False)
+    rec_ok = pl.col("recovery_fraction").is_finite() & (pl.col("recovery_fraction") >= rho)
+    ret_ok = pl.col("retracement_fraction").is_finite() & (pl.col("retracement_fraction") >= rho)
+    call = (valid & (pl.col("down_shock_z") <= -z) & rec_ok & conf_up).fill_null(False)
+    put = (valid & (pl.col("up_shock_z") >= z) & ret_ok & conf_dn).fill_null(False)
     shock_dn = (valid & (pl.col("down_shock_z") <= -z)).fill_null(False)
     shock_up = (valid & (pl.col("up_shock_z") >= z)).fill_null(False)
     return df.with_columns(

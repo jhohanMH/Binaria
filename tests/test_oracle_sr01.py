@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+from collections.abc import Sequence
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -230,7 +231,7 @@ def test_benchmarks() -> None:
 
 # --------------------------------------------------------------------------- 1 s y contratos
 def seconds_frame(
-    spec: list[tuple[int, float, float, float]], start: datetime = T0
+    spec: Sequence[tuple[int, float, float, float]], start: datetime = T0
 ) -> pl.DataFrame:
     """spec: (segundo, open, close, n_trades); high/low derivados; volumen = 1 por operación."""
     rows = []

@@ -55,6 +55,29 @@ git push origin prereg/EXP-0001-v2 audit/v1.1 prereg/holdout-original
 - Publicación externa verificable: 2026-12-05T19:21:52Z, anterior al inicio. La primera medianoche UTC posterior a la publicación es **2026-12-06T00:00:00Z**: **la fecha se mantiene**.
 - Ninguna observación anterior al inicio pertenece al conjunto prospectivo: [2026-12-01, 2026-12-06) es la ventana de exclusión y [2026-01-01, 2026-12-01) el holdout histórico.
 
+## Publicación 2 — 2026-12-05 (pushes incrementales, sin force push)
+
+Cada push es fast-forward sobre el anterior. Horas tomadas del servidor (`gh api repos/jhohanMH/Binaria/activity`):
+
+| Hora GitHub (UTC) | Antes → después | Contenido |
+|---|---|---|
+| 19:24:03 | `cd17d78` → `37bae7a` | Registro del anclaje externo (DEC-025), confirmación del inicio prospectivo (DEC-026) |
+| 19:25:34 | `37bae7a` → `80d6acc` | **Prerregistro de EXP-0003**, publicado antes de ejecutarlo |
+| 19:27:19 | `80d6acc` → `cdc6f7d` | Resultado de EXP-0003 (velas de 1 s NO adoptadas según el criterio prerregistrado) |
+| 19:28:10 | `cdc6f7d` → `24c0c5e` | Prerregistro de EXP-0003b (no confirmatorio) |
+| 19:28:37 | `24c0c5e` → `e09fe14` | Resultado de EXP-0003b y propuesta DEC-027 |
+| 19:30:15 | `e09fe14` → `600e723` | DEF-010; determinación de la ingesta 2022–2025 |
+| 19:33:20 | `600e723` → `edbb381` | Fase 2 (especificación de features) |
+| 20:00:50 | `edbb381` → `dcd9799` | Ingesta mensual y constructor de insumos de EXP-0004 |
+
+### Discrepancia entre el informe de publicación y la vista pública (resuelta)
+- **Síntoma.** La API pública mostró `size: 0` y ninguna etiqueta poco después de la primera publicación, lo que sugería un repositorio vacío.
+- **Comprobaciones:**
+  - `git ls-remote origin` devuelve el mismo HEAD que el local;
+  - la API (`/commits`, `/git/trees`) y la página HTML pública muestran los commits y `DATA_NOTICE.md`;
+  - `size` pasó a 330 KB después.
+- **Causa.** `size` es un valor que GitHub calcula de forma diferida. La ausencia de etiquetas se debe a que el proxy de la sesión rechazó su push (HTTP 403, ver arriba). Ningún commit faltaba.
+
 ## Recomendaciones al titular del repositorio
 1. **Proteger `main`** (Settings → Rules → Rulesets, o Branch protection): bloquear force push, bloquear la eliminación de la rama y exigir pull request para los cambios. Hoy el repositorio no tiene reglas (`/rulesets` vacío).
 2. Publicar las etiquetas desde su equipo (comandos arriba) y protegerlas contra borrado (ruleset de etiquetas `prereg/*`, `audit/*`).

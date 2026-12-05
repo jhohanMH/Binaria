@@ -23,14 +23,16 @@ import polars as pl
 
 from oracle.schemas import REAL_BARS, validate_frame
 
+MAX_VWAP_WINDOW_S = 600
+
 
 @dataclass(frozen=True)
 class SecondPrices:
     t: np.ndarray  # inicio de cada segundo con operaciones (época, s), estrictamente creciente
     open: np.ndarray
     close: np.ndarray
-    cum_base: np.ndarray  # longitud n+1
-    cum_quote: np.ndarray
+    base: np.ndarray  # volumen base de cada segundo
+    quote: np.ndarray  # volumen cotizado de cada segundo
 
     @classmethod
     def from_klines(cls, sec: pl.DataFrame) -> SecondPrices:
@@ -41,14 +43,12 @@ class SecondPrices:
         t = (d.get_column("ts_open").dt.epoch("s")).to_numpy().astype(np.int64)
         if t.size > 1 and not (np.diff(t) > 0).all():
             raise ValueError("segundos duplicados o desordenados")
-        vb = d.get_column("volume_base").to_numpy().astype(float)
-        vq = d.get_column("volume_quote").to_numpy().astype(float)
         return cls(
             t=t,
             open=d.get_column("open").to_numpy().astype(float),
             close=d.get_column("close").to_numpy().astype(float),
-            cum_base=np.concatenate([[0.0], np.cumsum(vb)]),
-            cum_quote=np.concatenate([[0.0], np.cumsum(vq)]),
+            base=d.get_column("volume_base").to_numpy().astype(float),
+            quote=d.get_column("volume_quote").to_numpy().astype(float),
         )
 
     def first_at_or_after(self, t_query: np.ndarray, max_age_s: int) -> np.ndarray:
@@ -70,8 +70,28 @@ class SecondPrices:
         return np.where(ok, self.close[j], np.nan)
 
     def vwap(self, start: np.ndarray, end: np.ndarray) -> np.ndarray:
-        lo = np.searchsorted(self.t, np.asarray(start, dtype=np.int64), "left")
-        hi = np.searchsorted(self.t, np.asarray(end, dtype=np.int64), "left")
-        q = self.cum_base[hi] - self.cum_base[lo]
+        """VWAP de los segundos que empiezan en [start, end), sumando cada ventana directamente.
+
+        Sin sumas acumuladas de todo el periodo: el resultado no depende de cómo se partan los
+        datos (por mes o por día) ni pierde precisión con volúmenes acumulados grandes. Como
+        ``t`` son segundos enteros estrictamente crecientes, una ventana de w segundos contiene
+        a lo sumo w velas, consecutivas a partir de ``searchsorted(start)``.
+        """
+        s = np.asarray(start, dtype=np.int64)
+        e = np.asarray(end, dtype=np.int64)
+        if self.t.size == 0 or s.size == 0:
+            return np.full(s.shape, np.nan)
+        width = int((e - s).max())
+        if width > MAX_VWAP_WINDOW_S:
+            raise ValueError(f"ventana VWAP de {width} s > {MAX_VWAP_WINDOW_S} s")
+        lo = np.searchsorted(self.t, s, "left")
+        num = np.zeros(s.shape)
+        den = np.zeros(s.shape)
+        for k in range(width):
+            j = lo + k
+            jj = np.clip(j, 0, self.t.size - 1)
+            inside = (j < self.t.size) & (self.t[jj] < e)
+            num += np.where(inside, self.quote[jj], 0.0)
+            den += np.where(inside, self.base[jj], 0.0)
         with np.errstate(invalid="ignore", divide="ignore"):
-            return np.where(q > 0, (self.cum_quote[hi] - self.cum_quote[lo]) / q, np.nan)
+            return np.where(den > 0, num / den, np.nan)

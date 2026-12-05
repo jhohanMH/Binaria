@@ -24,7 +24,9 @@ Marcas: **[nueva]** detectada en la auditoría · **[resuelta]** · **[vigente]*
 - [vigente] Spot de Binance sin bid/ask. El bid/ask disponible es del perpetuo (otro instrumento) y solo de un día.
 - [nueva] **Inconsistencia entre resoluciones de Binance** (1h frente a 15m) en cuatro horas identificadas; no arbitrada.
 - [nueva] **bookTicker USD-M no cronológico** en origen (reordenado con verificación, DEC-020).
-- [vigente] Datos de alta frecuencia solo de una semana (sandbox), no utilizables para hipótesis. El periodo de desarrollo 2022–2025 solo está disponible en velas de 15 min (perpetuo), insuficientes para 60–900 s.
+- [actualizada] Velas spot de 1 s de BTCUSDT y ETHUSDT 2022-01-01 … 2025-02-18 ya ingeridas (EXP-0004; 38 meses por activo, SHA-256 verificados). Binance Vision no publica velas de 1 s después del 2025-02-18: después hay que reconstruirlas desde aggTrades.
+- [nueva] **Huecos de origen** en las velas de 1 s: 12.993 segundos (BTC) y 12.992 (ETH) en 8 meses, con un máximo de 4.818 s el 2023-03-24. Además, velas vacías con cierre truncado (DEC-029). No se rellenan.
+- [nueva] Solo dos activos muy correlacionados y una sola fuente (Binance spot) para SR-01.
 
 ## Metodología
 - [nueva] **Sensibilidad extrema a la latencia:** 1 s cambia el 4,1 % de los resultados a 60 s. La latencia de 1 s es un supuesto no medido.
@@ -32,6 +34,8 @@ Marcas: **[nueva]** detectada en la auditoría · **[resuelta]** · **[vigente]*
 - [nueva] **Filtro de atípicos:** no distingue errores de barridos reales cortos; sus marcas no deben usarse para excluir datos (DEC-022).
 - [vigente] Intervalos t-iid en `mean_return_interval` (el bootstrap por bloques ya se usa en los experimentos; falta integrarlo en la librería de validación, Fase 4).
 - [resuelta] Tamaño muestral por aproximación normal: sustituido por la prueba exacta, el DEFF y los empates (EXP-0002).
+- [nueva] **SR-01:** la latencia de 0,5 s y la mediana de 1 s (DEC-024) no son representables con velas de 1 s y quedan fuera de EXP-0004. Los precios son referencias de Binance spot, no precios ejecutables ni contractuales. La definición de shock (mínimo intrabarra frente a σ de cierre a cierre) duplica la frecuencia nominal de |z| ≥ 2.
+- [nueva] **Régimen prospectivo distinto:** desde 2026-02-12 hay indicios de ráfagas de flujo alineadas con marcas de 5 min en Binance (`docs/strategies/ORACLE-SR-01_LITERATURE.md` §3).
 - [vigente] Las diferencias de acierto de EXP-0001-v2 se midieron con estrategias **no informativas**. El efecto sobre estrategias informativas no se ha medido para no examinar señales predictivas fuera del protocolo.
 
 ## Licencias

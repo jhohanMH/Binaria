@@ -4,6 +4,9 @@ Por operación evaluable (importe 1): victoria +r, derrota −1, empate 0 (REFUN
 * Acierto (sin empates) = W/(W+L); acierto bruto = W/(W+L+T).
 * EV_REFUND(r) = (W·r − L)/N ; EV_LOSS(r) = (W·r − L − T)/N ; N = W+L+T.
 * Prueba principal: binomial EXACTA unilateral sobre las no empatadas, H0: p <= 1/(1+r).
+  Como la binomial supone independencia, se calcula también un p unilateral con error típico
+  robusto por conglomerados de DÍA (Wald, CR1). La regla de decisión usa el MAYOR de los dos
+  (``p_one_sided_conservative``).
 * IC de la EV y del acierto: bootstrap por DÍAS (conglomerados), para respetar la dependencia
   dentro del día.
 * Máxima caída (drawdown) de la suma acumulada de resultados en orden temporal.
@@ -71,6 +74,33 @@ def exact_pvalue(wins: int, nontie: int, p0: float) -> float:
     return float(stats.binom.sf(wins - 1, nontie, p0))
 
 
+def cluster_robust_pvalue(cls_nontie: np.ndarray, day: np.ndarray, p0: float) -> float:
+    """p unilateral (H1: p > p0) con error típico robusto por conglomerados de día (CR1).
+
+    ``cls_nontie``: +1/−1 de operaciones no empatadas; ``day``: su día. Con p̂ = W/NT y
+    e_d = W_d − p̂·NT_d: Var(p̂) = G/(G−1) · Σ_d e_d² / NT². Con menos de 2 días devuelve 1.
+    """
+    c = np.asarray(cls_nontie, dtype=float)
+    d = np.asarray(day)
+    if c.size == 0:
+        return 1.0
+    if not np.isin(c, [1.0, -1.0]).all():
+        raise ValueError("solo operaciones no empatadas (+1/−1)")
+    uniq, inv = np.unique(d, return_inverse=True)
+    g = uniq.size
+    if g < 2:
+        return 1.0
+    nt = float(c.size)
+    p_hat = float((c == 1.0).sum()) / nt
+    w_d = np.bincount(inv, weights=(c == 1.0).astype(float))
+    n_d = np.bincount(inv)
+    e = w_d - p_hat * n_d
+    var = g / (g - 1) * float((e * e).sum()) / (nt * nt)
+    if var <= 0.0:
+        return 0.0 if p_hat > p0 else 1.0
+    return float(stats.norm.sf((p_hat - p0) / np.sqrt(var)))
+
+
 def mde_win_rate(nontie: int, p0: float, alpha: float, power: float = 0.8) -> float | None:
     """Menor acierto verdadero detectable con la prueba exacta (potencia >= power)."""
     if nontie < 10:
@@ -117,16 +147,23 @@ def summarize(cls_: np.ndarray, day: np.ndarray, spec: CellSpec) -> dict[str, An
         days_with_trades=int(np.unique(dd).size),
     )
     ev: dict[str, Any] = {}
+    nontie_mask = (c == 1) | (c == -1)
     for r in spec.payouts:
         p0 = 1 / (1 + r)
+        p_ex = exact_pvalue(w, nt, p0)
+        p_cl = cluster_robust_pvalue(c[nontie_mask], dd[nontie_mask], p0)
         ev[f"{r:.2f}"] = {
             "ev_refund": (w * r - lo) / n,
             "ev_loss": (w * r - lo - t) / n,
-            "p_exact_one_sided": exact_pvalue(w, nt, p0),
+            "p_exact_one_sided": p_ex,
+            "p_cluster_day_one_sided": p_cl,
+            "p_one_sided_conservative": max(p_ex, p_cl),
         }
     out["by_payout"] = ev
-    rp = returns(cls_, spec.primary_payout, "REFUND")
-    out["max_drawdown_units_primary"] = max_drawdown(rp)
+    out["max_drawdown_units_primary"] = max_drawdown(returns(cls_, spec.primary_payout, "REFUND"))
+    out["max_drawdown_units_primary_tie_loss"] = max_drawdown(
+        returns(cls_, spec.primary_payout, "LOSS")
+    )
     out["mde_win_rate_primary"] = mde_win_rate(nt, 1 / (1 + spec.primary_payout), spec.alpha_test)
     if spec.bootstrap_reps > 0 and np.unique(dd).size >= 2:
         uniq, inv = np.unique(dd, return_inverse=True)
@@ -138,11 +175,18 @@ def summarize(cls_: np.ndarray, day: np.ndarray, spec: CellSpec) -> dict[str, An
         wb, lb, tb = wd[idx].sum(1), ld[idx].sum(1), td[idx].sum(1)
         nb = wb + lb + tb
         boot: dict[str, Any] = {}
+        boot_loss: dict[str, Any] = {}
         for r in spec.payouts:
             evb = (wb * r - lb) / nb
+            evl = (wb * r - lb - tb) / nb
             boot[f"{r:.2f}"] = [float(np.quantile(evb, 0.025)), float(np.quantile(evb, 0.975))]
+            boot_loss[f"{r:.2f}"] = [
+                float(np.quantile(evl, 0.025)),
+                float(np.quantile(evl, 0.975)),
+            ]
         wr = wb / np.where(wb + lb > 0, wb + lb, np.nan)
         out["ev_refund_ci95_day_bootstrap"] = boot
+        out["ev_loss_ci95_day_bootstrap"] = boot_loss
         out["win_rate_nontie_ci95_day_bootstrap"] = [
             float(np.nanquantile(wr, 0.025)),
             float(np.nanquantile(wr, 0.975)),

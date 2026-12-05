@@ -114,7 +114,7 @@ def test_urls_and_client_scope() -> None:
         client.get("https://example.com/x")
 
 
-class FakeClient:
+class FakeClient(bv.HttpClient):
     """Sirve contenido en memoria en lugar de la red y cuenta peticiones."""
 
     def __init__(self, files: dict[str, bytes]) -> None:
@@ -139,7 +139,7 @@ def _serve_kline_day(day: date, t0_ms: int, corrupt: bool = False) -> dict[str, 
 def test_fetch_verified_rejects_checksum_mismatch() -> None:
     files = _serve_kline_day(date(2024, 1, 2), DAY_MS, corrupt=True)
     with pytest.raises(IntegrityError):
-        bv.fetch_verified(FakeClient(files), bv.klines_url("BTCUSDT", "1m", date(2024, 1, 2)))  # type: ignore[arg-type]
+        bv.fetch_verified(FakeClient(files), bv.klines_url("BTCUSDT", "1m", date(2024, 1, 2)))
 
 
 def test_pipeline_end_to_end_and_raw_reuse(project: Path) -> None:
@@ -156,7 +156,7 @@ def test_pipeline_end_to_end_and_raw_reuse(project: Path) -> None:
         start=date(2024, 1, 2),
         end=date(2024, 1, 3),
         client=client,
-    )  # type: ignore[arg-type]
+    )
     assert m.n_rows == 2880 and m.quality_status == "PASS" and len(m.parents) == 2
     assert len(client.calls) == 4  # CHECKSUM + ZIP por día
     m2 = ingest_binance(
@@ -166,7 +166,7 @@ def test_pipeline_end_to_end_and_raw_reuse(project: Path) -> None:
         start=date(2024, 1, 2),
         end=date(2024, 1, 3),
         client=client,
-    )  # type: ignore[arg-type]
+    )
     assert m2.dataset_id == m.dataset_id and len(client.calls) == 4  # reutiliza RAW verificado
     with pytest.raises(HoldoutAccessError, match="SANDBOX"):
         ws.datasets.load(m.dataset_id)  # 2024-01-02 está en el sandbox metodológico
@@ -180,7 +180,7 @@ def test_pipeline_end_to_end_and_raw_reuse(project: Path) -> None:
             start=date(2024, 1, 2),
             end=date(2024, 1, 2),
             client=client,
-        )  # type: ignore[arg-type]
+        )
 
 
 @pytest.mark.network
@@ -202,7 +202,7 @@ def test_ingestion_inside_protected_window_is_blocked_then_sealed(project: Path)
     t0 = 1772409600000  # 2026-03-02T00:00:00Z en ms
     client = FakeClient(_serve_kline_day(day, t0))
     with pytest.raises(HoldoutAccessError, match="autorización"):
-        ingest_binance(ws, symbol="BTCUSDT", data_type="klines", start=day, end=day, client=client)  # type: ignore[arg-type]
+        ingest_binance(ws, symbol="BTCUSDT", data_type="klines", start=day, end=day, client=client)
     assert client.calls == []  # ni siquiera se descargó
     m = ingest_binance(
         ws,
@@ -213,7 +213,7 @@ def test_ingestion_inside_protected_window_is_blocked_then_sealed(project: Path)
         client=client,
         allow_windows=["HISTORICAL_BLIND_HOLDOUT"],
         reason="prueba unitaria del sellado de informes",
-    )  # type: ignore[arg-type]
+    )
     assert "SELLADO" in m.transform
     assert all(c["examples"] == [] for c in m.quality["checks"])
     assert ws.holdout.access_count("HISTORICAL_BLIND_HOLDOUT") == 1
@@ -275,7 +275,7 @@ def test_monthly_ingestion_one_dataset_per_month(project: Path) -> None:
         start=date(2024, 3, 1),
         end=date(2024, 4, 2),
         client=FakeClient(files),
-    )  # type: ignore[arg-type]
+    )
     assert [m.n_rows for m in ms] == [744, 48]
     assert ms[0].time_start.startswith("2024-03-01") and ms[1].time_end.startswith("2024-04-02T23")
     with pytest.raises(HoldoutAccessError):  # nunca puede entrar en el holdout
@@ -286,7 +286,7 @@ def test_monthly_ingestion_one_dataset_per_month(project: Path) -> None:
             start=date(2026, 1, 1),
             end=date(2026, 1, 2),
             client=FakeClient({}),
-        )  # type: ignore[arg-type]
+        )
 
 
 def test_truncated_close_time_tolerated_only_without_trades() -> None:
