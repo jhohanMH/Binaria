@@ -92,6 +92,15 @@ Ejecución posterior:
 - H-016 pasa a EN_INVESTIGACION (evento 17) en el commit siguiente, que no cambia ningún archivo congelado.
 - EXP-0004 se ejecuta sobre ese commit con el árbol limpio.
 
+## Publicación 4 — 2026-12-05: ejecución y resultado de EXP-0004
+
+| Hora GitHub (UTC) | Antes → después | Contenido |
+|---|---|---|
+| 22:11:12 | `31db72d` → `05941d1` | H-016 → EN_INVESTIGACION (evento 17); registro de la publicación 3. Sin cambios en archivos congelados |
+| 22:20:17 | `05941d1` → `6d9ecd1` | Resultados de EXP-0004 (ejecutado de 22:11:25Z a 22:17:49Z sobre `05941d1`, árbol limpio); H-016 → RECHAZADA (evento 18); DEC-032 |
+
+Verificación: `git ls-remote origin` → `refs/heads/main = 6d9ecd1…` = HEAD local. En HEAD, la huella combinada de los archivos congelados sigue siendo `a6e170fc…`, igual que en el prerregistro.
+
 ## Recomendaciones al titular del repositorio
 1. **Proteger `main`** (Settings → Rules → Rulesets, o Branch protection): bloquear force push, bloquear la eliminación de la rama y exigir pull request para los cambios. Hoy el repositorio no tiene reglas (`/rulesets` vacío).
 2. Publicar las etiquetas desde su equipo (comandos arriba) y protegerlas contra borrado (ruleset de etiquetas `prereg/*`, `audit/*`).
