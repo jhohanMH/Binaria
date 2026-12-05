@@ -1,0 +1,172 @@
+# Hipótesis iniciales del encargo ORACLE v1.0, en estado PROPUESTA.
+#
+# - No contienen todavía definición matemática, prueba ni resultado esperado: esos campos se
+#   fijan en la Fase 2 y se CONGELAN con `register` antes de evaluar ningún dato.
+# - Las referencias bibliográficas indican el origen conceptual. `section: null` significa que
+#   la obra NO ha sido consultada todavía en este entorno (no disponible); no se cita página.
+# - El dominio OTC no tiene datos ni vía legítima de obtención verificada (ver FASE_0).
+hypotheses:
+  - id: H-001
+    title: Martillo después de una caída acelerada
+    description: >-
+      Un martillo que aparece tras una caída cuya pendiente aumenta en las últimas velas precede
+      con mayor frecuencia a un precio de liquidación superior al de entrada.
+    sources:
+      - {kind: BOOK, author: Steve Nison, title: Japanese Candlestick Charting Techniques, section: null}
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-001"}
+    rationale: Patrón de reversión clásico condicionado a la aceleración previa del movimiento.
+    markets: [REAL]
+
+  - id: H-002
+    title: Martillo acompañado de recuperación rápida
+    description: >-
+      Un martillo cuya mecha inferior se recupera en poco tiempo (velocidad de recuperación alta
+      respecto a la caída) tiene mayor probabilidad de continuación alcista a corto plazo.
+    sources:
+      - {kind: BOOK, author: Steve Nison, title: Japanese Candlestick Charting Techniques, section: null}
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-002"}
+    rationale: La velocidad de rechazo podría medir la intensidad de la demanda.
+    markets: [REAL]
+
+  - id: H-003
+    title: Envolvente alcista después de una falsa ruptura
+    description: >-
+      Una envolvente alcista que cierra de nuevo por encima de un soporte previamente perforado
+      (falsa ruptura) precede a precios de liquidación superiores.
+    sources:
+      - {kind: BOOK, author: Steve Nison, title: Japanese Candlestick Charting Techniques, section: null}
+      - {kind: BOOK, author: John J. Murphy, title: Technical Analysis of the Financial Markets, section: null}
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-003"}
+    rationale: Combinación de patrón de vela y fallo de ruptura de soporte.
+    markets: [REAL]
+
+  - id: H-004
+    title: Envolvente bajista después de agotamiento comprador
+    description: >-
+      Una envolvente bajista tras una subida con momentum decreciente precede a precios de
+      liquidación inferiores.
+    sources:
+      - {kind: BOOK, author: Steve Nison, title: Japanese Candlestick Charting Techniques, section: null}
+      - {kind: BOOK, author: John J. Murphy, title: Technical Analysis of the Financial Markets, section: null}
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-004"}
+    rationale: Simétrica de H-003 con condición de agotamiento.
+    markets: [REAL]
+
+  - id: H-005
+    title: Rechazo de resistencia con debilitamiento de momentum
+    description: >-
+      Un rechazo en una resistencia relevante acompañado de divergencia o caída del momentum
+      precede a precios de liquidación inferiores.
+    sources:
+      - {kind: BOOK, author: John J. Murphy, title: Technical Analysis of the Financial Markets, section: null}
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-005"}
+    rationale: Confluencia de nivel de precio y momentum.
+    markets: [REAL]
+
+  - id: H-006
+    title: Rechazo de soporte después de una expansión de volatilidad
+    description: >-
+      Un rechazo en soporte inmediatamente posterior a una expansión de volatilidad precede a
+      precios de liquidación superiores.
+    sources:
+      - {kind: BOOK, author: John J. Murphy, title: Technical Analysis of the Financial Markets, section: null}
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-006"}
+    rationale: La expansión de volatilidad podría marcar un clímax vendedor.
+    markets: [REAL]
+
+  - id: H-007
+    title: Compresión de volatilidad seguida de expansión direccional
+    description: >-
+      Tras un periodo de volatilidad realizada anormalmente baja, la dirección de la primera
+      expansión persiste durante el horizonte del contrato.
+    sources:
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-007"}
+    rationale: Agrupamiento de volatilidad; la persistencia direccional es la parte a probar.
+    markets: [REAL]
+
+  - id: H-008
+    title: Ruptura de estructura con actividad creciente
+    description: >-
+      Una ruptura de máximo/mínimo local acompañada de volumen relativo creciente continúa en la
+      dirección de la ruptura durante el horizonte del contrato.
+    sources:
+      - {kind: BOOK, author: John J. Murphy, title: Technical Analysis of the Financial Markets, section: null}
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-008"}
+    rationale: El volumen como confirmación de rupturas. En Forex solo hay volumen de ticks.
+    markets: [REAL]
+
+  - id: H-009
+    title: Recuperación del precio tras una caída anormal
+    description: >-
+      Tras un rendimiento negativo extremo (respecto a la volatilidad reciente), el precio de
+      liquidación supera al de entrada con frecuencia mayor que la incondicional.
+    sources:
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-009"}
+    rationale: Reversión a corto plazo; literatura empírica pendiente de revisión.
+    markets: [REAL]
+
+  - id: H-010
+    title: Relación entre velocidad de recuperación e intensidad de caída
+    description: >-
+      El cociente entre velocidad de recuperación e intensidad de la caída previa contiene
+      información sobre la dirección futura no contenida en cada variable por separado.
+    sources:
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-010 y §7.E"}
+    rationale: Línea de investigación prioritaria del encargo (módulo de caída y recuperación).
+    markets: [REAL]
+
+  - id: H-011
+    title: Patrones de reversión condicionados por régimen de mercado
+    description: >-
+      La eficacia de los patrones de reversión difiere entre regímenes (tendencia, lateral, alta
+      volatilidad) detectados sin información futura.
+    sources:
+      - {kind: BOOK, author: Marcos López de Prado, title: Advances in Financial Machine Learning, section: null}
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-011 y §8"}
+    rationale: Inestabilidad de relaciones entre regímenes.
+    markets: [REAL]
+
+  - id: H-012
+    title: Secuencias de velas frente a vela aislada
+    description: >-
+      La información conjunta de una secuencia de velas predice la dirección mejor que la vela
+      aislada que la completa.
+    sources:
+      - {kind: BOOK, author: Steve Nison, title: Japanese Candlestick Charting Techniques, section: null}
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-012"}
+    rationale: Patrones multivela frente a velas individuales.
+    markets: [REAL]
+
+  - id: H-013
+    title: Diferencias por franja horaria
+    description: >-
+      Las tasas de acierto de una misma configuración difieren de forma estadísticamente
+      significativa entre sesiones/franjas horarias UTC.
+    sources:
+      - {kind: BOOK, author: Larry Harris, title: Trading and Exchanges, section: null}
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-013"}
+    rationale: La liquidez y la participación varían por sesión.
+    markets: [REAL]
+
+  - id: H-014
+    title: El contexto aporta más información que el patrón visual
+    description: >-
+      Variables de contexto (régimen, volatilidad, estructura) explican más varianza del
+      resultado que la presencia del patrón de vela.
+    sources:
+      - {kind: BOOK, author: David Aronson, title: Evidence-Based Technical Analysis, section: null}
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-014"}
+    rationale: Comparación por ablación de familias de variables.
+    markets: [REAL]
+
+  - id: H-015
+    title: Patrones específicos de una fuente OTC
+    description: >-
+      Una serie de cotizaciones OTC de plataforma presenta regularidades estadísticas propias no
+      presentes en el mercado real correspondiente.
+    sources:
+      - {kind: USER_DIRECTIVE, title: "Encargo ORACLE v1.0, §5.1 H-015"}
+    rationale: >-
+      Bloqueada: no existe vía legítima verificada para obtener cotizaciones OTC ni precios de
+      liquidación acreditados (ver docs/FASE_0_VIABILIDAD.md).
+    markets: [OTC]

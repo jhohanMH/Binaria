@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+# Datos y registros locales: no se versionan (volumen y licencias de terceros).
+data/
+logs/
+# Secretos: nunca en el repositorio.
+.env
+*.key

@@ -1,0 +1,28 @@
+# Configuración general de ORACLE. Todos los instantes se expresan en UTC.
+project: ORACLE
+timezone: UTC
+random_seed: 20261205
+
+paths:
+  data_dir: data
+  knowledge_dir: knowledge
+  logs_dir: logs
+
+logging:
+  level: INFO
+
+# Ventanas de PRUEBA FINAL RESERVADA, fijadas el 2026-12-05 ANTES de analizar ningún dato.
+# Ningún dataset que se solape con estas ventanas puede cargarse para investigación sin una
+# autorización explícita que queda registrada (ver oracle.storage.holdout). Ver DEC-006.
+holdout:
+  REAL:
+    start: "2026-01-01T00:00:00Z"
+    end: "2026-12-01T00:00:00Z"   # extremo exclusivo
+  OTC: null                        # pendiente: se fijará antes del primer análisis de datos OTC
+
+# Cortesía de red: acceso no agresivo a fuentes públicas (Binance Vision Terms §7.2).
+network:
+  user_agent: "ORACLE-research/0.1"
+  min_seconds_between_requests: 1.0
+  timeout_seconds: 60
+  max_retries: 4

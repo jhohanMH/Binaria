@@ -1,0 +1,60 @@
+# Universo inicial de investigación. Cada entrada pertenece a UN solo dominio.
+# verification: VERIFIED (fuente accesible y documentada desde este entorno),
+#               PENDING (no comprobada), BLOCKED (sin vía legítima conocida).
+REAL:
+  - asset: BTCUSDT
+    display: BTC/USDT
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 2
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+  - asset: ETHUSDT
+    display: ETH/USDT
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 2
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+  - asset: EURUSD
+    display: EUR/USD
+    source: null
+    venue: null
+    price_type: MID
+    volume_type: TICK_COUNT
+    price_decimals: 5
+    verification: PENDING
+    license: null
+  - asset: GBPUSD
+    display: GBP/USD
+    source: null
+    venue: null
+    price_type: MID
+    volume_type: TICK_COUNT
+    price_decimals: 5
+    verification: PENDING
+    license: null
+  - asset: USDJPY
+    display: USD/JPY
+    source: null
+    venue: null
+    price_type: MID
+    volume_type: TICK_COUNT
+    price_decimals: 3
+    verification: PENDING
+    license: null
+
+OTC:
+  - asset: EURUSD_OTC
+    display: EUR/USD (OTC)
+    source: null
+    venue: QUOTEX
+    price_type: PLATFORM_QUOTE
+    volume_type: NONE
+    price_decimals: 5
+    verification: BLOCKED
+    license: null

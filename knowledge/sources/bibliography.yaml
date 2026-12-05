@@ -1,0 +1,46 @@
+# Bibliografía y fuentes. `consulted` indica si la obra/página se ha leído realmente en ORACLE.
+# Las obras protegidas no se reproducen; solo se registran metadatos y, tras consultarlas,
+# fichas propias con citas breves y página.
+books:
+  - {id: SRC-B001, author: Steve Nison, title: Japanese Candlestick Charting Techniques, topic: candlesticks, consulted: false}
+  - {id: SRC-B002, author: John J. Murphy, title: Technical Analysis of the Financial Markets, topic: technical_analysis, consulted: false}
+  - {id: SRC-B003, author: David Aronson, title: Evidence-Based Technical Analysis, topic: quantitative_research, consulted: false}
+  - {id: SRC-B004, author: Larry Harris, title: "Trading and Exchanges: Market Microstructure for Practitioners", topic: market_microstructure, consulted: false}
+  - {id: SRC-B005, author: Marcos López de Prado, title: Advances in Financial Machine Learning, topic: machine_learning, consulted: false}
+
+primary_sources_verified:
+  - id: SRC-P001
+    issuer: CNMV (España)
+    title: "CNMV issues warning to the public on unregistered firm — QUOTEX LTD / AWESOMO LTD (quotex.io/es)"
+    date: 2021-06-28
+    url: "https://www.cnmv.es/portal/resultadobusqueda?tipo=1&nombre=quotex&lang=en"
+    consulted: 2026-12-05
+  - id: SRC-P002
+    issuer: ASIC (Australia)
+    title: "REP 626 Consumer harm from OTC binary options and CFDs"
+    date: 2019-08
+    url: "https://download.asic.gov.au/media/5241548/rep626-published-22-august-2019.pdf"
+    consulted: 2026-12-05
+  - id: SRC-P003
+    issuer: ESMA (UE)
+    title: "ESMA ceases renewal of product intervention measure relating to binary options"
+    date: 2019-07-01
+    url: "https://www.esma.europa.eu/press-news/esma-news/esma-ceases-renewal-product-intervention-measure-relating-binary-options"
+    consulted: 2026-12-05
+  - id: SRC-P004
+    issuer: Binance
+    title: "binance-public-data README y TERMS_AND_CONDITIONS.md (Last Updated: August 26, 2026)"
+    url: "https://github.com/binance/binance-public-data"
+    consulted: 2026-12-05
+  - id: SRC-P005
+    issuer: CMF (Chile)
+    title: "Alertas ciudadanas; CMF informa sobre plataformas de inversión no reguladas (05/08/2025)"
+    url: "https://www.cmfchile.cl/portal/principal/623/w4-propertyvalue-48784.html"
+    consulted: 2026-12-05
+    note: "Sin mención a Quotex en las páginas leídas; no prueba ausencia en otros listados."
+
+pending_verification:
+  - "Términos y reglas de liquidación de Quotex (HTTP 403 desde el entorno)"
+  - "Advertencias CMVM (2023), CONSOB, CVM (2025), FCA sobre Quotex (solo fuentes secundarias)"
+  - "Términos de uso de Dukascopy, TrueFX, HistData"
+  - "Brownlees & Gallo (2006), limpieza de datos de alta frecuencia (referencia de DEC-012; no consultada)"

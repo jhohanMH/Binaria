@@ -1,0 +1,12 @@
+# Horizontes de vencimiento. Cada horizonte tiene objetivo y validación propios.
+horizons_seconds: [60, 300, 900]
+
+# Supuesto de latencia entre decisión y apertura del contrato (pendiente de medir; ver KNOWN_LIMITATIONS).
+decision_to_entry_latency_seconds: 1.0
+
+# Antigüedad máxima admisible de la observación usada como precio en un instante objetivo.
+# Si se supera, la etiqueta es NOT_EVALUABLE (nunca se rellena).
+max_staleness_seconds:
+  60: 5
+  300: 10
+  900: 20

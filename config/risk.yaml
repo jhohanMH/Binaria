@@ -1,0 +1,10 @@
+# Política de riesgo: controles externos, deterministas y auditables.
+# La ejecución real NO existe en esta versión; activar live_trading_enabled hace fallar la carga.
+live_trading_enabled: false
+stake_policy: FIXED_UNIT        # únicas opciones: FIXED_UNIT, FIXED_FRACTION (sin martingala)
+stake_units: 1.0
+max_daily_loss_units: 10.0
+max_open_positions: 3
+max_consecutive_losses_halt: 8
+min_payout_net: 0.70            # por debajo de este pago neto no se considera ninguna señal
+halt_on_data_quality: [FAIL]

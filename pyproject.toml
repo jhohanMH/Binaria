@@ -1,0 +1,61 @@
+[project]
+name = "oracle-research"
+version = "0.1.0"
+description = "ORACLE: investigación cuantitativa reproducible sobre contratos binarios (solo investigación y simulación; sin ejecución real)."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "polars>=1.0",
+    "duckdb>=1.0",
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "types-PyYAML>=6.0",
+]
+
+[project.scripts]
+oracle = "oracle.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oracle"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m \"not network\""
+pythonpath = ["."]
+markers = [
+    "network: requiere acceso a Internet (se omite por defecto; ejecutar con -m network)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "PL"]
+ignore = ["PLR0913", "PLR2004", "RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["oracle"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "duckdb.*"]
+ignore_missing_imports = true
