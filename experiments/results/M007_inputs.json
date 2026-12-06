@@ -19,6 +19,10 @@
   "dataset_id": "real_bars.BNBUSDT_PERP.52a3cc6661ec5293",
   "rows": 17520
  },
+ "DOGEUSDT_PERP|klines|2022-01|2023-12": {
+  "dataset_id": "real_bars.DOGEUSDT_PERP.c90abf273c8cfa3b",
+  "rows": 17520
+ },
  "GALAUSDT_PERP|funding|2022-01|2023-12": {
   "dataset_id": "real_funding.GALAUSDT_PERP.97fa629989ce7d90",
   "rows": 2190
