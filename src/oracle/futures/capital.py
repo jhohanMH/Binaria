@@ -2,18 +2,18 @@
 
 Funciones puras (sin red ni estado) para una cartera de perpetuos USDⓈ-M a 1× (margen aislado, modo
 unidireccional) con exposición bruta Σ|w| ≤ 1× del capital. Reutilizan ``oracle.live.filters``
-(filtros y redondeos exactos con ``Decimal``) y ``oracle.live.sizing``: cada posición se dimensiona
-con ``size_position`` usando como nocional máximo el presupuesto de su peso objetivo, y los capitales
-mínimos por riesgo salen de ``minimum_capital``.
+(filtros y redondeos exactos con ``Decimal``) y ``oracle.live.sizing``: cada posición se
+dimensiona con ``size_position`` usando como nocional máximo el presupuesto de su peso objetivo, y
+los capitales mínimos por riesgo salen de ``minimum_capital``.
 
 Reglas por posición (peso con signo ``w``, fracción del capital ``C``; largo > 0, corto < 0;
 distancia al stop protector ``d``, fracción del precio):
 1. Presupuesto de nocional ``|w|·C``. Tope de riesgo ``C·risk_frac/d`` (1 % del capital hasta el
    stop, con la convención de ``size_position``: las comisiones de ida y vuelta se suman después al
    riesgo comunicado). Nocional objetivo = el menor de los dos.
-2. Cantidad = redondeo HACIA ABAJO al paso de ``MARKET_LOT_SIZE`` (rebalanceo con órdenes a mercado y
-   comisión taker). Nunca se redondea por encima del peso objetivo: la exposición bruta conseguida
-   no supera la objetivo.
+2. Cantidad = redondeo HACIA ABAJO al paso de ``MARKET_LOT_SIZE`` (rebalanceo con órdenes a
+   mercado y comisión taker). Nunca se redondea por encima del peso objetivo: la exposición bruta
+   conseguida no supera la objetivo.
 3. Si esa cantidad no llega a la orden mínima del símbolo (``MIN_NOTIONAL`` y ``minQty``), se usa la
    orden mínima solo si cabe en ``|w|·C`` y su riesgo ``N·d + 2·N·comisión`` no supera
    ``max_risk_frac`` (techo duro del 1,5 %). Si no, la posición se ABSTIENE (peso conseguido 0).
@@ -39,7 +39,17 @@ from oracle.live.sizing import SizingRules, minimum_capital, size_position
 
 TAKER_FEE_VIP0 = 0.0005
 MAKER_FEE_VIP0 = 0.0002
-DEFAULT_CAPITALS: tuple[float, ...] = (50.0, 100.0, 150.0, 200.0, 250.0, 300.0, 500.0, 750.0, 1000.0)
+DEFAULT_CAPITALS: tuple[float, ...] = (
+    50.0,
+    100.0,
+    150.0,
+    200.0,
+    250.0,
+    300.0,
+    500.0,
+    750.0,
+    1000.0,
+)
 _TOL = 1e-9  # misma tolerancia absoluta (USDT) que ``size_position`` al comparar nocionales
 
 
@@ -254,7 +264,14 @@ def _check_rules(rules: SizingRules) -> None:
 
 
 def _closed(
-    *, symbol: str, weight: float, price: float, stop: float, n_min: float, outcome: Outcome, why: str
+    *,
+    symbol: str,
+    weight: float,
+    price: float,
+    stop: float,
+    n_min: float,
+    outcome: Outcome,
+    why: str,
 ) -> PositionPlan:
     return PositionPlan(
         symbol=symbol,
@@ -297,7 +314,9 @@ def _plan_position(
         return _closed(**base, n_min=n_min, outcome=Outcome.ABSTAIN_INVALID, why=why)
     # El presupuesto del peso actúa como «nocional máximo» de ``size_position``; el margen de la
     # cartera se comprueba aparte (``PortfolioPlan.margin_ok``).
-    per_position = replace(rules, max_notional_frac=abs(weight) / rules.leverage, max_margin_frac=1.0)
+    per_position = replace(
+        rules, max_notional_frac=abs(weight) / rules.leverage, max_margin_frac=1.0
+    )
     dec = size_position(capital, price, stop, filters, per_position)
     if not dec.ok:
         if dec.notional > capital * abs(weight) + _TOL:
@@ -348,8 +367,9 @@ def plan_portfolio(
 ) -> PortfolioPlan:
     """Dimensiona una cartera objetivo con un capital dado (reglas en el docstring del módulo).
 
-    ``weights``: pesos con signo (fracción del capital), Σ|w| ≤ ``max_gross``. ``prices``: precio de
-    referencia (de marca). ``stops``: distancia al stop protector (fracción del precio, 0 < d < 0,5).
+    ``weights``: pesos con signo (fracción del capital), Σ|w| ≤ ``max_gross``. ``prices``: precio
+    de referencia (de marca). ``stops``: distancia al stop protector (fracción del precio,
+    0 < d < 0,5).
     ``slippage``: deslizamiento por lado opcional (fracción del precio, p. ej. medio diferencial).
     ``rules``: ``SizingRules`` (riesgo objetivo 1 %, techo 1,5 %, 1×, comisión taker 0,05 %); sus
     ``max_notional_frac`` y ``max_margin_frac`` se sustituyen por el presupuesto de cada peso.

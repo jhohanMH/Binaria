@@ -1,0 +1,242 @@
+{
+ "source": "Binance MCP del usuario (API oficial de producción USDⓈ-M); solo GET de mercado: ticker 24 h y bookTicker (todos los símbolos, una llamada cada uno), premiumIndex y orderBook por símbolo (limit 50 o 20).",
+ "snapshots_utc": {
+  "ticker24hr_window": [
+   "2026-12-05T15:20:00Z",
+   "2026-12-06T16:00:40Z"
+  ],
+  "bookTicker": "2026-12-06T16:01:28Z",
+  "premiumIndex": "2026-12-06T16:01:32Z",
+  "orderBooks": [
+   "2026-12-06T16:02:55Z",
+   "2026-12-06T18:25:59Z"
+  ]
+ },
+ "selection": "Los 25 símbolos del universo M007 que hoy están en TRADING (prioridad) más los 40 perpetuos USDT de mayor volumen 24 h (11 en común): 54 símbolos. orderBook con limit 50 para el top-40 (16:02–16:08Z) y limit 20 para los 14 del universo que no estaban en él (18:25Z).",
+ "method": {
+  "spread_bps": "(ask − bid)/mid × 10⁴, en la misma instantánea (orderBook) y en el bookTicker conjunto de todos los símbolos",
+  "depth_usdt": "Σ precio × cantidad de los niveles a ≤ 10 o 50 pb del mid, por lado",
+  "covered_bps": "distancia al mid del último nivel recibido; si es < 10 o 50 pb, la profundidad correspondiente es solo una cota inferior (lower_bound)",
+  "impact_bps_1000usdt": "deslizamiento del VWAP frente al mid de una orden a mercado de 1.000 USDT recorriendo el libro recibido",
+  "transcription": "Los libros se copiaron literalmente de las respuestas del MCP y se validaron: precios en la rejilla del tick, cantidades en la del paso, orden estricto y mejor bid < mejor ask."
+ },
+ "universe_not_tradable": {
+  "LUNAUSDT": "ausente de exchangeInfo y de premiumIndex (retirado)",
+  "MATICUSDT": "ausente de exchangeInfo (retirado); solo conserva precio de marca",
+  "FTMUSDT": "SETTLING (en exchangeInfo, no negociable)",
+  "EOSUSDT": "ausente de exchangeInfo (retirado); solo conserva precio de marca",
+  "LRCUSDT": "SETTLING (en exchangeInfo, no negociable)"
+ },
+ "summary": {
+  "universe_trading": {
+   "symbols": 25,
+   "spread_bps_orderBook": {
+    "n": 25,
+    "min": 0.022,
+    "p10": 0.646,
+    "median": 2.944,
+    "p90": 8.219,
+    "max": 12.384
+   },
+   "spread_bps_bookTicker": {
+    "n": 25,
+    "min": 0.022,
+    "p10": 0.646,
+    "median": 2.96,
+    "p90": 8.116,
+    "max": 12.262
+   },
+   "tick_bps": {
+    "n": 25,
+    "min": 0.022,
+    "p10": 0.646,
+    "median": 2.441,
+    "p90": 8.116,
+    "max": 12.262
+   },
+   "depth_10bps_min_side_usdt": {
+    "n": 25,
+    "min": 79,
+    "p10": 203.0,
+    "median": 17882,
+    "p90": 362612.0,
+    "max": 724889
+   },
+   "depth_50bps_min_side_usdt": {
+    "n": 25,
+    "min": 6417,
+    "p10": 12812.0,
+    "median": 151357,
+    "p90": 1604442.0,
+    "max": 7306681
+   },
+   "impact_bps_1000usdt_worst_side": {
+    "n": 25,
+    "min": 0.011,
+    "p10": 0.323,
+    "median": 3.868,
+    "p90": 11.609,
+    "max": 13.477
+   },
+   "lower_bound_10bps": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "lower_bound_50bps": [
+    "AXSUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "DOTUSDT",
+    "DYDXUSDT",
+    "ETHUSDT",
+    "FILUSDT",
+    "MANAUSDT"
+   ]
+  },
+  "top40_by_volume": {
+   "symbols": 40,
+   "spread_bps_orderBook": {
+    "n": 40,
+    "min": 0.022,
+    "p10": 0.238,
+    "median": 1.779,
+    "p90": 4.406,
+    "max": 13.184
+   },
+   "spread_bps_bookTicker": {
+    "n": 40,
+    "min": 0.022,
+    "p10": 0.213,
+    "median": 1.667,
+    "p90": 4.327,
+    "max": 13.132
+   },
+   "tick_bps": {
+    "n": 40,
+    "min": 0.022,
+    "p10": 0.213,
+    "median": 1.24,
+    "p90": 4.327,
+    "max": 13.132
+   },
+   "depth_10bps_min_side_usdt": {
+    "n": 40,
+    "min": 1044,
+    "p10": 2138.0,
+    "median": 22430.0,
+    "p90": 170077.0,
+    "max": 724889
+   },
+   "depth_50bps_min_side_usdt": {
+    "n": 40,
+    "min": 6230,
+    "p10": 17634.0,
+    "median": 152828.0,
+    "p90": 1072179.0,
+    "max": 7306681
+   },
+   "impact_bps_1000usdt_worst_side": {
+    "n": 40,
+    "min": 0.011,
+    "p10": 0.452,
+    "median": 1.892,
+    "p90": 6.222,
+    "max": 7.628
+   },
+   "lower_bound_10bps": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "HYPEUSDT",
+    "ZECUSDT"
+   ],
+   "lower_bound_50bps": [
+    "1000PEPEUSDT",
+    "ALGOUSDT",
+    "ARBUSDT",
+    "BCHUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "BTWUSDT",
+    "CKBUSDT",
+    "ETHUSDT",
+    "FIGHTUSDT",
+    "HYPEUSDT",
+    "POWERUSDT",
+    "TAOUSDT",
+    "XLMUSDT",
+    "XMRUSDT",
+    "ZECUSDT"
+   ]
+  },
+  "all_522_perps_bookTicker_spread_bps": {
+   "n": 522,
+   "min": 0.01,
+   "p10": 1.812,
+   "median": 6.6,
+   "p90": 13.514,
+   "max": 27.36
+  },
+  "note": "Comparación de costes: la comisión taker es 5 pb por lado. Para órdenes de ≤ 500 USDT por posición (capital ≤ 1.000 USDT) el coste de ejecución es ~medio diferencial más la comisión; la profundidad a 10 pb supera ese tamaño en todos los símbolos medidos salvo los señalados en depth_10bps_min_side_usdt.min."
+ },
+ "raw_sha256": {
+  "ticker24hr": "7b2534ded641ff3e24eb23390e2a41a5f5d1e3dd029f11d9e64453f5c8f11c44",
+  "bookTicker": "826860a48464c4579b48e695158dddad0a6c83a1b26391223864053c35c12d0b",
+  "premiumIndex": "7bc5f022503cd4df52d1d48c5d1d8616eec3febb994a160c6bb9c6077bb32410"
+ },
+ "symbols": {
+  "BTCUSDT": {"in_universe":true,"volume_rank":1,"quoteVolume24h_musdt":21929.84,"priceChangePct24h":9.772,"trades24h":17626456,"bookTicker":{"bid":"46385.50","ask":"46385.60","bidQty":"0.728","askQty":"1.086","spread_bps":0.022,"tick_bps":0.022,"top_of_book_usdt":33768.6},"orderBook":{"time_utc":"2026-12-06T16:02:55Z","limit":50,"bid":"46444.10","ask":"46444.20","spread_bps":0.022,"depth_usdt":{"bid_10bps":298664,"ask_10bps":66791,"bid_50bps":298664,"ask_50bps":66791},"covered_bps":{"bid":1.5,"ask":1.3},"lower_bound":{"10bps":true,"50bps":true},"impact_bps_1000usdt":{"buy":0.011,"sell":0.011}},"funding":{"lastFundingRate":"-0.00002398","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"46398.45157246"},
+  "ETHUSDT": {"in_universe":true,"volume_rank":2,"quoteVolume24h_musdt":10154.75,"priceChangePct24h":11.529,"trades24h":14764136,"bookTicker":{"bid":"1437.42","ask":"1437.43","bidQty":"28.516","askQty":"33.018","spread_bps":0.07,"tick_bps":0.07,"top_of_book_usdt":40989.5},"orderBook":{"time_utc":"2026-12-06T16:03:18Z","limit":50,"bid":"1438.70","ask":"1438.71","spread_bps":0.07,"depth_usdt":{"bid_10bps":878715,"ask_10bps":482139,"bid_50bps":878715,"ask_50bps":482139},"covered_bps":{"bid":3.6,"ask":3.4},"lower_bound":{"10bps":true,"50bps":true},"impact_bps_1000usdt":{"buy":0.035,"sell":0.035}},"funding":{"lastFundingRate":"0.00000519","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"1437.53675969"},
+  "SANDUSDT": {"in_universe":true,"volume_rank":149,"quoteVolume24h_musdt":6.15,"priceChangePct24h":15.183,"trades24h":120579,"bookTicker":{"bid":"0.02900","ask":"0.02902","bidQty":"35831","askQty":"33818","spread_bps":6.894,"tick_bps":3.447,"top_of_book_usdt":981.4},"orderBook":{"time_utc":"2026-12-06T18:25:25Z","limit":20,"bid":"0.02873","ask":"0.02874","spread_bps":3.48,"depth_usdt":{"bid_10bps":2352,"ask_10bps":7577,"bid_50bps":64377,"ask_50bps":59230},"covered_bps":{"bid":67.9,"ask":67.9},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":4.35,"sell":3.714}},"funding":{"lastFundingRate":"-0.00006352","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.02902356"},
+  "SOLUSDT": {"in_universe":true,"volume_rank":4,"quoteVolume24h_musdt":2113.52,"priceChangePct24h":13.892,"trades24h":2923716,"bookTicker":{"bid":"61.6300","ask":"61.6400","bidQty":"895.28","askQty":"1240.59","spread_bps":1.622,"tick_bps":1.622,"top_of_book_usdt":55176.1},"orderBook":{"time_utc":"2026-12-06T16:03:19Z","limit":50,"bid":"61.6900","ask":"61.7000","spread_bps":1.621,"depth_usdt":{"bid_10bps":724889,"ask_10bps":803340,"bid_50bps":7805687,"ask_50bps":7306681},"covered_bps":{"bid":80.2,"ask":80.2},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":0.81,"sell":0.81}},"funding":{"lastFundingRate":"-0.00000646","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"61.64000000"},
+  "GALAUSDT": {"in_universe":true,"volume_rank":128,"quoteVolume24h_musdt":8.34,"priceChangePct24h":20.703,"trades24h":107689,"bookTicker":{"bid":"0.0012370","ask":"0.0012380","bidQty":"1912133","askQty":"1088398","spread_bps":8.081,"tick_bps":8.081,"top_of_book_usdt":1347.4},"orderBook":{"time_utc":"2026-12-06T18:25:26Z","limit":20,"bid":"0.0012210","ask":"0.0012220","spread_bps":8.187,"depth_usdt":{"bid_10bps":1015,"ask_10bps":100,"bid_50bps":87525,"ask_50bps":61371},"covered_bps":{"bid":159.6,"ask":159.6},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":11.46,"sell":4.093}},"funding":{"lastFundingRate":"-0.00000765","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.00123711"},
+  "1000SHIBUSDT": {"in_universe":true,"volume_rank":54,"quoteVolume24h_musdt":35.56,"priceChangePct24h":14.103,"trades24h":313118,"bookTicker":{"bid":"0.003220","ask":"0.003221","bidQty":"67881","askQty":"1077821","spread_bps":3.105,"tick_bps":3.105,"top_of_book_usdt":218.6},"orderBook":{"time_utc":"2026-12-06T18:25:26Z","limit":20,"bid":"0.003225","ask":"0.003226","spread_bps":3.1,"depth_usdt":{"bid_10bps":34484,"ask_10bps":32994,"bid_50bps":319202,"ask_50bps":333125},"covered_bps":{"bid":60.5,"ask":60.5},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":3.983,"sell":1.55}},"funding":{"lastFundingRate":"-0.00010872","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.00322052"},
+  "AVAXUSDT": {"in_universe":true,"volume_rank":35,"quoteVolume24h_musdt":73.69,"priceChangePct24h":10.945,"trades24h":567204,"bookTicker":{"bid":"5.7040","ask":"5.7050","bidQty":"1066","askQty":"958","spread_bps":1.753,"tick_bps":1.753,"top_of_book_usdt":5465.4},"orderBook":{"time_utc":"2026-12-06T16:07:48Z","limit":50,"bid":"5.7150","ask":"5.7160","spread_bps":1.75,"depth_usdt":{"bid_10bps":45807,"ask_10bps":57197,"bid_50bps":321194,"ask_50bps":315234},"covered_bps":{"bid":86.6,"ask":86.6},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":0.875,"sell":2.275}},"funding":{"lastFundingRate":"-0.00004419","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"5.70678308"},
+  "MANAUSDT": {"in_universe":true,"volume_rank":221,"quoteVolume24h_musdt":3.33,"priceChangePct24h":15.97,"trades24h":78541,"bookTicker":{"bid":"0.0511200","ask":"0.0511300","bidQty":"203","askQty":"11664","spread_bps":1.956,"tick_bps":1.956,"top_of_book_usdt":10.4},"orderBook":{"time_utc":"2026-12-06T18:25:27Z","limit":20,"bid":"0.0506000","ask":"0.0506300","spread_bps":5.927,"depth_usdt":{"bid_10bps":394,"ask_10bps":1890,"bid_50bps":22970,"ask_50bps":27641},"covered_bps":{"bid":40.5,"ask":40.5},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":5.973,"sell":10.518}},"funding":{"lastFundingRate":"0.00004847","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.05116283"},
+  "NEARUSDT": {"in_universe":true,"volume_rank":12,"quoteVolume24h_musdt":397.25,"priceChangePct24h":15.11,"trades24h":1475015,"bookTicker":{"bid":"2.9730","ask":"2.9740","bidQty":"2099","askQty":"6687","spread_bps":3.363,"tick_bps":3.363,"top_of_book_usdt":6240.3},"orderBook":{"time_utc":"2026-12-06T16:04:51Z","limit":50,"bid":"2.9770","ask":"2.9780","spread_bps":3.359,"depth_usdt":{"bid_10bps":90411,"ask_10bps":75256,"bid_50bps":1466360,"ask_50bps":1758654},"covered_bps":{"bid":166.2,"ask":166.2},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":1.679,"sell":1.679}},"funding":{"lastFundingRate":"0.00005871","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"2.97400000"},
+  "XRPUSDT": {"in_universe":true,"volume_rank":6,"quoteVolume24h_musdt":767.51,"priceChangePct24h":9.583,"trades24h":2064854,"bookTicker":{"bid":"0.7773","ask":"0.7774","bidQty":"24349.7","askQty":"23046.3","spread_bps":1.286,"tick_bps":1.286,"top_of_book_usdt":17916.2},"orderBook":{"time_utc":"2026-12-06T16:03:19Z","limit":50,"bid":"0.7771","ask":"0.7772","spread_bps":1.287,"depth_usdt":{"bid_10bps":517915,"ask_10bps":520045,"bid_50bps":5812603,"ask_50bps":5078432},"covered_bps":{"bid":63.7,"ask":63.7},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":0.643,"sell":0.643}},"funding":{"lastFundingRate":"-0.00006393","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.77750000"},
+  "BNBUSDT": {"in_universe":true,"volume_rank":11,"quoteVolume24h_musdt":455.6,"priceChangePct24h":10.398,"trades24h":1789022,"bookTicker":{"bid":"457.250","ask":"457.260","bidQty":"4.86","askQty":"3.73","spread_bps":0.219,"tick_bps":0.219,"top_of_book_usdt":1705.6},"orderBook":{"time_utc":"2026-12-06T16:04:07Z","limit":50,"bid":"457.340","ask":"457.350","spread_bps":0.219,"depth_usdt":{"bid_10bps":232861,"ask_10bps":183322,"bid_50bps":250222,"ask_50bps":203113},"covered_bps":{"bid":11.0,"ask":10.8},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":0.109,"sell":0.109}},"funding":{"lastFundingRate":"0.00000000","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"457.22000000"},
+  "ADAUSDT": {"in_universe":true,"volume_rank":17,"quoteVolume24h_musdt":157.8,"priceChangePct24h":10.825,"trades24h":503061,"bookTicker":{"bid":"0.12910","ask":"0.12920","bidQty":"388007","askQty":"268414","spread_bps":7.743,"tick_bps":7.743,"top_of_book_usdt":34679.1},"orderBook":{"time_utc":"2026-12-06T16:05:36Z","limit":50,"bid":"0.12920","ask":"0.12930","spread_bps":7.737,"depth_usdt":{"bid_10bps":68175,"ask_10bps":10866,"bid_50bps":1174680,"ask_50bps":1028381},"covered_bps":{"bid":383.0,"ask":383.0},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":3.868,"sell":3.868}},"funding":{"lastFundingRate":"-0.00002014","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.12922544"},
+  "DOGEUSDT": {"in_universe":true,"volume_rank":10,"quoteVolume24h_musdt":457.36,"priceChangePct24h":15.973,"trades24h":1473233,"bookTicker":{"bid":"0.049030","ask":"0.049040","bidQty":"486406","askQty":"285006","spread_bps":2.039,"tick_bps":2.039,"top_of_book_usdt":13976.7},"orderBook":{"time_utc":"2026-12-06T16:04:06Z","limit":50,"bid":"0.049080","ask":"0.049090","spread_bps":2.037,"depth_usdt":{"bid_10bps":172190,"ask_10bps":168605,"bid_50bps":1696497,"ask_50bps":1873508},"covered_bps":{"bid":100.8,"ask":100.8},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":1.019,"sell":1.019}},"funding":{"lastFundingRate":"0.00005644","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.04904069"},
+  "DOTUSDT": {"in_universe":true,"volume_rank":49,"quoteVolume24h_musdt":39.53,"priceChangePct24h":11.132,"trades24h":514546,"bookTicker":{"bid":"0.531200","ask":"0.531300","bidQty":"2754.3","askQty":"2334.5","spread_bps":1.882,"tick_bps":1.882,"top_of_book_usdt":1240.3},"orderBook":{"time_utc":"2026-12-06T18:25:27Z","limit":20,"bid":"0.523500","ask":"0.523600","spread_bps":1.91,"depth_usdt":{"bid_10bps":17882,"ask_10bps":28809,"bid_50bps":158528,"ask_50bps":151357},"covered_bps":{"bid":37.2,"ask":37.2},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":0.955,"sell":2.477}},"funding":{"lastFundingRate":"-0.00016155","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.53145507"},
+  "SUSHIUSDT": {"in_universe":true,"volume_rank":220,"quoteVolume24h_musdt":3.35,"priceChangePct24h":12.569,"trades24h":124089,"bookTicker":{"bid":"0.1228","ask":"0.1229","bidQty":"6499","askQty":"9540","spread_bps":8.14,"tick_bps":8.14,"top_of_book_usdt":798.1},"orderBook":{"time_utc":"2026-12-06T18:25:27Z","limit":20,"bid":"0.1213","ask":"0.1214","spread_bps":8.241,"depth_usdt":{"bid_10bps":79,"ask_10bps":874,"bid_50bps":13746,"ask_50bps":17651},"covered_bps":{"bid":160.7,"ask":160.7},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":5.158,"sell":11.709}},"funding":{"lastFundingRate":"0.00005865","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.12290000"},
+  "ATOMUSDT": {"in_universe":true,"volume_rank":106,"quoteVolume24h_musdt":10.72,"priceChangePct24h":9.539,"trades24h":100929,"bookTicker":{"bid":"1.023","ask":"1.024","bidQty":"9620.05","askQty":"1748.00","spread_bps":9.77,"tick_bps":9.77,"top_of_book_usdt":1790.0},"orderBook":{"time_utc":"2026-12-06T18:25:28Z","limit":20,"bid":"1.030","ask":"1.031","spread_bps":9.704,"depth_usdt":{"bid_10bps":4763,"ask_10bps":4844,"bid_50bps":71725,"ask_50bps":109532},"covered_bps":{"bid":189.2,"ask":189.2},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":4.852,"sell":4.852}},"funding":{"lastFundingRate":"-0.00024314","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"1.02351352"},
+  "LINKUSDT": {"in_universe":true,"volume_rank":20,"quoteVolume24h_musdt":124.79,"priceChangePct24h":9.568,"trades24h":733487,"bookTicker":{"bid":"7.628","ask":"7.629","bidQty":"546.21","askQty":"5.31","spread_bps":1.311,"tick_bps":1.311,"top_of_book_usdt":40.5},"orderBook":{"time_utc":"2026-12-06T16:05:37Z","limit":50,"bid":"7.631","ask":"7.632","spread_bps":1.31,"depth_usdt":{"bid_10bps":61287,"ask_10bps":74719,"bid_50bps":772830,"ask_50bps":757694},"covered_bps":{"bid":64.9,"ask":64.9},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":0.655,"sell":0.655}},"funding":{"lastFundingRate":"-0.00005424","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"7.63073431"},
+  "LTCUSDT": {"in_universe":true,"volume_rank":30,"quoteVolume24h_musdt":82.7,"priceChangePct24h":7.707,"trades24h":483366,"bookTicker":{"bid":"33.78","ask":"33.79","bidQty":"399.442","askQty":"55.425","spread_bps":2.96,"tick_bps":2.96,"top_of_book_usdt":1872.8},"orderBook":{"time_utc":"2026-12-06T16:07:04Z","limit":50,"bid":"33.96","ask":"33.97","spread_bps":2.944,"depth_usdt":{"bid_10bps":33286,"ask_10bps":60089,"bid_50bps":586811,"ask_50bps":539771},"covered_bps":{"bid":145.7,"ask":145.7},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":1.472,"sell":1.472}},"funding":{"lastFundingRate":"-0.00005087","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"33.85000000"},
+  "CRVUSDT": {"in_universe":true,"volume_rank":67,"quoteVolume24h_musdt":24.67,"priceChangePct24h":7.401,"trades24h":236846,"bookTicker":{"bid":"0.130600","ask":"0.130700","bidQty":"13424.3","askQty":"28912.9","spread_bps":7.654,"tick_bps":7.654,"top_of_book_usdt":1753.2},"orderBook":{"time_utc":"2026-12-06T18:25:57Z","limit":20,"bid":"0.127300","ask":"0.127400","spread_bps":7.852,"depth_usdt":{"bid_10bps":14548,"ask_10bps":1318,"bid_50bps":150482,"ask_50bps":208368},"covered_bps":{"bid":153.1,"ask":153.1},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":3.926,"sell":3.926}},"funding":{"lastFundingRate":"0.00009897","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.13068809"},
+  "ALICEUSDT": {"in_universe":true,"volume_rank":377,"quoteVolume24h_musdt":1.48,"priceChangePct24h":14.951,"trades24h":67606,"bookTicker":{"bid":"0.081500","ask":"0.081600","bidQty":"6589.6","askQty":"4298.0","spread_bps":12.262,"tick_bps":12.262,"top_of_book_usdt":350.7},"orderBook":{"time_utc":"2026-12-06T18:25:57Z","limit":20,"bid":"0.080700","ask":"0.080800","spread_bps":12.384,"depth_usdt":{"bid_10bps":412,"ask_10bps":3276,"bid_50bps":6417,"ask_50bps":12436},"covered_bps":{"bid":241.5,"ask":241.5},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":6.192,"sell":13.477}},"funding":{"lastFundingRate":"0.00005000","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.08156503"},
+  "XTZUSDT": {"in_universe":true,"volume_rank":301,"quoteVolume24h_musdt":2.1,"priceChangePct24h":10.782,"trades24h":65774,"bookTicker":{"bid":"0.194500","ask":"0.194600","bidQty":"1943.4","askQty":"1641.4","spread_bps":5.14,"tick_bps":5.14,"top_of_book_usdt":319.4},"orderBook":{"time_utc":"2026-12-06T18:25:58Z","limit":20,"bid":"0.193100","ask":"0.193200","spread_bps":5.177,"depth_usdt":{"bid_10bps":592,"ask_10bps":660,"bid_50bps":12190,"ask_50bps":15033},"covered_bps":{"bid":101.0,"ask":101.0},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":9.144,"sell":9.105}},"funding":{"lastFundingRate":"0.00005000","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.19460000"},
+  "DYDXUSDT": {"in_universe":true,"volume_rank":258,"quoteVolume24h_musdt":2.57,"priceChangePct24h":11.683,"trades24h":146360,"bookTicker":{"bid":"0.054970","ask":"0.055010","bidQty":"17483.8","askQty":"181.9","spread_bps":7.274,"tick_bps":1.819,"top_of_book_usdt":10.0},"orderBook":{"time_utc":"2026-12-06T18:25:58Z","limit":20,"bid":"0.053790","ask":"0.053800","spread_bps":1.859,"depth_usdt":{"bid_10bps":1329,"ask_10bps":146,"bid_50bps":17414,"ask_50bps":18415},"covered_bps":{"bid":36.2,"ask":36.2},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":10.049,"sell":5.221}},"funding":{"lastFundingRate":"0.00004349","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.05497916"},
+  "FILUSDT": {"in_universe":true,"volume_rank":43,"quoteVolume24h_musdt":56.18,"priceChangePct24h":7.587,"trades24h":550338,"bookTicker":{"bid":"0.409700","ask":"0.409800","bidQty":"1458.0","askQty":"1239.0","spread_bps":2.441,"tick_bps":2.441,"top_of_book_usdt":507.7},"orderBook":{"time_utc":"2026-12-06T18:25:59Z","limit":20,"bid":"0.408900","ask":"0.409000","spread_bps":2.445,"depth_usdt":{"bid_10bps":29612,"ask_10bps":43769,"bid_50bps":328928,"ask_50bps":386434},"covered_bps":{"bid":47.7,"ask":47.7},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":1.223,"sell":1.223}},"funding":{"lastFundingRate":"0.00003355","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.40980000"},
+  "AXSUSDT": {"in_universe":true,"volume_rank":189,"quoteVolume24h_musdt":4.35,"priceChangePct24h":12.943,"trades24h":106763,"bookTicker":{"bid":"0.52360","ask":"0.52370","bidQty":"595","askQty":"127","spread_bps":1.91,"tick_bps":1.91,"top_of_book_usdt":66.5},"orderBook":{"time_utc":"2026-12-06T18:25:59Z","limit":20,"bid":"0.51790","ask":"0.51800","spread_bps":1.931,"depth_usdt":{"bid_10bps":2802,"ask_10bps":880,"bid_50bps":29383,"ask_50bps":31688},"covered_bps":{"bid":37.6,"ask":37.6},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":7.203,"sell":4.385}},"funding":{"lastFundingRate":"0.00004853","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.52383162"},
+  "EGLDUSDT": {"in_universe":true,"volume_rank":288,"quoteVolume24h_musdt":2.25,"priceChangePct24h":9.473,"trades24h":59766,"bookTicker":{"bid":"1.850","ask":"1.851","bidQty":"223.5","askQty":"3.2","spread_bps":5.404,"tick_bps":5.404,"top_of_book_usdt":5.9},"orderBook":{"time_utc":"2026-12-06T18:25:59Z","limit":20,"bid":"1.835","ask":"1.836","spread_bps":5.448,"depth_usdt":{"bid_10bps":289,"ask_10bps":1802,"bid_50bps":11524,"ask_50bps":23452},"covered_bps":{"bid":106.2,"ask":106.2},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":6.094,"sell":11.862}},"funding":{"lastFundingRate":"0.00003763","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"1.85159204"},
+  "ZECUSDT": {"in_universe":false,"volume_rank":3,"quoteVolume24h_musdt":2188.7,"priceChangePct24h":7.172,"trades24h":8023026,"bookTicker":{"bid":"828.90","ask":"828.91","bidQty":"1.681","askQty":"17.448","spread_bps":0.121,"tick_bps":0.121,"top_of_book_usdt":1393.4},"orderBook":{"time_utc":"2026-12-06T16:03:18Z","limit":50,"bid":"831.97","ask":"831.99","spread_bps":0.24,"depth_usdt":{"bid_10bps":67126,"ask_10bps":91728,"bid_50bps":67126,"ask_50bps":91728},"covered_bps":{"bid":6.1,"ask":6.6},"lower_bound":{"10bps":true,"50bps":true},"impact_bps_1000usdt":{"buy":0.12,"sell":0.717}},"funding":{"lastFundingRate":"0.00010000","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"828.85000000"},
+  "STRKUSDT": {"in_universe":false,"volume_rank":5,"quoteVolume24h_musdt":1228.02,"priceChangePct24h":44.002,"trades24h":11465876,"bookTicker":{"bid":"0.0682200","ask":"0.0682300","bidQty":"3333.1","askQty":"5463.9","spread_bps":1.466,"tick_bps":1.466,"top_of_book_usdt":227.4},"orderBook":{"time_utc":"2026-12-06T16:03:19Z","limit":50,"bid":"0.0684600","ask":"0.0684700","spread_bps":1.461,"depth_usdt":{"bid_10bps":13502,"ask_10bps":10933,"bid_50bps":96896,"ask_50bps":125689},"covered_bps":{"bid":72.3,"ask":72.3},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":2.964,"sell":1.63}},"funding":{"lastFundingRate":"0.00000437","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.06823675"},
+  "HYPEUSDT": {"in_universe":false,"volume_rank":7,"quoteVolume24h_musdt":685.53,"priceChangePct24h":9.001,"trades24h":3160466,"bookTicker":{"bid":"61.73100","ask":"61.73200","bidQty":"132.68","askQty":"21.22","spread_bps":0.162,"tick_bps":0.162,"top_of_book_usdt":1310.0},"orderBook":{"time_utc":"2026-12-06T16:04:05Z","limit":50,"bid":"61.79100","ask":"61.79200","spread_bps":0.162,"depth_usdt":{"bid_10bps":159695,"ask_10bps":147068,"bid_50bps":159695,"ask_50bps":147068},"covered_bps":{"bid":8.2,"ask":8.3},"lower_bound":{"10bps":true,"50bps":true},"impact_bps_1000usdt":{"buy":0.081,"sell":0.231}},"funding":{"lastFundingRate":"-0.00000054","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"61.74741667"},
+  "CKBUSDT": {"in_universe":false,"volume_rank":8,"quoteVolume24h_musdt":552.58,"priceChangePct24h":7.736,"trades24h":8064191,"bookTicker":{"bid":"0.0015097","ask":"0.0015100","bidQty":"12195","askQty":"56042","spread_bps":1.987,"tick_bps":0.662,"top_of_book_usdt":18.4},"orderBook":{"time_utc":"2026-12-06T16:04:06Z","limit":50,"bid":"0.0015175","ask":"0.0015179","spread_bps":2.636,"depth_usdt":{"bid_10bps":3414,"ask_10bps":4065,"bid_50bps":19456,"ask_50bps":18366},"covered_bps":{"bid":34.9,"ask":34.3},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":3.911,"sell":2.171}},"funding":{"lastFundingRate":"-0.00575725","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.00151050"},
+  "EVAAUSDT": {"in_universe":false,"volume_rank":9,"quoteVolume24h_musdt":524.12,"priceChangePct24h":2.527,"trades24h":14056258,"bookTicker":{"bid":"0.495700","ask":"0.495900","bidQty":"139.9","askQty":"135.7","spread_bps":4.034,"tick_bps":2.017,"top_of_book_usdt":67.3},"orderBook":{"time_utc":"2026-12-06T16:04:06Z","limit":50,"bid":"0.489600","ask":"0.489700","spread_bps":2.042,"depth_usdt":{"bid_10bps":2570,"ask_10bps":2536,"bid_50bps":30999,"ask_50bps":32398},"covered_bps":{"bid":101.1,"ask":101.1},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":4.753,"sell":3.285}},"funding":{"lastFundingRate":"0.00063738","intervalHours":1,"nextFundingTime_utc":"2026-12-06T17:00:00Z"},"markPrice":"0.49610000"},
+  "1000PEPEUSDT": {"in_universe":false,"volume_rank":13,"quoteVolume24h_musdt":369.81,"priceChangePct24h":26.779,"trades24h":3353051,"bookTicker":{"bid":"0.0035340","ask":"0.0035341","bidQty":"282576","askQty":"213993","spread_bps":0.283,"tick_bps":0.283,"top_of_book_usdt":756.3},"orderBook":{"time_utc":"2026-12-06T16:04:52Z","limit":50,"bid":"0.0035411","ask":"0.0035412","spread_bps":0.282,"depth_usdt":{"bid_10bps":34672,"ask_10bps":51504,"bid_50bps":100971,"ask_50bps":105859},"covered_bps":{"bid":14.0,"ask":14.3},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":0.477,"sell":0.141}},"funding":{"lastFundingRate":"-0.00104802","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.00353938"},
+  "ALGOUSDT": {"in_universe":false,"volume_rank":14,"quoteVolume24h_musdt":246.3,"priceChangePct24h":11.788,"trades24h":3448045,"bookTicker":{"bid":"0.134190","ask":"0.134220","bidQty":"79.4","askQty":"3576.9","spread_bps":2.235,"tick_bps":0.745,"top_of_book_usdt":10.7},"orderBook":{"time_utc":"2026-12-06T16:04:52Z","limit":50,"bid":"0.134550","ask":"0.134570","spread_bps":1.486,"depth_usdt":{"bid_10bps":6029,"ask_10bps":12602,"bid_50bps":99367,"ask_50bps":117544},"covered_bps":{"bid":37.2,"ask":37.2},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":1.346,"sell":2.474}},"funding":{"lastFundingRate":"-0.00055198","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.13431568"},
+  "BTWUSDT": {"in_universe":false,"volume_rank":15,"quoteVolume24h_musdt":215.65,"priceChangePct24h":-8.578,"trades24h":4515209,"bookTicker":{"bid":"2.7324000","ask":"2.7328000","bidQty":"2","askQty":"70","spread_bps":1.464,"tick_bps":0.366,"top_of_book_usdt":5.5},"orderBook":{"time_utc":"2026-12-06T16:04:52Z","limit":50,"bid":"2.7396000","ask":"2.7403000","spread_bps":2.555,"depth_usdt":{"bid_10bps":4028,"ask_10bps":2196,"bid_50bps":9818,"ask_50bps":7453},"covered_bps":{"bid":19.9,"ask":19.5},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":3.699,"sell":2.538}},"funding":{"lastFundingRate":"-0.00027696","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"2.73493299"},
+  "SUIUSDT": {"in_universe":false,"volume_rank":16,"quoteVolume24h_musdt":159.63,"priceChangePct24h":12.978,"trades24h":1048264,"bookTicker":{"bid":"0.597300","ask":"0.597400","bidQty":"4296.6","askQty":"5646.8","spread_bps":1.674,"tick_bps":1.674,"top_of_book_usdt":2566.4},"orderBook":{"time_utc":"2026-12-06T16:04:53Z","limit":50,"bid":"0.597200","ask":"0.597300","spread_bps":1.674,"depth_usdt":{"bid_10bps":89947,"ask_10bps":111518,"bid_50bps":863339,"ask_50bps":779370},"covered_bps":{"bid":82.9,"ask":82.9},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":0.837,"sell":0.837}},"funding":{"lastFundingRate":"0.00000958","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.59740000"},
+  "POWERUSDT": {"in_universe":false,"volume_rank":18,"quoteVolume24h_musdt":143.3,"priceChangePct24h":168.47,"trades24h":2417710,"bookTicker":{"bid":"0.1355500","ask":"0.1355600","bidQty":"369","askQty":"124","spread_bps":0.738,"tick_bps":0.738,"top_of_book_usdt":16.8},"orderBook":{"time_utc":"2026-12-06T16:05:36Z","limit":50,"bid":"0.1371300","ask":"0.1371700","spread_bps":2.917,"depth_usdt":{"bid_10bps":1271,"ask_10bps":1271,"bid_50bps":51421,"ask_50bps":11046},"covered_bps":{"bid":38.6,"ask":42.3},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":6.866,"sell":5.482}},"funding":{"lastFundingRate":"0.00124867","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.13549000"},
+  "ENAUSDT": {"in_universe":false,"volume_rank":19,"quoteVolume24h_musdt":133.46,"priceChangePct24h":12.413,"trades24h":1340617,"bookTicker":{"bid":"0.0939600","ask":"0.0939700","bidQty":"21652","askQty":"2292","spread_bps":1.064,"tick_bps":1.064,"top_of_book_usdt":215.4},"orderBook":{"time_utc":"2026-12-06T16:05:37Z","limit":50,"bid":"0.0939700","ask":"0.0939800","spread_bps":1.064,"depth_usdt":{"bid_10bps":30757,"ask_10bps":32782,"bid_50bps":336397,"ask_50bps":336884},"covered_bps":{"bid":52.7,"ask":52.7},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":0.532,"sell":0.532}},"funding":{"lastFundingRate":"0.00003766","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.09398000"},
+  "UNIUSDT": {"in_universe":false,"volume_rank":21,"quoteVolume24h_musdt":112.38,"priceChangePct24h":13.78,"trades24h":676174,"bookTicker":{"bid":"4.0490","ask":"4.0500","bidQty":"856","askQty":"39","spread_bps":2.469,"tick_bps":2.469,"top_of_book_usdt":157.9},"orderBook":{"time_utc":"2026-12-06T16:05:38Z","limit":50,"bid":"4.0470","ask":"4.0480","spread_bps":2.471,"depth_usdt":{"bid_10bps":61278,"ask_10bps":46498,"bid_50bps":635965,"ask_50bps":607246},"covered_bps":{"bid":122.3,"ask":122.3},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":1.235,"sell":1.235}},"funding":{"lastFundingRate":"-0.00003483","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"4.04978281"},
+  "BCHUSDT": {"in_universe":false,"volume_rank":22,"quoteVolume24h_musdt":105.55,"priceChangePct24h":17.505,"trades24h":990632,"bookTicker":{"bid":"178.14","ask":"178.16","bidQty":"0.237","askQty":"2.911","spread_bps":1.123,"tick_bps":0.561,"top_of_book_usdt":42.2},"orderBook":{"time_utc":"2026-12-06T16:06:20Z","limit":50,"bid":"178.51","ask":"178.52","spread_bps":0.56,"depth_usdt":{"bid_10bps":47167,"ask_10bps":24516,"bid_50bps":187690,"ask_50bps":145526},"covered_bps":{"bid":27.7,"ask":27.7},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":0.787,"sell":1.281}},"funding":{"lastFundingRate":"-0.00001731","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"178.16000000"},
+  "WLDUSDT": {"in_universe":false,"volume_rank":23,"quoteVolume24h_musdt":97.07,"priceChangePct24h":15.278,"trades24h":530772,"bookTicker":{"bid":"0.2079000","ask":"0.2080000","bidQty":"30320","askQty":"62572","spread_bps":4.809,"tick_bps":4.809,"top_of_book_usdt":6303.5},"orderBook":{"time_utc":"2026-12-06T16:06:20Z","limit":50,"bid":"0.2076000","ask":"0.2077000","spread_bps":4.816,"depth_usdt":{"bid_10bps":20343,"ask_10bps":30547,"bid_50bps":298776,"ask_50bps":341375},"covered_bps":{"bid":238.4,"ask":238.4},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":2.408,"sell":2.408}},"funding":{"lastFundingRate":"-0.00033211","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.20800000"},
+  "FIGHTUSDT": {"in_universe":false,"volume_rank":24,"quoteVolume24h_musdt":92.72,"priceChangePct24h":-11.449,"trades24h":2563197,"bookTicker":{"bid":"0.0198030","ask":"0.0198090","bidQty":"365","askQty":"286","spread_bps":3.029,"tick_bps":0.505,"top_of_book_usdt":5.7},"orderBook":{"time_utc":"2026-12-06T16:06:21Z","limit":50,"bid":"0.0199410","ask":"0.0199470","spread_bps":3.008,"depth_usdt":{"bid_10bps":4267,"ask_10bps":1617,"bid_50bps":10013,"ask_50bps":6230},"covered_bps":{"bid":26.1,"ask":26.1},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":4.288,"sell":4.874}},"funding":{"lastFundingRate":"0.00075725","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.01983275"},
+  "TAOUSDT": {"in_universe":false,"volume_rank":25,"quoteVolume24h_musdt":92.55,"priceChangePct24h":12.806,"trades24h":965118,"bookTicker":{"bid":"156.76","ask":"156.77","bidQty":"1.963","askQty":"15.126","spread_bps":0.638,"tick_bps":0.638,"top_of_book_usdt":307.7},"orderBook":{"time_utc":"2026-12-06T16:06:21Z","limit":50,"bid":"157.09","ask":"157.10","spread_bps":0.637,"depth_usdt":{"bid_10bps":25264,"ask_10bps":49349,"bid_50bps":193448,"ask_50bps":215427},"covered_bps":{"bid":31.5,"ask":31.5},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":0.318,"sell":1.179}},"funding":{"lastFundingRate":"-0.00011623","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"156.77000000"},
+  "HBARUSDT": {"in_universe":false,"volume_rank":26,"quoteVolume24h_musdt":88.78,"priceChangePct24h":16.112,"trades24h":1061145,"bookTicker":{"bid":"0.05175","ask":"0.05176","bidQty":"2525","askQty":"19851","spread_bps":1.932,"tick_bps":1.932,"top_of_book_usdt":130.7},"orderBook":{"time_utc":"2026-12-06T16:06:22Z","limit":50,"bid":"0.05203","ask":"0.05204","spread_bps":1.922,"depth_usdt":{"bid_10bps":29109,"ask_10bps":11973,"bid_50bps":254365,"ask_50bps":228134},"covered_bps":{"bid":95.1,"ask":95.1},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":1.97,"sell":0.961}},"funding":{"lastFundingRate":"-0.00007590","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.05176000"},
+  "TRUMPUSDT": {"in_universe":false,"volume_rank":27,"quoteVolume24h_musdt":87.24,"priceChangePct24h":13.274,"trades24h":388818,"bookTicker":{"bid":"0.768000","ask":"0.769000","bidQty":"55436.07","askQty":"10455.59","spread_bps":13.012,"tick_bps":13.012,"top_of_book_usdt":8040.3},"orderBook":{"time_utc":"2026-12-06T16:07:03Z","limit":50,"bid":"0.771000","ask":"0.772000","spread_bps":12.962,"depth_usdt":{"bid_10bps":20241,"ask_10bps":5581,"bid_50bps":148844,"ask_50bps":149932},"covered_bps":{"bid":641.6,"ask":641.6},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":6.481,"sell":6.481}},"funding":{"lastFundingRate":"-0.00002663","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.76900000"},
+  "MEMEUSDT": {"in_universe":false,"volume_rank":28,"quoteVolume24h_musdt":85.12,"priceChangePct24h":-1.101,"trades24h":1589211,"bookTicker":{"bid":"0.0004233","ask":"0.0004234","bidQty":"12689","askQty":"541783","spread_bps":2.362,"tick_bps":2.362,"top_of_book_usdt":5.4},"orderBook":{"time_utc":"2026-12-06T16:07:03Z","limit":50,"bid":"0.0004206","ask":"0.0004207","spread_bps":2.377,"depth_usdt":{"bid_10bps":4357,"ask_10bps":2551,"bid_50bps":29633,"ask_50bps":27826},"covered_bps":{"bid":117.7,"ask":117.7},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":4.854,"sell":3.894}},"funding":{"lastFundingRate":"-0.00165526","intervalHours":1,"nextFundingTime_utc":"2026-12-06T17:00:00Z"},"markPrice":"0.00042380"},
+  "INJUSDT": {"in_universe":false,"volume_rank":29,"quoteVolume24h_musdt":83.1,"priceChangePct24h":22.082,"trades24h":905604,"bookTicker":{"bid":"5.527000","ask":"5.528000","bidQty":"42.3","askQty":"357.8","spread_bps":1.809,"tick_bps":1.809,"top_of_book_usdt":233.8},"orderBook":{"time_utc":"2026-12-06T16:07:03Z","limit":50,"bid":"5.531000","ask":"5.532000","spread_bps":1.808,"depth_usdt":{"bid_10bps":21376,"ask_10bps":12956,"bid_50bps":201716,"ask_50bps":151535},"covered_bps":{"bid":89.5,"ask":89.5},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":1.792,"sell":2.407}},"funding":{"lastFundingRate":"-0.00003104","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"5.52739730"},
+  "XLMUSDT": {"in_universe":false,"volume_rank":31,"quoteVolume24h_musdt":82.24,"priceChangePct24h":13.749,"trades24h":800157,"bookTicker":{"bid":"0.12048","ask":"0.12050","bidQty":"88","askQty":"1659","spread_bps":1.66,"tick_bps":0.83,"top_of_book_usdt":10.6},"orderBook":{"time_utc":"2026-12-06T16:07:04Z","limit":50,"bid":"0.12099","ask":"0.12100","spread_bps":0.826,"depth_usdt":{"bid_10bps":58381,"ask_10bps":36574,"bid_50bps":423852,"ask_50bps":276208},"covered_bps":{"bid":40.9,"ask":40.9},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":1.326,"sell":0.526}},"funding":{"lastFundingRate":"-0.00013287","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.12050304"},
+  "AAVEUSDT": {"in_universe":false,"volume_rank":32,"quoteVolume24h_musdt":81.22,"priceChangePct24h":15.735,"trades24h":789930,"bookTicker":{"bid":"83.850","ask":"83.860","bidQty":"2.7","askQty":"16.9","spread_bps":1.193,"tick_bps":1.193,"top_of_book_usdt":226.4},"orderBook":{"time_utc":"2026-12-06T16:07:47Z","limit":50,"bid":"83.670","ask":"83.680","spread_bps":1.195,"depth_usdt":{"bid_10bps":56496,"ask_10bps":26934,"bid_50bps":309726,"ask_50bps":182429},"covered_bps":{"bid":59.2,"ask":59.2},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":1.113,"sell":1.483}},"funding":{"lastFundingRate":"-0.00007388","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"83.89000000"},
+  "ARBUSDT": {"in_universe":false,"volume_rank":33,"quoteVolume24h_musdt":80.92,"priceChangePct24h":21.844,"trades24h":1303652,"bookTicker":{"bid":"0.114460","ask":"0.114470","bidQty":"1504.5","askQty":"572.2","spread_bps":0.874,"tick_bps":0.874,"top_of_book_usdt":65.5},"orderBook":{"time_utc":"2026-12-06T16:07:48Z","limit":50,"bid":"0.113980","ask":"0.113990","spread_bps":0.877,"depth_usdt":{"bid_10bps":10517,"ask_10bps":13885,"bid_50bps":160784,"ask_50bps":154120},"covered_bps":{"bid":43.4,"ask":43.4},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":1.722,"sell":2.164}},"funding":{"lastFundingRate":"0.00001514","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"0.11443024"},
+  "XMRUSDT": {"in_universe":false,"volume_rank":34,"quoteVolume24h_musdt":77.54,"priceChangePct24h":22.214,"trades24h":989622,"bookTicker":{"bid":"298.42","ask":"298.48","bidQty":"1.012","askQty":"0.200","spread_bps":2.01,"tick_bps":0.335,"top_of_book_usdt":59.7},"orderBook":{"time_utc":"2026-12-06T16:07:48Z","limit":50,"bid":"298.06","ask":"298.19","spread_bps":4.361,"depth_usdt":{"bid_10bps":7220,"ask_10bps":8478,"bid_50bps":38541,"ask_50bps":28497},"covered_bps":{"bid":19.6,"ask":19.3},"lower_bound":{"10bps":false,"50bps":true},"impact_bps_1000usdt":{"buy":4.314,"sell":2.18}},"funding":{"lastFundingRate":"0.00121047","intervalHours":8,"nextFundingTime_utc":"2026-12-07T00:00:00Z"},"markPrice":"298.29000000"},
+  "PUMPUSDT": {"in_universe":false,"volume_rank":36,"quoteVolume24h_musdt":68.23,"priceChangePct24h":11.605,"trades24h":539146,"bookTicker":{"bid":"0.0023390","ask":"0.0023400","bidQty":"3162963","askQty":"246285","spread_bps":4.274,"tick_bps":4.274,"top_of_book_usdt":576.3},"orderBook":{"time_utc":"2026-12-06T16:07:49Z","limit":50,"bid":"0.0023500","ask":"0.0023510","spread_bps":4.254,"depth_usdt":{"bid_10bps":23250,"ask_10bps":9418,"bid_50bps":363178,"ask_50bps":291475},"covered_bps":{"bid":210.6,"ask":210.6},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":3.374,"sell":2.127}},"funding":{"lastFundingRate":"-0.00003950","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.00234048"},
+  "AVAAIUSDT": {"in_universe":false,"volume_rank":37,"quoteVolume24h_musdt":67.98,"priceChangePct24h":71.314,"trades24h":1121131,"bookTicker":{"bid":"0.0089710","ask":"0.0089720","bidQty":"23017","askQty":"2350","spread_bps":1.115,"tick_bps":1.115,"top_of_book_usdt":21.1},"orderBook":{"time_utc":"2026-12-06T16:08:31Z","limit":50,"bid":"0.0089800","ask":"0.0089810","spread_bps":1.114,"depth_usdt":{"bid_10bps":5958,"ask_10bps":34045,"bid_50bps":43234,"ask_50bps":618135},"covered_bps":{"bid":55.1,"ask":58.5},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":1.111,"sell":1.814}},"funding":{"lastFundingRate":"0.00049818","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.00896250"},
+  "WLFIUSDT": {"in_universe":false,"volume_rank":38,"quoteVolume24h_musdt":64.73,"priceChangePct24h":9.51,"trades24h":500473,"bookTicker":{"bid":"0.0076100","ask":"0.0076200","bidQty":"490087","askQty":"736619","spread_bps":13.132,"tick_bps":13.132,"top_of_book_usdt":3729.6},"orderBook":{"time_utc":"2026-12-06T16:08:31Z","limit":50,"bid":"0.0075800","ask":"0.0075900","spread_bps":13.184,"depth_usdt":{"bid_10bps":5466,"ask_10bps":6514,"bid_50bps":34723,"ask_50bps":42720},"covered_bps":{"bid":652.6,"ask":652.6},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":6.592,"sell":6.592}},"funding":{"lastFundingRate":"-0.00066658","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.00761320"},
+  "XPLUSDT": {"in_universe":false,"volume_rank":39,"quoteVolume24h_musdt":62.15,"priceChangePct24h":3.893,"trades24h":1140229,"bookTicker":{"bid":"0.0265500","ask":"0.0265600","bidQty":"17037","askQty":"5634","spread_bps":3.766,"tick_bps":3.766,"top_of_book_usdt":149.6},"orderBook":{"time_utc":"2026-12-06T16:08:32Z","limit":50,"bid":"0.0265300","ask":"0.0265400","spread_bps":3.769,"depth_usdt":{"bid_10bps":1619,"ask_10bps":5634,"bid_50bps":47168,"ask_50bps":38249},"covered_bps":{"bid":186.5,"ask":186.5},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":3.442,"sell":6.193}},"funding":{"lastFundingRate":"0.00002498","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.02656000"},
+  "OUSDT": {"in_universe":false,"volume_rank":40,"quoteVolume24h_musdt":59.81,"priceChangePct24h":-9.729,"trades24h":1630531,"bookTicker":{"bid":"0.8622000","ask":"0.8623000","bidQty":"247","askQty":"315","spread_bps":1.16,"tick_bps":1.16,"top_of_book_usdt":213.0},"orderBook":{"time_utc":"2026-12-06T16:08:32Z","limit":50,"bid":"0.8588000","ask":"0.8591000","spread_bps":3.493,"depth_usdt":{"bid_10bps":1574,"ask_10bps":1044,"bid_50bps":10878,"ask_50bps":7544},"covered_bps":{"bid":58.8,"ask":58.8},"lower_bound":{"10bps":false,"50bps":false},"impact_bps_1000usdt":{"buy":7.628,"sell":6.436}},"funding":{"lastFundingRate":"0.00046267","intervalHours":4,"nextFundingTime_utc":"2026-12-06T20:00:00Z"},"markPrice":"0.86185911"}
+ }
+}
