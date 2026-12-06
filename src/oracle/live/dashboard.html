@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORACLE · panel</title>
+<style>
+.viz-root{color-scheme:light;--surface-1:#fff;--page:#f9f9f9;--ink:#191919;--ink-2:#666;--grid:#e7e7e7;--axis:#c2c2c2;
+--border:rgba(11,11,11,.10);--series-1:#257de0;--good:#0aac23;--warning:#fbb315;--serious:#f18a59;--critical:#dc3c3d;
+--up:#006c10;--down:#dc3c3d}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#191919;
+--page:#0b0b0b;--ink:#efefef;--ink-2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);--series-1:#338ced;
+--up:#53c556;--down:#eb6263}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-1:#191919;--page:#0b0b0b;--ink:#efefef;--ink-2:#9c9c9c;
+--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);--series-1:#338ced;--up:#53c556;--down:#eb6263}
+body{margin:0}
+.viz-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);min-height:100vh;padding:20px;box-sizing:border-box}
+h1{font-size:18px;margin:0 0 4px} .sub{color:var(--ink-2);font-size:13px}
+.banner{display:inline-block;padding:4px 10px;border-radius:6px;border:1px solid var(--border);font-weight:600;font-size:13px;margin-right:8px}
+.health{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.label{color:var(--ink-2);font-size:12px} .value{font-size:20px;font-weight:600;margin-top:4px} .note{color:var(--ink-2);font-size:12px;margin-top:2px}
+.hero{font-size:48px;font-weight:600;line-height:1.1}
+table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--grid)} th{color:var(--ink-2);font-weight:500}
+section{margin-top:16px} h2{font-size:14px;margin:0 0 8px}
+svg text{fill:var(--ink-2);font-size:11px} #tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);
+border-radius:6px;padding:6px 8px;font-size:12px;display:none} #tip b{display:block;font-size:13px}
+</style></head>
+<body><div class="viz-root">
+<div><span class="banner" id="venue"></span><span class="health"><span class="dot" id="hdot"></span><span id="htext"></span></span></div>
+<h1 id="title">ORACLE</h1><div class="sub" id="gen"></div>
+<section class="card"><div class="label">Resultado realizado acumulado (USDT, neto de comisiones y funding)</div><div class="hero" id="hero">–</div>
+<div class="note" id="heronote"></div></section>
+<div class="grid" id="tiles"></div>
+<section class="card"><h2>Curva de resultado realizado (USDT)</h2><div id="chart"></div>
+<div class="note">Un punto por operación cerrada. La tabla de operaciones es la vista de datos de este gráfico.</div></section>
+<section class="card"><h2>Historial de operaciones</h2><table id="trades"></table></section>
+<section class="card"><h2>Eventos recientes</h2><table id="events"></table></section>
+<div id="tip"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>v===null||v===undefined||v===""?"–":Number(v).toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
+const statusVar={good:"var(--good)",warning:"var(--warning)",serious:"var(--serious)",critical:"var(--critical)"};
+const statusIcon={good:"✓",warning:"!",serious:"!",critical:"■"};
+function tile(label,value,note){const c=document.createElement("div");c.className="card";
+ const l=document.createElement("div");l.className="label";l.textContent=label;const v=document.createElement("div");v.className="value";v.textContent=value;
+ c.append(l,v);if(note){const n=document.createElement("div");n.className="note";n.textContent=note;c.append(n)}return c}
+function row(tag,cells){const tr=document.createElement("tr");for(const x of cells){const td=document.createElement(tag);td.textContent=x;tr.append(td)}return tr}
+function chart(eq){const box=$("chart");box.replaceChildren();if(!eq.length){const p=document.createElement("div");p.className="note";p.textContent="Sin operaciones cerradas todavía.";box.append(p);return}
+ const W=Math.max(320,box.clientWidth||600),H=200,L=56,R=12,T=10,B=24,NS="http://www.w3.org/2000/svg";
+ const pts=[{t:eq[0].t,equity:0},...eq];const ys=pts.map(p=>p.equity);let lo=Math.min(0,...ys),hi=Math.max(0,...ys);if(hi-lo<1e-9){hi+=1;lo-=1}
+ const x=i=>L+(W-L-R)*(pts.length===1?0:i/(pts.length-1)),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+ const s=document.createElementNS(NS,"svg");s.setAttribute("width",W);s.setAttribute("height",H);s.setAttribute("role","img");s.setAttribute("aria-label","Curva de resultado realizado");
+ const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);s.append(e);return e};
+ for(const v of [lo,(lo+hi)/2,hi]){mk("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--grid)","stroke-width":1});const t=mk("text",{x:L-6,y:y(v)+4,"text-anchor":"end"});t.textContent=fmt(v,2)}
+ mk("line",{x1:L,x2:W-R,y1:y(0),y2:y(0),stroke:"var(--axis)","stroke-width":1});
+ mk("path",{d:pts.map((p,i)=>(i?"L":"M")+x(i)+","+y(p.equity)).join(""),fill:"none",stroke:"var(--series-1)","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"});
+ const end=pts.length-1;mk("circle",{cx:x(end),cy:y(pts[end].equity),r:4,fill:"var(--series-1)",stroke:"var(--surface-1)","stroke-width":2});
+ const hair=mk("line",{y1:T,y2:H-B,stroke:"var(--axis)","stroke-width":1,visibility:"hidden"});
+ const hit=mk("rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"});const tip=$("tip");
+ hit.addEventListener("pointermove",ev=>{const r=s.getBoundingClientRect();const i=Math.max(0,Math.min(end,Math.round((ev.clientX-r.left-L)/((W-L-R)/Math.max(end,1)))));
+  hair.setAttribute("x1",x(i));hair.setAttribute("x2",x(i));hair.setAttribute("visibility","visible");tip.replaceChildren();
+  const b=document.createElement("b");b.textContent=fmt(pts[i].equity,4)+" USDT";const d=document.createElement("span");d.textContent=i?("operación "+i+" · "+new Date(pts[i].t).toISOString().slice(0,16).replace("T"," ")+" UTC"):"inicio";
+  tip.append(b,d);tip.style.display="block";tip.style.left=(ev.clientX+12)+"px";tip.style.top=(ev.clientY+12)+"px"});
+ hit.addEventListener("pointerleave",()=>{tip.style.display="none";hair.setAttribute("visibility","hidden")});box.append(s)}
+async function refresh(){let d;try{d=await (await fetch("/api/status",{cache:"no-store"})).json()}catch(e){$("htext").textContent="Panel sin conexión con el motor";return}
+ $("venue").textContent=d.venue_label;$("title").textContent="ORACLE · "+d.strategy.key+" · "+d.strategy.symbol;$("gen").textContent="Actualizado "+d.generated_utc+" · modo "+d.mode;
+ $("hdot").style.background=statusVar[d.health.level];$("htext").textContent=statusIcon[d.health.level]+" "+d.health.text;
+ $("hero").textContent=fmt(d.pnl.realized_total_usdt,4);$("heronote").textContent="Hoy "+fmt(d.pnl.realized_today_usdt,4)+" · comisiones "+fmt(d.pnl.fees_usdt,4)+" · funding "+fmt(d.pnl.funding_usdt,4);
+ const p=d.position,c=d.connection,t=$("tiles");t.replaceChildren(
+  tile("Señal actual",d.signal.target,d.signal.bar_utc?("vela "+d.signal.bar_utc):"sin señal aún"),
+  tile("Posición",p.side,p.side==="FUERA"?"":("cantidad "+p.qty)),
+  tile("Entrada",fmt(p.entry),p.entry_utc),tile("Stop",fmt(p.stop),"STOP_MARKET closePosition (precio de marca)"),
+  tile("Objetivo","–",p.target),tile("Riesgo monetario",fmt(p.risk_usdt,4)+" USDT","si el stop se ejecuta (incl. comisión)"),
+  tile("PnL no realizado",fmt(p.unrealized_usdt,4)+" USDT",p.last_price?("último "+fmt(p.last_price)):"sin precio"),
+  tile("Capital",fmt(d.capital.balance_usdt,2)+" USDT","tope de dimensionamiento "+fmt(d.capital.capital_usdt,0)+" USDT"),
+  tile("Drawdown máx. (realizado)",fmt(d.pnl.max_drawdown_usdt,4)+" USDT",d.pnl.consecutive_losses+" pérdidas seguidas"),
+  tile("Operaciones",String(d.pnl.trades),d.pnl.win_rate===null?"":("aciertos "+fmt(100*d.pnl.win_rate,1)+" %")),
+  tile("Conexión",c.ws_connected?"WebSocket activo":"WebSocket caído","último mensaje "+(c.last_msg_age_s??"–")+" s · reconexiones "+c.reconnects),
+  tile("Reloj y datos","deriva "+c.clock_drift_ms+" ms","última vela "+(c.last_bar_utc||"–")+" · REST "+c.rest_bars));
+ chart(d.equity);
+ const tr=$("trades");tr.replaceChildren(row("th",["Cierre (UTC)","Lado","Cantidad","Entrada","Stop","Motivo","PnL realizado","Comisión","Funding","Neto"]));
+ for(const x of d.trades.slice().reverse())tr.append(row("td",[x.close_ms?new Date(x.close_ms).toISOString().slice(0,16).replace("T"," "):"",x.side>0?"LARGO":"CORTO",x.qty??"",fmt(x.entry_price),x.stop_price?fmt(x.stop_price):"–",x.reason,fmt(x.realized_pnl,4),fmt(x.commission,4),fmt(x.funding,4),fmt(x.net_usdt,4)]));
+ const ev=$("events");ev.replaceChildren(row("th",["Hora (UTC)","Evento","Detalle"]));
+ for(const e of d.events.slice().reverse()){const {ts,event,count,...rest}=e;ev.append(row("td",[String(ts||"").slice(0,19).replace("T"," "),count>1?(event+" ×"+count):event,JSON.stringify(rest).slice(0,220)]))}}
+refresh();setInterval(refresh,5000);
+</script></body></html>

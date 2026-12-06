@@ -1,0 +1,41 @@
+{
+ "terms_check": {
+  "sha256": "99c4921dbe023cd68c1a447775707d621453cc78aec6ac0bfe2e6c06a5114ee0",
+  "matches_registered": true,
+  "checked_at": "2026-12-06T04:13:01.603233+00:00"
+ },
+ "range": [
+  "2022-01-01",
+  "2025-12-31"
+ ],
+ "datasets": {
+  "ETHUSDT_PERP|klines_monthly": {
+   "dataset_id": "real_bars.ETHUSDT_PERP.8612c003f012099a",
+   "rows": 35064,
+   "first": "2022-01-01T00:00:00+00:00",
+   "last": "2025-12-31T23:00:00+00:00",
+   "quality": "WARN"
+  },
+  "ETHUSDT_PERP|fundingRate_monthly": {
+   "dataset_id": "real_funding.ETHUSDT_PERP.4bcd323066bc53e2",
+   "rows": 4383,
+   "first": "2022-01-01T00:00:00.006000+00:00",
+   "last": "2025-12-31T16:00:00.001000+00:00",
+   "quality": "PASS"
+  },
+  "BTCUSDT_PERP|klines_monthly": {
+   "dataset_id": "real_bars.BTCUSDT_PERP.fdcc0f042780cd12",
+   "rows": 35064,
+   "first": "2022-01-01T00:00:00+00:00",
+   "last": "2025-12-31T23:00:00+00:00",
+   "quality": "WARN"
+  },
+  "BTCUSDT_PERP|fundingRate_monthly": {
+   "dataset_id": "real_funding.BTCUSDT_PERP.3b277cf052d57c88",
+   "rows": 4383,
+   "first": "2022-01-01T00:00:00.006000+00:00",
+   "last": "2025-12-31T16:00:00.001000+00:00",
+   "quality": "PASS"
+  }
+ }
+}

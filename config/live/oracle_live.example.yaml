@@ -1,0 +1,35 @@
+# ORACLE · configuración del motor de ejecución (Binance USDⓈ-M). SIN SECRETOS.
+# Las claves de API van SOLO en variables de entorno:
+#   ORACLE_BINANCE_API_KEY / ORACLE_BINANCE_API_SECRET
+# Copie este archivo (p. ej., a config/live/oracle_live.yaml, ignorado por git) si quiere cambiarlo.
+#
+# DECISIÓN VIGENTE: NOT READY (docs/LAUNCH_DECISION.md). La estrategia de abajo NO tiene una
+# expectativa neta positiva demostrada: solo debe ejecutarse en paper, testnet o Demo Trading.
+symbol: ETHUSDT
+strategy:                      # FUT-TSMOM-ETH-1H (EXP-0008); mismas reglas que el backtest
+  family: TSMOM
+  params: {L: 72, H: 24, z0: 0.0}
+stop:
+  k_atr: 3.0                   # stop = 3 × ATR relativo de 24 h desde el precio de entrada
+  atr_window: 24
+capital_usdt: 50               # se dimensiona con min(saldo, 50 USDT)
+sizing:
+  risk_frac: 0.01              # riesgo objetivo 1 % del capital por operación
+  max_risk_frac: 0.015         # si el mínimo del símbolo obliga a más, se ABSTIENE
+  leverage: 1                  # 1×: sin apalancamiento para compensar nada
+  max_notional_frac: 0.5       # nunca más del 50 % del capital en una posición
+  max_margin_frac: 0.5
+  taker_fee: 0.0005            # supuesto para el cálculo de riesgo; el motor lee la tarifa real
+breakers:
+  max_daily_loss_frac: 0.03    # detiene el motor si la pérdida del día supera el 3 %
+  max_consecutive_losses: 4
+  max_api_error_streak: 5
+  max_clock_drift_ms: 1000
+  max_bar_delay_s: 120         # una vela que llega más tarde no se opera
+ws_urls:                       # base de los streams de mercado (el SDK añade la ruta)
+  testnet: wss://fstream.binancefuture.com
+  demo: wss://demo-fstream.binance.com
+  live: wss://fstream.binance.com
+paper:
+  data_venue: live             # datos públicos para el modo paper: live (producción) o testnet
+  balance_usdt: 50

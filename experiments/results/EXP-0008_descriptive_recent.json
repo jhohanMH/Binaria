@@ -1,0 +1,78 @@
+{
+ "ETHUSDT_PERP|TSMOM[L=72,H=24,z0=0]|2024": {
+  "total_net": 0.20723684249829882,
+  "days": 359,
+  "sharpe_daily_ann": 0.3675002687710728,
+  "max_drawdown": 0.7586213103749523,
+  "trades": 103,
+  "win_rate": 0.27184466019417475,
+  "mean_trade_net_bps": 21.170254143682616,
+  "median_trade_net_bps": -188.12547968263894,
+  "profit_factor": 1.1192035459135823,
+  "stop_exits": 59,
+  "fees_total": 0.10300000000000001,
+  "funding_total": -0.04705066014350753,
+  "mean_stop_dist": 0.026921947430096967,
+  "mean_daily_ci95_block7": [
+   -0.002166375315345011,
+   0.003953338001156265
+  ]
+ },
+ "ETHUSDT_PERP|TSMOM[L=72,H=24,z0=0]|2025-01-01..02-18": {
+  "total_net": -0.3126179210932454,
+  "days": 49,
+  "sharpe_daily_ann": -4.559320321067555,
+  "max_drawdown": 0.40747829250253226,
+  "trades": 19,
+  "win_rate": 0.15789473684210525,
+  "mean_trade_net_bps": -168.07105210767475,
+  "median_trade_net_bps": -201.88161398691992,
+  "profit_factor": 0.25214667236310356,
+  "stop_exits": 12,
+  "fees_total": 0.019,
+  "funding_total": -0.00045250934635990216,
+  "mean_stop_dist": 0.030896523523573756,
+  "mean_daily_ci95_block7": [
+   -0.01322540108689839,
+   -0.0005533655409916576
+  ]
+ },
+ "BTCUSDT_PERP|TSMOM[L=72,H=24,z0=0.5]|2024": {
+  "total_net": -0.1896346489610938,
+  "days": 359,
+  "sharpe_daily_ann": -0.504303147423735,
+  "max_drawdown": 0.585379018132633,
+  "trades": 87,
+  "win_rate": 0.367816091954023,
+  "mean_trade_net_bps": -21.797086087482057,
+  "median_trade_net_bps": -100.5561920027106,
+  "profit_factor": 0.8356339558945296,
+  "stop_exits": 40,
+  "fees_total": 0.08700000000000001,
+  "funding_total": -0.020992686352942075,
+  "mean_stop_dist": 0.024941673912022237,
+  "mean_daily_ci95_block7": [
+   -0.002400018978086523,
+   0.0015537100570574922
+  ]
+ },
+ "BTCUSDT_PERP|TSMOM[L=72,H=24,z0=0.5]|2025-01-01..02-18": {
+  "total_net": -0.09546475719166722,
+  "days": 49,
+  "sharpe_daily_ann": -3.172580514400455,
+  "max_drawdown": 0.12383429970230145,
+  "trades": 11,
+  "win_rate": 0.36363636363636365,
+  "mean_trade_net_bps": -86.78614290151572,
+  "median_trade_net_bps": -146.01776870703023,
+  "profit_factor": 0.22137462598281415,
+  "stop_exits": 5,
+  "fees_total": 0.011,
+  "funding_total": 0.0003085245119776738,
+  "mean_stop_dist": 0.023100927201713327,
+  "mean_daily_ci95_block7": [
+   -0.004280487333406571,
+   -0.0006450830468880194
+  ]
+ }
+}

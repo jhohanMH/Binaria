@@ -44,3 +44,12 @@ Marcas: **[nueva]** detectada en la auditoría · **[resuelta]** · **[vigente]*
 
 ## Regulatorio
 - [vigente] No verificado en el buscador de la CMF; conclusiones jurídicas no establecibles (`FASE_0_VIABILIDAD.md` §A.3).
+
+## Ejecución (motor `oracle-live`, DEC-037)
+- [nueva] **Ejecución en Binance Demo Trading no verificada** desde el entorno de desarrollo (la API responde 451 «restricted location»). La autoprueba `selftest --mode demo` debe ejecutarla el usuario en su equipo, con sus claves de Demo.
+- [nueva] Filtros y comisiones de **producción** no leídos desde el entorno de desarrollo. Los análisis usan los del testnet; el motor lee los reales al arrancar.
+- [nueva] La URL del WebSocket de Demo (`wss://demo-fstream.binance.com`) viene de la documentación de Binance, no de las constantes del SDK. Si fallara, el respaldo REST entrega las velas con unos 15 s de retraso.
+- [nueva] PnL por operación: se toma del historial de ingresos en la ventana [ejecución de entrada − 250 ms, ejecución de salida + 250 ms]. Si las horas de Binance difirieran más que eso, cambiaría la atribución entre operaciones contiguas, no el total. La autoprueba concilia contra las ejecuciones.
+- [nueva] Un hueco de precio puede superar la pérdida prevista por el stop (disparo por precio de marca). El margen aislado a 1× limita la pérdida a la posición.
+- [nueva] El modo paper no conserva la posición simulada entre reinicios. Usa datos de la API pública de Binance, nunca de Binance Vision (la licencia de Vision no permite PAPER_TRADING ni LIVE_EXECUTION).
+- [nueva] Un símbolo y una estrategia por proceso; solo modo de posición único (One-way).

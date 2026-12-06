@@ -1,7 +1,7 @@
 [project]
 name = "oracle-research"
 version = "0.1.0"
-description = "ORACLE: investigación cuantitativa reproducible sobre contratos binarios (solo investigación y simulación; sin ejecución real)."
+description = "ORACLE: investigación cuantitativa reproducible y motor de ejecución para Binance USDⓈ-M (el modo con dinero real está bloqueado sin certificado de preparación)."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -26,9 +26,17 @@ lab = [
     "lightgbm>=4.3",
     "scikit-learn>=1.5",
 ]
+live = [
+    "binance-sdk-derivatives-trading-usds-futures==19.0.0",
+]
 
 [project.scripts]
 oracle = "oracle.cli:main"
+oracle-live = "oracle.live.app:main"
+
+[tool.uv]
+# `uv sync` instala todo lo necesario para reproducir los experimentos y ejecutar las pruebas.
+default-groups = ["dev", "lab", "live"]
 
 [build-system]
 requires = ["hatchling>=1.24"]

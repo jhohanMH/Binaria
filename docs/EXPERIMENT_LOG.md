@@ -189,3 +189,13 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
   - C20 opera PUT el 86 % de las veces: parte de su ventaja puede deberse a la tendencia de 2025.
 - **Consecuencia:** H-017 → VALIDADA_INTERNAMENTE → PENDIENTE_VALIDACION_PROSPECTIVA. Estrategias documentadas en `docs/strategies/ORACLE-CONFIRMED-2025.md`.
 
+
+## EXP-0008 — Futuros perpetuos USDⓈ-M: selección y validación económica — RESULTADO
+- **Ejecución:** 2026-12-06, sobre el árbol de trabajo posterior a `1dd1592` (código de futuros aún sin publicar en ese momento; se publica en esta entrega, con las mismas cifras reproducidas).
+- **Datos:** velas de 1 h y funding de perpetuos de Binance Vision 2022–2025 (`EXP-0008_inputs.json`). El descubrimiento usa solo DEV.
+- **Resultados** (`docs/research/EXP-0008_FUTURES.md`):
+  - **Señales binarias C12, C13, C20 y C25 como futuros:** ventaja bruta de 0,6–6 pb frente a un coste de 7–11 pb → netas negativas en todos los periodos. Maker: selección adversa.
+  - **TSMOM, DONCHIAN y RANGE_REV:** walk-forward OOF negativo en ETH y BTC; **0 candidatas**.
+  - **Mejor configuración a posteriori:** ETH +0,21 en 2024 (IC con 0), −0,31 en ene–feb 2025; BTC negativa.
+  - **Capital:** ETH compatible con 50 USDT (riesgo del 1,0–1,5 %); BTC incompatible.
+- **Consecuencia:** DEC-036 y DEC-037. Decisión de lanzamiento **NOT READY**.

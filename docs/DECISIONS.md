@@ -274,3 +274,35 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
   4. **Continuidad del programa:** nuevas familias (variables de 1 s en tiempo real, microestructura, modelos secuenciales si se justifican) solo con descubrimiento en DEV y confirmación en datos nuevos.
 - **Prohibido:** dinero real, distribución de señales, martingala.
 
+
+## DEC-036 — Futuros perpetuos: EXP-0008 y selección de estrategia
+- **Contexto:** misión final de despliegue con 50 USDT en Binance USDⓈ-M (ETHUSDT principal, BTCUSDT secundario). Un futuro paga por magnitud, no por dirección, y tiene comisiones, funding y deslizamiento.
+- **Hechos (EXP-0008, `docs/research/EXP-0008_FUTURES.md`):**
+  1. Las señales binarias confirmadas (C13, C20, C25 y C12 de referencia), operadas como futuros, tienen una ventaja bruta de 0,6–6 pb frente a un coste de 7–11 pb: netas negativas en DEV, 2024 y la reserva 2025. La entrada maker sufre selección adversa.
+  2. Las familias nativas (TSMOM, DONCHIAN y RANGE_REV; 20 configuraciones fijadas antes) son negativas en el walk-forward trimestral de DEV en ETH y BTC. Ninguna cumple la regla de candidata (Sharpe OOF ≥ 0,5, total > 0, ≥ 4/6 trimestres).
+  3. La mejor configuración a posteriori (ETH TSMOM[72, 24, 0]): +0,21 en 2024 con un IC que incluye 0, y −0,31 en ene–feb 2025.
+  4. Capital: ETHUSDT es compatible con 50 USDT a 1× (riesgo real del 1,0–1,5 % por el mínimo de 20 USDT); BTCUSDT es incompatible.
+- **Decisión:**
+  - **principal:** `FUT-TSMOM-ETH-1H`, definida por completo (`docs/strategies/FUT-TSMOM-ETH-1H.md`), **solo para paper, testnet o Demo**;
+  - **alternativa:** ninguna habilitada;
+  - **no se ajusta nada más:** la reserva 2025 posterior al 18-02 no se usó para futuros (el control de acceso del entorno denegó una lectura combinada con la semana sandbox y no se buscó otra vía) y el holdout 2026 no se tocó. Una mejora sería una candidata NUEVA (DEV → congelar → datos posteriores).
+- **Reproducibilidad:** los scripts que usan artefactos congelados se reejecutaron y producen JSON idénticos byte a byte.
+
+## DEC-037 — Motor de ejecución y decisión de lanzamiento: NOT READY
+- **Motor** (`src/oracle/live/`, CLI `oracle-live`):
+  - **Conector:** el oficial `binance-sdk-derivatives-trading-usds-futures` 19.0.0, fijado, con `retries=0` (reintentar una orden a mercado a ciegas la duplicaría).
+  - **Órdenes:** `clientOrderId` determinista; ante un error transitorio, se consulta antes de reintentar.
+  - **Stops:** orden algorítmica `CONDITIONAL` STOP_MARKET closePosition por precio de marca.
+  - **Al arrancar:** 1×, margen aislado y modo único.
+  - **Datos de mercado:** WebSocket con reconexión, más respaldo REST.
+  - **Conciliación y PnL:** el exchange es la fuente de verdad; el PnL sale del historial de ingresos.
+  - **Interruptores:** pérdida diaria, pérdidas seguidas, errores de API, reloj y retraso de datos.
+  - **Panel** local de solo lectura y **autoprueba** de extremo a extremo.
+- **Defecto encontrado y corregido durante el desarrollo:** el simulador exigía el nocional mínimo también a las órdenes reduce-only. Una posición abierta al mínimo no podía cerrarse si el precio bajaba, y el motor se detenía. Binance exime a reduce-only (mensaje de -4164). Hay prueba de regresión.
+- **Verificado:**
+  - todas las pruebas (incluida la reproducción exacta del backtest), con ruff y mypy sin incidencias;
+  - conectividad pública REST y WebSocket con el testnet mediante el SDK oficial;
+  - autoprueba superada en el simulador.
+- **No verificado:** ejecución en **Binance Demo Trading**. La API respondió 451 («restricted location») desde el entorno de desarrollo, y las claves de Demo deben crearse en el equipo del usuario. No se presenta la simulación como ejecución en Demo.
+- **Decisión: NOT READY.** No hay una estrategia con expectativa neta positiva demostrada; la ruta de binarias tampoco está habilitada (no hay plataforma legítima verificada). `live` queda bloqueado por código hasta que exista un certificado `READY_FOR_LIVE_PILOT` con la evidencia de `docs/LAUNCH_DECISION.md` §5, más la confirmación explícita del usuario.
+- **Prohibido:** dinero real, martingala, apalancamiento > 1× y credenciales en archivos versionados.

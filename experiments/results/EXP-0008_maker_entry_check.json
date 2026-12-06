@@ -1,0 +1,62 @@
+{
+ "C20|DEV": {
+  "signals": 430,
+  "filled": 327,
+  "fill_rate": 0.7605,
+  "maker_gross_bps_filled": 3.18,
+  "maker_net_bps_filled_8bps": -4.82,
+  "unfilled_gross_bps_taker_ref": 5.44,
+  "taker_gross_bps": 3.71,
+  "taker_net_bps_11bps": -7.29
+ },
+ "C20|2024": {
+  "signals": 493,
+  "filled": 362,
+  "fill_rate": 0.7343,
+  "maker_gross_bps_filled": 2.86,
+  "maker_net_bps_filled_8bps": -5.14,
+  "unfilled_gross_bps_taker_ref": 2.4,
+  "taker_gross_bps": 2.74,
+  "taker_net_bps_11bps": -8.26
+ },
+ "C20|2025R": {
+  "signals": 481,
+  "filled": 324,
+  "fill_rate": 0.6736,
+  "maker_gross_bps_filled": 1.78,
+  "maker_net_bps_filled_8bps": -6.22,
+  "unfilled_gross_bps_taker_ref": 4.53,
+  "taker_gross_bps": 2.67,
+  "taker_net_bps_11bps": -8.33
+ },
+ "C25|DEV": {
+  "signals": 3482,
+  "filled": 3050,
+  "fill_rate": 0.8759,
+  "maker_gross_bps_filled": 2.09,
+  "maker_net_bps_filled_8bps": -5.91,
+  "unfilled_gross_bps_taker_ref": 7.6,
+  "taker_gross_bps": 2.78,
+  "taker_net_bps_11bps": -8.22
+ },
+ "C25|2024": {
+  "signals": 2415,
+  "filled": 2086,
+  "fill_rate": 0.8638,
+  "maker_gross_bps_filled": 0.83,
+  "maker_net_bps_filled_8bps": -7.17,
+  "unfilled_gross_bps_taker_ref": 9.98,
+  "taker_gross_bps": 2.07,
+  "taker_net_bps_11bps": -8.93
+ },
+ "C25|2025R": {
+  "signals": 2380,
+  "filled": 2052,
+  "fill_rate": 0.8622,
+  "maker_gross_bps_filled": 1.79,
+  "maker_net_bps_filled_8bps": -6.21,
+  "unfilled_gross_bps_taker_ref": 8.89,
+  "taker_gross_bps": 2.76,
+  "taker_net_bps_11bps": -8.24
+ }
+}
