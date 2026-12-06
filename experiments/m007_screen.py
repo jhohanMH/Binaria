@@ -358,11 +358,109 @@ def phase_sel() -> None:
     print("PRINCIPAL:", principal, "ALTERNATIVA:", alt, "MEJOR CANDIDATA:", best_candidate)
 
 
+R2_FOLDS = ("2022-07-01", cm.SEL_END)
+
+
+def phase_r2() -> None:
+    """Ronda 2 (docs/research/PREREGISTRATION_M007_R2.md): walk-forward de las 14 familias sobre
+    DEV + SELECCIÓN (11 pliegues 2022-07…2025-01). Elegible: media > 0, PBO ≤ 0,5 y ≥ 6/11
+    pliegues positivos; pasa con Holm < 0,05 entre las elegibles."""
+    mp = cm.load_panel(end=cm.SEL_END)
+    fams = families()
+    n_trials = sum(len(f.variants()) for f in fams)
+    res = evaluate(mp, fams, cm.DEV_START, cm.SEL_END, R2_FOLDS, n_trials)
+    cutoff_day = cm.ts(cm.SEL_END) // DAY - 2
+    elig: dict[str, float] = {}
+    for n, f in res["families"].items():
+        s = f["oof"]
+        pbo = f["pbo"].get("pbo")
+        f["eligible_r2"] = bool(
+            (s.get("mean_bps_day") or 0) > 0
+            and pbo is not None
+            and np.isfinite(pbo)
+            and pbo <= 0.5
+            and f["positive_folds"] >= 6
+        )
+        if f["eligible_r2"]:
+            elig[n] = pval(s.get("p_mean_le_0"))
+    adj = holm(elig) if elig else {}
+    from oracle.futures.lab import tstat  # noqa: PLC0415
+
+    for n, f in res["families"].items():
+        f["p_holm_r2"] = adj.get(n)
+        f["passes_r2"] = bool(f["eligible_r2"] and adj.get(n, 1.0) < 0.05)
+        fam = next(x for x in fams if x.name == n)
+        best, best_t = None, -np.inf
+        for key, kw, r in fam.variants():
+            x, days, _ = run_variant(mp, fam, kw, r, cm.DEV_START, cm.SEL_END)
+            m = days < cutoff_day
+            t = tstat(x[m]) if m.sum() > 2 else float("nan")
+            if np.isfinite(t) and t > best_t:
+                best, best_t = (key, kw, r), t
+        f["freeze_pick"] = (
+            {"variant": best[0], "params": best[1], "rebalance_h": best[2], "train_t": best_t}
+            if best
+            else None
+        )
+    ranked = sorted(
+        res["families"].items(), key=lambda kv: kv[1]["oof"].get("t") or -np.inf, reverse=True
+    )
+    principal = next((n for n, f in ranked if f["passes_r2"]), None)
+    oofs = {n: (f["_oof"], f["_oof_days"]) for n, f in res["families"].items()}
+    alt = None
+    if principal:
+        px, pd_ = oofs[principal]
+        for n, f in ranked:
+            if n == principal or not f["passes_r2"]:
+                continue
+            x, d = oofs[n]
+            common, ia, ib = np.intersect1d(pd_, d, return_indices=True)
+            if common.size > 30 and abs(np.corrcoef(px[ia], x[ib])[0, 1]) < 0.3:
+                alt = n
+                break
+    best_candidate = None
+    if principal is None:
+        best_candidate = next((n for n, f in ranked if f["eligible_r2"]), None)
+    observation = next(
+        (n for n, f in ranked if (f["oof"].get("mean_bps_day") or 0) > 0), ranked[0][0]
+    )
+    for n in {principal, alt, best_candidate} - {None}:
+        fam = next(x for x in fams if x.name == n)
+        pl = placebo(mp, fam, cm.DEV_START, cm.SEL_END, R2_FOLDS)
+        real = res["families"][n]["oof"].get("mean_bps_day")
+        means = np.asarray(pl.pop("_means")) * 1e4
+        pl["strategy_oof_mean_bps_day"] = real
+        pl["percentile"] = float((means < real).mean()) if means.size and real is not None else None
+        res["families"][n]["placebo"] = pl
+    out: dict[str, Any] = strip(res)
+    out.update(
+        {
+            "principal": principal,
+            "alternative": alt,
+            "best_candidate_if_none": best_candidate,
+            "observation_candidate": observation,
+            "rule": "R2: media OOF > 0, PBO ≤ 0,5, ≥ 6/11 pliegues; pasa con Holm < 0,05",
+            "n_trials": n_trials,
+            "code_version": code_version(ROOT),
+            "written_at": datetime.now(UTC).isoformat(),
+        }
+    )
+    (cm.RES / "M007_r2.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
+    for n, f in ranked:
+        s = f["oof"]
+        print(
+            f"{n:20s} R2 {s.get('mean_bps_day') or 0:7.2f} pb/día p={s.get('p_mean_le_0')}"
+            f" pliegues {f['positive_folds']}/{f['folds']} PBO={f['pbo'].get('pbo')}"
+            f" elegible={f['eligible_r2']} pasa={f['passes_r2']}"
+        )
+    print("PRINCIPAL:", principal, "ALT:", alt, "MEJOR:", best_candidate, "OBS:", observation)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=("dev", "sel"), required=True)
+    ap.add_argument("--phase", choices=("dev", "sel", "r2"), required=True)
     a = ap.parse_args()
-    phase_dev() if a.phase == "dev" else phase_sel()
+    {"dev": phase_dev, "sel": phase_sel, "r2": phase_r2}[a.phase]()
 
 
 if __name__ == "__main__":

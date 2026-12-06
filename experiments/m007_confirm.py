@@ -87,13 +87,13 @@ def sha(rel: str) -> str:
     return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
 
 
-def freeze() -> None:
-    sel = json.loads((cm.RES / "M007_selection.json").read_text())
+def freeze(source: str = "M007_selection.json") -> None:
+    sel = json.loads((cm.RES / source).read_text())
     names = [n for n in (sel.get("principal"), sel.get("alternative")) if n]
     status = "SELECCIONADA (pasó Holm y PBO)"
     if not names and sel.get("best_candidate_if_none"):
         names = [sel["best_candidate_if_none"]]
-        status = "MEJOR CANDIDATA (ninguna pasó la selección); máximo posible: PROMETEDORA"
+        status = "MEJOR CANDIDATA (ninguna pasó la selección/Holm); máximo posible: PROMETEDORA"
     if not names:
         raise SystemExit("no hay nada que congelar: ninguna familia con media de selección > 0")
     strategies = []
@@ -117,6 +117,7 @@ def freeze() -> None:
         "costs": PortfolioCosts().__dict__,
         "band": 0.25,
         "confirmation_window": [C_START, C_END],
+        "source": source,
         "frozen_at": datetime.now(UTC).isoformat(),
         "freeze_code_version": code_version(ROOT),
         "code_sha256": {c: sha(c) for c in CODE},
@@ -241,8 +242,9 @@ def main() -> None:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--freeze", action="store_true")
     g.add_argument("--confirm", action="store_true")
+    ap.add_argument("--source", default="M007_selection.json")
     a = ap.parse_args()
-    freeze() if a.freeze else confirm()
+    freeze(a.source) if a.freeze else confirm()
 
 
 if __name__ == "__main__":
