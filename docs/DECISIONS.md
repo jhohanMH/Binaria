@@ -331,3 +331,7 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
   - una estrategia que dependa de OI o ratios históricos necesitaría un proveedor con licencia antes de operarse;
   - el panel móvil usa solo datos de la API oficial.
 - No es asesoramiento jurídico: el usuario debe confirmar su caso.
+
+## DEC-040 — Orden de las filas del posicionamiento (metrics) de Binance Vision
+- **Hecho:** desde el 2024-03-04, 650 archivos diarios de `metrics` de ETHUSDT traen sus filas sin orden cronológico, sin marcas duplicadas ni solapes entre días. El validador rechazó el conjunto (`time_sorted`), como debía.
+- **Decisión:** como en DEC-020, se ordena por marca de tiempo dentro de cada archivo SOLO si las marcas son únicas. Con duplicados no se toca y el validador rechaza. Queda en la transformación del manifiesto (`parse_metrics v2`) y tiene prueba.

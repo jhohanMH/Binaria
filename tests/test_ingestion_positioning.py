@@ -75,3 +75,21 @@ def test_http_client_retries_dropped_connections(monkeypatch: object) -> None:
         user_agent="t", min_seconds_between_requests=0.5, timeout_seconds=1, max_retries=3
     )
     assert bv.HttpClient(cfg).get(bv.BASE_URL + "/x.zip") == b"ok" and calls["n"] == 2
+
+
+def test_parse_metrics_sorts_unique_unordered_rows_but_keeps_duplicates() -> None:
+    head = (
+        "create_time,symbol,sum_open_interest,sum_open_interest_value,count_toptrader_long_short_ratio,"
+        "sum_toptrader_long_short_ratio,count_long_short_ratio,sum_taker_long_short_vol_ratio\n"
+    )
+    rows = [
+        "2024-03-04 00:10:00,ETHUSDT,3,3,1,1,1,1",
+        "2024-03-04 00:00:00,ETHUSDT,1,1,1,1,1,1",
+        "2024-03-04 00:05:00,ETHUSDT,2,2,1,1,1,1",
+    ]
+    df = parse_metrics(_zip("d.csv", head + "\n".join(rows) + "\n"), "ETHUSDT_PERP")
+    assert df["open_interest"].to_list() == [1.0, 2.0, 3.0]
+    dup = parse_metrics(
+        _zip("d.csv", head + "\n".join([rows[0], rows[0], rows[1]]) + "\n"), "ETHUSDT_PERP"
+    )
+    assert not dup["ts"].is_sorted()  # con duplicados no se reordena: el validador lo rechazará

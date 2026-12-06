@@ -20,9 +20,9 @@ from oracle.futures.lab import (
     pct_rank,
     r1,
     roll_max,
+    roll_mean,
     roll_min,
     roll_std,
-    roll_sum,
     taker_imbalance,
     zscore,
 )
@@ -153,7 +153,7 @@ def variance_ratio(p: Panel, k: dict[str, float]) -> np.ndarray:
     r = r1(p)
     var1 = roll_std(r, 168) ** 2
     rk = lr(p.c, w)
-    vark = roll_sum(rk**2, 168) / 168
+    vark = roll_mean(rk**2, 168)  # media con los datos válidos (auditoría D, hallazgo 6)
     with np.errstate(invalid="ignore", divide="ignore"):
         vr = vark / (w * var1)
     d = k["d"]

@@ -77,14 +77,37 @@ class Panel:
         )
 
 
-def align_last_known(t_bar: np.ndarray, t_obs: np.ndarray, x: np.ndarray, lag_s: int) -> np.ndarray:
-    """Valor de ``x`` con ``t_obs ≤ cierre de la vela − lag_s`` (el último conocido), o NaN."""
+def align_last_known(
+    t_bar: np.ndarray, t_obs: np.ndarray, x: np.ndarray, lag_s: int, max_age_s: int | None = None
+) -> np.ndarray:
+    """Valor de ``x`` con ``t_obs ≤ cierre de la vela − lag_s`` (el último conocido), o NaN.
+
+    Con ``max_age_s``, un dato más antiguo que eso al cierre de la vela se trata como ausente.
+    """
     close = t_bar + HOUR - lag_s
     idx = np.searchsorted(t_obs, close, side="right") - 1
     out = np.full(t_bar.size, np.nan)
     ok = idx >= 0
+    if max_age_s is not None:
+        ok &= (close - t_obs[np.maximum(idx, 0)]) <= max_age_s
     out[ok] = x[idx[ok]]
     return out
+
+
+def drop_overlaps(tr: Trades) -> Trades:
+    """Ordena por entrada y descarta operaciones que empiezan antes de que termine la anterior
+    conservada (al cambiar de variante entre pliegues; auditoría D, hallazgo 5)."""
+    if tr.n == 0:
+        return tr
+    order = np.argsort(tr.entry_i, kind="stable")
+    tr = tr.select(order)
+    keep = np.zeros(tr.n, dtype=bool)
+    last_exit = -1
+    for k in range(tr.n):
+        if tr.entry_i[k] > last_exit:
+            keep[k] = True
+            last_exit = int(tr.exit_i[k])
+    return tr.select(keep)
 
 
 # ----------------------------------------------------------------------------------- variables
@@ -169,7 +192,7 @@ def r1(p: Panel) -> np.ndarray:
 
 def efficiency(p: Panel, k: int) -> np.ndarray:
     """|rendimiento de k h| / suma de |rendimientos horarios| (0 = ruido, 1 = tendencia limpia)."""
-    path = roll_sum(np.abs(np.nan_to_num(r1(p))), k)
+    path = roll_sum(np.abs(r1(p)), k)  # sin rellenar: un hueco anula la ventana (hallazgo 6)
     with np.errstate(invalid="ignore", divide="ignore"):
         return np.asarray(np.abs(lr(p.c, k)) / path, dtype=float)
 
@@ -283,8 +306,14 @@ def simulate(  # noqa: PLR0917
                 last = i + h
         else:
             last = i + h
-        gross = s * np.log(exit_px / entry)
-        fund = -s * sum(p.fund_at.get(j, 0.0) for j in range(i + 2, last + 1))
+        # Contrato lineal USDT-M: PnL por unidad de nocional = lado · (salida/entrada − 1)
+        # (auditoría D, hallazgo 1: el rendimiento logarítmico sesgaba a favor de los cortos).
+        gross = s * (exit_px / entry - 1.0)
+        # Funding: liquidaciones en las aperturas i+2 … (salida). La salida por horizonte ocurre
+        # en la apertura de i+h+1, DESPUÉS de esa liquidación, así que también se paga
+        # (hallazgo 2). Con stop en la vela j se pagan las de i+2 … j.
+        settle_end = last + 2 if not stopped else last + 1
+        fund = -s * sum(p.fund_at.get(j, 0.0) for j in range(i + 2, settle_end))
         ei.append(i + 1)
         xi.append(last)
         sd.append(s)
@@ -450,10 +479,12 @@ def walk_forward(
             }
         )
     if oof_parts:
-        oof = Trades(
-            *(
-                np.concatenate([getattr(x, f) for x in oof_parts])
-                for f in ("entry_i", "exit_i", "side", "gross", "funding", "net", "stopped")
+        oof = drop_overlaps(
+            Trades(
+                *(
+                    np.concatenate([getattr(x, f) for x in oof_parts])
+                    for f in ("entry_i", "exit_i", "side", "gross", "funding", "net", "stopped")
+                )
             )
         )
     else:
@@ -474,6 +505,7 @@ def walk_forward(
         "n_variants": len(sims),
         "picks": picks,
         "oof": summ,
+        "oof_trades_obj": oof,  # objeto Trades (no serializable): quitar antes de guardar en JSON
     }
 
 
@@ -529,9 +561,11 @@ def build_panel(  # noqa: PLR0917
         out[idx[ok]] = np.asarray(src.get_column(col).to_numpy(), dtype=float)[ok]
         return out
 
+    funding = funding.sort("ts")
     ft = (ep(funding, "ts") // HOUR) * HOUR
     fr = np.asarray(funding.get_column("funding_rate").to_numpy(), dtype=float)
-    fund_last = align_last_known(grid, ft, fr, lag_s=60)  # liquidado ≥ 60 s antes de decidir
+    # liquidado ≥ 60 s antes de decidir y con antigüedad ≤ 9 h (si falta una liquidación, NaN)
+    fund_last = align_last_known(grid, ft, fr, lag_s=60, max_age_s=9 * HOUR)
     fund_at: dict[int, float] = {}
     idx = np.searchsorted(grid, ft)
     for i, t_f, r in zip(idx, ft, fr, strict=True):
@@ -546,7 +580,7 @@ def build_panel(  # noqa: PLR0917
 
         def last(col: str) -> np.ndarray:
             x = np.asarray(positioning.get_column(col).to_numpy(), dtype=float)[order]
-            return align_last_known(grid, pt, x, lag_s=positioning_lag_s)
+            return align_last_known(grid, pt, x, lag_s=positioning_lag_s, max_age_s=HOUR)
 
         oi, ls_g, ls_t = (
             last("open_interest_value"),

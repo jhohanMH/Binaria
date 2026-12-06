@@ -4,8 +4,7 @@ En cada pliegue [t0, t1):
 1. Entrenamiento con las velas cuya etiqueta se conoce antes de ``t0 − embargo`` (la etiqueta de la
    vela ``i`` es el signo del rendimiento de ``o[i+1]`` a ``c[i+h]``).
 2. Umbral τ elegido en una validación interna temporal (último 25 % del entrenamiento) por la t de
-   la
-   media neta de las operaciones simuladas; el modelo final se reentrena con todo el entrenamiento.
+   la media neta de las operaciones simuladas; se predice con ese mismo modelo (75 % inicial).
 3. Señal en el pliegue: LARGO si p ≥ τ, CORTO si p ≤ 1 − τ, FUERA en otro caso. Probabilidades
    calibradas por regresión isotónica ajustada en la validación interna.
 Nada del pliegue de prueba interviene en el ajuste ni en el umbral.
@@ -183,7 +182,9 @@ def walk_forward_ml(
         if best_tau is None:
             picks.append({"fold": [t0, t1], "tau": None, "train": int(tr_idx.size)})
             continue
-        model = _fit(x[tr_idx], y[tr_idx], gp)
+        # Se predice con el MISMO modelo sobre el que se ajustaron la calibración y τ (auditoría D,
+        # hallazgo 8): reentrenar con todo el entrenamiento dejaría τ y la isotónica descalibrados.
+        model = m_in
         importances += model.feature_importances_
         te_idx = np.flatnonzero((p.t >= t0) & (p.t < t1))
         prob = iso.predict(model.predict_proba(x[te_idx])[:, 1])
@@ -230,4 +231,5 @@ def walk_forward_ml(
         "picks": picks,
         "oof": summ,
         "top_features": [names[i] for i in order[:10]],
+        "oof_trades_obj": oof,  # objeto Trades (no serializable): quitar antes de guardar en JSON
     }

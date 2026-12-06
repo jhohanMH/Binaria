@@ -29,11 +29,48 @@ class EventSpec:
     family: str
     params: dict[str, float] = field(default_factory=dict)
     h: int = 24  # velas de tenencia
+    # stop de protección (× ATR24) congelado con la estrategia y validado con ella
+    stop_k: float = 8.0
 
     @property
     def key(self) -> str:
         inner = ",".join(f"{k}={v:g}" for k, v in sorted(self.params.items()))
-        return f"{self.family}[{inner},h={self.h}]"
+        return f"{self.family}[{inner},h={self.h},stop={self.stop_k:g}]"
+
+
+# Insumos que cada familia necesita además de las velas (auditoría D, hallazgo 3b) y su historia
+# mínima en velas de 1 h según sus parámetros (hallazgo 3c).
+EXTRA_INPUTS: dict[str, set[str]] = {
+    "H018_FUNDING_CROWD": {"funding"},
+    "H031_FUNDING_NEG": {"funding"},
+    "H019_PREMIUM_REV": {"premium"},
+    "H026_FUNDING_SETTLE": {"premium"},
+    "H020_OI_PRICE": {"open_interest"},
+    "H021_LIQ_CASCADE": {"open_interest"},
+    "H027_LEAD_LAG": {"reference_asset"},
+}
+
+
+def lookback_bars(family: str, params: dict[str, float]) -> int:
+    """Velas de historia necesarias para que la señal esté definida (con margen del 25 %)."""
+    k = params
+    base = {
+        "H018_FUNDING_CROWD": 2160,
+        "H019_PREMIUM_REV": 168,
+        "H020_OI_PRICE": 720 + int(k.get("k", 24)),
+        "H021_LIQ_CASCADE": 721,
+        "H022_TAKER_FLOW": 720 + int(k.get("k", 24)),
+        "H023_EFFICIENT_TREND": int(k.get("L", 168)) + 1,
+        "H024_SQUEEZE": 720 + 24 + int(k.get("N", 48)),
+        "H025_SEASONAL_HOUR": 1,
+        "H026_FUNDING_SETTLE": 1,
+        "H027_LEAD_LAG": 720 + int(k.get("k", 4)),
+        "H028_VARIANCE_RATIO": 168 + int(k.get("k", 12)),
+        "H030_DAILY_TSMOM": max(int(k.get("L", 56)) * 24, 24) + 24 * 90 + 24,
+        "H031_FUNDING_NEG": 24 * 180,
+        "H032_DAILY_DONCHIAN": int(k.get("N", 55)) * 24 + 1,
+    }.get(family, 4500)
+    return int(base * 1.25) + 1
 
 
 def family_by_name(name: str) -> Family:
@@ -85,6 +122,16 @@ class EventEngine(Engine):
             self.sleep = sleep
         self.spec = spec
         self.fam = family_by_name(spec.family)
+        missing = EXTRA_INPUTS.get(spec.family, set())
+        need = lookback_bars(spec.family, dict(spec.params))
+        if missing:
+            raise ValueError(
+                f"{spec.family} necesita {sorted(missing)}, que el motor en vivo aún no suministra"
+            )
+        if cfg.history_bars < need:
+            raise ValueError(f"{spec.family} necesita ≥ {need} velas de historia (history_bars)")
+        if abs(cfg.stop_k_atr - spec.stop_k) > 1e-12:
+            raise ValueError("el stop del motor debe ser el congelado con la estrategia (stop_k)")
 
     def panel(self) -> Panel:
         return panel_from_klines(self.cfg.symbol, self.history)

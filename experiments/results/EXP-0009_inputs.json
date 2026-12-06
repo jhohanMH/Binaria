@@ -2,7 +2,7 @@
  "terms_check": {
   "sha256": "99c4921dbe023cd68c1a447775707d621453cc78aec6ac0bfe2e6c06a5114ee0",
   "matches_registered": true,
-  "checked_at": "2026-12-06T08:28:50.642846+00:00"
+  "checked_at": "2026-12-06T09:03:10.235106+00:00"
  },
  "range": [
   "2022-01-01",
@@ -21,6 +21,13 @@
    "rows": 35016,
    "first": "2022-01-01T00:00:00+00:00",
    "last": "2025-12-31T23:00:00+00:00",
+   "quality": "PASS"
+  },
+  "ETHUSDT_PERP|metrics_daily": {
+   "dataset_id": "real_positioning.ETHUSDT_PERP.85f2e9e77a8a9d64",
+   "rows": 420635,
+   "first": "2022-01-01T00:00:00+00:00",
+   "last": "2025-12-31T23:55:00+00:00",
    "quality": "PASS"
   }
  }

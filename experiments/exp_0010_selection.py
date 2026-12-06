@@ -119,6 +119,26 @@ def final_pick(p: Panel, fam_name: str, cutoff: int, costs: Costs) -> dict[str, 
     return {"family": fam_name, "variant": best.key, "params": dict(best.params), "train_t": best_t}
 
 
+STOP_GRID = (4.0, 6.0, 8.0, 10.0, 15.0)
+
+
+def protective_stop(p: Panel, fam_name: str, params: dict[str, float], costs: Costs) -> float:
+    """Stop de protección para operar (motor en vivo): el MENOR k de STOP_GRID con el que, en DEV
+    (2022-2023), salta en ≤ 5 % de las operaciones de la variante congelada. Regla fijada antes de
+    ejecutar; la confirmación EXP-0011 evalúa la estrategia CON este stop (la misma que se opera)."""
+    fam = next(f for f in families() if f.name == fam_name)
+    kw = {k: v for k, v in params.items() if k != "h"}
+    h = int(params["h"])
+    dev_hi = int(datetime(2024, 1, 1, tzinfo=UTC).timestamp())
+    side = fam.fn(p, kw)
+    for k in STOP_GRID:
+        tr = simulate(p, side, h, costs, stop_k=k)
+        m = p.t[tr.entry_i] < dev_hi
+        if m.any() and float(tr.stopped[m].mean()) <= 0.05:
+            return k
+    return STOP_GRID[-1]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--descriptive", nargs="*", default=[])
@@ -150,6 +170,7 @@ def main() -> None:
             fam = next(f for f in families() if f.name == fam_name)
             r = walk_forward(p, fam, folds, costs=costs)
         r["eligible"] = eligible
+        r["_oof_trades"] = r.pop("oof_trades_obj", None)
         res["results"][f"{asset}|{fam_name}"] = r
         o = r["oof"]
         print(
@@ -183,32 +204,52 @@ def main() -> None:
         )
         if v["passes"]:
             passing.append(k)
+    # El modelo H-029 no puede congelarse como principal (un modelo ajustado con datos de Vision no
+    # puede operarse, DEC-039; EXP-0011 solo evalúa reglas): adenda del prerregistro, antes de ejecutar.
+    rule_passing = [k for k in passing if not k.split("|")[1].startswith("H029")]
     principal = alternative = None
-    if passing:
-        eth = [k for k in passing if k.startswith("ETH")]
-        pool = eth or passing
+    daily: dict[str, np.ndarray] = {}
+    for k in passing:
+        a_k, _f_k = k.split("|")
+        pk = pans[a_k]
+        lo_i = int(np.searchsorted(pk.t, folds[0][0]))
+        hi_i = int(np.searchsorted(pk.t, folds[-1][1]))
+        oof = res["results"][k]["_oof_trades"]
+        daily[k] = daily_pnl(pk, oof, lo_i, hi_i)
+    if rule_passing:
+        eth = [k for k in rule_passing if k.startswith("ETH")]
+        pool = eth or rule_passing
         principal = max(pool, key=lambda k: res["results"][k]["oof"]["sharpe_daily_ann"] or -9)
-        # alternativa: pasa y su PnL diario está poco correlacionado con el de la principal
-        pa, fa = principal.split("|")
-        lo_i = int(np.searchsorted(pans[pa].t, folds[0][0]))
-        hi_i = int(np.searchsorted(pans[pa].t, folds[-1][1]))
-        del lo_i, hi_i, fa
+        # Alternativa (prerregistro §5): también pasa y corr(PnL diario, principal) < 0,3.
         for k in sorted(
-            passing, key=lambda k: -(res["results"][k]["oof"]["sharpe_daily_ann"] or -9)
+            rule_passing, key=lambda k: -(res["results"][k]["oof"]["sharpe_daily_ann"] or -9)
         ):
-            if k != principal:
+            if k == principal:
+                continue
+            n = min(daily[k].size, daily[principal].size)
+            c = (
+                float(np.corrcoef(daily[k][:n], daily[principal][:n])[0, 1])
+                if n > 2
+                else float("nan")
+            )
+            res["results"][k]["corr_with_principal"] = c
+            if np.isfinite(c) and c < 0.3:
                 alternative = k
                 break
+    for v in res["results"].values():
+        v.pop("_oof_trades", None)
     res["passing"] = passing
     res["principal"] = principal
-    res["alternative_candidate"] = alternative
+    res["alternative"] = alternative
     cutoff = int(datetime(2026, 1, 1, tzinfo=UTC).timestamp())
-    if principal and not principal.split("|")[1].startswith("H029"):
-        asset, fam = principal.split("|")
-        res["frozen_principal"] = {"asset": asset, **final_pick(pans[asset], fam, cutoff, costs)}
+    for role, key in (("frozen_principal", principal), ("frozen_alternative", alternative)):
+        if key:
+            asset, fam = key.split("|")
+            pick = final_pick(pans[asset], fam, cutoff, costs)
+            pick["stop_k"] = protective_stop(pans[asset], fam, pick["params"], costs)
+            res[role] = {"asset": asset, **pick}
     res["written_at"] = datetime.now(UTC).isoformat()
     res["script_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    _ = daily_pnl
     OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8")
     print(
         "PASAN:",

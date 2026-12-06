@@ -127,11 +127,27 @@ class BinanceUSDM:
         return dict(self._d(self._do(self.c.exchange_information)))
 
     def klines(self, symbol: str, interval: str, limit: int) -> list[Kline]:
+        """Últimas ``limit`` velas; pagina hacia atrás de 1.500 en 1.500 (límite de la API)."""
         iv = E.KlineCandlestickDataIntervalEnum["INTERVAL_" + interval]
-        rows = self._do(
-            self.c.kline_candlestick_data, symbol=symbol, interval=iv, limit=min(limit, 1500)
-        )
-        return [Kline.from_rest(r) for r in rows]
+        out: list[Kline] = []
+        end: int | None = None
+        while len(out) < limit:
+            kw: dict[str, Any] = {
+                "symbol": symbol,
+                "interval": iv,
+                "limit": min(limit - len(out), 1500),
+            }
+            if end is not None:
+                kw["end_time"] = end
+            rows = self._do(self.c.kline_candlestick_data, **kw)
+            page = [Kline.from_rest(r) for r in rows]
+            if not page:
+                break
+            out = page + out
+            end = page[0].open_time_ms - 1
+            if len(page) < kw["limit"]:
+                break
+        return out[-limit:]
 
     # ------------------------------------------------------------------ cuenta
     def position(self, symbol: str) -> Position:

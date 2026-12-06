@@ -463,6 +463,12 @@ def parse_metrics(zip_bytes: bytes, asset: str) -> pl.DataFrame:
         )
         .select(list(REAL_POSITIONING.columns))
     )
+    # Desde 2024-03-04 el origen escribe las filas de cada día sin orden cronológico (sin duplicados
+    # ni solapes entre días). Con marcas de tiempo ÚNICAS, ordenar dentro del archivo no pierde ni
+    # inventa nada (DEC-040); si hubiera duplicados se deja tal cual y el validador lo rechaza.
+    ts = df.get_column("ts")
+    if not ts.is_sorted() and ts.n_unique() == df.height:
+        df = df.sort("ts")
     validate_frame(df, REAL_POSITIONING)
     return df
 

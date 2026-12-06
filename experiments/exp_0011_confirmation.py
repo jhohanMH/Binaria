@@ -48,13 +48,13 @@ def ts(s: str) -> int:
     return int(datetime.fromisoformat(s).replace(tzinfo=UTC).timestamp())
 
 
-def ingest(ws: Workspace, asset: str, need_positioning: bool) -> dict[str, str]:
+def ingest(
+    ws: Workspace, asset: str, need_positioning: bool, only_klines: bool = False
+) -> dict[str, str]:
     ids: dict[str, str] = {}
-    kinds = [
-        ("klines_monthly", "1h"),
-        ("fundingRate_monthly", "1h"),
-        ("premiumIndexKlines_monthly", "1h"),
-    ]
+    kinds = [("klines_monthly", "1h")]
+    if not only_klines:
+        kinds += [("fundingRate_monthly", "1h"), ("premiumIndexKlines_monthly", "1h")]
     if need_positioning:
         kinds.append(("metrics_daily", "5m"))
     for kind, interval in kinds:
@@ -82,17 +82,41 @@ def load(ws: Workspace, dataset_id: str) -> pl.DataFrame:
     )
 
 
+NEEDS_POSITIONING = {"H020_OI_PRICE", "H021_LIQ_CASCADE"}
+
+
+def validate(frozen: dict[str, Any]) -> None:
+    """Todo se comprueba ANTES de tocar el holdout (auditoría D, hallazgo 7)."""
+    sel = json.loads((ROOT / "experiments/results/EXP-0010_selection.json").read_text())
+    ref = sel.get("frozen_principal")
+    if not ref:
+        raise SystemExit("EXP-0010 no congeló ninguna principal: no hay nada que confirmar")
+    for k in ("asset", "family", "params", "stop_k"):
+        if frozen.get(k) != ref.get(k):
+            raise SystemExit(f"m006_frozen.json no coincide con EXP-0010 en {k!r}")
+    if frozen.get("costs", {}) not in ({}, Costs().__dict__):
+        raise SystemExit(
+            "los costes de la confirmación son los del protocolo (Costs()), no configurables"
+        )
+    if not any(f.name == frozen["family"] for f in families()):
+        raise SystemExit(f"familia desconocida: {frozen['family']}")
+    if "h" not in frozen["params"]:
+        raise SystemExit("falta el horizonte h")
+
+
 def main() -> None:
     frozen = json.loads(FROZEN.read_text())
+    validate(frozen)
     asset, fam_name, params = frozen["asset"], frozen["family"], frozen["params"]
     fam = next(f for f in families() if f.name == fam_name)
     h = int(params["h"])
-    need_pos = bool(frozen.get("needs_positioning", False))
+    stop_k = float(frozen["stop_k"])
+    need_pos = fam_name in NEEDS_POSITIONING
     ws = Workspace.open(ROOT)
     in8 = json.loads((ROOT / "experiments/results/EXP-0008_inputs.json").read_text())
     in9 = json.loads((ROOT / "experiments/results/EXP-0009_inputs.json").read_text())
     ref = "BTCUSDT_PERP" if asset.startswith("ETH") else "ETHUSDT_PERP"
-    new = {a: ingest(ws, a, need_pos and a == asset) for a in (asset, ref)}
+    new = {asset: ingest(ws, asset, need_pos), ref: ingest(ws, ref, False, only_klines=True)}
     lo25 = datetime(2025, 1, 1, tzinfo=UTC)
 
     def both(
@@ -128,7 +152,7 @@ def main() -> None:
         ref_bars=bars(ref),
     )
     side = fam.fn(panel, {k: float(v) for k, v in params.items() if k != "h"})
-    tr = simulate(panel, side, h, Costs(**frozen.get("costs", {})))
+    tr = simulate(panel, side, h, Costs(), stop_k=stop_k)
     out: dict[str, Any] = {
         "code_version": code_version(ROOT),
         "frozen_sha256": hashlib.sha256(FROZEN.read_bytes()).hexdigest(),
@@ -142,7 +166,10 @@ def main() -> None:
         ("2026_H2", H_MID, H_HI),
     ):
         m = (panel.t[tr.entry_i] >= ts(a)) & (panel.t[tr.entry_i] < ts(b))
-        lo, hi = int(np.searchsorted(panel.t, ts(a))), int(np.searchsorted(panel.t, ts(b)))
+        lo = int(np.searchsorted(panel.t, ts(a)))
+        hi = min(
+            panel.size, int(np.searchsorted(panel.t, ts(b))) + h + 1
+        )  # incluye salidas tras el corte
         out["periods"][name] = summarize(panel, tr.select(m), lo, hi)
     full = out["periods"]["2026_FULL"]
     out["verdict"] = (

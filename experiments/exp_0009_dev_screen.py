@@ -112,6 +112,7 @@ def main() -> None:
         cache: dict[str, Any] = {}
         for fam in [*families(), *benchmarks()]:
             r = walk_forward(panel, fam, folds, costs=costs, cache=cache)
+            r.pop("oof_trades_obj", None)
             needs_pos = fam.name in ("H020_OI_PRICE", "H021_LIQ_CASCADE")
             r["status"] = (
                 "SIN_DATOS"
@@ -133,6 +134,7 @@ def main() -> None:
             )
         for h in (8, 24):
             r = walk_forward_ml(panel, folds, h, costs=costs)
+            r.pop("oof_trades_obj", None)
             r["status"] = "PASA" if passes(r["oof"]) else "NO_PASA"
             res["families"][r["family"]] = r
             o = r["oof"]

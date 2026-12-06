@@ -87,3 +87,30 @@ Las reglas de cribado, selección y confirmación no cambian.
 también los modelos e indicadores derivados de sus datos y prohíben usarlos para operar en vivo.
 Una estrategia que vaya a operarse deberá re-derivarse con datos de la API oficial (o de un
 proveedor con licencia). Con barras diarias, esa re-derivación es barata.
+
+## 7. Correcciones de la auditoría adversarial (agente D), ANTES de ejecutar el cribado
+La auditoría independiente del código encontró, sin datos reales, sesgos que se corrigen antes de
+ver ningún resultado:
+1. **PnL lineal del contrato USDT-M:** `lado·(salida/entrada − 1)`. El rendimiento logarítmico
+   inflaba los cortos y castigaba los largos en unos x²/2, creciendo con la tenencia.
+2. **Funding en la salida:** también se cobra la liquidación en el instante de salida por horizonte
+   (el motor cierra después de ella). La del instante de entrada no se cobra.
+3. **Solapes entre pliegues:** se descartan las operaciones que empiezan antes de que termine la
+   anterior conservada.
+4. **Huecos y antigüedad:** la eficiencia y el ratio de varianzas no rellenan huecos. Un funding
+   con más de 9 h o un posicionamiento con más de 1 h de antigüedad cuentan como ausentes.
+5. **H-029:** se predice con el mismo modelo sobre el que se ajustaron τ y la calibración. Usa 28
+   variables.
+6. **H-029 no es elegible como principal:** un modelo ajustado con datos de Vision no puede
+   operarse (DEC-039) y EXP-0011 solo evalúa reglas. Se criba como evidencia.
+7. **Alternativa:** se aplica la regla correlación < 0,3 del §5 y también se congela.
+8. **Stop de protección:**
+   - la estrategia congelada lleva un stop de k × ATR24, con k el menor de {4, 6, 8, 10, 15} con el
+     que salta en ≤ 5 % de las operaciones de DEV de la variante congelada;
+   - EXP-0011 evalúa la estrategia CON ese stop, que es la misma que opera el motor;
+   - la robustez informa su efecto en selección;
+   - el motor se niega a arrancar si la familia necesita insumos o historia que no tiene.
+9. **EXP-0011:** valida el archivo congelado antes de abrir el holdout, fija los costes y exige que
+   coincida con lo congelado por EXP-0010.
+10. **Datos:** desde 2024-03-04 las filas diarias de `metrics` llegan desordenadas, sin duplicados.
+    Se ordenan por marca de tiempo (DEC-040).

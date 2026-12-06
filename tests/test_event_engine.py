@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from oracle.futures.lab import Costs, simulate
 from oracle.live.engine import Breakers, EngineConfig
@@ -15,7 +16,7 @@ from oracle.live.sizing import SizingRules
 from oracle.live.state import Journal, StateStore
 from tests.test_live_engine import make_klines
 
-SPEC = EventSpec("H028_VARIANCE_RATIO", {"k": 4.0, "d": 0.2}, h=8)
+SPEC = EventSpec("H028_VARIANCE_RATIO", {"k": 4.0, "d": 0.2}, h=8, stop_k=15.0)
 
 
 def _engine(
@@ -75,3 +76,34 @@ def test_event_engine_exits_on_horizon_and_reports_reason(tmp_path: Path) -> Non
     reasons = {t["reason"] for t in eng.state.trades}
     assert any("horizonte" in r for r in reasons)
     assert np.all([t["side"] in (1, -1) for t in eng.state.trades])
+
+
+def test_event_engine_refuses_missing_inputs_short_history_or_other_stop(tmp_path: Path) -> None:
+    ks = make_klines(500)
+    ex = FakeExchange(balance=1e6)
+    st, jr = StateStore(tmp_path / "s.json"), Journal(tmp_path / "j.jsonl")
+    with pytest.raises(ValueError, match="funding"):
+        EventEngine(
+            EngineConfig(history_bars=10_000, stop_k_atr=8.0),
+            EventSpec("H018_FUNDING_CROWD", {"z": 2.0}, 24, 8.0),
+            ex,
+            st,
+            jr,
+        )
+    with pytest.raises(ValueError, match="historia"):
+        EventEngine(
+            EngineConfig(history_bars=500, stop_k_atr=8.0),
+            EventSpec("H030_DAILY_TSMOM", {"L": 56.0, "z0": 0.0}, 168, 8.0),
+            ex,
+            st,
+            jr,
+        )
+    with pytest.raises(ValueError, match="stop"):
+        EventEngine(
+            EngineConfig(history_bars=5000, stop_k_atr=3.0),
+            EventSpec("H028_VARIANCE_RATIO", {"k": 4.0, "d": 0.2}, 8, 8.0),
+            ex,
+            st,
+            jr,
+        )
+    del ks

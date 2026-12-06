@@ -262,7 +262,8 @@ def ingest_binance_um(
             ],
             lambda c: bv.parse_metrics(c, asset),
             QualityParams(),
-            "binance_vision.parse_metrics v1; diaria; ratios vacías como nulos",
+            "binance_vision.parse_metrics v2; diaria; ratios vacías como nulos; filas de cada día "
+            "ordenadas por ts si el origen no es cronológico y no hay duplicados (DEC-040)",
         )
     elif kind in ("indexPriceKlines", "markPriceKlines"):
         plan = _Plan(

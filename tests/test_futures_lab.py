@@ -14,8 +14,10 @@ from oracle.futures.lab import (
     Costs,
     Family,
     Panel,
+    Trades,
     align_last_known,
     build_panel,
+    drop_overlaps,
     pct_rank,
     quarter_folds,
     roll_mean,
@@ -90,12 +92,62 @@ def test_simulate_prices_costs_and_funding() -> None:
     tr = simulate(p, side, 8, Costs(fee=0.0005, slippage=0.0001))
     assert tr.n == 2
     assert tr.entry_i.tolist() == [11, 41] and tr.exit_i.tolist() == [18, 48]
-    g = np.log(p.c[18] / p.o[11])
-    fund = -sum(p.fund_at.get(j, 0.0) for j in range(12, 19))
+    g = p.c[18] / p.o[11] - 1.0  # PnL lineal del contrato USDT-M
+    # liquidaciones en las aperturas 12 … 19: la de la apertura 19 coincide con la salida y se paga
+    fund = -sum(p.fund_at.get(j, 0.0) for j in range(12, 20))
     assert tr.gross[0] == pytest.approx(g)
     assert tr.funding[0] == pytest.approx(fund)
     assert tr.net[0] == pytest.approx(g - 0.0012 + fund)
-    assert tr.gross[1] == pytest.approx(-np.log(p.c[48] / p.o[41]))
+    assert tr.gross[1] == pytest.approx(-(p.c[48] / p.o[41] - 1.0))
+
+
+def test_linear_pnl_has_no_short_bias_on_driftless_martingale() -> None:
+    # Auditoría D: con rendimiento logarítmico un corto "ganaba" ~x²/2 sin ventaja alguna.
+    rng = np.random.default_rng(1)
+    n = 40_000
+    c = 2000 * np.cumprod(1 + rng.normal(0, 0.008, n))  # martingala en precio (E[c_t+1] = c_t)
+    o = np.concatenate([[2000.0], c[:-1]])
+    t = T0 + HOUR * np.arange(n, dtype=np.int64)
+    p = Panel(
+        "X",
+        t,
+        o,
+        np.maximum(o, c),
+        np.minimum(o, c),
+        c,
+        np.ones(n),
+        np.ones(n) / 2,
+        np.ones(n),
+        np.zeros(n),
+        {},
+    )
+    short = simulate(p, -np.ones(n), 168, Costs(fee=0.0, slippage=0.0))
+    long_ = simulate(p, np.ones(n), 168, Costs(fee=0.0, slippage=0.0))
+    se = short.gross.std() / np.sqrt(short.n)
+    assert abs(short.gross.mean()) < 3 * se and abs(long_.gross.mean()) < 3 * se
+
+
+def test_funding_at_entry_instant_is_not_charged_but_at_exit_is() -> None:
+    p = synth(100, with_extras=False)
+    p.fund_at = {11: 0.01, 19: 0.02}  # 11 = apertura de entrada; 19 = apertura tras la salida
+    side = np.zeros(p.size)
+    side[10] = 1
+    tr = simulate(p, side, 8, Costs())
+    assert tr.funding[0] == pytest.approx(-0.02)
+
+
+def test_drop_overlaps_keeps_one_position_at_a_time() -> None:
+    tr = Trades(
+        np.array([10, 15, 30]),
+        np.array([20, 25, 40]),
+        np.array([1, -1, 1]),
+        np.zeros(3),
+        np.zeros(3),
+        np.array([0.1, 0.2, 0.3]),
+        np.zeros(3, dtype=bool),
+    )
+    kept = drop_overlaps(tr)
+    assert kept.entry_i.tolist() == [10, 30]
 
 
 def test_simulate_no_overlap_and_stop() -> None:
