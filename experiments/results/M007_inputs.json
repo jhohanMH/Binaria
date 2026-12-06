@@ -15,6 +15,10 @@
   "dataset_id": "real_bars.AVAXUSDT_PERP.0f60856cdf438565",
   "rows": 17520
  },
+ "BNBUSDT_PERP|funding|2022-01|2023-12": {
+  "dataset_id": "real_funding.BNBUSDT_PERP.5aa6259ef58526b4",
+  "rows": 2190
+ },
  "BNBUSDT_PERP|klines|2022-01|2023-12": {
   "dataset_id": "real_bars.BNBUSDT_PERP.52a3cc6661ec5293",
   "rows": 17520
