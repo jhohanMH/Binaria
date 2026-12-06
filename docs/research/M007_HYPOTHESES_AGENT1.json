@@ -1,0 +1,59 @@
+[
+  {
+    "id": "M7-A1",
+    "name": "M7_TS_BREAKOUT_ENS",
+    "mechanism": "Tendencia por rupturas de Donchian con un conjunto de horizontes, solo largo o fuera. Las tendencias persisten y en cripto la pata corta resta. El conjunto evita elegir un horizonte. Sin pesos renormalizados: si hay pocas tendencias, la cartera queda en parte sin invertir. Evidencia: MODERADA (la única familia con apoyo neto de costes publicado, con 10 pb, aunque en contado y en 2015-2025).",
+    "citations": [
+      "Zarattini, Pagani y Barbon (2025), Catching Crypto Trends, SFI RP 25-80 [R/S] - https://abarbon.com/papers/catching-crypto-trends",
+      "CXO Advisory, resumen de Zarattini et al.: CAGR neto 18 % y alfa del 11 % frente a BTC con costes del 0,10 % [S] - https://www.cxoadvisory.com/technical-trading/crypto-asset-trend-following-strategies/",
+      "Han, Kang y Ryu, Time-Series and Cross-Sectional Momentum in the Cryptocurrency Market (documento de trabajo) [S] - https://acfr.aut.ac.nz/__data/assets/pdf_file/0009/918729/Time_Series_and_Cross_Sectional_Momentum_in_the_Cryptocurrency_Market_with_IA.pdf",
+      "Liu y Tsyvinski (2021), Risks and Returns of Cryptocurrency, RFS 34(6) [S] - https://www.nber.org/papers/w24877",
+      "Grobys, Ahmed y Sapkota (2020), Technical trading rules in the cryptocurrency market, FRL 32 [S] - https://ideas.repec.org/a/eee/finlet/v32y2020ics1544612319308852.html",
+      "Moskowitz, Ooi y Pedersen (2012), Time series momentum, JFE 104(2) [R] - https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250"
+    ],
+    "signal_math": "P_{i,tau} = cierre c de la vela que cierra a las 00:00 UTC del día tau. Para cada n en N (días): Hi^n = max_{k=1..n} P_{i,tau-k}; Mid^n = (max_{k=0..n-1} P_{i,tau-k} + min_{k=0..n-1} P_{i,tau-k}) / 2. Estado s^n en {0,1}: si s^n_{tau-1} = 0, entonces s^n_tau = 1 cuando P_tau > Hi^n_tau, con stop S^n_tau = Mid^n_tau. Si s^n_{tau-1} = 1, entonces s^n_tau = 0 cuando P_tau < S^n_{tau-1}; si no, sigue en 1 y S^n_tau = max(S^n_{tau-1}, Mid^n_tau). Conjunto: E_{i,tau} = media sobre n de s^n_{i,tau}, en [0,1], usando solo los n con historia suficiente. El estado se calcula cada día y los pesos se aplican en las decisiones d. Valores de set: 1 = {5,10,20,40}, 2 = {20,40,80,160}, 3 = {5,10,20,40,80,160} días.",
+    "portfolio": "w_{i,d} = E_{i,d} * (1/sigma_{i,d}) / sum_{j elegibles} (1/sigma_{j,d}), con sigma = vol(mp, 720). Solo largo: sum w <= 1, sin renormalizar entre señales activas, y lo no invertido queda en efectivo. Elegibilidad como _elig (>= 30 días cotizando).",
+    "rebalance_hours": [24, 72],
+    "grid": {"set": [1, 2, 3]},
+    "expected_sign": "PnL neto medio > 0 (positivo). Secundario: menor caída máxima que B_MARKET_LONG.",
+    "turnover": "Baja: sum|dw| ≈ 3-8 % del capital al día (estimación a priori, por medir); arrastre de costes ≈ 0,7-1,8 % anual con 6 pb por unidad negociada.",
+    "risks": "Beta de mercado (solo largo); funding pagado por los largos en mercados alcistas; whipsaw en laterales (2023); correlación alta entre monedas, con poca amplitud efectiva; huecos de precio entre decisiones (sin stops intravela); la evidencia externa es de contado y en parte de 2015-2021; en M006 fallaron la tendencia y Donchian de un solo activo en ETH y BTC."
+  },
+  {
+    "id": "M7-A2",
+    "name": "M7_XS_MOM_VOLMAN",
+    "mechanism": "Momentum transversal con gestión de volatilidad: el riesgo del momentum es predecible y reducir la exposición cuando su volatilidad reciente es alta evita parte de las caídas por rebote. Variante: filtro por dispersión transversal. Es una capa sobre M7_XS_MOM, con nula propia: si la exposición variable mejora el resultado frente a la base emparejada. Evidencia: DÉBIL-MODERADA (sólida en acciones; en cripto, un estudio que mitiga las caídas sin cambiar la cola).",
+    "citations": [
+      "Barroso y Santa-Clara (2015), Momentum has its moments, JFE 116(1) [S] - https://econpapers.repec.org/RePEc:eee:jfinec:v:116:y:2015:i:1:p:111-120",
+      "Daniel y Moskowitz (2016), Momentum crashes, JFE 122(2) [S] - https://www.nber.org/papers/w20439",
+      "Grobys, Kolari, Sandretto, Shahzad y Äijö (2025), Cryptocurrency momentum has (not) its moments, FMPM [S] - https://link.springer.com/article/10.1007/s11408-025-00474-9",
+      "Stivers y Sun (2010), Cross-sectional return dispersion and time variation in value and momentum premiums, JFQA 45(4) [R] - https://ideas.repec.org/a/cup/jfinqa/v45y2010i04p987-1014_00.html",
+      "Borri, Liu, Tsyvinski y Wu (2025-26): momentum de 2 semanas significativo en bruto desde 2020 [T] - https://arxiv.org/abs/2510.14435"
+    ],
+    "signal_math": "Base: wb_d = xs_weights(ret(L), q=1/3, +1). Rendimiento sombra diario de la base, sin costes y solo con decisiones pasadas: Rb_tau = sum_i wb_{d(tau),i} * r_{i,tau}. sigma_hat_d = desviación típica de los últimos W días de Rb * sqrt(365). overlay=1 (W=30) y overlay=2 (W=90): lambda_d = min(1, sigma_star_d / sigma_hat_d), con sigma_star_d = mediana expansiva de sigma_hat hasta d-1 (mínimo 90 días; antes, lambda = 1). overlay=3 (dispersión): D_d = desviación transversal de ret(168) en d; G_d = 1 si D_d <= mediana expansiva de D hasta d-1; si no, 0.",
+    "portfolio": "w_d = lambda_d * wb_d (overlay 1-2) o G_d * wb_d (overlay 3). Neutral en dólares, bruto <= 1 (0,5 por lado como máximo). La base sin capa ya existe en M7_XS_MOM (mismo L, q = 1/3, R = 168) para la comparación emparejada.",
+    "rebalance_hours": [168],
+    "grid": {"L": [168, 336], "overlay": [1, 2, 3]},
+    "expected_sign": "PnL neto medio > 0 (positivo); Sharpe mayor y caída máxima menor que la base emparejada de M7_XS_MOM.",
+    "turnover": "La de la base (sum|dw| ≈ 0,5-1,0 por semana) multiplicada por lambda, más los cambios de lambda; arrastre ≈ 1,5-3 % anual (estimación a priori).",
+    "risks": "Si la base no tiene prima (Arefev 2026: neto ≈ 0 en perpetuos de Binance), escalar no la crea; lambda reacciona tarde al primer día de un choque; pocos episodios de caída en 2022-2025 (potencia baja); el signo del efecto de la dispersión en cripto no está verificado; la cola no cambia (Grobys et al.)."
+  },
+  {
+    "id": "M7-A3",
+    "name": "M7_MKT_CARRY_GATE",
+    "mechanism": "Saturación del mercado: un carry agregado alto (funding medio de los perpetuos) refleja largos apalancados que persiguen la tendencia y escaso capital de arbitraje, y precede a caídas. Se usa como filtro de la exposición de la cesta larga de referencia. No es redundante con M7_FUND_TS (z por activo, largo o corto) ni con M7_XS_CARRY (orden transversal). Evidencia: MODERADA para el canal de caídas (revista de primer nivel), DÉBIL para la mejora neta (funding anclado a la tasa base desde 2024).",
+    "citations": [
+      "Schmeling, Schrimpf y Todorov (2023, rev. 2025), Crypto carry, BIS WP 1087 / Management Science doi 10.1287/mnsc.2024.05069 [R] - https://www.bis.org/publ/work1087.htm",
+      "He, Manela, Ross y von Wachter, Fundamentals of Perpetual Futures, arXiv 2212.06888 v7 [R] - https://arxiv.org/abs/2212.06888",
+      "Christin, Routledge, Soska y Zetlin-Jones (2022), The Crypto Carry Trade [T] - https://www.andrew.cmu.edu/user/azj/files/CarryTrade.v1.0.pdf",
+      "BitMEX, informe de derivados 2025 T3: funding anclado a ≈ 0,01 %/8 h [S, sector] - https://www.bitmex.com/blog/2025q3-derivatives-report"
+    ],
+    "signal_math": "c_{i,d} = funding_sum(mp, H)_{i,d} * 8760 / H (carry anualizado; positivo = pagan los largos). K_d = mediana transversal de c_{i,d} entre los elegibles. gate=1: theta_d = 0.25 (25 % anual, ≈ 2,3 veces la tasa base). gate=2: theta_d = cuantil 0.8 expansivo de K hasta d-1 (mínimo 90 días). lambda_d = 1 si K_d < theta_d; si no, lambda_d = low.",
+    "portfolio": "w_{i,d} = lambda_d / M_d sobre los M_d activos elegibles (pesos iguales, como B_MARKET_LONG). Solo largo, bruto <= 1.",
+    "rebalance_hours": [24],
+    "grid": {"H": [72, 168], "gate": [1, 2], "low": [0.0, 0.5]},
+    "expected_sign": "El rendimiento de la cesta tras un K alto es menor que tras un K normal. Prueba primaria propuesta: media diaria de (cesta condicionada - B_MARKET_LONG) > 0 (positiva). Se informa también la media absoluta.",
+    "turnover": "Baja: pocos cambios de régimen al año más la deriva de los pesos iguales (≈ 3 % al día); arrastre < 1-2 % anual (estimación a priori).",
+    "risks": "Caídas exógenas sin carry alto (colapsos de un emisor o de un exchange); desde 2024 el funding está anclado a la tasa base, así que el filtro apenas se activará en selección (potencia baja); coste de oportunidad en subidas fuertes con funding alto; beta de mercado; cambios del intervalo de funding (8, 4 o 1 h): funding_sum suma lo liquidado y no depende del intervalo."
+  }
+]

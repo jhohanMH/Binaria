@@ -287,7 +287,9 @@ def fund_ts(mp: MultiPanel, dec: np.ndarray, k: dict[str, float]) -> np.ndarray:
     z = np.full(f8.shape, np.nan)
     for j in range(mp.N):
         x = f8[:, j]
-        z[:, j] = (x - roll_mean(x, 2160)) / roll_std(x, 2160)
+        # suelo de 0,5 pb por 8 h: con funding plano en la tasa base la desviación ≈ 0 y el z
+        # explotaría por ruido (especialista de literatura, M007)
+        z[:, j] = (x - roll_mean(x, 2160)) / np.maximum(roll_std(x, 2160), 0.00005)
     zz = _elig(mp, dec, z)
     sig = np.where(zz >= k["z"], -1.0, np.where(zz <= -k["z"], 1.0, 0.0))
     return ts_weights(np.where(np.isfinite(zz), sig, 0.0))
