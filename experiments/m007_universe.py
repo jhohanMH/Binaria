@@ -77,7 +77,9 @@ def list_symbols() -> list[str]:
 
 
 def eligible(sym: str) -> bool:
-    if not sym.endswith("USDT") or sym in INDEX:
+    # Los símbolos con caracteres no ASCII (memes listados en 2025) no pueden tener datos de
+    # 2021-12; se descartan aquí porque su URL no es ASCII.
+    if not (sym.isascii() and sym.isalnum()) or not sym.endswith("USDT") or sym in INDEX:
         return False
     base = sym[: -len("USDT")]
     return base not in STABLE and base != ""
