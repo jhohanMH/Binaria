@@ -1,0 +1,36 @@
+# ORACLE — guía para Claude Code
+
+Investigación cuantitativa reproducible sobre perpetuos USDⓈ-M de Binance. **Ningún dinero real**: el
+modo `live` del motor está bloqueado por código y por el hook `.claude/hooks/guard.py`.
+
+## Reglas que no se negocian
+- **Conector Binance: solo lectura de mercado.** Nunca usar herramientas de órdenes, apalancamiento,
+  margen, transferencias, retiros ni de cuenta.
+- **Ventanas protegidas** (`config/settings.yaml`): solo se abren con un protocolo prerregistrado y
+  publicado en GitHub ANTES de ejecutar, en modo `allow_only`, con motivo y auditoría.
+  - El holdout 2026 de ETH y BTC ya está usado (DEC-041).
+  - Ver `.claude/rules/governance.md`.
+- **Prerregistro antes de evaluar:** universo, ventanas, familias, rejillas y criterios. Se registran
+  todas las variantes y se corrige por multiplicidad (walk-forward por familia, Holm, PBO, DSR).
+- **Registros inmutables:** RAW (`data/raw`), auditoría de accesos y registro de hipótesis no se
+  editan a mano. Nunca se reescribe un resultado publicado.
+- **Datos de Binance Vision:** solo investigación. Una estrategia que vaya a operarse se re-deriva
+  con la API oficial (DEC-039).
+- **Git:** commits con atribución, sin force-push y sin subir datos brutos ni credenciales.
+
+## Dónde está cada cosa
+- Motor y laboratorio:
+  - un activo: `src/oracle/futures/lab.py`;
+  - carteras: `src/oracle/futures/multi.py`, con familias en `multi_families.py`;
+  - capital: `src/oracle/futures/capital.py`.
+- Motor de ejecución: `src/oracle/live/` (paper, testnet, simulador; `live` bloqueado).
+- Experimentos: `experiments/`, con resultados en `experiments/results/`.
+- Informes y prerregistros: `docs/research/`; decisiones en `docs/DECISIONS.md`.
+- Panel móvil: `dashboard/m006/index.html`, publicado como artifact (`docs/M006_ANDROID_GUIDE.md`).
+- Flujo de investigación M007: `docs/research/M007_WORKFLOW.md`. Especialistas en `.claude/agents/`.
+
+## Comandos
+- `uv run --no-sync pytest -q`
+- `uv run --no-sync ruff check .`
+- `uv run --no-sync mypy`
+- Ingesta reanudable: `uv run --no-sync python experiments/m007_data.py`
