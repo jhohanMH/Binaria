@@ -1,0 +1,47 @@
+# Especificación de H-018 (Misión 006: descubrimiento de estrategias de FUTUROS USDⓈ-M).
+id: H-018
+title: "Conjunto de familias de futuros de la Misión 006: posicionamiento, flujo, tendencia, volatilidad, estacionalidad, BTC→ETH y LightGBM"
+description: >-
+  Al menos una de las familias H-018…H-032 de src/oracle/futures/hypotheses.py, o el modelo H-029
+  (LightGBM) de src/oracle/futures/ml.py, tiene una expectativa neta positiva por operación en el
+  perpetuo USDⓈ-M después de comisiones taker (5 pb por lado), deslizamiento (1 pb por lado, 3 pb en
+  stops) y funding real, fuera de muestra y con la variante elegida solo con datos anteriores
+  (walk-forward).
+sources:
+  - {kind: USER_DIRECTIVE, title: "ORACLE — Misión 006 (2026-12-06): descubrimiento y desarrollo de una estrategia de futuros"}
+  - {kind: RESEARCHER, title: "EXP-0008: señales binarias sin ventaja neta en futuros; familias horarias negativas"}
+  - {kind: PAPER, title: "Revisión del agente A (docs/research/M006_DATA_RIGHTS.md y EXP-0009): Liu y Tsyvinski (NBER w24877); efecto de funding negativo extremo en BTCUSDT; desequilibrio de órdenes arXiv:2607.09426"}
+  - {kind: DISCOVERY_ENGINE, title: "src/oracle/futures/lab.py (walk-forward por familia)"}
+rationale: >-
+  Los costes de un futuro (≈ 12 pb de ida y vuelta) exigen movimientos de horas o días. Mecanismos:
+  posicionamiento congestionado (funding, prima, OI, liquidaciones), flujo agresivo, tendencia
+  diaria o semanal, compresión y expansión de volatilidad, estacionalidad horaria y liquidación de
+  funding, y la guía de BTC sobre ETH.
+markets: [REAL]
+assets: [ETHUSDT_PERP, BTCUSDT_PERP]
+horizons_seconds: [3600, 7200, 14400, 28800, 86400, 172800, 259200, 604800]
+variables: [ret_k, efficiency_k, taker_imbalance_k, rv_pct, funding_z, funding_pct180, premium_z, oi_change_k, ls_ratios, hour_utc, btc_ret_k, variance_ratio, donchian_n]
+parameters:
+  families_file: src/oracle/futures/hypotheses.py
+  families_sha256: aa2d2c41ebe5274bea5fcde999641b90d24ec3fd87959f38d5932afc1039bc22
+  preregistration: docs/research/PREREGISTRATION_EXP-0009.md
+  preregistration_sha256: 282750cc2d31a23c5314c27b9c35ae380148d9b01ad1086c8a217f635f4b9792
+  rule_variants: 318
+  costs: {taker_fee_per_side: 0.0005, slippage_per_side: 0.0001, stop_slippage: 0.0003}
+math_definition: >-
+  Para cada familia F con variantes v: señal s_v(i) ∈ {+1, −1, 0} con datos ≤ cierre de la vela i;
+  operación sin solape con entrada en o[i+1] y salida en c[i+h]; neto = s·ln(c[i+h]/o[i+1]) − 0,0012
+  − s·Σ funding liquidado durante la tenencia. Walk-forward: en cada pliegue se elige la variante con
+  mayor t de la media neta entre las operaciones que terminan antes del pliegue menos 2 días.
+  H0_F: media neta por operación ≤ 0.
+expected_result: >-
+  Por defecto, H0 (ninguna ventaja). Si una familia pasa el cribado DEV, la selección 2024–2025 con
+  Holm y la confirmación única en el holdout 2026 con p < 0,05, se declara CONFIRMADA esa estrategia.
+proposed_test: >-
+  EXP-0009 (cribado en DEV 2022–2023), EXP-0010 (selección 2024-01-08…2025-12-31 con Holm), EXP-0011
+  (confirmación única de la estrategia congelada en el holdout 2026, informada por semestres).
+  Reglas completas en docs/research/PREREGISTRATION_EXP-0009.md.
+data_requirements: >-
+  Binance Vision: velas de 1 h del perpetuo, funding, prima (premiumIndexKlines 1 h) y metrics (OI,
+  ratios, 5 min) de 2022 a 2025. El holdout 2026 solo tras congelar. Para uso en vivo, re-derivación
+  con datos de la API oficial (docs/research/M006_DATA_RIGHTS.md).
