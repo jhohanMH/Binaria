@@ -159,3 +159,17 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
 ## EXP-0006 — Cribado de 27 candidatas congeladas (2024 + 2025-01-01..02-18)
 - **Estado:** PRERREGISTRADO (`docs/PREREGISTRATION_EXP-0006.md`), publicado antes de ejecutar. Candidatas: `experiments/candidates/EXP-0006_candidates.json` (SHA-256 `5bb57415…`).
 
+### EXP-0006 — RESULTADO del cribado
+- **Ejecución:** 2026-12-06T03:08:51Z sobre `917cd3c`, con el árbol limpio y el SHA-256 de candidatas y artefactos verificado. Salidas: `experiments/results/EXP-0006.json` y `docs/research/EXP-0006_SCREENING.md`.
+- **AVANZAN 5 de 27** (S1 ∧ S2 ∧ S3):
+  - **C13** HOUR_REV[θ=2] ETH 900 s: 60,9 %, n = 361 (ADDITIONAL n = 43 < 100: S2 no se aplica);
+  - **C20** GBM τ = 0,60 BTC 900 s: 62,7 %, n = 493, EV +0,128 [+0,046, +0,209], Holm(K) 0,035, fuerte;
+  - **C22** conjunto τ = 0,60 BTC 900 s: 65,4 %, n = 237, Holm(K) 0,035, fuerte;
+  - **C25** meta REV_Z[k=5] τ = 0,57 ETH 900 s: 58,0 %, n = 2.415, EV +0,045 [+0,008, +0,081], ADDITIONAL +0,034;
+  - **C26** meta REV_Z[k=15] τ = 0,60 BTC 900 s: 67,6 %, n = 75 (muestra muy pequeña).
+- **No avanzan:**
+  - **C12** HOUR_REV[θ=1] BTC 900 s: 58,4 %, p 0,003. Falla S2: EV −0,02 en ADDITIONAL, n = 298. Conserva su camino prospectivo.
+  - La mayoría de reglas se degradan en 2024: REV_VWAP y REV_Z negativos; QUARTER_REV y VOL_SPIKE_REV positivos sin significación.
+  - Los modelos de 300 s casi no operan en 2024 (39–95 operaciones): el régimen cambia la distribución de p̂.
+- **Siguiente paso:** EXP-0007, confirmación de C13, C20, C22, C25 y C26 en la reserva 2025, con Holm sobre 5, según el prerregistro §5.
+
