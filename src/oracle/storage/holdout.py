@@ -40,7 +40,7 @@ from oracle.logging_setup import get_logger
 
 log = get_logger("storage.holdout")
 
-HoldoutMode = Literal["forbid", "exclude", "allow"]
+HoldoutMode = Literal["forbid", "exclude", "allow", "allow_only"]
 Purpose = Literal["research", "methodology"]
 
 
@@ -129,6 +129,25 @@ class HoldoutPolicy:
             )
         if mode == "exclude":
             return df.filter(self.outside_expr(ts_col, hits))
+        if mode == "allow_only":
+            # Mínimo privilegio: se abren SOLO las ventanas nombradas (con motivo y auditoría) y el
+            # resto de ventanas protegidas que toca el conjunto se recortan como en "exclude".
+            named = [w for w in hits if w.name in allow_windows]
+            others = [w for w in hits if w.name not in allow_windows]
+            if not named:
+                return df.filter(self.outside_expr(ts_col, others))
+            self._authorize(named, allow_windows, reason)
+            for w in named:
+                rows = df.filter(~self.outside_expr(ts_col, [w])).height
+                self._audit(
+                    market=market,
+                    w=w,
+                    target=dataset_id,
+                    reason=reason or "",
+                    purpose=purpose,
+                    rows=rows,
+                )
+            return df.filter(self.outside_expr(ts_col, others)) if others else df
         self._authorize(hits, allow_windows, reason)
         for w in hits:
             rows = df.filter(~self.outside_expr(ts_col, [w])).height

@@ -161,6 +161,36 @@ def variance_ratio(p: Panel, k: dict[str, float]) -> np.ndarray:
     return np.where(vr > 1 + d, sgn, np.where(vr < 1 - d, -sgn, 0.0)) * (np.abs(rk) > 0)
 
 
+# H-030 — Momentum de series temporales en barras DIARIAS (literatura: Liu y Tsyvinski; tendencia
+# en cripto a 1-4 semanas). Decisión una vez al día (cierre de las 23:00-24:00 UTC) con el
+# rendimiento de L días y filtro opcional |R| ≥ z0·σ_diaria·√L.
+def daily_tsmom(p: Panel, k: dict[str, float]) -> np.ndarray:
+    L = int(k["L"]) * 24  # noqa: N806
+    m = lr(p.c, L)
+    sig_d = roll_std(lr(p.c, 24), 24 * 90)  # desviación de rendimientos de 24 h (90 días)
+    with np.errstate(invalid="ignore"):
+        ok = np.abs(m) >= k["z0"] * sig_d * np.sqrt(L / 24)
+    at = _hour(p) == 23
+    return np.where(at & ok, np.sign(np.nan_to_num(m)), 0.0)
+
+
+# H-031 — Funding muy negativo (percentil inferior de 180 días) → LARGO 24-48 h (literatura:
+# efecto de 24 h tras funding extremo negativo en BTCUSDT). Solo lado largo.
+def funding_negative(p: Panel, k: dict[str, float]) -> np.ndarray:
+    pr = pct_rank(p.fund_rate, 24 * 180)
+    return np.where(pr <= k["pct"], 1.0, 0.0)
+
+
+# H-032 — Ruptura de canal en DÍAS (Donchian diario, tendencia): cierre por encima del máximo de N
+# días previos → LARGO; por debajo del mínimo → CORTO. Decisión una vez al día.
+def daily_donchian(p: Panel, k: dict[str, float]) -> np.ndarray:
+    n = int(k["N"]) * 24
+    hi = np.concatenate([[np.nan], roll_max(p.h, n)[:-1]])
+    lo = np.concatenate([[np.nan], roll_min(p.l, n)[:-1]])
+    at = _hour(p) == 23
+    return np.where(at, _side(p.c > hi, p.c < lo), 0.0)
+
+
 def families() -> list[Family]:
     return [
         Family(
@@ -239,6 +269,28 @@ def families() -> list[Family]:
             variance_ratio,
             {"k": (4.0, 12.0), "d": (0.2, 0.4)},
             (8, 24),
+        ),
+        # Adenda del 2026-12-06, publicada antes de ejecutar el cribado (literatura, agente A).
+        Family(
+            "H030_DAILY_TSMOM",
+            "Momentum diario de 2-8 semanas (decisión 1 vez al día)",
+            daily_tsmom,
+            {"L": (14.0, 28.0, 56.0), "z0": (0.0, 0.5)},
+            (24, 72, 168),
+        ),
+        Family(
+            "H031_FUNDING_NEG",
+            "Funding en el percentil inferior de 180 días → largo",
+            funding_negative,
+            {"pct": (0.05, 0.10, 0.20)},
+            (24, 48),
+        ),
+        Family(
+            "H032_DAILY_DONCHIAN",
+            "Ruptura de canal de N días (tendencia diaria)",
+            daily_donchian,
+            {"N": (20.0, 55.0)},
+            (72, 168),
         ),
     ]
 

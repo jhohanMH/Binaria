@@ -263,6 +263,33 @@ def test_holdout_forbid_exclude_allow(tmp_path: Path) -> None:
     assert policy.accesses()[1]["access_number"] == 2
 
 
+def test_holdout_allow_only_opens_named_window_and_keeps_others_excluded(tmp_path: Path) -> None:
+    # Un conjunto que toca la semana sandbox Y el holdout: se abre SOLO el holdout (auditado) y
+    # la sandbox sigue recortada (mínimo privilegio, DEC-038).
+    policy = _policy(tmp_path, real=[SANDBOX, REAL_WINDOW])
+    store = DatasetStore(tmp_path / "data", policy, LICENSES)
+    a = _write(store, make_bars(10, start=SANDBOX.start - timedelta(minutes=5)))
+    b = _write(store, make_bars(10, start=REAL_WINDOW.start - timedelta(minutes=5)))
+    with pytest.raises(HoldoutAccessError, match="motivo"):
+        store.load(b.dataset_id, holdout="allow_only", allow_windows=["HISTORICAL_BLIND_HOLDOUT"])
+    got = store.load(
+        b.dataset_id,
+        holdout="allow_only",
+        allow_windows=["HISTORICAL_BLIND_HOLDOUT"],
+        reason="prueba de mínimo privilegio",
+    )
+    assert got.height == 10 and policy.access_count() == 1
+    trimmed = store.load(
+        a.dataset_id,
+        holdout="allow_only",
+        allow_windows=["HISTORICAL_BLIND_HOLDOUT"],
+        reason="la sandbox no se nombra",
+    )
+    assert trimmed.height == 5  # las 5 velas de la sandbox se recortan sin auditar acceso
+    assert policy.access_count() == 1
+    assert trimmed.get_column("ts_open").max() < SANDBOX.start  # type: ignore[operator]
+
+
 def test_domain_connection_hides_holdout_rows(tmp_path: Path) -> None:
     store = _store(tmp_path)
     m = _write(store, make_bars(10, start=REAL_WINDOW.start - timedelta(minutes=3)))

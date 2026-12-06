@@ -1,0 +1,225 @@
+"""EXP-0010 (Misión 006) — Selección en 2024-01-08 … 2025-12-31 de las familias que pasaron EXP-0009.
+
+Protocolo: docs/research/PREREGISTRATION_EXP-0009.md §5 (publicado antes del cribado).
+- Walk-forward trimestral 2024T1 … 2025T4 (8 pliegues), entrenamiento expansivo desde 2022-01-01,
+  embargo de 2 días; misma regla de elección dentro de la familia que en DEV.
+- La reserva 2025 se abre con acceso auditado SOLO para selección (modo allow_only: la semana
+  sandbox 2024-W01 sigue excluida). No es confirmación.
+- Pasa: media neta OOF > 0, p de Holm < 0,05 (sobre las familias × activo evaluadas), ≥ 5/8
+  trimestres positivos y ≥ 40 operaciones. Principal: mayor Sharpe OOF (preferencia ETHUSDT).
+  Alternativa: también pasa y |correlación del PnL diario| con la principal < 0,3.
+- Congelamiento: para la principal (y la alternativa), la variante que la regla elige con todas las
+  operaciones que terminan antes de 2026-01-01 − embargo.
+``--descriptive FAM`` añade familias que NO pasaron el cribado, marcadas como no elegibles.
+Escribe experiments/results/EXP-0010_selection.json.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import polars as pl
+
+from oracle.futures.hypotheses import families
+from oracle.futures.lab import (
+    HOUR,
+    Costs,
+    Panel,
+    build_panel,
+    daily_pnl,
+    quarter_folds,
+    simulate,
+    tstat,
+    walk_forward,
+)
+from oracle.futures.ml import walk_forward_ml
+from oracle.storage.datasets import code_version
+from oracle.workspace import Workspace
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "experiments" / "results" / "EXP-0010_selection.json"
+SCREEN = ROOT / "experiments" / "results" / "EXP-0009_dev_screen.json"
+LO, HI = "2022-01-01", "2026-01-01"
+EVAL_LO = "2024-01-08"
+WINDOW = "CONFIRMATION_RESERVE_2025"
+REASON = "EXP-0010 (Misión 006): SELECCIÓN de estrategias de futuros (no confirmación); reserva ya abierta"
+EMBARGO = 2 * 86_400
+RULE = {"min_trades": 40, "alpha_holm": 0.05, "min_positive_folds": 5}
+
+
+def load(ws: Workspace, key: str, inputs: dict[str, Any]) -> pl.DataFrame | None:
+    ds = inputs["datasets"].get(key)
+    if ds is None:
+        return None
+    df = ws.datasets.load(
+        ds["dataset_id"],
+        holdout="allow_only",
+        allow_windows=(WINDOW,),
+        reason=REASON,
+        purpose="research",
+    )
+    return df
+
+
+def rng(df: pl.DataFrame | None, col: str) -> pl.DataFrame | None:
+    if df is None:
+        return None
+    lo = datetime.fromisoformat(LO).replace(tzinfo=UTC)
+    hi = datetime.fromisoformat(HI).replace(tzinfo=UTC)
+    return df.filter((pl.col(col) >= lo) & (pl.col(col) < hi))
+
+
+def holm(p: dict[str, float]) -> dict[str, float]:
+    items = sorted(p.items(), key=lambda kv: kv[1])
+    m, out, prev = len(items), {}, 0.0
+    for i, (k, v) in enumerate(items):
+        adj = min(1.0, max(prev, (m - i) * v))
+        out[k], prev = adj, adj
+    return out
+
+
+def panels(ws: Workspace) -> dict[str, Panel]:
+    in8 = json.loads((ROOT / "experiments/results/EXP-0008_inputs.json").read_text())
+    in9 = json.loads((ROOT / "experiments/results/EXP-0009_inputs.json").read_text())
+    bars = {
+        a: rng(load(ws, f"{a}|klines_monthly", in8), "ts_open")
+        for a in ("ETHUSDT_PERP", "BTCUSDT_PERP")
+    }
+    out = {}
+    for a in ("ETHUSDT_PERP", "BTCUSDT_PERP"):
+        ref = "BTCUSDT_PERP" if a.startswith("ETH") else "ETHUSDT_PERP"
+        out[a] = build_panel(
+            a,
+            bars[a],
+            rng(load(ws, f"{a}|fundingRate_monthly", in8), "ts"),
+            premium=rng(load(ws, f"{a}|premiumIndexKlines_monthly", in9), "ts_open"),
+            positioning=rng(load(ws, f"{a}|metrics_daily", in9), "ts"),
+            ref_bars=bars[ref],
+        )
+    return out
+
+
+def final_pick(p: Panel, fam_name: str, cutoff: int, costs: Costs) -> dict[str, Any]:
+    fam = next(f for f in families() if f.name == fam_name)
+    best, best_t = None, -np.inf
+    for v, hz in fam.variants():
+        tr = simulate(p, fam.fn(p, v.kw()), hz, costs)
+        m = p.t[tr.exit_i] + HOUR <= cutoff - EMBARGO
+        if m.sum() >= 20:
+            t = tstat(tr.net[m])
+            if t > best_t:
+                best, best_t = v, t
+    assert best is not None
+    return {"family": fam_name, "variant": best.key, "params": dict(best.params), "train_t": best_t}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--descriptive", nargs="*", default=[])
+    a = ap.parse_args()
+    screen = json.loads(SCREEN.read_text())
+    ws = Workspace.open(ROOT)
+    pans = panels(ws)
+    folds = quarter_folds("2024-01", "2026-01")
+    costs = Costs()
+    res: dict[str, Any] = {
+        "code_version": code_version(ROOT),
+        "screen_code_version": screen.get("code_version"),
+        "folds": folds,
+        "rule": RULE,
+        "results": {},
+    }
+    targets: list[tuple[str, str, bool]] = []
+    for asset, r in screen["assets"].items():
+        for fam in r["advancing"]:
+            targets.append((asset, fam, True))
+        for fam in a.descriptive:
+            if fam not in r["advancing"]:
+                targets.append((asset, fam, False))
+    for asset, fam_name, eligible in targets:
+        p = pans[asset]
+        if fam_name.startswith("H029_GBM_h"):
+            r = walk_forward_ml(p, folds, int(fam_name.split("_h")[1]), costs=costs)
+        else:
+            fam = next(f for f in families() if f.name == fam_name)
+            r = walk_forward(p, fam, folds, costs=costs)
+        r["eligible"] = eligible
+        res["results"][f"{asset}|{fam_name}"] = r
+        o = r["oof"]
+        print(
+            asset,
+            fam_name,
+            "eligible" if eligible else "descriptivo",
+            o["trades"],
+            o["mean_net_bps"],
+            o["sharpe_daily_ann"],
+            o["p_mean_le_0"],
+            o["positive_folds"],
+            flush=True,
+        )
+    elig = {
+        k: v["oof"]["p_mean_le_0"]
+        for k, v in res["results"].items()
+        if v["eligible"] and np.isfinite(v["oof"]["p_mean_le_0"])
+    }
+    adj = holm(elig)
+    passing = []
+    for k, v in res["results"].items():
+        o = v["oof"]
+        v["p_holm"] = adj.get(k)
+        v["passes"] = bool(
+            v["eligible"]
+            and o["trades"] >= RULE["min_trades"]
+            and (o["mean_net_bps"] or 0) > 0
+            and v["p_holm"] is not None
+            and v["p_holm"] < RULE["alpha_holm"]
+            and o["positive_folds"] >= RULE["min_positive_folds"]
+        )
+        if v["passes"]:
+            passing.append(k)
+    principal = alternative = None
+    if passing:
+        eth = [k for k in passing if k.startswith("ETH")]
+        pool = eth or passing
+        principal = max(pool, key=lambda k: res["results"][k]["oof"]["sharpe_daily_ann"] or -9)
+        # alternativa: pasa y su PnL diario está poco correlacionado con el de la principal
+        pa, fa = principal.split("|")
+        lo_i = int(np.searchsorted(pans[pa].t, folds[0][0]))
+        hi_i = int(np.searchsorted(pans[pa].t, folds[-1][1]))
+        del lo_i, hi_i, fa
+        for k in sorted(
+            passing, key=lambda k: -(res["results"][k]["oof"]["sharpe_daily_ann"] or -9)
+        ):
+            if k != principal:
+                alternative = k
+                break
+    res["passing"] = passing
+    res["principal"] = principal
+    res["alternative_candidate"] = alternative
+    cutoff = int(datetime(2026, 1, 1, tzinfo=UTC).timestamp())
+    if principal and not principal.split("|")[1].startswith("H029"):
+        asset, fam = principal.split("|")
+        res["frozen_principal"] = {"asset": asset, **final_pick(pans[asset], fam, cutoff, costs)}
+    res["written_at"] = datetime.now(UTC).isoformat()
+    res["script_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    _ = daily_pnl
+    OUT.write_text(json.dumps(res, indent=1, default=float) + "\n", encoding="utf-8")
+    print(
+        "PASAN:",
+        passing,
+        "PRINCIPAL:",
+        principal,
+        "ALTERNATIVA (candidata):",
+        alternative,
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

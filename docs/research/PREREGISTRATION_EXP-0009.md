@@ -70,3 +70,20 @@ H-028 VARIANCE_RATIO: definiciones, mecanismos y rejillas en `src/oracle/futures
   - Se informan aparte 2026-H1 y 2026-H2.
 - **Si nada pasa:** no se declara ganadora. Se entrega la mejor candidata implementada, con el
   motivo exacto por el que no alcanza los criterios.
+
+## 6. Adenda (2026-12-06, publicada ANTES de ejecutar el cribado)
+Antes de ver resultado alguno se añaden tres familias, motivadas por la revisión de literatura del
+agente A: la tendencia diaria y semanal es el mecanismo con más evidencia tras costes, y el efecto
+de 24 h tras un funding muy negativo está documentado en BTCUSDT.
+- **H-030 DAILY_TSMOM:** decisión diaria con el rendimiento de L ∈ {14, 28, 56} días y filtro
+  z0 ∈ {0; 0,5}; h ∈ {24, 72, 168} h.
+- **H-031 FUNDING_NEG:** largo si el funding está en el percentil ≤ {5, 10, 20} % de 180 días;
+  h ∈ {24, 48}.
+- **H-032 DAILY_DONCHIAN:** ruptura de N ∈ {20, 55} días; h ∈ {72, 168}.
+
+Las reglas de cribado, selección y confirmación no cambian.
+
+**Motivo adicional (derechos de datos):** los términos de Binance Vision (§2.4 y §4.2) rigen
+también los modelos e indicadores derivados de sus datos y prohíben usarlos para operar en vivo.
+Una estrategia que vaya a operarse deberá re-derivarse con datos de la API oficial (o de un
+proveedor con licencia). Con barras diarias, esa re-derivación es barata.
