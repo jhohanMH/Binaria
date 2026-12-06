@@ -1,0 +1,39 @@
+{
+  "audit": "AUD-0008",
+  "run_at": "2026-12-06T01:11:55.878883+00:00",
+  "code_version": "e69b979dd47a63afd7d701a4a9e0ee12be623ee1+dirty",
+  "results": {
+    "BTCUSDT": {
+      "published_minutes": 10080,
+      "built_minutes": 10080,
+      "compared": 10080,
+      "published_without_built": 0,
+      "built_without_published": 0,
+      "open_mismatches": 0,
+      "high_mismatches": 0,
+      "low_mismatches": 0,
+      "close_mismatches": 0,
+      "n_trades_mismatches": 0,
+      "volume_base_max_rel_diff": 1.2047076324745401e-15,
+      "volume_quote_max_rel_diff": 1.3170730751929352e-15,
+      "taker_buy_base_max_rel_diff": 1.4556949091235957e-15,
+      "taker_buy_quote_max_rel_diff": 1.031344947461519e-15
+    },
+    "ETHUSDT": {
+      "published_minutes": 10080,
+      "built_minutes": 10080,
+      "compared": 10080,
+      "published_without_built": 0,
+      "built_without_published": 0,
+      "open_mismatches": 0,
+      "high_mismatches": 0,
+      "low_mismatches": 0,
+      "close_mismatches": 0,
+      "n_trades_mismatches": 0,
+      "volume_base_max_rel_diff": 1.0139120714420412e-15,
+      "volume_quote_max_rel_diff": 9.127638879093292e-16,
+      "taker_buy_base_max_rel_diff": 8.350916285620521e-16,
+      "taker_buy_quote_max_rel_diff": 1.0166788160387977e-15
+    }
+  }
+}

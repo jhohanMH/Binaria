@@ -220,6 +220,10 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
 - **Contexto:** Binance Vision no publica velas de 1 s después del 2025-02-18, pero sí aggTrades hasta el 2025-12-31. Ningún análisis ha tocado ese tramo.
 - **Propuesta:** reservarlo como periodo intacto, sea para la confirmación de EXP-0005 (aprendizaje automático, `docs/strategies/EXP-0005_ML_DESIGN.md`) o para una réplica adicional de SR-01. El uso debe decidirse **antes** de analizarlo: no puede servir a ambos si uno se diseña después de ver el otro.
 - **Estado:** pendiente de decisión del usuario. Mientras tanto, ningún experimento lo usa.
+- **ADOPTADA (2026-12-06T01:03:30Z)**, a raíz de la directiva del usuario de evitar "reutilizar los mismos datos como confirmación independiente":
+  - ventana protegida `CONFIRMATION_RESERVE_2025` [2025-02-19, 2026-01-01) en `config/settings.yaml`, de tipo HISTORICAL_BLIND_HOLDOUT. Solo se accede con autorización nominal registrada;
+  - uso: confirmación de las candidatas del programa de descubrimiento (`docs/research/RESEARCH_PROGRAM.md`);
+  - `config/settings.yaml` cambia tras el congelamiento de SR-01. La versión congelada de SR-01 es la del commit `31db72d`.
 
 ## DEC-032 — H-016 (ORACLE-SR-01) RECHAZADA; hipótesis derivadas solo con nuevo prerregistro
 - **Decisión:** aplicar la regla prerregistrada. Las dos celdas primarias (y las 6 de la familia) son REFUTED en EXP-0004, así que H-016 pasa a RECHAZADA.
@@ -231,4 +235,15 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
 - **Condiciones para estudiarlas:** cualquiera de ellas sería una hipótesis nueva con su propio prerregistro, evaluable solo en datos que no la motivaron (prueba prospectiva o el tramo reservado de DEC-031) y con corrección por multiplicidad.
 - **Prohibido:** presentar el escenario de pago 0,90 como rentabilidad.
 - **Prueba prospectiva:** SR-01 v1.0.0 sigue congelada y puede evaluarse en los puntos de control previstos como **confirmación de la refutación**. No se ejecuta dinero real ni se distribuyen señales.
+
+## DEC-033 — Contrato primario MA0 y variables de velas de 1 min en el programa de descubrimiento
+- **Contexto:** Binance Vision no publica velas de 1 s después del 2025-02-18. La reserva de confirmación y la prospectiva solo tienen, sin reconstrucción desde aggTrades, velas de 1 min.
+- **Decisión:**
+  - **Contrato primario MA0:** entrada = apertura de la vela siguiente a la decisión; liquidación = cierre de la vela que termina en el vencimiento; redondeo a 0,01; sin solapes.
+  - **Robustez obligatoria L1:** DEC-027 con latencia 1 s, donde haya velas de 1 s.
+  - **Variables:** solo las calculables con los campos de las velas de 1 min (OHLC, volúmenes, número de operaciones, volumen comprador tomador).
+- **Consecuencias:**
+  - lo descubierto puede confirmarse y seguirse en prospectiva con datos baratos y publicados a diario;
+  - la latencia 0 es optimista, y por eso L1 es un requisito;
+  - EXP-0004 midió diferencias de EV ≤ 0,011 entre latencias 0 y 1 s para SR-01.
 

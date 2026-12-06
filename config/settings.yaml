@@ -28,6 +28,19 @@ protected_windows:
         discrepancias, saltos). Se reserva para experimentos metodológicos y queda excluida de la
         evaluación de hipótesis para evitar reutilizar datos ya vistos.
       evidence: ["EXP-0001", "AUD-0003"]
+    - name: CONFIRMATION_RESERVE_2025
+      kind: HISTORICAL_BLIND_HOLDOUT
+      start: "2025-02-19T00:00:00Z"
+      end: "2026-01-01T00:00:00Z"
+      registered_at: "2026-12-06T01:03:30Z"
+      rationale: >-
+        DEC-031 (adoptada con la directiva del 2026-12-06): tramo spot sin velas de 1 s publicadas,
+        que ningún análisis de estrategia de ORACLE ha examinado. Se reserva como CONFIRMACIÓN
+        independiente de candidatas del programa de descubrimiento (EXP-0005+), que solo se
+        evalúan aquí tras congelarse y prerregistrarse, con corrección por multiplicidad. No es
+        ciego en sentido estricto: AUD-0006 verificó la integridad del paquete de perpetuos de 15 min
+        del usuario, que cubre este tramo, sin calcular resultados de estrategias.
+      evidence: ["DEC-031", "AUD-0006"]
     - name: HISTORICAL_BLIND_HOLDOUT
       kind: HISTORICAL_BLIND_HOLDOUT
       start: "2026-01-01T00:00:00Z"

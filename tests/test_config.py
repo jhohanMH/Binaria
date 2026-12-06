@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import pytest
 import yaml
@@ -96,11 +97,17 @@ def test_windows_require_explicit_utc(project: Path) -> None:
         load_config(project)
 
 
+def _win(d: dict[str, Any], name: str) -> dict[str, Any]:
+    """Ventana protegida REAL por nombre (las pruebas no dependen del orden del YAML)."""
+    (w,) = [x for x in d["protected_windows"]["REAL"] if x["name"] == name]
+    return w  # type: ignore[no-any-return]
+
+
 def test_overlapping_windows_rejected(project: Path) -> None:
     _patch(
         project,
         "settings.yaml",
-        lambda d: d["protected_windows"]["REAL"][2].update(start="2026-11-15T00:00:00Z"),
+        lambda d: _win(d, "EXCLUSION_2026_12_01_TO_06").update(start="2026-11-15T00:00:00Z"),
     )
     with pytest.raises(ConfigError, match="solapan"):
         load_config(project)
@@ -110,14 +117,18 @@ def test_prospective_window_must_be_registered_before_its_data(project: Path) ->
     _patch(
         project,
         "settings.yaml",
-        lambda d: d["protected_windows"]["REAL"][3].update(registered_at="2026-12-07T00:00:00Z"),
+        lambda d: _win(d, "PROSPECTIVE_TEST").update(registered_at="2026-12-07T00:00:00Z"),
     )
     with pytest.raises(ConfigError, match="antes de su primer dato"):
         load_config(project)
 
 
 def test_only_prospective_window_may_be_open(project: Path) -> None:
-    _patch(project, "settings.yaml", lambda d: d["protected_windows"]["REAL"][1].update(end=None))
+    _patch(
+        project,
+        "settings.yaml",
+        lambda d: _win(d, "HISTORICAL_BLIND_HOLDOUT").update(end=None),
+    )
     with pytest.raises(ConfigError, match="abierta"):
         load_config(project)
 

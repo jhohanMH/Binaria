@@ -21,6 +21,11 @@ dev = [
     "mypy>=1.10",
     "types-PyYAML>=6.0",
 ]
+lab = [
+    "hmmlearn>=0.3",
+    "lightgbm>=4.3",
+    "scikit-learn>=1.5",
+]
 
 [project.scripts]
 oracle = "oracle.cli:main"
@@ -62,5 +67,5 @@ packages = ["oracle"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["scipy.*", "duckdb.*"]
+module = ["scipy.*", "duckdb.*", "sklearn.*", "hmmlearn.*", "lightgbm.*"]
 ignore_missing_imports = true
