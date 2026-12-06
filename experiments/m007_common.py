@@ -132,10 +132,27 @@ def load_panel(
 def describe_panel(mp: MultiPanel) -> dict[str, Any]:
     import numpy as np  # noqa: PLC0415
 
-    cov = np.isfinite(mp.c).mean(axis=0)
+    has = np.isfinite(mp.c)
+    cov = has.mean(axis=0)
+    fcov = np.where(
+        has.sum(axis=0) > 0,
+        (has & np.isfinite(mp.fund_rate)).sum(axis=0) / np.maximum(has.sum(axis=0), 1),
+        0.0,
+    )
+    pcov = (
+        np.where(
+            has.sum(axis=0) > 0,
+            (has & np.isfinite(mp.premium)).sum(axis=0) / np.maximum(has.sum(axis=0), 1),
+            0.0,
+        )
+        if mp.premium is not None
+        else np.zeros(mp.N)
+    )
     return {
         "symbols": mp.symbols,
         "hours": mp.T,
         "coverage": {s: round(float(c), 4) for s, c in zip(mp.symbols, cov, strict=True)},
+        "funding_coverage": {s: round(float(c), 4) for s, c in zip(mp.symbols, fcov, strict=True)},
+        "premium_coverage": {s: round(float(c), 4) for s, c in zip(mp.symbols, pcov, strict=True)},
         "missing_symbols": mp.meta.get("missing", []),
     }

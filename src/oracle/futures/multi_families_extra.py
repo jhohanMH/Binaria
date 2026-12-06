@@ -194,3 +194,142 @@ EXTRA: list[MFamily] = [
         (24,),
     ),
 ]
+
+
+# ----------------------------------------------------------------------------------- ML
+ML_FEATURES = (
+    "ret24",
+    "ret72",
+    "ret168",
+    "ret336",
+    "ret672",
+    "vol168",
+    "vol720",
+    "fund72",
+    "fund168",
+    "taker24",
+    "taker168",
+    "volshock",
+    "res24",
+    "res72",
+    "mkt168",
+    "disp168",
+)
+_FEAT_CACHE: dict[int, np.ndarray] = {}
+
+
+def ml_features(mp: MultiPanel) -> np.ndarray:
+    """(T, N, F) de variables causales; las transversales se estandarizan por fecha."""
+    key = id(mp)
+    if key in _FEAT_CACHE:
+        return _FEAT_CACHE[key]
+    from oracle.futures.multi_families import residual, taker_imb, volume_shock  # noqa: PLC0415
+
+    r168 = ret(mp, 168)
+    with np.errstate(invalid="ignore"):
+        mkt = np.nanmean(r168, axis=1)
+        disp = np.nanstd(r168, axis=1)
+    cols = [
+        ret(mp, 24),
+        ret(mp, 72),
+        r168,
+        ret(mp, 336),
+        ret(mp, 672),
+        vol(mp, 168),
+        vol(mp, 720),
+        funding_sum(mp, 72),
+        funding_sum(mp, 168),
+        taker_imb(mp, 24),
+        taker_imb(mp, 168),
+        volume_shock(mp, 24, 720),
+        residual(mp, 720, 24),
+        residual(mp, 720, 72),
+    ]
+    feats = []
+    for x in cols:
+        with np.errstate(invalid="ignore"):
+            mu = np.nanmean(x, axis=1, keepdims=True)
+            sd = np.nanstd(x, axis=1, keepdims=True)
+            feats.append((x - mu) / np.where(sd > 0, sd, np.nan))
+    feats.append(np.repeat(mkt[:, None], mp.N, axis=1))
+    feats.append(np.repeat(disp[:, None], mp.N, axis=1))
+    out = np.stack(feats, axis=2)
+    _FEAT_CACHE.clear()
+    _FEAT_CACHE[key] = out
+    return out
+
+
+def _fit(model: int, x: np.ndarray, y: np.ndarray) -> object:
+    if model == 0:
+        from sklearn.linear_model import LogisticRegression  # noqa: PLC0415
+        from sklearn.pipeline import make_pipeline  # noqa: PLC0415
+        from sklearn.preprocessing import StandardScaler  # noqa: PLC0415
+
+        m = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=500))
+    else:
+        from lightgbm import LGBMClassifier  # noqa: PLC0415
+
+        m = LGBMClassifier(
+            n_estimators=200,
+            num_leaves=15,
+            learning_rate=0.05,
+            min_child_samples=50,
+            subsample=0.8,
+            subsample_freq=1,
+            colsample_bytree=0.8,
+            random_state=20261206,
+            verbose=-1,
+        )
+    m.fit(x, y)
+    return m
+
+
+def ml_rank(mp: MultiPanel, dec: np.ndarray, k: dict[str, float]) -> np.ndarray:
+    """Ranking transversal aprendido: P(rendimiento a H h por encima de la mediana del corte)
+    con regresión logística (model=0) o LightGBM (model=1). Se reentrena cada 30 días SOLO con
+    decisiones cuyo rendimiento futuro terminó antes de la decisión actual (purga de H h y
+    embargo de 24 h), con ≥ 180 días de historia. Largo el tercio superior, corto el inferior."""
+    h, model = int(k["H"]), int(k["model"])
+    feats = ml_features(mp)
+    grid = decision_grid(mp, 24)
+    fwd = np.full((mp.T, mp.N), np.nan)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        fwd[: mp.T - 1 - h] = mp.o[1 + h : mp.T] / mp.o[1 : mp.T - h] - 1
+    w = np.zeros((dec.size, mp.N))
+    model_obj: object | None = None
+    last_fit = -(10**9)
+    ok_age = age_ok(mp)
+    for i, d in enumerate(dec):
+        if model_obj is None or d - last_fit >= 30 * 24:
+            tr = grid[(grid + 1 + h + 24) <= d]
+            if tr.size >= 180:
+                xs = feats[tr].reshape(-1, feats.shape[2])
+                yv = fwd[tr]
+                med = np.nanmedian(yv, axis=1, keepdims=True)
+                lab = (yv > med).reshape(-1)
+                okr = np.isfinite(xs).all(axis=1) & np.isfinite(yv.reshape(-1))
+                okr &= ok_age[tr].reshape(-1)
+                if okr.sum() > 1000:
+                    model_obj = _fit(model, xs[okr], lab[okr].astype(int))
+                    last_fit = int(d)
+        if model_obj is None:
+            continue
+        x_now = feats[d]
+        okn = np.isfinite(x_now).all(axis=1) & ok_age[d] & np.isfinite(mp.c[d])
+        if okn.sum() < 6:
+            continue
+        score = np.full(mp.N, np.nan)
+        score[okn] = model_obj.predict_proba(x_now[okn])[:, 1]  # type: ignore[attr-defined]
+        w[i] = xs_weights(score[None, :], 1 / 3, 1)[0]
+    return w
+
+
+EXTRA.append(
+    MFamily(
+        "M7_ML_RANK",
+        "Ranking transversal aprendido (logística o LightGBM) con reentrenamiento mensual causal",
+        ml_rank,
+        {"model": (0, 1), "H": (24, 72)},
+        (24,),
+    )
+)

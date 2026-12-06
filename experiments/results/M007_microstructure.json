@@ -1,10 +1,10 @@
 {
  "experiment": "M007 agente 2 — microestructura (OFI, desequilibrio L1, microprecio, agresión tomadora) frente al umbral de coste",
- "written_at": "2026-12-06T18:43:33+00:00",
+ "written_at": "2026-12-06T18:56:08+00:00",
  "data_source": "Binance Vision (CC BY-NC-SA 4.0; investigación histórica, §4.1)",
  "downloads": {
-  "n_files": 613,
-  "total_bytes": 4657693039,
+  "n_files": 965,
+  "total_bytes": 4796299999,
   "manifest": "data/raw/m007_microstructure/manifest.json"
  },
  "coverage": {
@@ -2287,5 +2287,275 @@
     }
    }
   }
+ },
+ "bookdepth_imbalance": {
+  "fit": "2023-01-01…2023-06-30",
+  "eval": "2023-07-01…2023-12-31",
+  "ETHUSDT": {
+   "days": 363,
+   "target_std_bps": {
+    "15": 26.0244,
+    "60": 49.6587,
+    "240": 97.8556
+   },
+   "rows": {
+    "DI_1|15": {
+     "ic_fit": 0.0792,
+     "ic_eval": 0.0634,
+     "d10_gross_bps": 0.1442,
+     "d10_balanced_bps": 0.0315,
+     "d10_ci95": [
+      -0.4629,
+      0.7619
+     ]
+    },
+    "DI_1|60": {
+     "ic_fit": 0.0713,
+     "ic_eval": 0.0416,
+     "d10_gross_bps": -0.4718,
+     "d10_balanced_bps": -0.6893,
+     "d10_ci95": [
+      -2.6116,
+      1.3922
+     ]
+    },
+    "DI_1|240": {
+     "ic_fit": 0.0351,
+     "ic_eval": 0.0096,
+     "d10_gross_bps": -3.25,
+     "d10_balanced_bps": -4.0342,
+     "d10_ci95": [
+      -9.0455,
+      1.5868
+     ]
+    },
+    "DI_2|15": {
+     "ic_fit": 0.0737,
+     "ic_eval": 0.0659,
+     "d10_gross_bps": 1.0444,
+     "d10_balanced_bps": 1.0181,
+     "d10_ci95": [
+      0.1311,
+      2.0574
+     ]
+    },
+    "DI_2|60": {
+     "ic_fit": 0.0739,
+     "ic_eval": 0.0584,
+     "d10_gross_bps": 0.4159,
+     "d10_balanced_bps": 0.3603,
+     "d10_ci95": [
+      -2.2787,
+      3.0581
+     ]
+    },
+    "DI_2|240": {
+     "ic_fit": 0.044,
+     "ic_eval": 0.0332,
+     "d10_gross_bps": -3.957,
+     "d10_balanced_bps": -4.4282,
+     "d10_ci95": [
+      -12.1545,
+      4.1764
+     ]
+    },
+    "DI_5|15": {
+     "ic_fit": 0.0352,
+     "ic_eval": 0.0386,
+     "d10_gross_bps": 0.3552,
+     "d10_balanced_bps": -0.0344,
+     "d10_ci95": [
+      -0.8521,
+      1.6409
+     ]
+    },
+    "DI_5|60": {
+     "ic_fit": 0.0437,
+     "ic_eval": 0.0436,
+     "d10_gross_bps": 0.0849,
+     "d10_balanced_bps": -1.2412,
+     "d10_ci95": [
+      -3.6041,
+      3.4089
+     ]
+    },
+    "DI_5|240": {
+     "ic_fit": 0.036,
+     "ic_eval": 0.0515,
+     "d10_gross_bps": -1.5687,
+     "d10_balanced_bps": -6.2433,
+     "d10_ci95": [
+      -13.992,
+      10.4531
+     ]
+    },
+    "dDI1_60|15": {
+     "ic_fit": 0.064,
+     "ic_eval": 0.0588,
+     "d10_gross_bps": 0.9792,
+     "d10_balanced_bps": 0.986,
+     "d10_ci95": [
+      -0.1305,
+      2.1511
+     ]
+    },
+    "dDI1_60|60": {
+     "ic_fit": 0.0395,
+     "ic_eval": 0.0533,
+     "d10_gross_bps": 1.2455,
+     "d10_balanced_bps": 1.2485,
+     "d10_ci95": [
+      -1.0769,
+      3.1836
+     ]
+    },
+    "dDI1_60|240": {
+     "ic_fit": 0.0226,
+     "ic_eval": 0.0074,
+     "d10_gross_bps": -0.8089,
+     "d10_balanced_bps": -0.784,
+     "d10_ci95": [
+      -4.9923,
+      3.0086
+     ]
+    }
+   }
+  },
+  "SOLUSDT": {
+   "days": 362,
+   "target_std_bps": {
+    "15": 53.9777,
+    "60": 103.2467,
+    "240": 202.3909
+   },
+   "rows": {
+    "DI_1|15": {
+     "ic_fit": 0.0416,
+     "ic_eval": 0.0404,
+     "d10_gross_bps": 0.3054,
+     "d10_balanced_bps": 0.3131,
+     "d10_ci95": [
+      -1.5702,
+      2.1145
+     ]
+    },
+    "DI_1|60": {
+     "ic_fit": 0.0169,
+     "ic_eval": 0.0264,
+     "d10_gross_bps": 0.1174,
+     "d10_balanced_bps": -0.4449,
+     "d10_ci95": [
+      -3.6411,
+      4.0428
+     ]
+    },
+    "DI_1|240": {
+     "ic_fit": -0.0251,
+     "ic_eval": -0.0009,
+     "d10_gross_bps": 0.4275,
+     "d10_balanced_bps": 2.6231,
+     "d10_ci95": [
+      -6.7197,
+      7.5285
+     ]
+    },
+    "DI_2|15": {
+     "ic_fit": 0.0492,
+     "ic_eval": 0.0515,
+     "d10_gross_bps": 0.6617,
+     "d10_balanced_bps": 0.5546,
+     "d10_ci95": [
+      -0.5277,
+      1.7197
+     ]
+    },
+    "DI_2|60": {
+     "ic_fit": 0.0343,
+     "ic_eval": 0.0443,
+     "d10_gross_bps": 1.7316,
+     "d10_balanced_bps": 0.9471,
+     "d10_ci95": [
+      -1.9339,
+      5.2559
+     ]
+    },
+    "DI_2|240": {
+     "ic_fit": -0.0044,
+     "ic_eval": 0.0142,
+     "d10_gross_bps": -2.6768,
+     "d10_balanced_bps": 0.2834,
+     "d10_ci95": [
+      -13.8328,
+      8.0604
+     ]
+    },
+    "DI_5|15": {
+     "ic_fit": 0.0556,
+     "ic_eval": 0.0418,
+     "d10_gross_bps": 1.954,
+     "d10_balanced_bps": 1.9978,
+     "d10_ci95": [
+      0.8072,
+      3.1736
+     ]
+    },
+    "DI_5|60": {
+     "ic_fit": 0.0582,
+     "ic_eval": 0.0428,
+     "d10_gross_bps": 5.2516,
+     "d10_balanced_bps": 5.43,
+     "d10_ci95": [
+      0.3425,
+      10.5956
+     ]
+    },
+    "DI_5|240": {
+     "ic_fit": 0.0343,
+     "ic_eval": 0.018,
+     "d10_gross_bps": 7.3713,
+     "d10_balanced_bps": 8.1121,
+     "d10_ci95": [
+      -8.8455,
+      26.2527
+     ]
+    },
+    "dDI1_60|15": {
+     "ic_fit": 0.0381,
+     "ic_eval": 0.0223,
+     "d10_gross_bps": 0.301,
+     "d10_balanced_bps": 0.2931,
+     "d10_ci95": [
+      -1.3907,
+      2.0061
+     ]
+    },
+    "dDI1_60|60": {
+     "ic_fit": 0.0172,
+     "ic_eval": 0.0205,
+     "d10_gross_bps": 1.8558,
+     "d10_balanced_bps": 1.7921,
+     "d10_ci95": [
+      -2.2625,
+      6.3993
+     ]
+    },
+    "dDI1_60|240": {
+     "ic_fit": 0.0036,
+     "ic_eval": 0.0062,
+     "d10_gross_bps": 1.8482,
+     "d10_balanced_bps": 1.6319,
+     "d10_ci95": [
+      -2.0532,
+      6.2121
+     ]
+    }
+   }
+  }
+ },
+ "conclusion": {
+  "taker": "Ningún horizonte supera el umbral taker (10,1–12,4 pb ida y vuelta): decil extremo fuera de muestra ≤ 2,5 pb (L1+aggTrades, 10 s–1 h), ≤ 2 pb en ETH y señales de signo inestable en SOL (velas 1m, 1–24 h), ≤ 5,3 pb (bookDepth, 15 min–4 h). La señal es real a 10 s (IC 0,21 en ETH) pero vale ≈ 0,6 pb.",
+  "maker": "La ejecución pasiva no rescata la señal: deriva del mid tras la ejecución negativa y bruto desde el precio límite ≈ −1 pb; las órdenes con señal que se ejecutan pierden y las que no se ejecutan habrían ganado 5–23 pb (selección adversa). Neto maker+taker ≈ −8 pb; maker+maker optimista −1,4 a −5 pb.",
+  "recommendation": "No añadir una familia de flujo de alta frecuencia (OFI, QI, microprecio, agresión ≤ 1 h) al cribado M007: no cubre costes en DEV y bookTicker no existe después del 2024-03-30 (no se puede seleccionar ni confirmar). Mantener solo M7_XS_TAKER (ya prerregistrada, H = 24/168 h, cobertura 2022-2026) sin variantes nuevas. bookDepth no justifica una familia.",
+  "cost_note": "En símbolos de tick grueso el diferencial de 1 tick (5–12 pb) eleva el umbral taker a ≈ 17–24 pb; el motor M007 debería usar un deslizamiento por símbolo ≥ medio diferencial típico en lugar de 1 pb fijo."
  }
 }

@@ -197,6 +197,24 @@ def main() -> None:
                                              "d10_ci95": v["tails"]["d10"].get("gross_ci95")}
                                 for f, d in o["univariate"].items() for h, v in d.items()}}
         out["bookdepth_imbalance"] = dd
+    out["conclusion"] = {
+        "taker": ("Ningún horizonte supera el umbral taker (10,1–12,4 pb ida y vuelta): decil "
+                  "extremo fuera de muestra ≤ 2,5 pb (L1+aggTrades, 10 s–1 h), ≤ 2 pb en ETH y "
+                  "señales de signo inestable en SOL (velas 1m, 1–24 h), ≤ 5,3 pb (bookDepth, "
+                  "15 min–4 h). La señal es real a 10 s (IC 0,21 en ETH) pero vale ≈ 0,6 pb."),
+        "maker": ("La ejecución pasiva no rescata la señal: deriva del mid tras la ejecución "
+                  "negativa y bruto desde el precio límite ≈ −1 pb; las órdenes con señal que se "
+                  "ejecutan pierden y las que no se ejecutan habrían ganado 5–23 pb (selección "
+                  "adversa). Neto maker+taker ≈ −8 pb; maker+maker optimista −1,4 a −5 pb."),
+        "recommendation": ("No añadir una familia de flujo de alta frecuencia (OFI, QI, microprecio, "
+                           "agresión ≤ 1 h) al cribado M007: no cubre costes en DEV y bookTicker no "
+                           "existe después del 2024-03-30 (no se puede seleccionar ni confirmar). "
+                           "Mantener solo M7_XS_TAKER (ya prerregistrada, H = 24/168 h, cobertura "
+                           "2022-2026) sin variantes nuevas. bookDepth no justifica una familia."),
+        "cost_note": ("En símbolos de tick grueso el diferencial de 1 tick (5–12 pb) eleva el "
+                      "umbral taker a ≈ 17–24 pb; el motor M007 debería usar un deslizamiento "
+                      "por símbolo ≥ medio diferencial típico en lugar de 1 pb fijo."),
+    }
     RESULTS_JSON.write_text(json.dumps(rd(out, 4), indent=1, ensure_ascii=False) + "\n", "utf-8")
     print(json.dumps(rd({k: out[k] for k in ("hf_l1_aggtrades", "maker")}, 2), indent=0)[:200])
     print("escrito", RESULTS_JSON)
