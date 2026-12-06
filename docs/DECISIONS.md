@@ -247,3 +247,17 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
   - la latencia 0 es optimista, y por eso L1 es un requisito;
   - EXP-0004 midió diferencias de EV ≤ 0,011 entre latencias 0 y 1 s para SR-01.
 
+## DEC-034 — Descubrimiento EXP-0005: correcciones, desviaciones y paso al cribado EXP-0006
+- **Auditoría D2 (lectura sola):** no hay fugas de información futura.
+- **Correcciones aplicadas antes de congelar:**
+  1. valores ausentes como null (en polars `NaN >= x` es verdadero);
+  2. umbrales τ de modelos y meta elegidos walk-forward (con los pliegues anteriores), no mirando el OOF;
+  3. reselección sin solapes de la unión walk-forward;
+  4. deciles por rango medio;
+  5. orden garantizado en el cruce de activos.
+  Las partes de reglas, descriptiva y meta se reejecutaron; el registro de ensayos conserva todas las ejecuciones.
+- **Desviación:** los marcos del cribado se construyeron durante el descubrimiento (preparación de datos, sin análisis). El §2 del programa no lo permitía; queda declarado en el prerregistro de EXP-0006.
+- **Presupuesto de cómputo:** la parte de modelos se interrumpió antes de registrar ningún ensayo, por su duración en 4 CPU. Se relanzó con horizontes de 300/900 s, submuestras y LightGBM con 600 iteraciones y tasa 0,05.
+- **Decisión:** congelar las 27 candidatas que cumplen la regla mecánica y cribarlas una sola vez en 2024 + ADDITIONAL, según `docs/PREREGISTRATION_EXP-0006.md`. H-017 queda REGISTRADA.
+- **Licencia:** los modelos entrenados con datos de Binance Vision se guardan en local y no se publican (MODEL_DISTRIBUTION prohibida por prudencia). Se publican sus huellas.
+

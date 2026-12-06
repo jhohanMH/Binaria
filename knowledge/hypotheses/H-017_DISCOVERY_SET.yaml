@@ -1,0 +1,45 @@
+# Especificación de H-017 (programa de descubrimiento EXP-0005 → EXP-0006 → EXP-0007).
+id: H-017
+title: "Conjunto de candidatas EXP-0006 — reversión intradía y efectos de reloj en BTC/ETH (5–15 min)"
+description: >-
+  Al menos una de las K = 27 candidatas congeladas en experiments/candidates/EXP-0006_candidates.json
+  (reglas de reversión a la media, reversión en marcas de reloj de 15/60 min, reversión tras picos de
+  volumen, modelos LightGBM/conjunto calibrados y meta-etiquetado de reversiones) tiene una tasa de
+  acierto sin empates superior al equilibrio de un pago neto de 0,80 (5/9) en datos no usados para
+  seleccionarla, con precios de referencia de Binance spot y el contrato MA0.
+sources:
+  - {kind: USER_DIRECTIVE, title: "ORACLE — Directiva suprema (2026-12-06): descubrimiento de estrategias"}
+  - {kind: RESEARCHER, title: "EXP-0005 (descubrimiento en DEV, walk-forward) y docs/research/LESSONS_SR01.md"}
+  - {kind: PAPER, title: "Kim y Hansen (2026), arXiv:2607.09426; Kitron y Wengrowicz (2026), arXiv:2608.21888"}
+  - {kind: DISCOVERY_ENGINE, title: "src/oracle/lab (EXP-0005), registro de ensayos EXP-0005_trials.jsonl"}
+rationale: >-
+  En DEV (2022–2023), fuera de muestra y con selección walk-forward, varias familias de reversión
+  superaron el equilibrio con IC 95 % por encima de 0 (7 celdas de BTC sobreviven a Holm sobre 114).
+  Mecanismos: provisión de liquidez y sobrerreacción a 5–15 min, y negociación algorítmica periódica
+  en marcas de cuarto de hora y de hora (Kim y Hansen, 2026).
+markets: [REAL]
+assets: [BTCUSDT, ETHUSDT]
+horizons_seconds: [60, 300, 900]
+variables: [z_r5, z_r15, vwap_dev60, lv_rel5, tbs5, acc1, s_m15, s_m60, pos240, vol_pct30d, hmm_p_lo, hmm_p_mid, hmm_p_hi]
+parameters:
+  candidates_file: experiments/candidates/EXP-0006_candidates.json
+  candidates_sha256: 5bb574152de6517b14ef03ab11899d8a68edd3103e3353f0523afe3d9e65e86d
+  primary_payout_net: 0.80
+  contract: MA0 (primario), L1 (robustez)
+  screening_alpha: 0.05
+  confirmation_alpha_familywise: 0.05
+math_definition: >-
+  Para cada candidata c: dirección d_c(t) ∈ {CALL, PUT, abstención} calculada solo con velas de 1 min
+  cerradas hasta t; operaciones sin solapes; contrato MA0 (entrada = apertura de la vela t+1,
+  liquidación = cierre de la vela que termina en t+h, redondeo 0,01). H0_c: P(acierto | no empate) ≤ 5/9.
+expected_result: >-
+  Al menos una candidata con EV(0,80) > 0 y IC 95 % por encima de 0 en la reserva de confirmación,
+  con Holm sobre las candidatas que avancen del cribado. La hipótesis nula es el resultado por defecto.
+proposed_test: >-
+  EXP-0006: cribado en 2024 y 2025-01-01..02-18 (S1: p conservador < 0,05; S2: EV > 0 en ADDITIONAL;
+  S3: EV L1 > 0). EXP-0007: confirmación en CONFIRMATION_RESERVE_2025 [2025-02-19, 2026-01-01) con
+  velas de 1 min publicadas; CONFIRMADA si Holm < 0,05 y el límite inferior del IC 95 % de EV(0,80) > 0.
+  Reglas completas en docs/PREREGISTRATION_EXP-0006.md.
+data_requirements: >-
+  Velas de 1 s de Binance Vision 2024-01-08..2025-02-18 (cribado) y velas de 1 min publicadas
+  2025-02-19..2025-12-31 (confirmación, con autorización auditada); prospectiva con velas de 1 min diarias.

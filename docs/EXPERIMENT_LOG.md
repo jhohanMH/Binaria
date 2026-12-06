@@ -140,3 +140,22 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
   - en BTC a 300 s, CALL tras caídas acierta más (53,0 %) que PUT tras subidas (50,6 %); en ETH no hay asimetría.
 - **Salidas:** `experiments/results/EXP-0004.json`, `docs/strategies/ORACLE-SR-01_RESULTS.md`.
 
+## EXP-0005 — Descubrimiento en DEVELOPMENT (2022–2023) — RESULTADO
+- **Diseño:** `docs/research/RESEARCH_PROGRAM.md`; laboratorio publicado antes de explorar (`8d7a3fa`). Validación walk-forward por trimestres (2022T3 … 2023T4) con embargo de 1 día. Informe: `docs/research/EXP-0005_DISCOVERY.md`.
+- **Ensayos:** 738 celdas únicas (1.348 registros con las reejecuciones) en `experiments/results/EXP-0005_trials.jsonl`.
+- **Hallazgos fuera de muestra (DEV):** la reversión intradía domina.
+  - **Reglas.** Las mejores familias (con L1 equivalente):
+    - HOUR_REV BTC 900 s: 59,5 %, EV(0,80) +0,070 [+0,042, +0,099];
+    - QUARTER_REV BTC 300 s: 58,5 %;
+    - VOL_SPIKE_REV BTC 300 s: 58,5 %;
+    - REV_VWAP BTC 900 s: 57,1 %.
+    7 celdas de BTC sobreviven a Holm sobre 114.
+  - **Modelos.** Calibrados; con τ walk-forward, GBM y el conjunto alcanzan 56,6–58,8 %.
+  - **Meta-etiquetado** de reversiones de 15 min: 58,0–58,7 % a 900 s.
+  - **Variables más informativas:** posición en el rango de 4 h, desviación frente al VWAP de 60 min, hora del día y fase de financiación, régimen de volatilidad.
+- **Sin ventaja:** continuación y momentum, falsas rupturas (EV < 0), squeeze y la mayoría de celdas de 60 s.
+- **Selección:** 27 candidatas por regla mecánica → EXP-0006.
+
+## EXP-0006 — Cribado de 27 candidatas congeladas (2024 + 2025-01-01..02-18)
+- **Estado:** PRERREGISTRADO (`docs/PREREGISTRATION_EXP-0006.md`), publicado antes de ejecutar. Candidatas: `experiments/candidates/EXP-0006_candidates.json` (SHA-256 `5bb57415…`).
+

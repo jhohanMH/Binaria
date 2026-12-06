@@ -8,7 +8,7 @@ Partes:
 1. Descriptiva (todo DEV): información mutua y P(sube) por deciles de cada variable.
 2. Reglas por familia: rejillas fijas (oracle.lab.rules). Selección walk-forward por familia
    (máximo límite inferior de Wilson en el entrenamiento del pliegue) → operaciones OOF.
-3. Modelos: logística, LightGBM, árbol de profundidad 3 y su media (conjunto), con variables
+3. Modelos: logística, LightGBM, árbol de profundidad 3 y ENS = media de logística y LightGBM, con variables
    causales + HMM filtrado; calibración isotónica temporal; umbrales sobre p calibrada.
 4. Meta-etiquetado: ¿qué eventos de reversión (REV_Z) tomar? LightGBM calibrado sobre los eventos.
 Contrato primario MA0; robustez L1 (DEC-027, 1 s) para las configuraciones destacadas.
@@ -26,6 +26,7 @@ from typing import Any
 
 import numpy as np
 import polars as pl
+from scipy.stats import rankdata
 from sklearn.feature_selection import mutual_info_classif
 
 from oracle.lab import features as F  # noqa: N812
@@ -43,6 +44,10 @@ RES = ROOT / "experiments" / "results"
 OOF_DIR = ROOT / "data" / "derived" / "lab"
 ASSETS = ("BTCUSDT", "ETHUSDT")
 TAUS = (0.52, 0.53, 0.54, 0.55, 0.56, 0.57, 0.58, 0.60)
+# Presupuesto de cómputo (4 CPU): los modelos se entrenan para 300 y 900 s (a 60 s ninguna familia de
+# reglas mostró ventaja estable) con submuestras temporales del tramo de ajuste.
+ML_HORIZONS = (300, 900)
+GBM_FIT_MAX, GBM_ES_MAX, LOGIT_MAX = 600_000, 200_000, 300_000
 PRIMARY_TAU = 0.56
 MIN_TRAIN_NONTIE = 300
 SEED = 20261206
@@ -126,16 +131,7 @@ def describe(fs: dict[str, pl.DataFrame], cols: list[str]) -> dict[str, Any]:
             mi = mutual_info_classif(xs, up[sub], random_state=SEED, n_neighbors=5)
             dec: dict[str, Any] = {}
             for j, c in enumerate(cols):
-                v = x[:, j]
-                fin = np.isfinite(v)
-                if fin.sum() < 10_000 or np.unique(v[fin]).size < 10:
-                    continue
-                q = np.quantile(v[fin], np.linspace(0, 1, 11))
-                b = np.clip(np.searchsorted(q, v[fin], "right") - 1, 0, 9)
-                rate = np.bincount(b, weights=up[fin], minlength=10) / np.maximum(
-                    np.bincount(b, minlength=10), 1
-                )
-                dec[c] = {"up_rate_by_decile": [round(float(r), 4) for r in rate]}
+                dec[c] = {"up_rate_by_decile": decile_rates(x[:, j], up)}
             order = np.argsort(mi)[::-1]
             res[a][str(h)] = {
                 "n": int(idx.size),
@@ -145,12 +141,25 @@ def describe(fs: dict[str, pl.DataFrame], cols: list[str]) -> dict[str, Any]:
                     (
                         (c, d["up_rate_by_decile"][0], d["up_rate_by_decile"][-1])
                         for c, d in dec.items()
+                        if d["up_rate_by_decile"]
                     ),
                     key=lambda t: -abs(t[1] - t[2]),
                 )[:25],
             }
             log("descriptiva", a, h)
     return res
+
+
+def decile_rates(v: np.ndarray, up: np.ndarray) -> list[float]:
+    """P(sube) por deciles de RANGO (ordinal: sin deciles vacíos aunque haya empates)."""
+    fin = np.isfinite(v)
+    if fin.sum() < 10_000:
+        return []
+    # Rango medio: los empates comparten decil (sin deciles vacíos ni cortes arbitrarios).
+    rk = rankdata(v[fin], method="average") - 1
+    b = np.minimum((rk * 10 / fin.sum()).astype(np.int64), 9)
+    rate = np.bincount(b, weights=up[fin], minlength=10) / np.bincount(b, minlength=10)
+    return [round(float(r), 4) for r in rate]
 
 
 # --------------------------------------------------------------------------- parte 2
@@ -181,7 +190,6 @@ def rules_part(
                     **quick(oc),
                 )
             for name, group in fams.items():
-                sel_i: list[np.ndarray] = []
                 chosen: list[str | None] = []
                 for fold in FOLDS:
                     best, best_lcb = None, -1.0
@@ -195,16 +203,13 @@ def rules_part(
                         ):
                             best, best_lcb = r, q["wr_lcb"]
                     chosen.append(best.key if best else None)
-                    if best is not None:
-                        i, _ = trades[best.key]
-                        sel_i.append(i[fold.test_mask(m.signal_ts[i])])
-                idx = np.concatenate(sel_i) if sel_i else np.zeros(0, dtype=np.int64)
-                idx = np.sort(idx)
                 d_sel = np.zeros(m.signal_ts.size, dtype=np.int8)
                 for fold, ck in zip(FOLDS, chosen, strict=True):
                     if ck:
                         tm = fold.test_mask(m.signal_ts)
                         d_sel[tm] = dirs[ck][tm]
+                # Reselección sin solapes sobre la unión (las fronteras entre pliegues no se solapan).
+                idx = select(d_sel, m, h, "ma0")
                 cls_ = classify_idx(d_sel, m, h, idx, "ma0")
                 summ = full_summary(cls_, m.day[idx], boot=1000, seed=SEED + h)
                 # Robustez L1: mismas configuraciones elegidas, contrato DEC-027 latencia 1 s.
@@ -279,7 +284,7 @@ def models_part(
     x, st, ok = P["x"], P["st"], P["ok"]
     res: dict[str, Any] = {}
     imp_acc: dict[int, np.ndarray] = {}
-    for h in HORIZONS:
+    for h in ML_HORIZONS:
         y_str = np.concatenate(
             [fs[a].get_column(f"out_ma0_{h}").to_numpy().astype(str) for a in ASSETS]
         )
@@ -293,11 +298,12 @@ def models_part(
             te = np.flatnonzero(fold.test_mask(st) & ok)
             s_fit, s_es, s_cal = time_split(tr.size)
             fit, es, cal = tr[s_fit], tr[s_es], tr[s_cal]
-            sub = np.sort(
-                np.random.default_rng(SEED).choice(fit, size=min(600_000, fit.size), replace=False)
-            )
+            rng = np.random.default_rng(SEED)
+            sub = np.sort(rng.choice(fit, size=min(LOGIT_MAX, fit.size), replace=False))
             lg = Calibrated.fit(Logit.train(x[sub], y[sub]), x[cal], y[cal])
-            gb_base = Gbm.train(x[fit], y[fit], x[es], y[es])
+            gfit = np.sort(rng.choice(fit, size=min(GBM_FIT_MAX, fit.size), replace=False))
+            ges = np.sort(rng.choice(es, size=min(GBM_ES_MAX, es.size), replace=False))
+            gb_base = Gbm.train(x[gfit], y[gfit], x[ges], y[ges])
             gb = Calibrated.fit(gb_base, x[cal], y[cal])
             t3_base = Tree3.train(x[fit], y[fit])
             t3 = Calibrated.fit(t3_base, x[cal], y[cal])
@@ -396,6 +402,7 @@ def meta_part(
                 )
                 p[te] = g.predict(P["x"][te])
             key = f"{base.key}_{h}"
+            np.save(OOF_DIR / f"oof_meta_{base.name}_k{int(base.params['k'])}_{h}.npy", p)
             res[key] = {}
             for tau in (0.0, 0.54, 0.556, 0.57, 0.60):
                 for k, a in enumerate(ASSETS):

@@ -67,5 +67,5 @@ packages = ["oracle"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["scipy.*", "duckdb.*", "sklearn.*", "hmmlearn.*", "lightgbm.*"]
+module = ["scipy.*", "duckdb.*", "sklearn.*", "hmmlearn.*", "lightgbm.*", "joblib.*"]
 ignore_missing_imports = true

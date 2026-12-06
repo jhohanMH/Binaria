@@ -95,8 +95,8 @@ class Gbm:
         cls, x: np.ndarray, y: np.ndarray, x_es: np.ndarray, y_es: np.ndarray, n_jobs: int = 4
     ) -> Gbm:
         m = lgb.LGBMClassifier(
-            n_estimators=1000,
-            learning_rate=0.03,
+            n_estimators=600,
+            learning_rate=0.05,
             num_leaves=31,
             min_child_samples=3000,
             subsample=0.7,

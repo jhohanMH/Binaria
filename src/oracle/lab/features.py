@@ -200,7 +200,7 @@ def add_cross(own: pl.DataFrame, other: pl.DataFrame) -> pl.DataFrame:
         (pl.col("close") / pl.col("close").shift(1)).log().alias("_x_lr"),
         pl.col("_win_ok").alias("_x_win_ok"),
     )
-    j = own.join(o, on="ts_open", how="left")
+    j = own.join(o, on="ts_open", how="left", maintain_order="left")
     lr = (pl.col("close") / pl.col("close").shift(1)).log()
     return j.with_columns(
         (pl.col("z_r5") - pl.col("x_z_r5")).alias("x_rel5"),
@@ -241,7 +241,13 @@ def valid_mask(df: pl.DataFrame) -> pl.Expr:
 
 
 def build(own: pl.DataFrame, other: pl.DataFrame | None = None) -> pl.DataFrame:
+    """Variables + máscara. Los NaN se convierten en null: en polars ``NaN >= x`` es True, y una
+    regla podría dispararse con un valor ausente; con null la comparación es null y no dispara."""
     f = base_features(own)
     if other is not None:
         f = add_cross(f, base_features(other))
+    if not f.get_column("ts_open").is_sorted():
+        raise RuntimeError("variables desordenadas tras el cruce de activos")
+    floats = [c for c, t in f.schema.items() if t in (pl.Float64, pl.Float32)]
+    f = f.with_columns(pl.col(c).fill_nan(None) for c in floats)
     return f.with_columns(valid_mask(f).alias("feat_ok"))

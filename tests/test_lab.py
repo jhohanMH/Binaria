@@ -214,3 +214,17 @@ def test_filtered_hmm_is_causal() -> None:
     p = hmm.filter(x)
     assert np.allclose(p.sum(axis=1), 1)
     assert np.array_equal(hmm.filter(x[:700]), p[:700])
+
+
+def test_missing_values_are_null_and_never_fire_rules() -> None:
+    """En polars NaN >= x es True: las variables deben llevar null y las reglas no dispararse."""
+    a = synthetic_minutes(45 * 1440, seed=5)
+    b = synthetic_minutes(45 * 1440, seed=6)
+    f = F.build(a, b)
+    vp = f.get_column("vol_pct30d")
+    assert vp.is_nan().sum() == 0 and vp.null_count() > 0  # primeros 15 días sin referencia
+    assert vp.drop_nulls().is_between(0, 100).all()
+    r = next(x for x in all_rules() if x.name == "REV_Z_HIVOL" and x.params["q"] == 95.0)
+    d = r.direction(f)
+    assert (d[vp.is_null().to_numpy()] == 0).all()
+    assert (d != 0).sum() > 0

@@ -273,11 +273,14 @@ def ingest_binance_klines_monthly(
     start: date,
     end: date,
     client: bv.HttpClient | None = None,
+    allow_windows: Sequence[str] = (),
+    reason: str | None = None,
 ) -> list[DatasetManifest]:
     """Spot klines con UN dataset por mes natural (memoria acotada; DEV_DATA_PLAN §5).
 
     Los meses completos usan el archivo mensual de Binance Vision; los meses parciales del rango
-    usan los archivos diarios. Cada mes pasa por la misma guarda de licencia y ventanas.
+    usan los archivos diarios. Cada mes pasa por la misma guarda de licencia y ventanas: tocar una
+    ventana protegida exige nombrarla en ``allow_windows`` y dar un ``reason`` (acceso auditado).
     """
     asset_cfg = ws.cfg.markets.get(Market.REAL, symbol)
     if asset_cfg.source != bv.SOURCE or asset_cfg.venue != bv.VENUE:
@@ -292,8 +295,8 @@ def ingest_binance_klines_monthly(
             first_day=first,
             last_day=last,
             context=f"ingest_binance_klines_monthly {symbol} {interval} {m:%Y-%m}",
-            allow_windows=(),
-            reason=None,
+            allow_windows=allow_windows,
+            reason=reason,
         )
         if first == m and last == _month_end(m):
             urls = [

@@ -302,3 +302,43 @@ def test_truncated_close_time_tolerated_only_without_trades() -> None:
     bad = "\n".join([rows[0], ",".join(parts), rows[2]]) + "\n"
     with pytest.raises(IntegrityError, match="close_time"):
         bv.parse_klines(_zip(bad), "BTCUSDT", "1m")
+
+
+def test_monthly_ingestion_into_confirmation_reserve_requires_audited_authorization(
+    project: Path,
+) -> None:
+    """La reserva de confirmación (DEC-031) no se descarga sin autorización nominal y motivo."""
+    day = date(2025, 3, 3)
+    t0 = 1740960000000  # 2025-03-03T00:00Z (ms)
+    rows = (
+        "\n".join(
+            f"{t0 + i * 3_600_000},100.0,101.0,99.5,100.5,2.0,"
+            f"{t0 + (i + 1) * 3_600_000 - 1},200.0,15,1.0,100.0,0"
+            for i in range(24)
+        )
+        + "\n"
+    )
+    url = bv.klines_url("BTCUSDT", "1h", day)
+    files = {
+        url: _zip(rows),
+        url + ".CHECKSUM": f"{sha256_bytes(_zip(rows))}  {url.rsplit('/', 1)[1]}\n".encode(),
+    }
+    ws = Workspace.open(project)
+    with pytest.raises(HoldoutAccessError):
+        ingest_binance_klines_monthly(
+            ws, symbol="BTCUSDT", interval="1h", start=day, end=day, client=FakeClient(files)
+        )
+    ms = ingest_binance_klines_monthly(
+        ws,
+        symbol="BTCUSDT",
+        interval="1h",
+        start=day,
+        end=day,
+        client=FakeClient(files),
+        allow_windows=("CONFIRMATION_RESERVE_2025",),
+        reason="prueba: confirmación prerregistrada",
+    )
+    assert [m.n_rows for m in ms] == [24]
+    acc = ws.holdout.accesses()
+    assert acc[-1]["window"] == "CONFIRMATION_RESERVE_2025" and acc[-1]["access_number"] == 1
+    assert acc[-1]["blind_status"] == "BLIND_FIRST_ACCESS"

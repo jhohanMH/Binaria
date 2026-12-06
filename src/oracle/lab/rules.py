@@ -72,7 +72,7 @@ def rev_vwap(p: dict[str, float]) -> tuple[pl.Expr, pl.Expr]:
 
 def rev_z_hivol(p: dict[str, float]) -> tuple[pl.Expr, pl.Expr]:
     call, put = rev_z(p)
-    hv = col("vol_pct30d") >= p["q"]
+    hv = col("vol_pct30d").is_finite() & (col("vol_pct30d") >= p["q"])
     return call & hv, put & hv
 
 
