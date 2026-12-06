@@ -1,0 +1,10 @@
+{
+ "LUNAUSDT_PERP|funding|2022-01|2022-05": {
+  "dataset_id": "real_funding.LUNAUSDT_PERP.6b93729a3da60413",
+  "rows": 397
+ },
+ "LUNAUSDT_PERP|klines|2022-01|2022-05": {
+  "dataset_id": "real_bars.LUNAUSDT_PERP.5417e5881d7d4bbb",
+  "rows": 3055
+ }
+}
