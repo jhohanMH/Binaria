@@ -192,63 +192,81 @@
         1656633600,
         1664582400
        ],
-       "variant": null
+       "variant": "H020_OI_PRICE[k=4,mode=2,z=1.5,h=8]",
+       "train_t": 1.0480819683444136,
+       "oof_trades": 23,
+       "oof_net": -0.2377297823792147
       },
       {
        "fold": [
         1664582400,
         1672531200
        ],
-       "variant": null
+       "variant": "H020_OI_PRICE[k=24,mode=2,z=1.5,h=8]",
+       "train_t": 0.463558476048921,
+       "oof_trades": 11,
+       "oof_net": -0.08782528128182009
       },
       {
        "fold": [
         1672531200,
         1680307200
        ],
-       "variant": null
+       "variant": "H020_OI_PRICE[k=4,mode=1,z=2,h=24]",
+       "train_t": 0.8333778113864366,
+       "oof_trades": 8,
+       "oof_net": -0.050615886522870884
       },
       {
        "fold": [
         1680307200,
         1688169600
        ],
-       "variant": null
+       "variant": "H020_OI_PRICE[k=4,mode=1,z=1.5,h=24]",
+       "train_t": 0.8792286532345227,
+       "oof_trades": 12,
+       "oof_net": 0.012375984669950374
       },
       {
        "fold": [
         1688169600,
         1696118400
        ],
-       "variant": null
+       "variant": "H020_OI_PRICE[k=4,mode=1,z=1.5,h=24]",
+       "train_t": 0.8383074836318388,
+       "oof_trades": 8,
+       "oof_net": -0.015247344323547216
       },
       {
        "fold": [
         1696118400,
         1704067200
        ],
-       "variant": null
+       "variant": "H020_OI_PRICE[k=4,mode=1,z=1.5,h=24]",
+       "train_t": 0.8043764882977487,
+       "oof_trades": 22,
+       "oof_net": 0.062336581671687104
       }
      ],
      "oof": {
-      "trades": 0,
-      "mean_net_bps": null,
-      "median_net_bps": null,
-      "mean_gross_bps": null,
-      "hit_rate": null,
-      "total_net": 0.0,
-      "funding_total": 0.0,
+      "trades": 84,
+      "mean_net_bps": -37.7030628768828,
+      "median_net_bps": -42.586929758410605,
+      "mean_gross_bps": -23.8719616864066,
+      "hit_rate": 0.4523809523809524,
+      "total_net": -0.3167057281658155,
+      "funding_total": -0.015381249999999999,
       "days": 549,
-      "sharpe_daily_ann": null,
-      "max_drawdown": 0.0,
+      "sharpe_daily_ann": -1.0919001176526724,
+      "max_drawdown": 0.3978730982925246,
       "daily_mean_ci95": [
-       0.0,
-       0.0
+       -0.0015011928621601822,
+       0.00021387282500520287
       ],
-      "p_mean_le_0": 1.0,
-      "long_share": null,
-      "stop_share": null,
-      "positive_folds": 0,
+      "p_mean_le_0": 0.90225,
+      "long_share": 0.5476190476190477,
+      "stop_share": 0.0,
+      "positive_folds": 2,
       "folds": 6
      },
      "status": "NO_PASA"
@@ -1311,21 +1329,21 @@
         1664582400
        ],
        "tau": 0.55,
-       "val_t": 0.7489044742341109,
+       "val_t": 0.9853827022560583,
        "train": 4288,
-       "oof_trades": 199,
-       "oof_net": -0.23667145715590474
+       "oof_trades": 156,
+       "oof_net": -0.13811913341050083
       },
       {
        "fold": [
         1664582400,
         1672531200
        ],
-       "tau": 0.6,
-       "val_t": 1.1909099209943252,
+       "tau": 0.55,
+       "val_t": 0.9276584160957786,
        "train": 6496,
-       "oof_trades": 15,
-       "oof_net": 0.06616330124613352
+       "oof_trades": 125,
+       "oof_net": -0.15034827020458866
       },
       {
        "fold": [
@@ -1333,21 +1351,21 @@
         1680307200
        ],
        "tau": 0.55,
-       "val_t": 0.7553451953300715,
+       "val_t": 0.4494109087649004,
        "train": 8704,
-       "oof_trades": 33,
-       "oof_net": -0.04342990318989125
+       "oof_trades": 119,
+       "oof_net": -0.3980735545589068
       },
       {
        "fold": [
         1680307200,
         1688169600
        ],
-       "tau": 0.65,
-       "val_t": 1.6121177781512268,
+       "tau": 0.6,
+       "val_t": 1.4277002624378867,
        "train": 10864,
-       "oof_trades": 30,
-       "oof_net": 0.023063428967979367
+       "oof_trades": 33,
+       "oof_net": -0.054875819280936614
       },
       {
        "fold": [
@@ -1355,10 +1373,10 @@
         1696118400
        ],
        "tau": 0.6,
-       "val_t": 0.34949676462434454,
+       "val_t": 0.7023404220538887,
        "train": 13048,
-       "oof_trades": 34,
-       "oof_net": -0.0002232272156304886
+       "oof_trades": 17,
+       "oof_net": 0.027076900848342654
       },
       {
        "fold": [
@@ -1366,31 +1384,31 @@
         1704067200
        ],
        "tau": 0.65,
-       "val_t": 1.0300708923317359,
+       "val_t": 2.236173180596033,
        "train": 15256,
-       "oof_trades": 50,
-       "oof_net": 0.03965322342172889
+       "oof_trades": 27,
+       "oof_net": -0.03649353668846182
       }
      ],
      "oof": {
-      "trades": 361,
-      "mean_net_bps": -4.195142214005115,
-      "median_net_bps": 0.7275036480577473,
-      "mean_gross_bps": 7.629506816465801,
-      "hit_rate": 0.5041551246537396,
-      "total_net": -0.15144463392558463,
-      "funding_total": 0.00633017,
+      "trades": 477,
+      "mean_net_bps": -15.740742417087048,
+      "median_net_bps": -7.710855276668541,
+      "mean_gross_bps": -3.9182084548228944,
+      "hit_rate": 0.46750524109014674,
+      "total_net": -0.7508334132950523,
+      "funding_total": 0.008465130000000005,
       "days": 549,
-      "sharpe_daily_ann": -0.32311061553687964,
-      "max_drawdown": 0.503597300395023,
+      "sharpe_daily_ann": -1.444775623768797,
+      "max_drawdown": 0.8988816555246072,
       "daily_mean_ci95": [
-       -0.0017713446915286187,
-       0.0010248996764009061
+       -0.0027389908596859645,
+       -4.2346014693713596e-05
       ],
-      "p_mean_le_0": 0.66475,
-      "long_share": 0.29085872576177285,
+      "p_mean_le_0": 0.975,
+      "long_share": 0.2809224318658281,
       "stop_share": 0.0,
-      "positive_folds": 3,
+      "positive_folds": 1,
       "folds": 6
      },
      "top_features": [
@@ -1398,12 +1416,12 @@
       "ls_global_z",
       "rv_ratio",
       "fund_level",
-      "rv24_pct",
       "atr24",
       "er_72",
       "range_pos_72",
-      "taker_24",
-      "er_168"
+      "oi_24",
+      "rv24_pct",
+      "taker_24"
      ],
      "status": "NO_PASA"
     },
@@ -1418,10 +1436,10 @@
         1664582400
        ],
        "tau": 0.55,
-       "val_t": 2.0430504248915273,
+       "val_t": 1.401106353023145,
        "train": 4272,
-       "oof_trades": 90,
-       "oof_net": -0.2910817064164005
+       "oof_trades": 57,
+       "oof_net": -0.14010550214181647
       },
       {
        "fold": [
@@ -1429,21 +1447,21 @@
         1672531200
        ],
        "tau": 0.55,
-       "val_t": 3.0067296097719223,
+       "val_t": 1.2142168375464137,
        "train": 6480,
-       "oof_trades": 45,
-       "oof_net": 0.018791318234608348
+       "oof_trades": 56,
+       "oof_net": -0.1893775722811296
       },
       {
        "fold": [
         1672531200,
         1680307200
        ],
-       "tau": 0.6,
-       "val_t": 1.177519408097899,
+       "tau": 0.55,
+       "val_t": 0.1521892234471772,
        "train": 8688,
-       "oof_trades": 32,
-       "oof_net": -0.06405237609446117
+       "oof_trades": 60,
+       "oof_net": -0.3697023044858486
       },
       {
        "fold": [
@@ -1451,77 +1469,80 @@
         1688169600
        ],
        "tau": 0.55,
-       "val_t": 1.0585088086973389,
+       "val_t": 1.6869336507895774,
        "train": 10848,
-       "oof_trades": 77,
-       "oof_net": 0.005377007963271764
+       "oof_trades": 85,
+       "oof_net": -0.002590374288908931
       },
       {
        "fold": [
         1688169600,
         1696118400
        ],
-       "tau": null,
-       "train": 13032
+       "tau": 0.55,
+       "val_t": -0.941345267251257,
+       "train": 13032,
+       "oof_trades": 37,
+       "oof_net": 0.04117789492916882
       },
       {
        "fold": [
         1696118400,
         1704067200
        ],
-       "tau": 0.65,
-       "val_t": 1.2644437798723036,
+       "tau": 0.6,
+       "val_t": 2.0728555603568357,
        "train": 15240,
-       "oof_trades": 8,
-       "oof_net": -0.012061607681583798
+       "oof_trades": 33,
+       "oof_net": -0.048473087894044156
       }
      ],
      "oof": {
-      "trades": 252,
-      "mean_net_bps": -13.612196983911321,
-      "median_net_bps": -2.8836521431150004,
-      "mean_gross_bps": -0.9873755553398916,
-      "hit_rate": 0.49206349206349204,
-      "total_net": -0.3430273639945653,
-      "funding_total": -0.015745500000000003,
+      "trades": 328,
+      "mean_net_bps": -21.618016651298134,
+      "median_net_bps": 9.650450513420283,
+      "mean_gross_bps": -9.894020919590815,
+      "hit_rate": 0.5213414634146342,
+      "total_net": -0.7090709461625788,
+      "funding_total": 0.009052940000000002,
       "days": 549,
-      "sharpe_daily_ann": -0.4901837966788753,
-      "max_drawdown": 0.6651490260484969,
+      "sharpe_daily_ann": -1.018751850305465,
+      "max_drawdown": 0.8683133803826414,
       "daily_mean_ci95": [
-       -0.0025824878198331945,
-       0.0013090857807660774
+       -0.0031102921550353996,
+       0.0005283851703094022
       ],
-      "p_mean_le_0": 0.7295,
-      "long_share": 0.44047619047619047,
+      "p_mean_le_0": 0.91825,
+      "long_share": 0.3902439024390244,
       "stop_share": 0.0,
-      "positive_folds": 2,
+      "positive_folds": 1,
       "folds": 6
      },
      "top_features": [
       "atr24",
-      "fund_z",
       "ls_global_z",
+      "fund_z",
       "rv_ratio",
-      "ret_168",
       "er_168",
+      "ret_168",
       "rv24_pct",
       "fund_level",
-      "range_pos_72",
-      "taker_24"
+      "taker_24",
+      "range_pos_72"
      ],
      "status": "NO_PASA"
     }
    },
-   "seconds": 26.3,
+   "seconds": 30.3,
    "advancing": [
     "H018_FUNDING_CROWD"
    ]
   }
  },
- "code_version": "bd4116a4cd8ce7f6440ebffe97a02ea9495f9ab2",
+ "code_version": "0ee3c444b81a574af90024047798e4324cd5864a",
  "protocol_sha256": {
-  "docs/research/PREREGISTRATION_EXP-0009.md": "37a7c22b6cc4a31c8854d2d0f186995a63ff2a67131de600839079495107a3d5",
-  "src/oracle/futures/lab.py": "6c2b7adaf2e5f5439aa3be1e7166efae1a0df2694758aa08490a0cbb3e7cfe72",
+  "docs/research/PREREGISTRATION_EXP-0009.md": "90a3fc4b98a6638189dafe20e4865ce5723944905c22ebf6c8e43c2fee5157d7",
+  "src/oracle/futures/lab.py": "2cadb3ed9edb4896facf7cb6c199374194132d887831522cd88dbce7e4d870d8",
   "src/oracle/futures/hypotheses.py": "0c2fed65fa98cd90695b417f20ce0b7578c98566b777b788326a7003f53baaad",
   "src/oracle/futures/ml.py": "f655c9cba5464fcb5f4db102d7e7cbba969b8afd077c2e7ed5ecbb8afdf8146a",
   "experiments/exp_0009_dev_screen.py": "946f9d787cc218672b2b110040c1b3def653df9078d90df066f224258652d4c7"
@@ -1566,5 +1587,5 @@
   "p_max": 0.1,
   "min_positive_folds": 4
  },
- "written_at": "2026-12-06T09:08:34.543916+00:00"
+ "written_at": "2026-12-06T09:11:01.994644+00:00"
 }
