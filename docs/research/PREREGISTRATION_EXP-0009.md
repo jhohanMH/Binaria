@@ -114,3 +114,17 @@ ver ningún resultado:
    coincida con lo congelado por EXP-0010.
 10. **Datos:** desde 2024-03-04 las filas diarias de `metrics` llegan desordenadas, sin duplicados.
     Se ordenan por marca de tiempo (DEC-040).
+
+## 8. Corrección de datos tras la primera ejecución del cribado de ETH (registrada)
+La primera ejecución del cribado de ETH (`8b0e44e`…`bd4116a`) se guarda íntegra en
+`experiments/results/EXP-0009_dev_screen_run1_oi_zero_bug.json`.
+- **Qué falló:** el origen publica tramos con OI = 0 (cortes del proveedor: 143 filas en DEV, 18
+  días en 2022-2025). Con ellos, `ln(OI_t/OI_{t-k})` vale ±∞, lo que rompía H-020 (casi sin señales)
+  y podía crear «caídas de OI» falsas en H-021 y en las variables de OI del modelo H-029.
+- **Corrección:** un OI o una ratio ≤ 0 cuenta como ausente, sin rellenar (hay prueba).
+- **Ejecución corregida:** se repite el cribado de ETH con todas las familias. Las que no usan OI
+  deben reproducir exactamente sus cifras, lo que sirve además de control de determinismo.
+- **Regla:** cada familia se juzga con la ejecución corregida. Para H-020, H-021 y H-029 de ETH se
+  informan las dos.
+- **H-032:** sus 0 operaciones no son un error. Solo hubo 9 días con señal en DEV, por debajo del
+  mínimo de 20 operaciones de entrenamiento: la familia no es evaluable con este protocolo.

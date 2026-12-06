@@ -1,0 +1,1570 @@
+{
+ "assets": {
+  "ETHUSDT_PERP": {
+   "positioning_available": true,
+   "bars": 17520,
+   "families": {
+    "H018_FUNDING_CROWD": {
+     "family": "H018_FUNDING_CROWD",
+     "mechanism": "Funding extremo = posicionamiento congestionado; reversi\u00f3n",
+     "n_variants": 9,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": "H018_FUNDING_CROWD[z=1.5,h=24]",
+       "train_t": 0.3584589535276878,
+       "oof_trades": 16,
+       "oof_net": 0.013710169159131813
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "H018_FUNDING_CROWD[z=1.5,h=24]",
+       "train_t": 0.40558342761137944,
+       "oof_trades": 1,
+       "oof_net": 0.12534735090595311
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "H018_FUNDING_CROWD[z=1.5,h=24]",
+       "train_t": 0.7237083570321738,
+       "oof_trades": 9,
+       "oof_net": 0.19195671680820672
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "H018_FUNDING_CROWD[z=1.5,h=24]",
+       "train_t": 1.1674700835700267,
+       "oof_trades": 16,
+       "oof_net": 0.172557636101002
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "H018_FUNDING_CROWD[z=1.5,h=24]",
+       "train_t": 1.5785506778024727,
+       "oof_trades": 14,
+       "oof_net": -0.010896708965079997
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "H018_FUNDING_CROWD[z=1.5,h=24]",
+       "train_t": 1.5364132095455154,
+       "oof_trades": 16,
+       "oof_net": 0.017142115683543513
+      }
+     ],
+     "oof": {
+      "trades": 72,
+      "mean_net_bps": 70.80795551288294,
+      "median_net_bps": 47.82243212342042,
+      "mean_gross_bps": 78.6253110684385,
+      "hit_rate": 0.5972222222222222,
+      "total_net": 0.5098172796927571,
+      "funding_total": 0.030115039999999996,
+      "days": 549,
+      "sharpe_daily_ann": 1.2790551600537459,
+      "max_drawdown": 0.18508405516729964,
+      "daily_mean_ci95": [
+       -0.00021162450815631915,
+       0.0021025098954846203
+      ],
+      "p_mean_le_0": 0.0595,
+      "long_share": 0.7361111111111112,
+      "stop_share": 0.0,
+      "positive_folds": 5,
+      "folds": 6
+     },
+     "status": "PASA"
+    },
+    "H019_PREMIUM_REV": {
+     "family": "H019_PREMIUM_REV",
+     "mechanism": "Prima perpetuo/\u00edndice extrema se cierra",
+     "n_variants": 9,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": "H019_PREMIUM_REV[z=3,h=4]",
+       "train_t": 0.5023941661572707,
+       "oof_trades": 27,
+       "oof_net": 0.21850909487377065
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "H019_PREMIUM_REV[z=3,h=4]",
+       "train_t": 1.5150973476327343,
+       "oof_trades": 24,
+       "oof_net": 0.06937333294706682
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "H019_PREMIUM_REV[z=3,h=4]",
+       "train_t": 1.4872777097973766,
+       "oof_trades": 24,
+       "oof_net": -0.07281883520493895
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "H019_PREMIUM_REV[z=3,h=4]",
+       "train_t": 1.0955690492981351,
+       "oof_trades": 20,
+       "oof_net": 0.029769922861134324
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "H019_PREMIUM_REV[z=3,h=4]",
+       "train_t": 1.0261950816757002,
+       "oof_trades": 18,
+       "oof_net": -0.017628409090064336
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "H019_PREMIUM_REV[z=3,h=4]",
+       "train_t": 1.0667166965879573,
+       "oof_trades": 20,
+       "oof_net": 0.015413443223424621
+      }
+     ],
+     "oof": {
+      "trades": 133,
+      "mean_net_bps": 18.24199621130775,
+      "median_net_bps": -1.718665295823642,
+      "mean_gross_bps": 29.6818495947664,
+      "hit_rate": 0.49624060150375937,
+      "total_net": 0.24261854961039309,
+      "funding_total": 0.0074499499999999995,
+      "days": 549,
+      "sharpe_daily_ann": 0.7611587023222546,
+      "max_drawdown": 0.19733819829929447,
+      "daily_mean_ci95": [
+       -0.00046247838106142287,
+       0.0015230864873618662
+      ],
+      "p_mean_le_0": 0.194,
+      "long_share": 0.37593984962406013,
+      "stop_share": 0.0,
+      "positive_folds": 4,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H020_OI_PRICE": {
+     "family": "H020_OI_PRICE",
+     "mechanism": "Desapalancamiento/dinero nuevo seg\u00fan OI y precio",
+     "n_variants": 24,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": null
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": null
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": null
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": null
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": null
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": null
+      }
+     ],
+     "oof": {
+      "trades": 0,
+      "mean_net_bps": null,
+      "median_net_bps": null,
+      "mean_gross_bps": null,
+      "hit_rate": null,
+      "total_net": 0.0,
+      "funding_total": 0.0,
+      "days": 549,
+      "sharpe_daily_ann": null,
+      "max_drawdown": 0.0,
+      "daily_mean_ci95": [
+       0.0,
+       0.0
+      ],
+      "p_mean_le_0": 1.0,
+      "long_share": null,
+      "stop_share": null,
+      "positive_folds": 0,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H021_LIQ_CASCADE": {
+     "family": "H021_LIQ_CASCADE",
+     "mechanism": "Liquidaciones forzadas \u2192 rebote (prima de liquidez)",
+     "n_variants": 12,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": "H021_LIQ_CASCADE[oi_drop=0.01,z=4,h=4]",
+       "train_t": 2.0023437616734356,
+       "oof_trades": 6,
+       "oof_net": -0.07849985431570558
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "H021_LIQ_CASCADE[oi_drop=0.01,z=4,h=4]",
+       "train_t": 1.3313007234312244,
+       "oof_trades": 10,
+       "oof_net": 0.009048531905208893
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "H021_LIQ_CASCADE[oi_drop=0.01,z=4,h=4]",
+       "train_t": 1.1808718881221445,
+       "oof_trades": 15,
+       "oof_net": -0.07514753087224885
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "H021_LIQ_CASCADE[oi_drop=0.02,z=4,h=4]",
+       "train_t": 0.9005763901283742,
+       "oof_trades": 8,
+       "oof_net": 0.06564597827622425
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "H021_LIQ_CASCADE[oi_drop=0.02,z=4,h=4]",
+       "train_t": 1.0216043180471177,
+       "oof_trades": 6,
+       "oof_net": 0.0018119430839193401
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "H021_LIQ_CASCADE[oi_drop=0.02,z=4,h=4]",
+       "train_t": 1.2046378958861,
+       "oof_trades": 6,
+       "oof_net": -0.006569322406130743
+      }
+     ],
+     "oof": {
+      "trades": 51,
+      "mean_net_bps": -16.41377535857504,
+      "median_net_bps": -11.730014309241579,
+      "mean_gross_bps": -4.705769476222097,
+      "hit_rate": 0.47058823529411764,
+      "total_net": -0.08371025432873272,
+      "funding_total": 0.0014891700000000002,
+      "days": 549,
+      "sharpe_daily_ann": -0.43264887655948253,
+      "max_drawdown": 0.1590258792014349,
+      "daily_mean_ci95": [
+       -0.0005924094461984122,
+       0.00028964459443648206
+      ],
+      "p_mean_le_0": 0.746,
+      "long_share": 0.8431372549019608,
+      "stop_share": 0.0,
+      "positive_folds": 3,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H022_TAKER_FLOW": {
+     "family": "H022_TAKER_FLOW",
+     "mechanism": "Desequilibrio de \u00f3rdenes a mercado (seguir o desvanecer)",
+     "n_variants": 24,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": "H022_TAKER_FLOW[k=24,mode=1,z=2,h=8]",
+       "train_t": 2.1046930383476687,
+       "oof_trades": 16,
+       "oof_net": 0.04260623411426312
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "H022_TAKER_FLOW[k=4,mode=1,z=2,h=24]",
+       "train_t": 2.4482067066940147,
+       "oof_trades": 39,
+       "oof_net": 0.1984074720523232
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "H022_TAKER_FLOW[k=4,mode=1,z=2,h=24]",
+       "train_t": 2.6999397152112037,
+       "oof_trades": 34,
+       "oof_net": -0.052204433872487604
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "H022_TAKER_FLOW[k=4,mode=1,z=2,h=24]",
+       "train_t": 2.3880048031386827,
+       "oof_trades": 36,
+       "oof_net": 0.10766447082795878
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "H022_TAKER_FLOW[k=4,mode=1,z=2,h=24]",
+       "train_t": 2.4331171649647034,
+       "oof_trades": 38,
+       "oof_net": 0.021717010138826015
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "H022_TAKER_FLOW[k=4,mode=1,z=2,h=24]",
+       "train_t": 2.491854085959791,
+       "oof_trades": 27,
+       "oof_net": -0.06875336334091944
+      }
+     ],
+     "oof": {
+      "trades": 190,
+      "mean_net_bps": 13.128283679998106,
+      "median_net_bps": -5.939062266013134,
+      "mean_gross_bps": 25.196734206313895,
+      "hit_rate": 0.4789473684210526,
+      "total_net": 0.249437389919964,
+      "funding_total": -0.0013005600000000005,
+      "days": 549,
+      "sharpe_daily_ann": 0.588981200761355,
+      "max_drawdown": 0.180031081231734,
+      "daily_mean_ci95": [
+       -0.0007547889708991308,
+       0.0016767809725653847
+      ],
+      "p_mean_le_0": 0.2385,
+      "long_share": 0.4789473684210526,
+      "stop_share": 0.0,
+      "positive_folds": 4,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H023_EFFICIENT_TREND": {
+     "family": "H023_EFFICIENT_TREND",
+     "mechanism": "Momentum condicionado a tendencia limpia",
+     "n_variants": 18,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+       "train_t": 1.150722892960952,
+       "oof_trades": 28,
+       "oof_net": 0.406248001744284
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+       "train_t": 1.8428510369460065,
+       "oof_trades": 30,
+       "oof_net": 0.06683265044398415
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+       "train_t": 1.7102797833679955,
+       "oof_trades": 26,
+       "oof_net": 0.14343724196913912
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "H023_EFFICIENT_TREND[L=72,er=0.3,h=48]",
+       "train_t": 1.84356397218682,
+       "oof_trades": 14,
+       "oof_net": -0.0066279693320051535
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+       "train_t": 1.883300949610834,
+       "oof_trades": 20,
+       "oof_net": 0.03784046061239559
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+       "train_t": 1.8324387495808583,
+       "oof_trades": 24,
+       "oof_net": -0.05562714285093192
+      }
+     ],
+     "oof": {
+      "trades": 142,
+      "mean_net_bps": 41.69741144977928,
+      "median_net_bps": -25.67676086662139,
+      "mean_gross_bps": 56.3532170835821,
+      "hit_rate": 0.4295774647887324,
+      "total_net": 0.5921032425868659,
+      "funding_total": -0.03771244,
+      "days": 549,
+      "sharpe_daily_ann": 0.9273650677761786,
+      "max_drawdown": 0.26652559112331,
+      "daily_mean_ci95": [
+       -0.0006736187245594733,
+       0.0029808073575281592
+      ],
+      "p_mean_le_0": 0.1225,
+      "long_share": 0.5633802816901409,
+      "stop_share": 0.0,
+      "positive_folds": 4,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H024_SQUEEZE": {
+     "family": "H024_SQUEEZE",
+     "mechanism": "Compresi\u00f3n de volatilidad \u2192 expansi\u00f3n (o ruptura falsa)",
+     "n_variants": 16,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": "H024_SQUEEZE[N=24,mode=1,q=0.2,h=24]",
+       "train_t": 2.5036009351437163,
+       "oof_trades": 22,
+       "oof_net": -0.05984130997148617
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "H024_SQUEEZE[N=48,mode=1,q=0.1,h=8]",
+       "train_t": 1.6297542802118017,
+       "oof_trades": 15,
+       "oof_net": -0.07523005429134966
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "H024_SQUEEZE[N=48,mode=1,q=0.1,h=8]",
+       "train_t": 0.7918333207337591,
+       "oof_trades": 3,
+       "oof_net": -0.02493389527182658
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "H024_SQUEEZE[N=48,mode=1,q=0.1,h=8]",
+       "train_t": 0.5748432945736406,
+       "oof_trades": 9,
+       "oof_net": -0.04771027438921295
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "H024_SQUEEZE[N=48,mode=-1,q=0.2,h=24]",
+       "train_t": 0.40081653657431643,
+       "oof_trades": 10,
+       "oof_net": -0.0061594404180469985
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "H024_SQUEEZE[N=24,mode=-1,q=0.1,h=24]",
+       "train_t": 0.39188060367220734,
+       "oof_trades": 8,
+       "oof_net": -0.15368986802148177
+      }
+     ],
+     "oof": {
+      "trades": 67,
+      "mean_net_bps": -54.8604242333439,
+      "median_net_bps": -59.5767593244198,
+      "mean_gross_bps": -42.739897367672256,
+      "hit_rate": 0.40298507462686567,
+      "total_net": -0.36756484236340414,
+      "funding_total": -0.00080753,
+      "days": 549,
+      "sharpe_daily_ann": -1.220556410221977,
+      "max_drawdown": 0.4873966402050176,
+      "daily_mean_ci95": [
+       -0.0013909626438101106,
+       4.146170204633028e-05
+      ],
+      "p_mean_le_0": 0.96425,
+      "long_share": 0.4626865671641791,
+      "stop_share": 0.0,
+      "positive_folds": 0,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H025_SEASONAL_HOUR": {
+     "family": "H025_SEASONAL_HOUR",
+     "mechanism": "Estacionalidad intrad\u00eda por hora UTC",
+     "n_variants": 144,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": "H025_SEASONAL_HOUR[hour=22,side=-1,h=4]",
+       "train_t": 1.6084253299098616,
+       "oof_trades": 92,
+       "oof_net": 0.03174087303147157
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "H025_SEASONAL_HOUR[hour=23,side=-1,h=4]",
+       "train_t": 1.2257477183003356,
+       "oof_trades": 92,
+       "oof_net": -0.24702655937231352
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "H025_SEASONAL_HOUR[hour=22,side=-1,h=4]",
+       "train_t": 0.4822690154309652,
+       "oof_trades": 90,
+       "oof_net": -0.3460317815415041
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "H025_SEASONAL_HOUR[hour=0,side=-1,h=4]",
+       "train_t": -0.17697702388253306,
+       "oof_trades": 91,
+       "oof_net": -0.0780615613486757
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "H025_SEASONAL_HOUR[hour=0,side=-1,h=4]",
+       "train_t": -0.34796141032705213,
+       "oof_trades": 92,
+       "oof_net": -0.05976329790375526
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "H025_SEASONAL_HOUR[hour=0,side=-1,h=4]",
+       "train_t": -0.5908137638883956,
+       "oof_trades": 92,
+       "oof_net": -0.14697793685665922
+      }
+     ],
+     "oof": {
+      "trades": 547,
+      "mean_net_bps": -15.370139665900517,
+      "median_net_bps": -13.156936486517047,
+      "mean_gross_bps": -3.4201361924087434,
+      "hit_rate": 0.41316270566727603,
+      "total_net": -0.8407466397247583,
+      "funding_total": 0.002734810000000002,
+      "days": 549,
+      "sharpe_daily_ann": -2.338694045308855,
+      "max_drawdown": 1.0685394194550812,
+      "daily_mean_ci95": [
+       -0.0024737715122079384,
+       -0.000559813157587036
+      ],
+      "p_mean_le_0": 1.0,
+      "long_share": 0.0,
+      "stop_share": 0.0,
+      "positive_folds": 1,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H026_FUNDING_SETTLE": {
+     "family": "H026_FUNDING_SETTLE",
+     "mechanism": "Flujo de cierre/reapertura alrededor de la liquidaci\u00f3n de funding",
+     "n_variants": 18,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": "H026_FUNDING_SETTLE[mode=-1,off=0,h=4]",
+       "train_t": 0.9344994173177511,
+       "oof_trades": 269,
+       "oof_net": -0.5241418969514031
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "H026_FUNDING_SETTLE[mode=-1,off=2,h=4]",
+       "train_t": -0.015815225717890694,
+       "oof_trades": 272,
+       "oof_net": -0.2884515630504916
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "H026_FUNDING_SETTLE[mode=-1,off=2,h=4]",
+       "train_t": -0.559752040610733,
+       "oof_trades": 267,
+       "oof_net": -0.6503737863432881
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "H026_FUNDING_SETTLE[mode=-1,off=2,h=4]",
+       "train_t": -1.543493745441348,
+       "oof_trades": 270,
+       "oof_net": -0.4235337989107117
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "H026_FUNDING_SETTLE[mode=-1,off=2,h=4]",
+       "train_t": -2.03069012751278,
+       "oof_trades": 276,
+       "oof_net": -0.3119645430792472
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "H026_FUNDING_SETTLE[mode=-1,off=2,h=4]",
+       "train_t": -2.49892878130072,
+       "oof_trades": 273,
+       "oof_net": -0.34740069146627894
+      }
+     ],
+     "oof": {
+      "trades": 1627,
+      "mean_net_bps": -15.647610816234916,
+      "median_net_bps": -14.271839077473405,
+      "mean_gross_bps": -3.694280822381198,
+      "hit_rate": 0.4154886293792256,
+      "total_net": -2.545866279801421,
+      "funding_total": 0.007593209999999994,
+      "days": 549,
+      "sharpe_daily_ann": -4.139987329145402,
+      "max_drawdown": 2.564868339224625,
+      "daily_mean_ci95": [
+       -0.006378512744540243,
+       -0.0030403725080691384
+      ],
+      "p_mean_le_0": 1.0,
+      "long_share": 0.1757836508912108,
+      "stop_share": 0.0,
+      "positive_folds": 0,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H027_LEAD_LAG": {
+     "family": "H027_LEAD_LAG",
+     "mechanism": "BTC gu\u00eda a ETH (ajuste retrasado)",
+     "n_variants": 8,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": "H027_LEAD_LAG[k=4,z=2,h=8]",
+       "train_t": 0.7468252543974331,
+       "oof_trades": 16,
+       "oof_net": 0.021111848677453596
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "H027_LEAD_LAG[k=4,z=2,h=8]",
+       "train_t": 0.7998544890732332,
+       "oof_trades": 11,
+       "oof_net": 0.19797186033381786
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "H027_LEAD_LAG[k=4,z=2,h=8]",
+       "train_t": 1.52951797818508,
+       "oof_trades": 21,
+       "oof_net": 0.1241978914808739
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "H027_LEAD_LAG[k=4,z=2,h=8]",
+       "train_t": 1.854539414829453,
+       "oof_trades": 15,
+       "oof_net": -0.03281856432452198
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "H027_LEAD_LAG[k=4,z=2,h=8]",
+       "train_t": 1.722796120720755,
+       "oof_trades": 10,
+       "oof_net": -0.04162411373622454
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "H027_LEAD_LAG[k=4,z=2,h=8]",
+       "train_t": 1.4526709397746846,
+       "oof_trades": 24,
+       "oof_net": -0.06093909625273637
+      }
+     ],
+     "oof": {
+      "trades": 97,
+      "mean_net_bps": 21.432971770996126,
+      "median_net_bps": -18.64098565400845,
+      "mean_gross_bps": 34.292276925635306,
+      "hit_rate": 0.44329896907216493,
+      "total_net": 0.20789982617866243,
+      "funding_total": -0.00833526,
+      "days": 549,
+      "sharpe_daily_ann": 0.6934742741143393,
+      "max_drawdown": 0.20411641637534034,
+      "daily_mean_ci95": [
+       -0.0004679442915834448,
+       0.0013125494046615572
+      ],
+      "p_mean_le_0": 0.19625,
+      "long_share": 0.6082474226804123,
+      "stop_share": 0.0,
+      "positive_folds": 3,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H028_VARIANCE_RATIO": {
+     "family": "H028_VARIANCE_RATIO",
+     "mechanism": "R\u00e9gimen de autocorrelaci\u00f3n: momentum o reversi\u00f3n",
+     "n_variants": 8,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": "H028_VARIANCE_RATIO[d=0.2,k=12,h=24]",
+       "train_t": 0.8397984482243298,
+       "oof_trades": 49,
+       "oof_net": -0.24735300147185466
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "H028_VARIANCE_RATIO[d=0.2,k=12,h=24]",
+       "train_t": 0.13412391568970922,
+       "oof_trades": 52,
+       "oof_net": 0.3503827842589392
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "H028_VARIANCE_RATIO[d=0.2,k=12,h=24]",
+       "train_t": 0.6674592298624799,
+       "oof_trades": 59,
+       "oof_net": -0.15648695338619975
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "H028_VARIANCE_RATIO[d=0.2,k=12,h=24]",
+       "train_t": 0.43883206460030627,
+       "oof_trades": 71,
+       "oof_net": -0.07996391866400195
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "H028_VARIANCE_RATIO[d=0.2,k=12,h=24]",
+       "train_t": 0.3181693037969175,
+       "oof_trades": 74,
+       "oof_net": -0.198914759844498
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "H028_VARIANCE_RATIO[d=0.2,k=12,h=24]",
+       "train_t": -0.022650895113279158,
+       "oof_trades": 44,
+       "oof_net": -0.3745481215924535
+      }
+     ],
+     "oof": {
+      "trades": 349,
+      "mean_net_bps": -20.254555034385927,
+      "median_net_bps": -7.111327097257738,
+      "mean_gross_bps": -8.27979887392747,
+      "hit_rate": 0.4785100286532951,
+      "total_net": -0.7068839707000689,
+      "funding_total": 0.0008810100000000002,
+      "days": 549,
+      "sharpe_daily_ann": -0.9838087711652166,
+      "max_drawdown": 0.8684195088252401,
+      "daily_mean_ci95": [
+       -0.0032990303329396738,
+       0.0009803289946229638
+      ],
+      "p_mean_le_0": 0.883,
+      "long_share": 0.5214899713467048,
+      "stop_share": 0.0,
+      "positive_folds": 1,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H030_DAILY_TSMOM": {
+     "family": "H030_DAILY_TSMOM",
+     "mechanism": "Momentum diario de 2-8 semanas (decisi\u00f3n 1 vez al d\u00eda)",
+     "n_variants": 18,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": "H030_DAILY_TSMOM[L=14,z0=0,h=72]",
+       "train_t": 1.5670147746107979,
+       "oof_trades": 30,
+       "oof_net": 0.3243210216511753
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "H030_DAILY_TSMOM[L=14,z0=0,h=168]",
+       "train_t": 2.3630580945244173,
+       "oof_trades": 13,
+       "oof_net": -0.36159227531765803
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "H030_DAILY_TSMOM[L=14,z0=0,h=168]",
+       "train_t": 1.5946225467682618,
+       "oof_trades": 13,
+       "oof_net": -0.047012934508178394
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "H030_DAILY_TSMOM[L=14,z0=0,h=72]",
+       "train_t": 1.5121797180265821,
+       "oof_trades": 30,
+       "oof_net": -0.10341004315546272
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "H030_DAILY_TSMOM[L=14,z0=0,h=72]",
+       "train_t": 1.3231895850492723,
+       "oof_trades": 31,
+       "oof_net": 0.07480661585285592
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "H030_DAILY_TSMOM[L=14,z0=0,h=72]",
+       "train_t": 1.3591299018099707,
+       "oof_trades": 30,
+       "oof_net": -0.03318983990641066
+      }
+     ],
+     "oof": {
+      "trades": 145,
+      "mean_net_bps": -11.492562797142462,
+      "median_net_bps": -31.33535174438723,
+      "mean_gross_bps": 1.9788620304437519,
+      "hit_rate": 0.46206896551724136,
+      "total_net": -0.16664216055856568,
+      "funding_total": -0.021335660000000006,
+      "days": 549,
+      "sharpe_daily_ann": -0.19248435529865995,
+      "max_drawdown": 0.9722586933317483,
+      "daily_mean_ci95": [
+       -0.002694597811645197,
+       0.0020138569876346473
+      ],
+      "p_mean_le_0": 0.59525,
+      "long_share": 0.5310344827586206,
+      "stop_share": 0.0,
+      "positive_folds": 2,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H031_FUNDING_NEG": {
+     "family": "H031_FUNDING_NEG",
+     "mechanism": "Funding en el percentil inferior de 180 d\u00edas \u2192 largo",
+     "n_variants": 6,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": null
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "H031_FUNDING_NEG[pct=0.1,h=24]",
+       "train_t": 1.0307930439902546,
+       "oof_trades": 6,
+       "oof_net": -0.18821504182784063
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "H031_FUNDING_NEG[pct=0.1,h=24]",
+       "train_t": 0.14951377313636066,
+       "oof_trades": 2,
+       "oof_net": 0.024484883653489407
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "H031_FUNDING_NEG[pct=0.1,h=48]",
+       "train_t": 0.7272562402111652,
+       "oof_trades": 12,
+       "oof_net": 0.25930349009154474
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "H031_FUNDING_NEG[pct=0.1,h=48]",
+       "train_t": 1.4570498167784125,
+       "oof_trades": 19,
+       "oof_net": -0.016153248034615285
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "H031_FUNDING_NEG[pct=0.05,h=48]",
+       "train_t": 1.733045287154985,
+       "oof_trades": 0,
+       "oof_net": 0.0
+      }
+     ],
+     "oof": {
+      "trades": 39,
+      "mean_net_bps": 20.36412407245595,
+      "median_net_bps": 3.246133476368926,
+      "mean_gross_bps": 33.05282407245597,
+      "hit_rate": 0.5128205128205128,
+      "total_net": 0.07942008388257821,
+      "funding_total": -0.00268593,
+      "days": 549,
+      "sharpe_daily_ann": 0.2773938507740466,
+      "max_drawdown": 0.19376450883536747,
+      "daily_mean_ci95": [
+       -0.0007340746876874707,
+       0.0009577384283743224
+      ],
+      "p_mean_le_0": 0.37025,
+      "long_share": 1.0,
+      "stop_share": 0.0,
+      "positive_folds": 2,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H032_DAILY_DONCHIAN": {
+     "family": "H032_DAILY_DONCHIAN",
+     "mechanism": "Ruptura de canal de N d\u00edas (tendencia diaria)",
+     "n_variants": 4,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": null
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": null
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": null
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": null
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": null
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": null
+      }
+     ],
+     "oof": {
+      "trades": 0,
+      "mean_net_bps": null,
+      "median_net_bps": null,
+      "mean_gross_bps": null,
+      "hit_rate": null,
+      "total_net": 0.0,
+      "funding_total": 0.0,
+      "days": 549,
+      "sharpe_daily_ann": null,
+      "max_drawdown": 0.0,
+      "daily_mean_ci95": [
+       0.0,
+       0.0
+      ],
+      "p_mean_le_0": 1.0,
+      "long_share": null,
+      "stop_share": null,
+      "positive_folds": 0,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "B_ALWAYS_LONG": {
+     "family": "B_ALWAYS_LONG",
+     "mechanism": "Referencia: siempre largo (renovado cada h)",
+     "n_variants": 1,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "variant": "B_ALWAYS_LONG[x=1,h=24]",
+       "train_t": -1.99806389188701,
+       "oof_trades": 92,
+       "oof_net": 0.19825249181875376
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "variant": "B_ALWAYS_LONG[x=1,h=24]",
+       "train_t": -1.4015263523863402,
+       "oof_trades": 92,
+       "oof_net": -0.15439756251014866
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "variant": "B_ALWAYS_LONG[x=1,h=24]",
+       "train_t": -1.4536111985575855,
+       "oof_trades": 90,
+       "oof_net": 0.3409373411017079
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "variant": "B_ALWAYS_LONG[x=1,h=24]",
+       "train_t": -1.010767142643625,
+       "oof_trades": 91,
+       "oof_net": -0.034364120784092636
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "variant": "B_ALWAYS_LONG[x=1,h=24]",
+       "train_t": -1.0204690280374447,
+       "oof_trades": 92,
+       "oof_net": -0.25327539227430185
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "variant": "B_ALWAYS_LONG[x=1,h=24]",
+       "train_t": -1.2856599641200914,
+       "oof_trades": 91,
+       "oof_net": 0.2048977046767691
+      }
+     ],
+     "oof": {
+      "trades": 548,
+      "mean_net_bps": 5.511869745049045,
+      "median_net_bps": -12.751435295858254,
+      "mean_gross_bps": 18.896589270596493,
+      "hit_rate": 0.47992700729927007,
+      "total_net": 0.3020504620286876,
+      "funding_total": -0.07588263,
+      "days": 549,
+      "sharpe_daily_ann": 0.32105576905059213,
+      "max_drawdown": 0.5978835191976425,
+      "daily_mean_ci95": [
+       -0.0019171130606961948,
+       0.0032124361847059944
+      ],
+      "p_mean_le_0": 0.3285,
+      "long_share": 1.0,
+      "stop_share": 0.0,
+      "positive_folds": 3,
+      "folds": 6
+     },
+     "status": "NO_PASA"
+    },
+    "H029_GBM_h8": {
+     "family": "H029_GBM_h8",
+     "mechanism": "LightGBM: precio, flujo, funding, prima, OI, ratios, hora y BTC",
+     "n_variants": 3,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "tau": 0.55,
+       "val_t": 0.7489044742341109,
+       "train": 4288,
+       "oof_trades": 199,
+       "oof_net": -0.23667145715590474
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "tau": 0.6,
+       "val_t": 1.1909099209943252,
+       "train": 6496,
+       "oof_trades": 15,
+       "oof_net": 0.06616330124613352
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "tau": 0.55,
+       "val_t": 0.7553451953300715,
+       "train": 8704,
+       "oof_trades": 33,
+       "oof_net": -0.04342990318989125
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "tau": 0.65,
+       "val_t": 1.6121177781512268,
+       "train": 10864,
+       "oof_trades": 30,
+       "oof_net": 0.023063428967979367
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "tau": 0.6,
+       "val_t": 0.34949676462434454,
+       "train": 13048,
+       "oof_trades": 34,
+       "oof_net": -0.0002232272156304886
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "tau": 0.65,
+       "val_t": 1.0300708923317359,
+       "train": 15256,
+       "oof_trades": 50,
+       "oof_net": 0.03965322342172889
+      }
+     ],
+     "oof": {
+      "trades": 361,
+      "mean_net_bps": -4.195142214005115,
+      "median_net_bps": 0.7275036480577473,
+      "mean_gross_bps": 7.629506816465801,
+      "hit_rate": 0.5041551246537396,
+      "total_net": -0.15144463392558463,
+      "funding_total": 0.00633017,
+      "days": 549,
+      "sharpe_daily_ann": -0.32311061553687964,
+      "max_drawdown": 0.503597300395023,
+      "daily_mean_ci95": [
+       -0.0017713446915286187,
+       0.0010248996764009061
+      ],
+      "p_mean_le_0": 0.66475,
+      "long_share": 0.29085872576177285,
+      "stop_share": 0.0,
+      "positive_folds": 3,
+      "folds": 6
+     },
+     "top_features": [
+      "fund_z",
+      "ls_global_z",
+      "rv_ratio",
+      "fund_level",
+      "rv24_pct",
+      "atr24",
+      "er_72",
+      "range_pos_72",
+      "taker_24",
+      "er_168"
+     ],
+     "status": "NO_PASA"
+    },
+    "H029_GBM_h24": {
+     "family": "H029_GBM_h24",
+     "mechanism": "LightGBM: precio, flujo, funding, prima, OI, ratios, hora y BTC",
+     "n_variants": 3,
+     "picks": [
+      {
+       "fold": [
+        1656633600,
+        1664582400
+       ],
+       "tau": 0.55,
+       "val_t": 2.0430504248915273,
+       "train": 4272,
+       "oof_trades": 90,
+       "oof_net": -0.2910817064164005
+      },
+      {
+       "fold": [
+        1664582400,
+        1672531200
+       ],
+       "tau": 0.55,
+       "val_t": 3.0067296097719223,
+       "train": 6480,
+       "oof_trades": 45,
+       "oof_net": 0.018791318234608348
+      },
+      {
+       "fold": [
+        1672531200,
+        1680307200
+       ],
+       "tau": 0.6,
+       "val_t": 1.177519408097899,
+       "train": 8688,
+       "oof_trades": 32,
+       "oof_net": -0.06405237609446117
+      },
+      {
+       "fold": [
+        1680307200,
+        1688169600
+       ],
+       "tau": 0.55,
+       "val_t": 1.0585088086973389,
+       "train": 10848,
+       "oof_trades": 77,
+       "oof_net": 0.005377007963271764
+      },
+      {
+       "fold": [
+        1688169600,
+        1696118400
+       ],
+       "tau": null,
+       "train": 13032
+      },
+      {
+       "fold": [
+        1696118400,
+        1704067200
+       ],
+       "tau": 0.65,
+       "val_t": 1.2644437798723036,
+       "train": 15240,
+       "oof_trades": 8,
+       "oof_net": -0.012061607681583798
+      }
+     ],
+     "oof": {
+      "trades": 252,
+      "mean_net_bps": -13.612196983911321,
+      "median_net_bps": -2.8836521431150004,
+      "mean_gross_bps": -0.9873755553398916,
+      "hit_rate": 0.49206349206349204,
+      "total_net": -0.3430273639945653,
+      "funding_total": -0.015745500000000003,
+      "days": 549,
+      "sharpe_daily_ann": -0.4901837966788753,
+      "max_drawdown": 0.6651490260484969,
+      "daily_mean_ci95": [
+       -0.0025824878198331945,
+       0.0013090857807660774
+      ],
+      "p_mean_le_0": 0.7295,
+      "long_share": 0.44047619047619047,
+      "stop_share": 0.0,
+      "positive_folds": 2,
+      "folds": 6
+     },
+     "top_features": [
+      "atr24",
+      "fund_z",
+      "ls_global_z",
+      "rv_ratio",
+      "ret_168",
+      "er_168",
+      "rv24_pct",
+      "fund_level",
+      "range_pos_72",
+      "taker_24"
+     ],
+     "status": "NO_PASA"
+    }
+   },
+   "seconds": 26.3,
+   "advancing": [
+    "H018_FUNDING_CROWD"
+   ]
+  }
+ },
+ "code_version": "bd4116a4cd8ce7f6440ebffe97a02ea9495f9ab2",
+ "protocol_sha256": {
+  "docs/research/PREREGISTRATION_EXP-0009.md": "37a7c22b6cc4a31c8854d2d0f186995a63ff2a67131de600839079495107a3d5",
+  "src/oracle/futures/lab.py": "6c2b7adaf2e5f5439aa3be1e7166efae1a0df2694758aa08490a0cbb3e7cfe72",
+  "src/oracle/futures/hypotheses.py": "0c2fed65fa98cd90695b417f20ce0b7578c98566b777b788326a7003f53baaad",
+  "src/oracle/futures/ml.py": "f655c9cba5464fcb5f4db102d7e7cbba969b8afd077c2e7ed5ecbb8afdf8146a",
+  "experiments/exp_0009_dev_screen.py": "946f9d787cc218672b2b110040c1b3def653df9078d90df066f224258652d4c7"
+ },
+ "range": [
+  "2022-01-01",
+  "2024-01-01"
+ ],
+ "folds": [
+  [
+   1656633600,
+   1664582400
+  ],
+  [
+   1664582400,
+   1672531200
+  ],
+  [
+   1672531200,
+   1680307200
+  ],
+  [
+   1680307200,
+   1688169600
+  ],
+  [
+   1688169600,
+   1696118400
+  ],
+  [
+   1696118400,
+   1704067200
+  ]
+ ],
+ "costs": {
+  "fee": 0.0005,
+  "slippage": 0.0001,
+  "stop_slippage": 0.0003
+ },
+ "rule": {
+  "min_trades": 30,
+  "p_max": 0.1,
+  "min_positive_folds": 4
+ },
+ "written_at": "2026-12-06T09:08:34.543916+00:00"
+}

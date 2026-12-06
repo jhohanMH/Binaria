@@ -580,6 +580,10 @@ def build_panel(  # noqa: PLR0917
 
         def last(col: str) -> np.ndarray:
             x = np.asarray(positioning.get_column(col).to_numpy(), dtype=float)[order]
+            # El origen publica tramos con OI = 0 (cortes: 143 filas en DEV, 18 días en 2022-2025).
+            # Un OI o una ratio ≤ 0 no son observaciones válidas: cuentan como ausentes,
+            # sin rellenar.
+            x = np.where(x > 0, x, np.nan)
             return align_last_known(grid, pt, x, lag_s=positioning_lag_s, max_age_s=HOUR)
 
         oi, ls_g, ls_t = (

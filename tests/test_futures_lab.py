@@ -271,3 +271,38 @@ def test_ml_walk_forward_runs_without_test_leakage() -> None:
     assert res["family"] == "H029_GBM_h8" and len(res["picks"]) == 1
     pk = res["picks"][0]
     assert pk["train"] > 0 and (pk["tau"] is None or 0.5 < pk["tau"] < 1)
+
+
+def test_build_panel_treats_zero_open_interest_as_missing() -> None:
+    ts = [T0 + HOUR * i for i in range(30)]
+    dt = pl.Series([t * 1_000_000 for t in ts]).cast(pl.Datetime("us")).dt.replace_time_zone("UTC")
+    bars = pl.DataFrame(
+        {
+            "ts_open": dt,
+            "open": 1.0,
+            "high": 2.0,
+            "low": 0.5,
+            "close": 1.5,
+            "volume_base": 10.0,
+            "taker_buy_base": 6.0,
+            "n_trades": 5,
+        }
+    )
+    fund = pl.DataFrame({"ts": dt.gather([0]), "funding_rate": [0.0001]})
+    oi = np.arange(30.0) + 100
+    oi[10] = 0.0  # corte del origen
+    posi_t = (
+        pl.Series([(T0 + 3600 * i + 3300) * 1_000_000 for i in range(30)])
+        .cast(pl.Datetime("us"))
+        .dt.replace_time_zone("UTC")
+    )
+    posi = pl.DataFrame(
+        {
+            "ts": posi_t,
+            "open_interest_value": oi,
+            "global_ls_accounts": 1.0,
+            "top_trader_ls_positions": 1.0,
+        }
+    )
+    p = build_panel("X", bars, fund, positioning=posi)
+    assert p.oi is not None and np.isnan(p.oi[10]) and p.oi[11] == 111.0
