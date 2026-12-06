@@ -1,0 +1,716 @@
+{
+ "code_version": "36cceb7bd7cf647a478aef51c7a333bdd9e2d530",
+ "screen_code_version": "bede25b61a0bf5a0c6b9adfdbd2e3bd48fc9c376",
+ "folds": [
+  [
+   1704067200,
+   1711929600
+  ],
+  [
+   1711929600,
+   1719792000
+  ],
+  [
+   1719792000,
+   1727740800
+  ],
+  [
+   1727740800,
+   1735689600
+  ],
+  [
+   1735689600,
+   1743465600
+  ],
+  [
+   1743465600,
+   1751328000
+  ],
+  [
+   1751328000,
+   1759276800
+  ],
+  [
+   1759276800,
+   1767225600
+  ]
+ ],
+ "rule": {
+  "min_trades": 40,
+  "alpha_holm": 0.05,
+  "min_positive_folds": 5
+ },
+ "results": {
+  "ETHUSDT_PERP|H018_FUNDING_CROWD": {
+   "family": "H018_FUNDING_CROWD",
+   "mechanism": "Funding extremo = posicionamiento congestionado; reversi\u00f3n",
+   "n_variants": 9,
+   "picks": [
+    {
+     "fold": [
+      1704067200,
+      1711929600
+     ],
+     "variant": "H018_FUNDING_CROWD[z=1.5,h=24]",
+     "train_t": 1.528382651439175,
+     "oof_trades": 16,
+     "oof_net": -0.11668529571165734
+    },
+    {
+     "fold": [
+      1711929600,
+      1719792000
+     ],
+     "variant": "H018_FUNDING_CROWD[z=1.5,h=24]",
+     "train_t": 1.1262507190502196,
+     "oof_trades": 0,
+     "oof_net": 0.0
+    },
+    {
+     "fold": [
+      1719792000,
+      1727740800
+     ],
+     "variant": "H018_FUNDING_CROWD[z=1.5,h=24]",
+     "train_t": 1.1797178309509473,
+     "oof_trades": 31,
+     "oof_net": 0.055304471469343884
+    },
+    {
+     "fold": [
+      1727740800,
+      1735689600
+     ],
+     "variant": "H018_FUNDING_CROWD[z=1.5,h=24]",
+     "train_t": 1.123078015732312,
+     "oof_trades": 18,
+     "oof_net": -0.14191991914920418
+    },
+    {
+     "fold": [
+      1735689600,
+      1743465600
+     ],
+     "variant": "H018_FUNDING_CROWD[z=1.5,h=24]",
+     "train_t": 0.8280333791912464,
+     "oof_trades": 15,
+     "oof_net": -0.0753638828173632
+    },
+    {
+     "fold": [
+      1743465600,
+      1751328000
+     ],
+     "variant": "H018_FUNDING_CROWD[z=1.5,h=24]",
+     "train_t": 0.6605858952687641,
+     "oof_trades": 26,
+     "oof_net": -0.047429435073868854
+    },
+    {
+     "fold": [
+      1751328000,
+      1759276800
+     ],
+     "variant": "H018_FUNDING_CROWD[z=1.5,h=48]",
+     "train_t": 0.5765600288961436,
+     "oof_trades": 15,
+     "oof_net": -0.10676827797264504
+    },
+    {
+     "fold": [
+      1759276800,
+      1767225600
+     ],
+     "variant": "H018_FUNDING_CROWD[z=1.5,h=48]",
+     "train_t": 0.2699658317550122,
+     "oof_trades": 7,
+     "oof_net": -0.031493219578072315
+    }
+   ],
+   "oof": {
+    "trades": 128,
+    "mean_net_bps": -36.277778033864614,
+    "median_net_bps": -28.728302935806354,
+    "mean_gross_bps": -26.718868658864608,
+    "hit_rate": 0.4453125,
+    "total_net": -0.4643555588334671,
+    "funding_total": 0.03124596,
+    "days": 731,
+    "sharpe_daily_ann": -0.6574636766260369,
+    "max_drawdown": 0.5470365252609428,
+    "daily_mean_ci95": [
+     -0.0018451383296050003,
+     0.0005140615070503066
+    ],
+    "p_mean_le_0": 0.8555,
+    "long_share": 0.609375,
+    "stop_share": 0.0,
+    "positive_folds": 1,
+    "folds": 8
+   },
+   "eligible": true,
+   "p_holm": 1.0,
+   "passes": false
+  },
+  "ETHUSDT_PERP|H023_EFFICIENT_TREND": {
+   "family": "H023_EFFICIENT_TREND",
+   "mechanism": "Momentum condicionado a tendencia limpia",
+   "n_variants": 18,
+   "picks": [
+    {
+     "fold": [
+      1704067200,
+      1711929600
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+     "train_t": 1.750780689522133,
+     "oof_trades": 23,
+     "oof_net": 0.454156320018653
+    },
+    {
+     "fold": [
+      1711929600,
+      1719792000
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+     "train_t": 2.3915756010935847,
+     "oof_trades": 25,
+     "oof_net": -0.1640493890889718
+    },
+    {
+     "fold": [
+      1719792000,
+      1727740800
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+     "train_t": 2.0316224898265514,
+     "oof_trades": 26,
+     "oof_net": 0.030399906106749412
+    },
+    {
+     "fold": [
+      1727740800,
+      1735689600
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=72,er=0.3,h=48]",
+     "train_t": 1.9984819919951509,
+     "oof_trades": 11,
+     "oof_net": 0.07441412733589652
+    },
+    {
+     "fold": [
+      1735689600,
+      1743465600
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+     "train_t": 2.3640750734005427,
+     "oof_trades": 27,
+     "oof_net": 0.08604954340512551
+    },
+    {
+     "fold": [
+      1743465600,
+      1751328000
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+     "train_t": 2.2458156525379276,
+     "oof_trades": 25,
+     "oof_net": 0.37464320519153904
+    },
+    {
+     "fold": [
+      1751328000,
+      1759276800
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+     "train_t": 2.5245452961865493,
+     "oof_trades": 24,
+     "oof_net": 0.1196872557206871
+    },
+    {
+     "fold": [
+      1759276800,
+      1767225600
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+     "train_t": 2.586652707399769,
+     "oof_trades": 24,
+     "oof_net": 0.09549845759106007
+    }
+   ],
+   "oof": {
+    "trades": 185,
+    "mean_net_bps": 57.88105006922912,
+    "median_net_bps": 10.644918365613357,
+    "mean_gross_bps": 71.56411547463455,
+    "hit_rate": 0.518918918918919,
+    "total_net": 1.0707994262807388,
+    "funding_total": -0.031136709999999998,
+    "days": 731,
+    "sharpe_daily_ann": 1.0672308693124548,
+    "max_drawdown": 0.31865705413683976,
+    "daily_mean_ci95": [
+     -0.0002708629315067393,
+     0.0032115181842114864
+    ],
+    "p_mean_le_0": 0.05075,
+    "long_share": 0.5675675675675675,
+    "stop_share": 0.0,
+    "positive_folds": 7,
+    "folds": 8
+   },
+   "eligible": false,
+   "p_holm": null,
+   "passes": false
+  },
+  "ETHUSDT_PERP|H031_FUNDING_NEG": {
+   "family": "H031_FUNDING_NEG",
+   "mechanism": "Funding en el percentil inferior de 180 d\u00edas \u2192 largo",
+   "n_variants": 6,
+   "picks": [
+    {
+     "fold": [
+      1704067200,
+      1711929600
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.05,h=48]",
+     "train_t": 1.733045287154985,
+     "oof_trades": 0,
+     "oof_net": 0.0
+    },
+    {
+     "fold": [
+      1711929600,
+      1719792000
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.05,h=48]",
+     "train_t": 1.733045287154985,
+     "oof_trades": 12,
+     "oof_net": 0.2067950209474
+    },
+    {
+     "fold": [
+      1719792000,
+      1727740800
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.05,h=48]",
+     "train_t": 1.9127967546921865,
+     "oof_trades": 23,
+     "oof_net": 0.10158070986148682
+    },
+    {
+     "fold": [
+      1727740800,
+      1735689600
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.05,h=48]",
+     "train_t": 1.8955000508735582,
+     "oof_trades": 0,
+     "oof_net": 0.0
+    },
+    {
+     "fold": [
+      1735689600,
+      1743465600
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.05,h=48]",
+     "train_t": 1.8955000508735582,
+     "oof_trades": 18,
+     "oof_net": -0.0353253931773606
+    },
+    {
+     "fold": [
+      1743465600,
+      1751328000
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.05,h=48]",
+     "train_t": 1.6224068118390884,
+     "oof_trades": 13,
+     "oof_net": 0.2290161961585731
+    },
+    {
+     "fold": [
+      1751328000,
+      1759276800
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.05,h=48]",
+     "train_t": 1.858303874051782,
+     "oof_trades": 5,
+     "oof_net": -0.08490108486403983
+    },
+    {
+     "fold": [
+      1759276800,
+      1767225600
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.05,h=48]",
+     "train_t": 1.5924255900434694,
+     "oof_trades": 8,
+     "oof_net": 0.1254515966777466
+    }
+   ],
+   "oof": {
+    "trades": 79,
+    "mean_net_bps": 68.68570197516534,
+    "median_net_bps": 5.662033685965156,
+    "mean_gross_bps": 82.55116653212735,
+    "hit_rate": 0.5063291139240507,
+    "total_net": 0.5426170456038062,
+    "funding_total": -0.01473717,
+    "days": 731,
+    "sharpe_daily_ann": 0.782984167997712,
+    "max_drawdown": 0.2748580650569593,
+    "daily_mean_ci95": [
+     -0.0004209571871717318,
+     0.001986613856907533
+    ],
+    "p_mean_le_0": 0.1155,
+    "long_share": 1.0,
+    "stop_share": 0.0,
+    "positive_folds": 4,
+    "folds": 8
+   },
+   "eligible": false,
+   "p_holm": null,
+   "passes": false
+  },
+  "BTCUSDT_PERP|H018_FUNDING_CROWD": {
+   "family": "H018_FUNDING_CROWD",
+   "mechanism": "Funding extremo = posicionamiento congestionado; reversi\u00f3n",
+   "n_variants": 9,
+   "picks": [
+    {
+     "fold": [
+      1704067200,
+      1711929600
+     ],
+     "variant": "H018_FUNDING_CROWD[z=2,h=48]",
+     "train_t": 2.2181812883476866,
+     "oof_trades": 8,
+     "oof_net": -0.169611926768455
+    },
+    {
+     "fold": [
+      1711929600,
+      1719792000
+     ],
+     "variant": "H018_FUNDING_CROWD[z=2,h=48]",
+     "train_t": 1.4346428329144156,
+     "oof_trades": 1,
+     "oof_net": 0.08130790630641785
+    },
+    {
+     "fold": [
+      1719792000,
+      1727740800
+     ],
+     "variant": "H018_FUNDING_CROWD[z=2,h=48]",
+     "train_t": 1.623955103023168,
+     "oof_trades": 13,
+     "oof_net": 0.07396834115383107
+    },
+    {
+     "fold": [
+      1727740800,
+      1735689600
+     ],
+     "variant": "H018_FUNDING_CROWD[z=2,h=48]",
+     "train_t": 1.7754516474823583,
+     "oof_trades": 9,
+     "oof_net": -0.10361033379960538
+    },
+    {
+     "fold": [
+      1735689600,
+      1743465600
+     ],
+     "variant": "H018_FUNDING_CROWD[z=2,h=24]",
+     "train_t": 1.5664873033479279,
+     "oof_trades": 6,
+     "oof_net": -0.11469964918855297
+    },
+    {
+     "fold": [
+      1743465600,
+      1751328000
+     ],
+     "variant": "H018_FUNDING_CROWD[z=2,h=24]",
+     "train_t": 1.2018942440377853,
+     "oof_trades": 7,
+     "oof_net": 0.051774900076287406
+    },
+    {
+     "fold": [
+      1751328000,
+      1759276800
+     ],
+     "variant": "H018_FUNDING_CROWD[z=2,h=24]",
+     "train_t": 1.3402519943940747,
+     "oof_trades": 2,
+     "oof_net": -0.010868321987185106
+    },
+    {
+     "fold": [
+      1759276800,
+      1767225600
+     ],
+     "variant": "H018_FUNDING_CROWD[z=2,h=24]",
+     "train_t": 1.3088886726713165,
+     "oof_trades": 9,
+     "oof_net": -0.04552837411597585
+    }
+   ],
+   "oof": {
+    "trades": 55,
+    "mean_net_bps": -43.13953787695236,
+    "median_net_bps": -41.25563668153251,
+    "mean_gross_bps": -37.60396696786145,
+    "hit_rate": 0.36363636363636365,
+    "total_net": -0.23726745832323798,
+    "funding_total": 0.03555436,
+    "days": 731,
+    "sharpe_daily_ann": -0.6212349131695979,
+    "max_drawdown": 0.2573173859895552,
+    "daily_mean_ci95": [
+     -0.0011831023324908759,
+     0.0004196646597896613
+    ],
+    "p_mean_le_0": 0.79575,
+    "long_share": 0.6727272727272727,
+    "stop_share": 0.0,
+    "positive_folds": 3,
+    "folds": 8
+   },
+   "eligible": true,
+   "p_holm": 1.0,
+   "passes": false
+  },
+  "BTCUSDT_PERP|H023_EFFICIENT_TREND": {
+   "family": "H023_EFFICIENT_TREND",
+   "mechanism": "Momentum condicionado a tendencia limpia",
+   "n_variants": 18,
+   "picks": [
+    {
+     "fold": [
+      1704067200,
+      1711929600
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=24,er=0.2,h=48]",
+     "train_t": 2.1124060105852447,
+     "oof_trades": 37,
+     "oof_net": -0.5085779339266687
+    },
+    {
+     "fold": [
+      1711929600,
+      1719792000
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=72,er=0.4,h=48]",
+     "train_t": 2.2221545177091935,
+     "oof_trades": 1,
+     "oof_net": -0.009072580514933233
+    },
+    {
+     "fold": [
+      1719792000,
+      1727740800
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=72,er=0.4,h=48]",
+     "train_t": 2.1874550027397386,
+     "oof_trades": 4,
+     "oof_net": -0.10224189524883814
+    },
+    {
+     "fold": [
+      1727740800,
+      1735689600
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=72,er=0.3,h=24]",
+     "train_t": 1.8976568245259584,
+     "oof_trades": 15,
+     "oof_net": 0.04873694752373461
+    },
+    {
+     "fold": [
+      1735689600,
+      1743465600
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=72,er=0.4,h=48]",
+     "train_t": 2.098312018111666,
+     "oof_trades": 1,
+     "oof_net": 0.03309559565879634
+    },
+    {
+     "fold": [
+      1743465600,
+      1751328000
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=72,er=0.4,h=48]",
+     "train_t": 2.191047885145353,
+     "oof_trades": 3,
+     "oof_net": 0.04705622638330789
+    },
+    {
+     "fold": [
+      1751328000,
+      1759276800
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=72,er=0.4,h=48]",
+     "train_t": 2.3223739550106455,
+     "oof_trades": 2,
+     "oof_net": 0.03390606477810022
+    },
+    {
+     "fold": [
+      1759276800,
+      1767225600
+     ],
+     "variant": "H023_EFFICIENT_TREND[L=72,er=0.4,h=48]",
+     "train_t": 2.340425059386329,
+     "oof_trades": 1,
+     "oof_net": 0.0024437248942845618
+    }
+   ],
+   "oof": {
+    "trades": 64,
+    "mean_net_bps": -71.03966413315884,
+    "median_net_bps": -22.409887322615074,
+    "mean_gross_bps": -57.02678757065883,
+    "hit_rate": 0.453125,
+    "total_net": -0.4546538504522165,
+    "funding_total": -0.012882410000000002,
+    "days": 731,
+    "sharpe_daily_ann": -1.0373813488278023,
+    "max_drawdown": 0.6273194332249873,
+    "daily_mean_ci95": [
+     -0.0014244370952661023,
+     8.056096064453643e-05
+    ],
+    "p_mean_le_0": 0.94375,
+    "long_share": 0.609375,
+    "stop_share": 0.0,
+    "positive_folds": 5,
+    "folds": 8
+   },
+   "eligible": true,
+   "p_holm": 1.0,
+   "passes": false
+  },
+  "BTCUSDT_PERP|H031_FUNDING_NEG": {
+   "family": "H031_FUNDING_NEG",
+   "mechanism": "Funding en el percentil inferior de 180 d\u00edas \u2192 largo",
+   "n_variants": 6,
+   "picks": [
+    {
+     "fold": [
+      1704067200,
+      1711929600
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.2,h=48]",
+     "train_t": 2.4091532512220515,
+     "oof_trades": 0,
+     "oof_net": 0.0
+    },
+    {
+     "fold": [
+      1711929600,
+      1719792000
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.2,h=48]",
+     "train_t": 2.4091532512220515,
+     "oof_trades": 22,
+     "oof_net": 0.022306795942589504
+    },
+    {
+     "fold": [
+      1719792000,
+      1727740800
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.2,h=48]",
+     "train_t": 2.2189659565783546,
+     "oof_trades": 35,
+     "oof_net": 0.03658840267896047
+    },
+    {
+     "fold": [
+      1727740800,
+      1735689600
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.2,h=48]",
+     "train_t": 2.081656956734072,
+     "oof_trades": 5,
+     "oof_net": -0.01137587889077206
+    },
+    {
+     "fold": [
+      1735689600,
+      1743465600
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.1,h=24]",
+     "train_t": 2.011476355513182,
+     "oof_trades": 24,
+     "oof_net": -0.16775684734705346
+    },
+    {
+     "fold": [
+      1743465600,
+      1751328000
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.2,h=48]",
+     "train_t": 1.8043525255416206,
+     "oof_trades": 26,
+     "oof_net": 0.33545540098310167
+    },
+    {
+     "fold": [
+      1751328000,
+      1759276800
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.2,h=48]",
+     "train_t": 2.1979355115636783,
+     "oof_trades": 11,
+     "oof_net": -0.06531992634338311
+    },
+    {
+     "fold": [
+      1759276800,
+      1767225600
+     ],
+     "variant": "H031_FUNDING_NEG[pct=0.05,h=48]",
+     "train_t": 2.061185777654543,
+     "oof_trades": 9,
+     "oof_net": 0.00911265458483387
+    }
+   ],
+   "oof": {
+    "trades": 132,
+    "mean_net_bps": 12.046257697596735,
+    "median_net_bps": 14.644857108937794,
+    "mean_gross_bps": 25.64063042486946,
+    "hit_rate": 0.5378787878787878,
+    "total_net": 0.1590106016082769,
+    "funding_total": -0.021045720000000004,
+    "days": 731,
+    "sharpe_daily_ann": 0.28797611359126063,
+    "max_drawdown": 0.3716069253836959,
+    "daily_mean_ci95": [
+     -0.0007535256298924665,
+     0.001192636089054791
+    ],
+    "p_mean_le_0": 0.32475,
+    "long_share": 1.0,
+    "stop_share": 0.0,
+    "positive_folds": 4,
+    "folds": 8
+   },
+   "eligible": true,
+   "p_holm": 1.0,
+   "passes": false
+  }
+ },
+ "passing": [],
+ "principal": null,
+ "alternative": null,
+ "written_at": "2026-12-06T09:53:16.506464+00:00",
+ "script_sha256": "8c901e8deb21d61170f0f450ba85555bc4a967cd3e06d1e596fbc2b7caa402ca"
+}
