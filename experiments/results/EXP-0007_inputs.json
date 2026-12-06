@@ -1,0 +1,174 @@
+{
+ "terms_check": {
+  "url": "https://raw.githubusercontent.com/binance/binance-public-data/master/TERMS_AND_CONDITIONS.md",
+  "sha256": "99c4921dbe023cd68c1a447775707d621453cc78aec6ac0bfe2e6c06a5114ee0",
+  "matches_registered": true,
+  "checked_at": "2026-12-06T03:10:51.239256+00:00"
+ },
+ "window": "CONFIRMATION_RESERVE_2025",
+ "range": [
+  "2025-02-19",
+  "2025-12-31"
+ ],
+ "interval": "1m",
+ "assets": {
+  "BTCUSDT": [
+   {
+    "dataset_id": "real_bars.BTCUSDT.b7c8ead0b291486f",
+    "first": "2025-02-19T00:00:00+00:00",
+    "last": "2025-02-28T23:59:00+00:00",
+    "rows": 14400,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.BTCUSDT.539baeeaf6b1fc56",
+    "first": "2025-03-01T00:00:00+00:00",
+    "last": "2025-03-31T23:59:00+00:00",
+    "rows": 44640,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.BTCUSDT.ab4a2c84a2379e34",
+    "first": "2025-04-01T00:00:00+00:00",
+    "last": "2025-04-30T23:59:00+00:00",
+    "rows": 43200,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.BTCUSDT.2ce1b1be13298822",
+    "first": "2025-05-01T00:00:00+00:00",
+    "last": "2025-05-31T23:59:00+00:00",
+    "rows": 44640,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.BTCUSDT.e8a4bed48ddf0a7a",
+    "first": "2025-06-01T00:00:00+00:00",
+    "last": "2025-06-30T23:59:00+00:00",
+    "rows": 43200,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.BTCUSDT.d2489763878125b8",
+    "first": "2025-07-01T00:00:00+00:00",
+    "last": "2025-07-31T23:59:00+00:00",
+    "rows": 44640,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.BTCUSDT.34ce24fc074d65b2",
+    "first": "2025-08-01T00:00:00+00:00",
+    "last": "2025-08-31T23:59:00+00:00",
+    "rows": 44640,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.BTCUSDT.aecfc7b9dbc2f7f4",
+    "first": "2025-09-01T00:00:00+00:00",
+    "last": "2025-09-30T23:59:00+00:00",
+    "rows": 43200,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.BTCUSDT.23a9ee9219823d38",
+    "first": "2025-10-01T00:00:00+00:00",
+    "last": "2025-10-31T23:59:00+00:00",
+    "rows": 44640,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.BTCUSDT.c1f26ff3beafb9b5",
+    "first": "2025-11-01T00:00:00+00:00",
+    "last": "2025-11-30T23:59:00+00:00",
+    "rows": 43200,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.BTCUSDT.48a5d5b1e5a283b4",
+    "first": "2025-12-01T00:00:00+00:00",
+    "last": "2025-12-31T23:59:00+00:00",
+    "rows": 44640,
+    "quality": "WARN"
+   }
+  ],
+  "ETHUSDT": [
+   {
+    "dataset_id": "real_bars.ETHUSDT.77a34c4fc7262ced",
+    "first": "2025-02-19T00:00:00+00:00",
+    "last": "2025-02-28T23:59:00+00:00",
+    "rows": 14400,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.ETHUSDT.04c0b752dfe0ff76",
+    "first": "2025-03-01T00:00:00+00:00",
+    "last": "2025-03-31T23:59:00+00:00",
+    "rows": 44640,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.ETHUSDT.e9ceac79e4d318a6",
+    "first": "2025-04-01T00:00:00+00:00",
+    "last": "2025-04-30T23:59:00+00:00",
+    "rows": 43200,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.ETHUSDT.0fbb11e5393cc597",
+    "first": "2025-05-01T00:00:00+00:00",
+    "last": "2025-05-31T23:59:00+00:00",
+    "rows": 44640,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.ETHUSDT.42fbb9aac994a6c5",
+    "first": "2025-06-01T00:00:00+00:00",
+    "last": "2025-06-30T23:59:00+00:00",
+    "rows": 43200,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.ETHUSDT.3586671676277051",
+    "first": "2025-07-01T00:00:00+00:00",
+    "last": "2025-07-31T23:59:00+00:00",
+    "rows": 44640,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.ETHUSDT.f7b774641256b27c",
+    "first": "2025-08-01T00:00:00+00:00",
+    "last": "2025-08-31T23:59:00+00:00",
+    "rows": 44640,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.ETHUSDT.b990f84d9fe81ecd",
+    "first": "2025-09-01T00:00:00+00:00",
+    "last": "2025-09-30T23:59:00+00:00",
+    "rows": 43200,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.ETHUSDT.6db0e69202b3f55c",
+    "first": "2025-10-01T00:00:00+00:00",
+    "last": "2025-10-31T23:59:00+00:00",
+    "rows": 44640,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.ETHUSDT.3ba4b041ef6649a4",
+    "first": "2025-11-01T00:00:00+00:00",
+    "last": "2025-11-30T23:59:00+00:00",
+    "rows": 43200,
+    "quality": "WARN"
+   },
+   {
+    "dataset_id": "real_bars.ETHUSDT.8cded679d30ebfe2",
+    "first": "2025-12-01T00:00:00+00:00",
+    "last": "2025-12-31T23:59:00+00:00",
+    "rows": 44640,
+    "quality": "WARN"
+   }
+  ]
+ }
+}
