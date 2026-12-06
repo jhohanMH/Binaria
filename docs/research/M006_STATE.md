@@ -1,49 +1,47 @@
-# Misión 006 — Estado y reanudación (punto de control)
+# Misión 006 — Estado para reanudar (punto de control)
 
-**Actualizado:** 2026-12-06 ~09:20 UTC · **Commit:** ver `git log -1` en `main`.
+**Actualizado:** 2026-12-06. Rama `main` publicada en GitHub. Ver `docs/research/M006_REPORT.md`.
 
 ## Hecho
-1. **Capacidades:**
-   - Binance MCP del usuario disponible (solo lectura: velas, prima, funding, comisiones, filtros);
-   - especificaciones de producción verificadas en `experiments/results/M006_binance_production_specs.json`:
-     ETHUSDT con mínimo de 20 USDT y paso 0,001; BTCUSDT con mínimo de 50 USDT y paso 0,001 (orden
-     mínima ≈ 88 USDT); comisiones 0,02 % maker y 0,05 % taker.
-2. **Derechos de datos:** `docs/research/M006_DATA_RIGHTS.md` (DEC-039). Lo derivado de Vision no se
-   opera; se re-deriva con la API oficial.
-3. **Datos (EXP-0009 inputs):** prima de 1 h (ETH, BTC) y metrics de ETH (OI y ratios; DEC-040). Los
-   metrics de BTC se están descargando (`experiments/exp_0009_build_inputs.py`, se reanuda desde RAW).
-4. **Laboratorio:** `src/oracle/futures/lab.py`, `hypotheses.py` (H-018…H-032) y `ml.py` (H-029),
-   auditados por el agente D. Correcciones publicadas antes del cribado (adenda §7). H-018 registrada.
-5. **Cribado DEV de ETH:** ejecución corregida (adenda §8), en `experiments/results/EXP-0009_dev_screen.json`:
-   - **avanza solo H-018 FUNDING_CROWD:** 72 operaciones OOF, +70,8 pb netos, Sharpe 1,28, p 0,0595,
-     5 de 6 pliegues; el walk-forward eligió z = 1,5 y h = 24 en los 6 pliegues;
-   - el resto no pasa: ML −16/−22 pb; tendencia diaria −11 pb; estacionalidad −15 pb.
-6. **Motor de evento** que reproduce el laboratorio, **estado en vivo** desde la API, **panel móvil**
-   (`dashboard/m006_mobile.html`, sin publicar todavía) y **scripts de selección, robustez y
-   confirmación** (publicados antes de sus resultados).
+1. **Datos:**
+   - metrics de 5 min (OI y ratios) y prima horaria de ETHUSDT y BTCUSDT, 2022-2025, desde
+     Binance Vision (EXP-0009_inputs.json);
+   - especificaciones de producción leídas con el conector Binance del usuario, en solo lectura
+     (M006_binance_production_specs.json).
+2. **Laboratorio** `src/oracle/futures`: 14 familias (318 variantes), LightGBM, walk-forward,
+   bootstrap y Holm. La auditoría adversarial se corrigió antes de ejecutar (prerregistro EXP-0009 §7-8).
+3. **EXP-0009, cribado DEV 2022-2023:** en ETH solo pasa H-018 (funding extremo); en BTC pasan H-018,
+   H-023 y H-031.
+4. **EXP-0010, selección 2024-2025 con Holm sobre 4:** ninguna pasa. No hay estrategia principal.
+5. **EXP-0012, prerregistrada:**
+   - la mejor candidata, H-023 EFFICIENT_TREND en ETHUSDT [L=24, er=0,4, h=48] con stop de
+     15 × ATR24, se congeló y publicó (3dc326b) antes de abrir 2026;
+   - confirmación única en el holdout 2026-01-01…2026-12-01: **NO CONFIRMADA**, −42,8 pb por
+     operación, 98 operaciones, p = 0,77.
+6. **Diagnóstico post hoc** (EXP-0012_diagnostics.json): pierde en bruto (−30,7 pb), sobre todo los
+   largos (−82 pb). La familia tiene 12 de 18 variantes positivas en 2026, pero la correlación de
+   rangos entre selección y 2026 es −0,40: elegir la variante no aportó información.
+7. **Robustez** (EXP-0010_robustness.json) y **capital** (M006_capital.json): con 50 USDT el riesgo
+   hasta el stop de la orden mínima es ≈ 6 % del capital, y el motor se abstiene en el 100 % de las
+   señales. Capital necesario ≈ 200 USDT con el 1,5 % y ≈ 300 USDT con el 1 %.
+8. **Panel móvil publicado:** https://claude.ai/artifact/2HGvoMi6VqqHtGu8XNndVq
+   - artifact privado; capacidad `mcp` limitada a `futures_usds_klineCandlestickData` del conector
+     «Binance MCP»;
+   - calcula la regla en el teléfono, con el núcleo JS probado contra Python
+     (tests/test_dashboard_core.py);
+   - fuente: `dashboard/m006/index.html`; `experiments/m006_build_dashboard.py` incrusta la
+     validación.
 
-## Siguiente tarea ejecutable
-1. Esperar a que `EXP-0009_inputs.json` tenga `BTCUSDT_PERP|metrics_daily`. Si la descarga se cortó,
-   relanzarla con `uv run python experiments/exp_0009_build_inputs.py`.
-2. Cribado de BTC con `uv run python experiments/exp_0009_dev_screen.py --assets BTCUSDT_PERP`.
-3. Selección con `uv run python experiments/exp_0010_selection.py --descriptive H023_EFFICIENT_TREND H019_PREMIUM_REV`.
-   Las familias descriptivas no son elegibles: solo dan contexto.
-4. Si hay principal:
-   - escribir `config/strategies/m006_frozen.json` con lo que congeló EXP-0010 (familia, params,
-     stop_k y texto de la regla);
-   - publicar y luego ejecutar `uv run python experiments/exp_0011_confirmation.py` UNA vez;
-   - después, `experiments/exp_0010_robustness.py`.
-5. **Panel:**
-   - refrescar el funding (conector Binance, `futures_usds.getFundingRateHistory`, ≥ 300) y las velas
-     de 1 h (≥ 240) a JSON;
-   - ejecutar `experiments/m006_update_state.py`;
-   - publicar `dashboard/m006_mobile.html` como artifact y declarar `db` y `mcp` (solo
-     `futures_usds_klineCandlestickData`);
-   - escribir el estado con `db_write` en `state/current`.
-6. **Documentos:** informe `docs/research/M006_REPORT.md`, DECISIONS, EXPERIMENT_LOG, PROJECT_STATUS
-   y README.
+## Pendiente / siguiente
+- **Observación prospectiva** (prerregistro EXP-0013): datos posteriores a 2026-12-07, el único tramo
+  limpio que queda para ETH/BTC.
+- **Prueba entre activos** de la familia H-023 (propuesta EXP-0014, en el informe §10). Requiere
+  prerregistro antes de ejecutar.
+- **El holdout 2026 ya está usado:** no sirve para confirmar nada más (DEC-041).
 
-## Reglas que no cambian
-- El holdout 2026 se abre una sola vez y solo después de publicar la estrategia congelada.
-- Sin dinero real ni órdenes.
-- El conector Binance se usa solo para lectura.
+## Reglas vigentes
+- No operar con dinero real.
+- No usar 2026 para elegir parámetros.
+- No hacer force-push.
+- No subir datos brutos.
+- Atribución en los commits.

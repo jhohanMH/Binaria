@@ -53,3 +53,20 @@ Marcas: **[nueva]** detectada en la auditoría · **[resuelta]** · **[vigente]*
 - [nueva] Un hueco de precio puede superar la pérdida prevista por el stop (disparo por precio de marca). El margen aislado a 1× limita la pérdida a la posición.
 - [nueva] El modo paper no conserva la posición simulada entre reinicios. Usa datos de la API pública de Binance, nunca de Binance Vision (la licencia de Vision no permite PAPER_TRADING ni LIVE_EXECUTION).
 - [nueva] Un símbolo y una estrategia por proceso; solo modo de posición único (One-way).
+
+## Misión 006 (futuros propios, DEC-041/042)
+- [nueva] **Holdout 2026 usado** por la confirmación única de H-023 (NO CONFIRMADA). Ya no confirma
+  ninguna otra estrategia de ETHUSDT/BTCUSDT; lo que queda limpio es prospectivo (desde 2026-12-08).
+- [nueva] **Potencia baja de la prueba prospectiva:** con ≈ 100 operaciones al año, solo detecta
+  ventajas de ≳ 120 pb por operación en un año (EXP-0013 §3).
+- [nueva] **Sin liquidaciones históricas** en Binance Vision. Libro de órdenes solo desde 2023.
+  Mejores precios solo de 2023-05 a 2024-03.
+- [nueva] **H-032** (Donchian diario) no generó operaciones con sus umbrales: queda sin evaluar.
+- [nueva] **Panel móvil:**
+  - el PnL simulado omite el funding (≈ 0-2 pb por operación);
+  - su historial empieza con la ventana de 500 velas, así que la primera operación puede diferir
+    del backtest completo por la regla de no solapamiento;
+  - el permiso del conector lo concede el usuario en la app.
+- [nueva] **Filtros de producción** leídos con el conector el 2026-12-06. El `exchangeInfo` llegó
+  con un `serverTime` ≈ 27 h anterior (posible caché del conector). El motor los vuelve a leer al
+  arrancar.

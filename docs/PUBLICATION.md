@@ -122,6 +122,21 @@ Verificación: `git ls-remote origin` → `refs/heads/main = 6d9ecd1…` = HEAD 
 
 Verificación: `git ls-remote origin` → `refs/heads/main = 2db5a27…` = HEAD local tras el primer envío. La hora es la del servidor de GitHub (API de actividad del repositorio).
 
+## Publicación 7 — 2026-12-06: Misión 006 (EXP-0009 → EXP-0013)
+- **Prerregistros publicados antes de ejecutar:**
+  - EXP-0009: protocolo, con adendas §6-§8;
+  - EXP-0012: congelamiento de la mejor candidata (`4a87e23`) y archivo congelado (`3dc326b`),
+    publicados antes de abrir el holdout 2026.
+- **Resultados publicados en cuanto se obtuvieron:**
+  - EXP-0009, cribado;
+  - EXP-0010, selección: ninguna pasa;
+  - EXP-0012, holdout: NO CONFIRMADA (`0c94b33`);
+  - diagnóstico, robustez y capital (`ed7d22d`);
+  - panel móvil (`2c26b08`).
+- **Observación prospectiva:** EXP-0013 prerregistrada con esta publicación.
+- **Panel móvil:** artifact privado de claude.ai (https://claude.ai/artifact/2HGvoMi6VqqHtGu8XNndVq).
+  Su fuente está en el repositorio.
+
 ## Recomendaciones al titular del repositorio
 1. **Proteger `main`** (Settings → Rules → Rulesets, o Branch protection): bloquear force push, bloquear la eliminación de la rama y exigir pull request para los cambios. Hoy el repositorio no tiene reglas (`/rulesets` vacío).
 2. Publicar las etiquetas desde su equipo (comandos arriba) y protegerlas contra borrado (ruleset de etiquetas `prereg/*`, `audit/*`).

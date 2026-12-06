@@ -11,6 +11,18 @@ La infraestructura de ejecución sí está construida y probada. Puede usarse si
 testnet o Binance Demo Trading. El modo `live` está **bloqueado por código**: no hay certificado de
 preparación, y `oracle-live run --mode live` termina con «BLOQUEADO».
 
+## 0. Actualización de la Misión 006 (2026-12-06): sigue NOT READY
+- **Búsqueda:** se buscó una estrategia propia de futuros con 14 familias (318 variantes) y un modelo
+  LightGBM, con un protocolo prerregistrado de tres tramos (`docs/research/M006_REPORT.md`).
+- **Resultado:** ninguna superó la selección 2024-2025. La mejor candidata, H-023 «tendencia
+  eficiente» en ETHUSDT, se congeló y se probó una sola vez en 2026: **NO CONFIRMADA**
+  (−42,8 pb por operación, p = 0,77; DEC-041).
+- **Capital:** con 50 USDT tampoco sería operable con la regla de riesgo: harían falta ≈ 200 USDT.
+- **Decisión:** se mantiene **NOT READY**, sin depósito y sin dinero real.
+- **Panel móvil:** https://claude.ai/artifact/2HGvoMi6VqqHtGu8XNndVq. Muestra la candidata en
+  observación (simulada; EXP-0013) con datos de la API oficial vía el conector del usuario, en solo
+  lectura.
+
 ## 1. Auditoría y recuperación (estado verificado hoy)
 
 | Elemento | Estado verificado | Evidencia |

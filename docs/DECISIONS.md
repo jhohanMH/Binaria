@@ -335,3 +335,36 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
 ## DEC-040 — Orden de las filas del posicionamiento (metrics) de Binance Vision
 - **Hecho:** desde el 2024-03-04, 650 archivos diarios de `metrics` de ETHUSDT traen sus filas sin orden cronológico, sin marcas duplicadas ni solapes entre días. El validador rechazó el conjunto (`time_sorted`), como debía.
 - **Decisión:** como en DEC-020, se ordena por marca de tiempo dentro de cada archivo SOLO si las marcas son únicas. Con duplicados no se toca y el validador rechaza. Queda en la transformación del manifiesto (`parse_metrics v2`) y tiene prueba.
+
+## DEC-041 — Misión 006: ninguna estrategia confirmada; la mejor candidata falla en el holdout 2026
+- **Selección (EXP-0010):** ninguna de las 4 familias que pasaron el cribado de DEV superó la
+  selección 2024-2025 con Holm. No hay estrategia principal ni alternativa.
+- **Mejor candidata (prerregistro EXP-0012, criterio declarado antes de abrir 2026):**
+  - H-023 EFFICIENT_TREND en ETHUSDT [L = 24, er = 0,4, h = 48], stop de 15 × ATR24;
+  - congelada y publicada en `3dc326b`.
+- **Confirmación única en el holdout 2026:** −42,8 pb por operación (98 operaciones, p = 0,77) →
+  **NO CONFIRMADA** (`0c94b33`).
+- **Diagnóstico post hoc** (no cambia el veredicto):
+  - pérdida en bruto, sobre todo en los largos;
+  - la variante era un pico aislado;
+  - el ranking de variantes de 2024-2025 no predijo el de 2026 (correlación de rangos −0,40).
+- **Consecuencias:**
+  - El holdout 2026 queda **usado**: no confirma ninguna otra estrategia de ETHUSDT/BTCUSDT. Los
+    datos limpios que quedan son prospectivos.
+  - La candidata pasa a observación prospectiva simulada (EXP-0013, evaluación final 2027-12-08).
+  - **Sin dinero real.** Con 50 USDT, la regla de riesgo (máximo 1,5 % hasta el stop) impide
+    además operarla: harían falta ≈ 200 USDT.
+
+## DEC-042 — Panel móvil: la señal se calcula en el teléfono con el conector del usuario
+- **Panel:** artifact privado (`dashboard/m006/index.html`) que declara solo
+  `futures_usds_klineCandlestickData` del conector «Binance MCP», en solo lectura y sin
+  herramientas de órdenes. Calcula la regla H-023 en el propio teléfono.
+  - Ya no depende de una sesión de Claude ni de tareas programadas que consuman el plan del usuario.
+  - Usa la API oficial (DEC-039).
+- **Fidelidad:**
+  - `tests/test_dashboard_core.py` ejecuta el núcleo JS en Node y lo compara con
+    `simulate`/`open_position`/`size_position` de Python, en escenarios sintéticos con huecos y
+    stops: operaciones, posiciones, stops y tamaños idénticos;
+  - el PnL del panel omite el funding (≈ 0-2 pb por operación en el backtest).
+- `oracle.futures.live_state` y `experiments/m006_update_state.py` quedan como implementación de
+  referencia en Python.

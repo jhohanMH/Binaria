@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Versión:** 1.5 · **Última actualización:** 2026-12-06 (misión final de despliegue: motor de ejecución Binance USDⓈ-M construido y probado; ninguna estrategia de futuros con expectativa neta positiva → **NOT READY**, dinero real bloqueado) · v1.0 en `docs/history/v1.0/PROJECT_STATUS.md`.
+**Versión:** 1.6 · **Última actualización:** 2026-12-06 (Misión 006: descubrimiento de futuros sin estrategia confirmada; la mejor candidata H-023 es NO CONFIRMADA en el holdout 2026; panel móvil publicado; sigue **NOT READY**, dinero real bloqueado) · v1.0 en `docs/history/v1.0/PROJECT_STATUS.md`.
 
 ## Fases
 | Fase | Estado |
@@ -11,6 +11,7 @@
 | SR-01 (Mission 001) | 🔴 **Estrategia RECHAZADA** con la regla prerregistrada (EXP-0004): REFUTED en 6/6 celdas con pago 0,80. Hay reversión real pero pequeña (acierto de 51,2–54,6 % a 300/900 s según periodo), muy por debajo del 55,6 % de equilibrio. El motor, las pruebas y el prerregistro quedan como infraestructura reutilizable |
 | Programa de descubrimiento (EXP-0005 → 0007) | 🟢 **3 estrategias con ventaja CONFIRMADA** en datos históricos independientes (2025-02-19 … 2025-12-31), con reglas prerregistradas: C13 (reversión horaria ETH, 15 min, 62,7 %), C20 (LightGBM BTC, 15 min, 60,9 %), C25 (reversión de 5 min con meta-modelo ETH, 15 min, 57,8 %). Referencia Binance spot; pendiente la prueba prospectiva y verificar el pago y la liquidación de la plataforma. `docs/strategies/ORACLE-CONFIRMED-2025.md` |
 | Futuros USDⓈ-M (EXP-0008) | 🔴 **Sin estrategia rentable**. Las señales binarias confirmadas no cubren los costes de un futuro (0,6–6 pb brutos frente a 7–11 pb de coste) y las familias de tendencia, ruptura y reversión son negativas en el walk-forward. `docs/research/EXP-0008_FUTURES.md` |
+| Misión 006 — futuros propios (EXP-0009 → 0013) | 🔴 **Sin estrategia confirmada**. 14 familias y LightGBM. Cribado DEV: 4 pasan; selección 2024-2025: ninguna. Mejor candidata H-023 ETHUSDT congelada (`3dc326b`) → holdout 2026 **NO CONFIRMADA** (−42,8 pb, p = 0,77). Con 50 USDT no es operable (≈ 200 USDT necesarios). Observación prospectiva EXP-0013 hasta 2027-12-08. Panel móvil: https://claude.ai/artifact/2HGvoMi6VqqHtGu8XNndVq. `docs/research/M006_REPORT.md` |
 | Motor de ejecución (`oracle-live`) | 🟢 Construido y probado: conector oficial, WebSocket con reconexión y respaldo REST, filtros, órdenes idempotentes, stops algorítmicos, conciliación, interruptores, panel y autoprueba. ⚠️ Ejecución en Demo Trading pendiente del usuario (451 desde el entorno de desarrollo) |
 | **Decisión de lanzamiento** | ⛔ **NOT READY** (`docs/LAUNCH_DECISION.md`): no depositar ni operar con dinero real; `live` bloqueado por código |
 | 3–7 | 🟡 Modelos en marcha (laboratorio `src/oracle/lab`); validación prospectiva programada; dinero real NO autorizado |

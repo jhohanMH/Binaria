@@ -199,3 +199,40 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
   - **Mejor configuración a posteriori:** ETH +0,21 en 2024 (IC con 0), −0,31 en ene–feb 2025; BTC negativa.
   - **Capital:** ETH compatible con 50 USDT (riesgo del 1,0–1,5 %); BTC incompatible.
 - **Consecuencia:** DEC-036 y DEC-037. Decisión de lanzamiento **NOT READY**.
+
+## EXP-0009 — Misión 006: cribado de familias de futuros en DEV 2022-2023 — RESULTADO
+- **Protocolo:** `docs/research/PREREGISTRATION_EXP-0009.md`, con adendas §6-§8 publicadas antes de
+  cada ejecución.
+- **Familias:** 14 familias de reglas (318 variantes) y LightGBM, en ETHUSDT y BTCUSDT; walk-forward
+  trimestral por familia.
+- **Pasan (p < 0,10, media > 0, ≥ 4/6 pliegues):**
+  - ETH: H-018 (+70,8 pb);
+  - BTC: H-018 (+44,0), H-023 (+51,7) y H-031 (+49,8).
+- **No pasan:** el resto, incluido el modelo LightGBM (−16 a −22 pb).
+- **Incidencias:**
+  - la primera ejecución tuvo filas con OI = 0 que anulaban H-020; se conserva
+    (`EXP-0009_dev_screen_run1_oi_zero_bug.json`) y se re-ejecutó con OI ≤ 0 como ausente;
+  - las demás familias se reprodujeron idénticas.
+
+## EXP-0010 — Misión 006: selección 2024-01-08 … 2025-12-31 — RESULTADO
+- **Ninguna pasa** (Holm sobre 4): ETH H-018 −36,3 pb; BTC H-018 −43,1; BTC H-023 −71,0;
+  BTC H-031 +12,0 (p = 0,33).
+- **Descriptivas, no elegibles:** ETH H-023 +57,9 pb (p = 0,051) y ETH H-031 +68,7 pb (p = 0,12).
+- **EXP-0010b, robustez de la variante después congelada** (dentro de muestra para la elección):
+  - percentil frente a placebo del 96-98 %;
+  - positiva con comisión × 2 y 5 pb de deslizamiento;
+  - pico aislado frente a sus vecinas, cuya mediana es negativa.
+
+## EXP-0012 — Misión 006: confirmación única de la mejor candidata en el holdout 2026 — RESULTADO
+- **Prerregistro:** `docs/research/PREREGISTRATION_EXP-0012.md`. Estrategia congelada y publicada en
+  `3dc326b` antes de descargar 2026.
+- **2026-01-01 … 2026-12-01:** 98 operaciones, −42,8 pb, acierto 43,9 %, p = 0,775 →
+  **NO CONFIRMADA**. H1 −29,4 pb; H2 −59,9 pb; siempre largo −40,3 pb.
+- **EXP-0012d (diagnóstico post hoc):**
+  - bruto −30,7 pb, costes 12,0 pb, funding ≈ 0;
+  - largos −82 pb, cortos −12 pb;
+  - familia: 12/18 variantes positivas en 2026;
+  - correlación de rangos selección → 2026: −0,40.
+- **Capital** (`M006_capital.json`): con 50 USDT, el riesgo hasta el stop de la orden mínima es
+  ≈ 6 %; 0 % de señales operables; capital necesario ≈ 200 USDT (1,5 %).
+- **Consecuencia:** DEC-041; observación prospectiva EXP-0013 (`PREREGISTRATION_EXP-0013.md`).
