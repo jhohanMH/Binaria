@@ -1,6 +1,7 @@
 """EXP-0010b (Misión 006) — Robustez de la estrategia principal seleccionada (no cambia la selección).
 
-Para la familia y la variante congeladas (config/strategies/m006_frozen.json), en el tramo de
+Para la familia y la variante congeladas (config/strategies/m006_frozen.json), con su stop de
+protección (stop_k; la referencia «siempre largo» va sin stop, como en EXP-0011), en el tramo de
 SELECCIÓN (2024-01-08 … 2025-12-31, con el mismo acceso auditado que EXP-0010) y en DEV:
 1. Costes: comisión × {1; 1,5; 2} y deslizamiento {1; 3; 5} pb por lado.
 2. Vecindad de parámetros: todas las variantes de la familia (¿la elegida es un pico aislado?).
@@ -42,11 +43,18 @@ def window(p: Panel, tr: Any, a: str, b: str) -> dict[str, Any]:
 
 
 def placebo(
-    p: Panel, side: np.ndarray, h: int, costs: Costs, a: str, b: str, reps: int = 1000
+    p: Panel,
+    side: np.ndarray,
+    h: int,
+    costs: Costs,
+    a: str,
+    b: str,
+    reps: int = 1000,
+    stop_k: float | None = None,
 ) -> dict[str, Any]:
     """Entradas aleatorias con la misma frecuencia y proporción de lados dentro del periodo."""
     lo, hi = int(np.searchsorted(p.t, ts(a))), int(np.searchsorted(p.t, ts(b)))
-    real = simulate(p, side, h, costs)
+    real = simulate(p, side, h, costs, stop_k=stop_k)
     m = (p.t[real.entry_i] >= ts(a)) & (p.t[real.entry_i] < ts(b))
     n, longs = int(m.sum()), float((real.side[m] > 0).mean()) if m.any() else 0.5
     real_mean = float(real.net[m].mean()) if n else float("nan")
@@ -56,7 +64,7 @@ def placebo(
         s = np.zeros(p.size)
         idx = rng.choice(np.arange(lo, hi - h - 2), size=min(n * 3, hi - lo - h - 3), replace=False)
         s[idx] = np.where(rng.random(idx.size) < longs, 1.0, -1.0)
-        tr = simulate(p, s, h, costs)
+        tr = simulate(p, s, h, costs, stop_k=stop_k)
         mm = (p.t[tr.entry_i] >= ts(a)) & (p.t[tr.entry_i] < ts(b))
         net = tr.net[mm][:n]
         if net.size:
@@ -80,6 +88,7 @@ def main() -> None:
     frozen = json.loads(FROZEN.read_text())
     asset, fam_name, params = frozen["asset"], frozen["family"], dict(frozen["params"])
     h = int(params.pop("h"))
+    stop_k = float(frozen["stop_k"]) if frozen.get("stop_k") else None
     fam = next(f for f in families() if f.name == fam_name)
     ws = Workspace.open(ROOT)
     p = sel.panels(ws)[asset]
@@ -95,12 +104,12 @@ def main() -> None:
     for fee_mult in (1.0, 1.5, 2.0):
         for slip in (0.0001, 0.0003, 0.0005):
             c = Costs(fee=0.0005 * fee_mult, slippage=slip)
-            tr = simulate(p, side, h, c)
+            tr = simulate(p, side, h, c, stop_k=stop_k)
             out["costs"][f"fee×{fee_mult:g}|slip{slip * 1e4:g}bp"] = {
                 k: window(p, tr, *v) for k, v in PERIODS.items()
             }
     for v, hz in fam.variants():
-        tr = simulate(p, fam.fn(p, v.kw()), hz, Costs())
+        tr = simulate(p, fam.fn(p, v.kw()), hz, Costs(), stop_k=stop_k)
         out["neighbours"][v.key] = {
             k: window(p, tr, *pr)["mean_net_bps"] for k, pr in PERIODS.items()
         }
@@ -109,8 +118,8 @@ def main() -> None:
         k: window(p, long_tr, *v) for k, v in PERIODS.items()
     }
     for k, (a, b) in PERIODS.items():
-        out["placebo"][k] = placebo(p, side, h, Costs(), a, b)
-    tr = simulate(p, side, h, Costs())
+        out["placebo"][k] = placebo(p, side, h, Costs(), a, b, stop_k=stop_k)
+    tr = simulate(p, side, h, Costs(), stop_k=stop_k)
     cal = {}
     for k, (a, b) in PERIODS.items():
         m = (p.t[tr.entry_i] >= ts(a)) & (p.t[tr.entry_i] < ts(b))

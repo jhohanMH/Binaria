@@ -1,0 +1,134 @@
+{
+ "asset": "ETHUSDT_PERP",
+ "family": "H023_EFFICIENT_TREND",
+ "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+ "status": "NO CONFIRMADA — candidata en observación prospectiva (simulada); sin dinero real",
+ "rows": [
+  {
+   "name": "DEV 2022-2023 · walk-forward de la familia",
+   "trades": 142,
+   "mean_net_bps": 41.69741144977928,
+   "hit_rate": 0.4295774647887324,
+   "p": 0.1225,
+   "verdict": "No pasó el cribado (p ≥ 0,10)"
+  },
+  {
+   "name": "Selección 2024-2025 · walk-forward",
+   "trades": 185,
+   "mean_net_bps": 57.88105006922912,
+   "hit_rate": 0.518918918918919,
+   "p": 0.05075,
+   "verdict": "No elegible; positiva pero no significativa"
+  },
+  {
+   "name": "Holdout 2026 · congelada, prueba única",
+   "trades": 98,
+   "mean_net_bps": -42.7506428529925,
+   "hit_rate": 0.4387755102040816,
+   "p": 0.77475,
+   "verdict": "NO CONFIRMADA",
+   "calibration": {
+    "source": "holdout 2026 (fuera de muestra, estrategia congelada)",
+    "hit_rate": 0.4387755102040816,
+    "mean_net_bps": -42.7506428529925,
+    "by_side": {
+     "LARGO": {
+      "trades": 43,
+      "mean_net_bps": -82.03104044905129,
+      "hit_rate": 0.3488372093023256
+     },
+     "CORTO": {
+      "trades": 55,
+      "mean_net_bps": -12.040513823346538,
+      "hit_rate": 0.509090909090909
+     }
+    }
+   }
+  },
+  {
+   "name": "2026 enero-junio",
+   "trades": 55,
+   "mean_net_bps": -29.3820307878719,
+   "hit_rate": 0.4909090909090909,
+   "p": 0.653,
+   "verdict": "—"
+  },
+  {
+   "name": "2026 julio-noviembre",
+   "trades": 43,
+   "mean_net_bps": -59.85003037814674,
+   "hit_rate": 0.37209302325581395,
+   "p": 0.7855,
+   "verdict": "—"
+  },
+  {
+   "name": "Referencia: siempre largo 48 h (2026)",
+   "trades": 166,
+   "mean_net_bps": -40.31459527616137,
+   "hit_rate": 0.40963855421686746,
+   "p": 0.8755,
+   "verdict": "Referencia"
+  }
+ ],
+ "note": "DEV y selección: walk-forward por familia (la variante se elige con datos anteriores a cada pliegue). Holdout 2026: la única prueba limpia, una sola vez, con la estrategia congelada y publicada antes: NO CONFIRMADA (media neta −42,8 pb por operación). Sin ventaja demostrada: no deposite dinero para esta estrategia.",
+ "robustness_in_sample_variant": {
+  "note": "Variante congelada en DEV y selección (dentro de muestra para la elección).",
+  "placebo_percentile": {
+   "DEV": 0.963,
+   "SELECCION": 0.979
+  },
+  "costs_fee2x_slip5bp_mean_net_bps": {
+   "DEV": 35.55953023379593,
+   "SELECCION": 47.76714786820579
+  },
+  "always_long_same_h_mean_net_bps": {
+   "DEV": -15.047936345043702,
+   "SELECCION": 4.739350006029277
+  }
+ },
+ "holdout_diagnostics": {
+  "mean_gross_bps": -30.737618363196574,
+  "mean_costs_bps": 12.020408163265317,
+  "mean_funding_bps": 0.007383673469387765,
+  "by_side": {
+   "LARGO": {
+    "trades": 43,
+    "mean_net_bps": -82.03104044905129,
+    "hit_rate": 0.3488372093023256
+   },
+   "CORTO": {
+    "trades": 55,
+    "mean_net_bps": -12.040513823346538,
+    "hit_rate": 0.509090909090909
+   }
+  },
+  "family_2026": {
+   "variants": 18,
+   "positive": 12,
+   "median_mean_net_bps": 21.57461734962203
+  },
+  "eth_return_2026": -0.44107121275195726
+ },
+ "capital_50usdt": {
+  "min_order_notional_usdt_median": 21.28,
+  "stop_distance_median": 0.1421,
+  "risk_to_stop_pct_of_50_median": 0.0607,
+  "capital_needed_1_5pct_median": 202.5,
+  "capital_needed_1pct_median": 303.7,
+  "share_trades_allowed_at_50usdt": {
+   "DEV": 0.004807692307692308,
+   "SELECCION": 0.0,
+   "HOLDOUT_2026": 0.0
+  }
+ },
+ "sources": [
+  "EXP-0009_dev_screen.json",
+  "EXP-0010_selection.json",
+  "EXP-0010_robustness.json",
+  "EXP-0012_freeze.json",
+  "EXP-0012_confirmation.json",
+  "EXP-0012_diagnostics.json",
+  "M006_capital.json"
+ ],
+ "written_at": "2026-12-06T10:05:51.641649+00:00"
+}

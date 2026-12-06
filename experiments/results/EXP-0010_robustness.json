@@ -1,0 +1,541 @@
+{
+ "code_version": "0c94b33117426e6538cb6c86dd7774edbc10c8a2+dirty",
+ "frozen": {
+  "asset": "ETHUSDT_PERP",
+  "family": "H023_EFFICIENT_TREND",
+  "params": {
+   "L": 24.0,
+   "er": 0.4,
+   "h": 48.0
+  },
+  "stop_k": 15.0,
+  "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+  "costs": {},
+  "rule_text": "Cada hora, al cierre de la vela de 1 h de ETHUSDT: si el rendimiento de las \u00faltimas 24 h es positivo (negativo) y su ratio de eficiencia |R_24h| / \u03a3|r_1h| \u2265 0.4 (tendencia limpia, poco ruido), se abre LARGO (CORTO). Entrada a mercado en la apertura siguiente; salida a mercado 48 h despu\u00e9s; stop de protecci\u00f3n a 15.0 \u00d7 ATR relativo de 24 h desde la entrada (precio de marca). Sin solapes: mientras hay posici\u00f3n no se abre otra.",
+  "frozen_at": "2026-12-06T09:55:41.977346+00:00",
+  "freeze_code_version": "4a87e238a636f72a4e2d8cd0e8acba258141d1b5",
+  "code_sha256": {
+   "src/oracle/futures/lab.py": "2cadb3ed9edb4896facf7cb6c199374194132d887831522cd88dbce7e4d870d8",
+   "src/oracle/futures/hypotheses.py": "0c2fed65fa98cd90695b417f20ce0b7578c98566b777b788326a7003f53baaad",
+   "experiments/exp_0011_confirmation.py": "fe5a4491a6272e79016c6df00c131e57b7472b7b4bab67f83d4b66854e3cf4da"
+  },
+  "status": "MEJOR CANDIDATA (no super\u00f3 la selecci\u00f3n EXP-0010); confirmaci\u00f3n \u00fanica EXP-0012"
+ },
+ "costs": {
+  "fee\u00d71|slip1bp": {
+   "DEV": {
+    "trades": 208,
+    "mean_net_bps": 53.501837926103626,
+    "median_net_bps": -11.531445444810716,
+    "mean_gross_bps": 67.45622494533443,
+    "hit_rate": 0.47596153846153844,
+    "total_net": 1.1128382288629555,
+    "funding_total": -0.04005125,
+    "days": 730,
+    "sharpe_daily_ann": 1.0861272936897288,
+    "max_drawdown": 0.3115459693991467,
+    "daily_mean_ci95": [
+     -0.00025841617918662086,
+     0.003482346344335463
+    ],
+    "p_mean_le_0": 0.0615,
+    "long_share": 0.5144230769230769,
+    "stop_share": 0.014423076923076924
+   },
+   "SELECCION": {
+    "trades": 203,
+    "mean_net_bps": 65.74744343470826,
+    "median_net_bps": 12.824563255693182,
+    "mean_gross_bps": 79.7424084593388,
+    "hit_rate": 0.5221674876847291,
+    "total_net": 1.3346731017245776,
+    "funding_total": -0.04029779000000001,
+    "days": 724,
+    "sharpe_daily_ann": 1.2948522074321123,
+    "max_drawdown": 0.31865705413683976,
+    "daily_mean_ci95": [
+     8.417321582333819e-06,
+     0.003748331128373635
+    ],
+    "p_mean_le_0": 0.02875,
+    "long_share": 0.5812807881773399,
+    "stop_share": 0.0049261083743842365
+   }
+  },
+  "fee\u00d71|slip3bp": {
+   "DEV": {
+    "trades": 208,
+    "mean_net_bps": 49.53068407994979,
+    "median_net_bps": -15.531445444810714,
+    "mean_gross_bps": 67.45622494533443,
+    "hit_rate": 0.47115384615384615,
+    "total_net": 1.0302382288629557,
+    "funding_total": -0.04005125,
+    "days": 730,
+    "sharpe_daily_ann": 1.006169068474189,
+    "max_drawdown": 0.33754596939914705,
+    "daily_mean_ci95": [
+     -0.000371224398364703,
+     0.003368891765617342
+    ],
+    "p_mean_le_0": 0.07625,
+    "long_share": 0.5144230769230769,
+    "stop_share": 0.014423076923076924
+   },
+   "SELECCION": {
+    "trades": 203,
+    "mean_net_bps": 61.757295651457035,
+    "median_net_bps": 8.824563255693185,
+    "mean_gross_bps": 79.7424084593388,
+    "hit_rate": 0.5221674876847291,
+    "total_net": 1.2536731017245777,
+    "funding_total": -0.04029779000000001,
+    "days": 724,
+    "sharpe_daily_ann": 1.217166108746317,
+    "max_drawdown": 0.33065705413683977,
+    "daily_mean_ci95": [
+     -9.85274684986385e-05,
+     0.003636682213427475
+    ],
+    "p_mean_le_0": 0.0365,
+    "long_share": 0.5812807881773399,
+    "stop_share": 0.0049261083743842365
+   }
+  },
+  "fee\u00d71|slip5bp": {
+   "DEV": {
+    "trades": 208,
+    "mean_net_bps": 45.55953023379595,
+    "median_net_bps": -19.531445444810714,
+    "mean_gross_bps": 67.45622494533443,
+    "hit_rate": 0.47115384615384615,
+    "total_net": 0.9476382288629557,
+    "funding_total": -0.04005125,
+    "days": 730,
+    "sharpe_daily_ann": 0.9260645828902779,
+    "max_drawdown": 0.3635459693991465,
+    "daily_mean_ci95": [
+     -0.00048771574636200703,
+     0.003249322077283274
+    ],
+    "p_mean_le_0": 0.094,
+    "long_share": 0.5144230769230769,
+    "stop_share": 0.014423076923076924
+   },
+   "SELECCION": {
+    "trades": 203,
+    "mean_net_bps": 57.76714786820579,
+    "median_net_bps": 4.8245632556931835,
+    "mean_gross_bps": 79.7424084593388,
+    "hit_rate": 0.5073891625615764,
+    "total_net": 1.1726731017245775,
+    "funding_total": -0.04029779000000001,
+    "days": 724,
+    "sharpe_daily_ann": 1.1393161621268422,
+    "max_drawdown": 0.3426570541368399,
+    "daily_mean_ci95": [
+     -0.00020539901545996503,
+     0.0035239750311070323
+    ],
+    "p_mean_le_0": 0.04775,
+    "long_share": 0.5812807881773399,
+    "stop_share": 0.0049261083743842365
+   }
+  },
+  "fee\u00d71.5|slip1bp": {
+   "DEV": {
+    "trades": 208,
+    "mean_net_bps": 48.50183792610362,
+    "median_net_bps": -16.531445444810718,
+    "mean_gross_bps": 67.45622494533443,
+    "hit_rate": 0.47115384615384615,
+    "total_net": 1.0088382288629554,
+    "funding_total": -0.04005125,
+    "days": 730,
+    "sharpe_daily_ann": 0.9853367900117889,
+    "max_drawdown": 0.3445459693991467,
+    "daily_mean_ci95": [
+     -0.00040146412439210055,
+     0.0033394105646959178
+    ],
+    "p_mean_le_0": 0.0795,
+    "long_share": 0.5144230769230769,
+    "stop_share": 0.014423076923076924
+   },
+   "SELECCION": {
+    "trades": 203,
+    "mean_net_bps": 60.74744343470825,
+    "median_net_bps": 7.8245632556931835,
+    "mean_gross_bps": 79.7424084593388,
+    "hit_rate": 0.5221674876847291,
+    "total_net": 1.2331731017245775,
+    "funding_total": -0.04029779000000001,
+    "days": 724,
+    "sharpe_daily_ann": 1.1974151411910334,
+    "max_drawdown": 0.3336570541368399,
+    "daily_mean_ci95": [
+     -0.00012625536905112538,
+     0.0036083647772443316
+    ],
+    "p_mean_le_0": 0.03975,
+    "long_share": 0.5812807881773399,
+    "stop_share": 0.0049261083743842365
+   }
+  },
+  "fee\u00d71.5|slip3bp": {
+   "DEV": {
+    "trades": 208,
+    "mean_net_bps": 44.53068407994979,
+    "median_net_bps": -20.531445444810714,
+    "mean_gross_bps": 67.45622494533443,
+    "hit_rate": 0.47115384615384615,
+    "total_net": 0.9262382288629556,
+    "funding_total": -0.04005125,
+    "days": 730,
+    "sharpe_daily_ann": 0.9052037772070386,
+    "max_drawdown": 0.37054596939914597,
+    "daily_mean_ci95": [
+     -0.000519157527183925,
+     0.003218969337557247
+    ],
+    "p_mean_le_0": 0.10075,
+    "long_share": 0.5144230769230769,
+    "stop_share": 0.014423076923076924
+   },
+   "SELECCION": {
+    "trades": 203,
+    "mean_net_bps": 56.75729565145704,
+    "median_net_bps": 3.8245632556931857,
+    "mean_gross_bps": 79.7424084593388,
+    "hit_rate": 0.5073891625615764,
+    "total_net": 1.152173101724578,
+    "funding_total": -0.04029779000000001,
+    "days": 724,
+    "sharpe_daily_ann": 1.1195293938122788,
+    "max_drawdown": 0.3456570541368399,
+    "daily_mean_ci95": [
+     -0.0002330449833444203,
+     0.0034948096282976446
+    ],
+    "p_mean_le_0": 0.05075,
+    "long_share": 0.5812807881773399,
+    "stop_share": 0.0049261083743842365
+   }
+  },
+  "fee\u00d71.5|slip5bp": {
+   "DEV": {
+    "trades": 208,
+    "mean_net_bps": 40.55953023379595,
+    "median_net_bps": -24.531445444810718,
+    "mean_gross_bps": 67.45622494533443,
+    "hit_rate": 0.4567307692307692,
+    "total_net": 0.8436382288629556,
+    "funding_total": -0.04005125,
+    "days": 730,
+    "sharpe_daily_ann": 0.8249376061066717,
+    "max_drawdown": 0.3965459693991463,
+    "daily_mean_ci95": [
+     -0.0006331900562828513,
+     0.003103563744602535
+    ],
+    "p_mean_le_0": 0.1185,
+    "long_share": 0.5144230769230769,
+    "stop_share": 0.014423076923076924
+   },
+   "SELECCION": {
+    "trades": 203,
+    "mean_net_bps": 52.76714786820579,
+    "median_net_bps": -0.17543674430681636,
+    "mean_gross_bps": 79.7424084593388,
+    "hit_rate": 0.4975369458128079,
+    "total_net": 1.0711731017245776,
+    "funding_total": -0.04029779000000001,
+    "days": 724,
+    "sharpe_daily_ann": 1.041491908659299,
+    "max_drawdown": 0.36791201886510266,
+    "daily_mean_ci95": [
+     -0.00034213303517274915,
+     0.003375638357579412
+    ],
+    "p_mean_le_0": 0.06325,
+    "long_share": 0.5812807881773399,
+    "stop_share": 0.0049261083743842365
+   }
+  },
+  "fee\u00d72|slip1bp": {
+   "DEV": {
+    "trades": 208,
+    "mean_net_bps": 43.50183792610365,
+    "median_net_bps": -21.531445444810718,
+    "mean_gross_bps": 67.45622494533443,
+    "hit_rate": 0.46634615384615385,
+    "total_net": 0.904838228862956,
+    "funding_total": -0.04005125,
+    "days": 730,
+    "sharpe_daily_ann": 0.8843377134795924,
+    "max_drawdown": 0.3775459693991464,
+    "daily_mean_ci95": [
+     -0.0005505993080058424,
+     0.003188616597831219
+    ],
+    "p_mean_le_0": 0.10575,
+    "long_share": 0.5144230769230769,
+    "stop_share": 0.014423076923076924
+   },
+   "SELECCION": {
+    "trades": 203,
+    "mean_net_bps": 55.747443434708266,
+    "median_net_bps": 2.824563255693183,
+    "mean_gross_bps": 79.7424084593388,
+    "hit_rate": 0.5073891625615764,
+    "total_net": 1.1316731017245778,
+    "funding_total": -0.04029779000000001,
+    "days": 724,
+    "sharpe_daily_ann": 1.099734885060968,
+    "max_drawdown": 0.3490120188651028,
+    "daily_mean_ci95": [
+     -0.00026090155212977204,
+     0.0034649995454247157
+    ],
+    "p_mean_le_0": 0.052,
+    "long_share": 0.5812807881773399,
+    "stop_share": 0.0049261083743842365
+   }
+  },
+  "fee\u00d72|slip3bp": {
+   "DEV": {
+    "trades": 208,
+    "mean_net_bps": 39.53068407994979,
+    "median_net_bps": -25.53144544481071,
+    "mean_gross_bps": 67.45622494533443,
+    "hit_rate": 0.4519230769230769,
+    "total_net": 0.8222382288629557,
+    "funding_total": -0.04005125,
+    "days": 730,
+    "sharpe_daily_ann": 0.8040464440009009,
+    "max_drawdown": 0.40354596939914644,
+    "daily_mean_ci95": [
+     -0.0006620873165568233,
+     0.0030755671692600695
+    ],
+    "p_mean_le_0": 0.12325,
+    "long_share": 0.5144230769230769,
+    "stop_share": 0.014423076923076924
+   },
+   "SELECCION": {
+    "trades": 203,
+    "mean_net_bps": 51.757295651457035,
+    "median_net_bps": -1.1754367443068146,
+    "mean_gross_bps": 79.7424084593388,
+    "hit_rate": 0.4975369458128079,
+    "total_net": 1.0506731017245778,
+    "funding_total": -0.04029779000000001,
+    "days": 724,
+    "sharpe_daily_ann": 1.021664703814788,
+    "max_drawdown": 0.3742120188651028,
+    "daily_mean_ci95": [
+     -0.0003697642506423622,
+     0.003346734752161655
+    ],
+    "p_mean_le_0": 0.06625,
+    "long_share": 0.5812807881773399,
+    "stop_share": 0.0049261083743842365
+   }
+  },
+  "fee\u00d72|slip5bp": {
+   "DEV": {
+    "trades": 208,
+    "mean_net_bps": 35.55953023379593,
+    "median_net_bps": -29.531445444810714,
+    "mean_gross_bps": 67.45622494533443,
+    "hit_rate": 0.4519230769230769,
+    "total_net": 0.7396382288629555,
+    "funding_total": -0.04005125,
+    "days": 730,
+    "sharpe_daily_ann": 0.7236352531890619,
+    "max_drawdown": 0.4295459693991467,
+    "daily_mean_ci95": [
+     -0.0007767727132812228,
+     0.0029676219637806167
+    ],
+    "p_mean_le_0": 0.15175,
+    "long_share": 0.5144230769230769,
+    "stop_share": 0.014423076923076924
+   },
+   "SELECCION": {
+    "trades": 203,
+    "mean_net_bps": 47.76714786820579,
+    "median_net_bps": -5.1754367443068165,
+    "mean_gross_bps": 79.7424084593388,
+    "hit_rate": 0.4975369458128079,
+    "total_net": 0.9696731017245775,
+    "funding_total": -0.04029779000000001,
+    "days": 724,
+    "sharpe_daily_ann": 0.9434550447843075,
+    "max_drawdown": 0.39941201886510264,
+    "daily_mean_ci95": [
+     -0.0004789424274379425,
+     0.003240222321222428
+    ],
+    "p_mean_le_0": 0.0795,
+    "long_share": 0.5812807881773399,
+    "stop_share": 0.0049261083743842365
+   }
+  }
+ },
+ "neighbours": {
+  "H023_EFFICIENT_TREND[L=24,er=0.2,h=24]": {
+   "DEV": -13.537336808891764,
+   "SELECCION": -13.61496824215671
+  },
+  "H023_EFFICIENT_TREND[L=24,er=0.2,h=48]": {
+   "DEV": -27.851637801801456,
+   "SELECCION": -2.921548568843206
+  },
+  "H023_EFFICIENT_TREND[L=24,er=0.3,h=24]": {
+   "DEV": -17.01640054039321,
+   "SELECCION": -11.400423211164256
+  },
+  "H023_EFFICIENT_TREND[L=24,er=0.3,h=48]": {
+   "DEV": -17.346289895009516,
+   "SELECCION": 14.216127930783916
+  },
+  "H023_EFFICIENT_TREND[L=24,er=0.4,h=24]": {
+   "DEV": -19.3694412368407,
+   "SELECCION": 6.08459343447119
+  },
+  "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]": {
+   "DEV": 53.501837926103626,
+   "SELECCION": 65.74744343470826
+  },
+  "H023_EFFICIENT_TREND[L=72,er=0.2,h=24]": {
+   "DEV": 9.682422394839524,
+   "SELECCION": 10.056472013133378
+  },
+  "H023_EFFICIENT_TREND[L=72,er=0.2,h=48]": {
+   "DEV": 23.262492994640663,
+   "SELECCION": 50.49852058502212
+  },
+  "H023_EFFICIENT_TREND[L=72,er=0.3,h=24]": {
+   "DEV": 46.085509115321614,
+   "SELECCION": -10.629315756109584
+  },
+  "H023_EFFICIENT_TREND[L=72,er=0.3,h=48]": {
+   "DEV": 109.68762568212493,
+   "SELECCION": 5.115357160879098
+  },
+  "H023_EFFICIENT_TREND[L=72,er=0.4,h=24]": {
+   "DEV": -16.842255434298185,
+   "SELECCION": -44.603833744374384
+  },
+  "H023_EFFICIENT_TREND[L=72,er=0.4,h=48]": {
+   "DEV": -1.4404679621388183,
+   "SELECCION": 41.84383514211369
+  },
+  "H023_EFFICIENT_TREND[L=168,er=0.2,h=24]": {
+   "DEV": 15.206606715790361,
+   "SELECCION": -32.62350199661757
+  },
+  "H023_EFFICIENT_TREND[L=168,er=0.2,h=48]": {
+   "DEV": -73.34102339712157,
+   "SELECCION": 57.593064086081775
+  },
+  "H023_EFFICIENT_TREND[L=168,er=0.3,h=24]": {
+   "DEV": -66.28456689095033,
+   "SELECCION": -25.910638888887007
+  },
+  "H023_EFFICIENT_TREND[L=168,er=0.3,h=48]": {
+   "DEV": 215.24150323144733,
+   "SELECCION": -18.645687466957508
+  },
+  "H023_EFFICIENT_TREND[L=168,er=0.4,h=24]": {
+   "DEV": -282.85976034811927,
+   "SELECCION": -1097.9004551548946
+  },
+  "H023_EFFICIENT_TREND[L=168,er=0.4,h=48]": {
+   "DEV": -322.32112946348553,
+   "SELECCION": -1036.7429406322776
+  }
+ },
+ "benchmarks": {
+  "always_long_same_h": {
+   "DEV": {
+    "trades": 364,
+    "mean_net_bps": -15.047936345043702,
+    "median_net_bps": -23.64246506703689,
+    "mean_gross_bps": -0.6035275538348998,
+    "hit_rate": 0.4642857142857143,
+    "total_net": -0.5477448829595908,
+    "funding_total": -0.08897648000000002,
+    "days": 730,
+    "sharpe_daily_ann": -0.4097706657037395,
+    "max_drawdown": 1.1883841210057877,
+    "daily_mean_ci95": [
+     -0.0033423734931981738,
+     0.0018479209054337803
+    ],
+    "p_mean_le_0": 0.71575,
+    "long_share": 1.0,
+    "stop_share": 0.0
+   },
+   "SELECCION": {
+    "trades": 361,
+    "mean_net_bps": 4.739350006029277,
+    "median_net_bps": -8.143494865787249,
+    "mean_gross_bps": 21.56993061544757,
+    "hit_rate": 0.4930747922437673,
+    "total_net": 0.17109053521765688,
+    "funding_total": -0.17438396,
+    "days": 724,
+    "sharpe_daily_ann": 0.12078679165871246,
+    "max_drawdown": 1.0388188430597998,
+    "daily_mean_ci95": [
+     -0.002451625319518162,
+     0.002905647515419218
+    ],
+    "p_mean_le_0": 0.42275,
+    "long_share": 1.0,
+    "stop_share": 0.0
+   }
+  }
+ },
+ "placebo": {
+  "DEV": {
+   "strategy_mean_net_bps": 53.501837926103626,
+   "placebo_mean_net_bps_median": -12.368198681496077,
+   "placebo_p95_bps": 46.52509046243927,
+   "strategy_percentile": 0.963,
+   "reps": 1000
+  },
+  "SELECCION": {
+   "strategy_mean_net_bps": 65.74744343470826,
+   "placebo_mean_net_bps_median": -7.096496676882399,
+   "placebo_p95_bps": 50.676885387408774,
+   "strategy_percentile": 0.979,
+   "reps": 1000
+  }
+ },
+ "calibration": {
+  "DEV|LARGO": {
+   "trades": 107,
+   "hit_rate": 0.45794392523364486,
+   "mean_net_bps": 47.37588272170219
+  },
+  "DEV|CORTO": {
+   "trades": 101,
+   "hit_rate": 0.49504950495049505,
+   "mean_net_bps": 59.99171126145961
+  },
+  "SELECCION|LARGO": {
+   "trades": 118,
+   "hit_rate": 0.5084745762711864,
+   "mean_net_bps": 40.73216255275846
+  },
+  "SELECCION|CORTO": {
+   "trades": 85,
+   "hit_rate": 0.5411764705882353,
+   "mean_net_bps": 100.4745392472974
+  }
+ },
+ "written_at": "2026-12-06T10:03:32.020079+00:00"
+}
