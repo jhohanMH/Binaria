@@ -57,6 +57,8 @@ def kline_from_ws(k: dict[str, Any]) -> Kline:
         float(k["v"]),
         int(k["T"]),
         bool(k["x"]),
+        int(k.get("n", 0)),
+        float(k.get("V", "nan")),
     )
 
 

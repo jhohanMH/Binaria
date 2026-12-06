@@ -57,11 +57,22 @@ class Kline:
     volume: float
     close_time_ms: int
     closed: bool = True
+    n_trades: int = 0
+    taker_buy_base: float = float("nan")  # volumen base comprado por tomadores (campo 9 de la API)
 
     @classmethod
     def from_rest(cls, k: list[Any]) -> Kline:
         return cls(
-            int(k[0]), float(k[1]), float(k[2]), float(k[3]), float(k[4]), float(k[5]), int(k[6])
+            int(k[0]),
+            float(k[1]),
+            float(k[2]),
+            float(k[3]),
+            float(k[4]),
+            float(k[5]),
+            int(k[6]),
+            True,
+            int(k[8]) if len(k) > 8 else 0,
+            float(k[9]) if len(k) > 9 else float("nan"),
         )
 
 
