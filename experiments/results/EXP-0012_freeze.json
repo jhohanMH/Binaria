@@ -1,0 +1,24 @@
+{
+ "frozen": {
+  "asset": "ETHUSDT_PERP",
+  "family": "H023_EFFICIENT_TREND",
+  "params": {
+   "L": 24.0,
+   "er": 0.4,
+   "h": 48.0
+  },
+  "stop_k": 15.0,
+  "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+  "costs": {},
+  "rule_text": "Cada hora, al cierre de la vela de 1 h de ETHUSDT: si el rendimiento de las últimas 24 h es positivo (negativo) y su ratio de eficiencia |R_24h| / Σ|r_1h| ≥ 0.4 (tendencia limpia, poco ruido), se abre LARGO (CORTO). Entrada a mercado en la apertura siguiente; salida a mercado 48 h después; stop de protección a 15.0 × ATR relativo de 24 h desde la entrada (precio de marca). Sin solapes: mientras hay posición no se abre otra.",
+  "frozen_at": "2026-12-06T09:55:41.977346+00:00",
+  "freeze_code_version": "4a87e238a636f72a4e2d8cd0e8acba258141d1b5",
+  "code_sha256": {
+   "src/oracle/futures/lab.py": "2cadb3ed9edb4896facf7cb6c199374194132d887831522cd88dbce7e4d870d8",
+   "src/oracle/futures/hypotheses.py": "0c2fed65fa98cd90695b417f20ce0b7578c98566b777b788326a7003f53baaad",
+   "experiments/exp_0011_confirmation.py": "fe5a4491a6272e79016c6df00c131e57b7472b7b4bab67f83d4b66854e3cf4da"
+  },
+  "status": "MEJOR CANDIDATA (no superó la selección EXP-0010); confirmación única EXP-0012"
+ },
+ "train_t": 2.6573653553384373
+}
