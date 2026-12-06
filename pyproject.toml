@@ -57,6 +57,9 @@ markers = [
 line-length = 100
 target-version = "py312"
 src = ["src", "tests"]
+# scripts exploratorios de los especialistas (M007): se revisan en su informe, no son código
+# del proyecto ni se importan desde él
+extend-exclude = ["research"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "PL"]

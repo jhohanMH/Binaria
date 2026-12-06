@@ -206,7 +206,7 @@ def test_gap_closes_position_at_last_close_and_skips_gap_days() -> None:
     run = simulate_portfolio(mp, np.array([5]), np.array([[1.0]]), ZERO)
     assert run.net.sum() == pytest.approx(0.0)  # cerrada antes del hueco, sin reentrada
     assert run.delist_closes == 1
-    x, days = daily(run, int(mp.t[0]), int(mp.t[-1]) + HOUR)
+    _x, days = daily(run, int(mp.t[0]), int(mp.t[-1]) + HOUR)
     assert days.size == 4  # los dos días sin ningún dato no cuentan
 
 

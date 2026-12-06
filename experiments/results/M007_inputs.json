@@ -15,6 +15,10 @@
   "dataset_id": "real_bars.AVAXUSDT_PERP.0f60856cdf438565",
   "rows": 17520
  },
+ "BNBUSDT_PERP|klines|2022-01|2023-12": {
+  "dataset_id": "real_bars.BNBUSDT_PERP.52a3cc6661ec5293",
+  "rows": 17520
+ },
  "GALAUSDT_PERP|funding|2022-01|2023-12": {
   "dataset_id": "real_funding.GALAUSDT_PERP.97fa629989ce7d90",
   "rows": 2190
@@ -70,6 +74,10 @@
  "SOLUSDT_PERP|klines|2022-01|2023-12": {
   "dataset_id": "real_bars.SOLUSDT_PERP.c4b6ddc503dcd6be",
   "rows": 17400
+ },
+ "XRPUSDT_PERP|funding|2022-01|2023-12": {
+  "dataset_id": "real_funding.XRPUSDT_PERP.618d5744421378f9",
+  "rows": 2190
  },
  "XRPUSDT_PERP|klines|2022-01|2023-12": {
   "dataset_id": "real_bars.XRPUSDT_PERP.e4c972bc005d1065",

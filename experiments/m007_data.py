@@ -13,6 +13,7 @@ Reanudable: experiments/results/M007_inputs.json guarda lo ya ingerido y no se r
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import re
 import time
@@ -88,6 +89,26 @@ def ranges(months: list[str], lo: str, hi: str) -> list[tuple[str, str]]:
     return out
 
 
+LOCK = INPUTS.with_suffix(".lock")
+
+
+def load_done() -> dict[str, Any]:
+    data: dict[str, Any] = json.loads(INPUTS.read_text()) if INPUTS.exists() else {}
+    return data
+
+
+def record(key: str, value: dict[str, Any]) -> None:
+    """Añade una entrada al registro con candado: varios procesos de ingesta pueden convivir."""
+    with LOCK.open("w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        done = load_done()
+        done[key] = value
+        tmp = INPUTS.with_suffix(".tmp")
+        tmp.write_text(json.dumps(done, indent=1, sort_keys=True) + "\n")
+        tmp.replace(INPUTS)
+        fcntl.flock(lk, fcntl.LOCK_UN)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--symbols", default="")
@@ -102,7 +123,6 @@ def main() -> None:
         if a.symbols
         else json.loads(UNIVERSE.read_text())["universe"]
     )
-    done: dict[str, Any] = json.loads(INPUTS.read_text()) if INPUTS.exists() else {}
     ws = Workspace.open(ROOT)
     allow = tuple(w for w in a.allow.split(",") if w)
     for sym in syms:
@@ -111,7 +131,7 @@ def main() -> None:
             avail = months_available(sym, kind)
             for lo, hi in ranges(avail, a.start, a.end):
                 key = f"{sym}_PERP|{kind}|{lo}|{hi}"
-                if key in done:
+                if key in load_done():
                     continue
                 y0, m0 = int(lo[:4]), int(lo[5:])
                 y1, m1 = int(hi[:4]), int(hi[5:])
@@ -126,8 +146,7 @@ def main() -> None:
                     allow_windows=allow,
                     reason=a.reason or None,
                 )
-                done[key] = {"dataset_id": man.dataset_id, "rows": man.n_rows}
-                INPUTS.write_text(json.dumps(done, indent=1, sort_keys=True) + "\n")
+                record(key, {"dataset_id": man.dataset_id, "rows": man.n_rows})
                 print(f"{key} → {man.dataset_id} ({man.n_rows} filas)", flush=True)
 
 

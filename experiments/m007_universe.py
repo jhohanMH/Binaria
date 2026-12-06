@@ -102,8 +102,12 @@ def scan(sym: str) -> dict[str, Any] | None:
     if rows and not rows[0][0].isdigit():
         rows = rows[1:]  # cabecera
     qv = sum(float(r[7]) for r in rows)
-    return {"symbol": sym, "bars": len(rows), "quote_volume_2021_12": qv,
-            "sha256": hashlib.sha256(data).hexdigest()}
+    return {
+        "symbol": sym,
+        "bars": len(rows),
+        "quote_volume_2021_12": qv,
+        "sha256": hashlib.sha256(data).hexdigest(),
+    }
 
 
 def main() -> None:
@@ -123,11 +127,14 @@ def main() -> None:
             rows.append(r)
         if k % 50 == 0:
             print(f"  {k}/{len(cands)} revisados, {len(rows)} con 2021-12", flush=True)
-    ok = sorted((r for r in rows if r["bars"] >= MIN_BARS),
-                key=lambda r: r["quote_volume_2021_12"], reverse=True)
+    ok = sorted(
+        (r for r in rows if r["bars"] >= MIN_BARS),
+        key=lambda r: r["quote_volume_2021_12"],
+        reverse=True,
+    )
     out = {
         "rule": "Top 30 por volumen USDT de 2021-12 entre perpetuos USDT de Vision (con retirados), "
-                "sin estables ni índices, con ≥ 700 velas de 1 h en 2021-12",
+        "sin estables ni índices, con ≥ 700 velas de 1 h en 2021-12",
         "listing_symbols": len(syms),
         "candidates_checked": len(cands),
         "with_2021_12": len(rows),
