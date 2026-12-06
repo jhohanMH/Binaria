@@ -52,7 +52,7 @@ SEL_FOLDS = (cm.SEL_START, cm.SEL_END)
 def families() -> list[MFamily]:
     fams = list(FAMILIES)
     try:  # familias añadidas por la adenda (especialistas), si existen
-        from oracle.futures.multi_families_extra import EXTRA  # type: ignore[import-untyped]  # noqa: PLC0415
+        from oracle.futures.multi_families_extra import EXTRA  # noqa: PLC0415
 
         fams += list(EXTRA)
     except ImportError:
