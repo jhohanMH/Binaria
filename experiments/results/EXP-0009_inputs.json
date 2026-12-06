@@ -29,6 +29,13 @@
    "first": "2022-01-01T00:00:00+00:00",
    "last": "2025-12-31T23:55:00+00:00",
    "quality": "PASS"
+  },
+  "BTCUSDT_PERP|metrics_daily": {
+   "dataset_id": "real_positioning.BTCUSDT_PERP.698075b53924a689",
+   "rows": 420635,
+   "first": "2022-01-01T00:00:00+00:00",
+   "last": "2025-12-31T23:55:00+00:00",
+   "quality": "PASS"
   }
  }
 }
