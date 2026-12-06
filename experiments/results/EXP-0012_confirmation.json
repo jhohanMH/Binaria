@@ -1,0 +1,116 @@
+{
+ "code_version": "3dc326b7a191a1cf7c26f8cd45860e7472165c43",
+ "frozen_sha256": "20946bf7d6dea1e8d4ae7d64df0798c8c5f9a4e740c2096eaddb4d4068fdc426",
+ "frozen": {
+  "asset": "ETHUSDT_PERP",
+  "family": "H023_EFFICIENT_TREND",
+  "params": {
+   "L": 24.0,
+   "er": 0.4,
+   "h": 48.0
+  },
+  "stop_k": 15.0,
+  "variant": "H023_EFFICIENT_TREND[L=24,er=0.4,h=48]",
+  "costs": {},
+  "rule_text": "Cada hora, al cierre de la vela de 1 h de ETHUSDT: si el rendimiento de las \u00faltimas 24 h es positivo (negativo) y su ratio de eficiencia |R_24h| / \u03a3|r_1h| \u2265 0.4 (tendencia limpia, poco ruido), se abre LARGO (CORTO). Entrada a mercado en la apertura siguiente; salida a mercado 48 h despu\u00e9s; stop de protecci\u00f3n a 15.0 \u00d7 ATR relativo de 24 h desde la entrada (precio de marca). Sin solapes: mientras hay posici\u00f3n no se abre otra.",
+  "frozen_at": "2026-12-06T09:55:41.977346+00:00",
+  "freeze_code_version": "4a87e238a636f72a4e2d8cd0e8acba258141d1b5",
+  "code_sha256": {
+   "src/oracle/futures/lab.py": "2cadb3ed9edb4896facf7cb6c199374194132d887831522cd88dbce7e4d870d8",
+   "src/oracle/futures/hypotheses.py": "0c2fed65fa98cd90695b417f20ce0b7578c98566b777b788326a7003f53baaad",
+   "experiments/exp_0011_confirmation.py": "fe5a4491a6272e79016c6df00c131e57b7472b7b4bab67f83d4b66854e3cf4da"
+  },
+  "status": "MEJOR CANDIDATA (no super\u00f3 la selecci\u00f3n EXP-0010); confirmaci\u00f3n \u00fanica EXP-0012"
+ },
+ "new_datasets": {
+  "ETHUSDT_PERP": {
+   "klines_monthly": "real_bars.ETHUSDT_PERP.7178836aa2779315",
+   "fundingRate_monthly": "real_funding.ETHUSDT_PERP.88b1e1eaaf0d0f11",
+   "premiumIndexKlines_monthly": "real_premium.ETHUSDT_PERP.85557d80cd6243cf"
+  },
+  "BTCUSDT_PERP": {
+   "klines_monthly": "real_bars.BTCUSDT_PERP.92074e07d7b60f00"
+  }
+ },
+ "periods": {
+  "2026_FULL": {
+   "trades": 98,
+   "mean_net_bps": -42.7506428529925,
+   "median_net_bps": -65.81577411525647,
+   "mean_gross_bps": -30.737618363196574,
+   "hit_rate": 0.4387755102040816,
+   "total_net": -0.4189562999593265,
+   "funding_total": 7.23600000000001e-05,
+   "days": 334,
+   "sharpe_daily_ann": -0.875568429358325,
+   "max_drawdown": 0.7244355155991604,
+   "daily_mean_ci95": [
+    -0.004338168008477113,
+    0.0018791099009172587
+   ],
+   "p_mean_le_0": 0.77475,
+   "long_share": 0.4387755102040816,
+   "stop_share": 0.01020408163265306
+  },
+  "2026_H1": {
+   "trades": 55,
+   "mean_net_bps": -29.3820307878719,
+   "median_net_bps": -35.39462580871996,
+   "mean_gross_bps": -17.36860169696281,
+   "hit_rate": 0.4909090909090909,
+   "total_net": -0.16160116933329546,
+   "funding_total": 0.00012614,
+   "days": 184,
+   "sharpe_daily_ann": -0.5919744171705316,
+   "max_drawdown": 0.6789839998497834,
+   "daily_mean_ci95": [
+    -0.005500580237352747,
+    0.003663735230075456
+   ],
+   "p_mean_le_0": 0.653,
+   "long_share": 0.43636363636363634,
+   "stop_share": 0.01818181818181818
+  },
+  "2026_H2": {
+   "trades": 43,
+   "mean_net_bps": -59.85003037814674,
+   "median_net_bps": -101.85250563251881,
+   "mean_gross_bps": -47.83752340140256,
+   "hit_rate": 0.37209302325581395,
+   "total_net": -0.257355130626031,
+   "funding_total": -5.37799999999998e-05,
+   "days": 153,
+   "sharpe_daily_ann": -1.238196330212172,
+   "max_drawdown": 0.4387157552963581,
+   "daily_mean_ci95": [
+    -0.005568372873586989,
+    0.0026257639290841986
+   ],
+   "p_mean_le_0": 0.7855,
+   "long_share": 0.4418604651162791,
+   "stop_share": 0.0
+  }
+ },
+ "benchmark_always_long_same_h": {
+  "trades": 166,
+  "mean_net_bps": -40.31459527616137,
+  "median_net_bps": -48.68308680291484,
+  "mean_gross_bps": -27.1297627460409,
+  "hit_rate": 0.40963855421686746,
+  "total_net": -0.6692222815842788,
+  "funding_total": -0.019668220000000004,
+  "days": 334,
+  "sharpe_daily_ann": -1.3070117785574165,
+  "max_drawdown": 0.7647692712765725,
+  "daily_mean_ci95": [
+   -0.0053852313685269744,
+   0.0013200941771583734
+  ],
+  "p_mean_le_0": 0.8755,
+  "long_share": 1.0,
+  "stop_share": 0.0
+ },
+ "verdict": "NO_CONFIRMADA",
+ "written_at": "2026-12-06T09:57:39.603886+00:00",
+ "reference": "EXP-0012"
+}
