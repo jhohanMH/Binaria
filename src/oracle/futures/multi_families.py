@@ -56,10 +56,37 @@ def vol(mp: MultiPanel, w: int) -> np.ndarray:
 
 
 def funding_sum(mp: MultiPanel, h: int) -> np.ndarray:
-    """Funding liquidado acumulado en las últimas ``h`` horas (liquidaciones en aperturas ≤ d)."""
+    """Funding liquidado acumulado en las últimas ``h`` horas (liquidaciones en aperturas ≤ d).
+
+    Una hora cuenta como conocida solo si hay precio y la última liquidación tiene ≤ 9 h
+    (``fund_rate`` finito): un mes de funding ausente es dato ausente, nunca funding 0
+    (auditoría M007, hallazgo 3).
+    """
     out = np.full(mp.fund_at.shape, np.nan)
+    known = np.isfinite(mp.c) & np.isfinite(mp.fund_rate)
     for j in range(mp.N):
-        out[:, j] = roll_sum(np.where(np.isfinite(mp.c[:, j]), mp.fund_at[:, j], np.nan), h)
+        out[:, j] = roll_sum(np.where(known[:, j], mp.fund_at[:, j], np.nan), h)
+    return out
+
+
+def funding_8h(mp: MultiPanel) -> np.ndarray:
+    """Última tasa liquidada conocida, expresada por 8 h (tasa × 8 / horas desde la liquidación
+    anterior): los cambios de intervalo (8 h → 4 h → 1 h) no alteran la escala. NaN si la
+    última liquidación tiene más de 9 h."""
+    out = np.full(mp.fund_at.shape, np.nan)
+    mask = mp.fund_mask if mp.fund_mask is not None else mp.fund_at != 0
+    for j in range(mp.N):
+        idx = np.flatnonzero(mask[:, j])
+        if idx.size < 2:
+            continue
+        gap_h = np.diff(idx).astype(float)
+        rate = mp.fund_at[idx[1:], j] * 8.0 / np.clip(gap_h, 1.0, 8.0)
+        ev = idx[1:]
+        last = np.searchsorted(ev, np.arange(mp.T), side="right") - 1
+        ok = last >= 0
+        age = np.where(ok, np.arange(mp.T) - ev[np.maximum(last, 0)], 10**9)
+        ok &= age <= 9
+        out[ok, j] = rate[last[ok]]
     return out
 
 
@@ -121,11 +148,27 @@ def age_ok(mp: MultiPanel) -> np.ndarray:
 
 
 # ----------------------------------------------------------------------------------- carteras
+def _slots(vals: np.ndarray, m: int, top: bool) -> np.ndarray:
+    """Cupos (0…1) de los ``m`` extremos de ``vals``; los empatados en el corte comparten los
+    cupos que quedan (auditoría M007, hallazgo 4: nada de desempate alfabético)."""
+    v = -vals if top else vals
+    srt = np.sort(v)
+    b = srt[m - 1]
+    strict = v < b
+    tied = v == b
+    out = strict.astype(float)
+    rest = m - int(strict.sum())
+    if tied.any() and rest > 0:
+        out[tied] = rest / int(tied.sum())
+    return np.asarray(out, dtype=float)
+
+
 def xs_weights(
     score: np.ndarray, q: float, direction: int = 1, inv_vol: np.ndarray | None = None
 ) -> np.ndarray:
     """Largo en el ``q`` superior de ``score`` (o inferior si ``direction = −1``), corto en el
-    opuesto; 0,5 de bruto por lado (pesos iguales, o ∝ 1/vol si ``inv_vol``)."""
+    opuesto; 0,5 de bruto por lado (pesos iguales, o ∝ 1/vol si ``inv_vol``). Los empates en el
+    corte reparten el cupo; un activo en ambos lados queda con el neto."""
     k, n = score.shape
     w = np.zeros((k, n))
     for i in range(k):
@@ -134,16 +177,15 @@ def xs_weights(
         if ok.size < MIN_ASSETS:
             continue
         m = max(1, int(np.floor(q * ok.size)))
-        order = ok[np.argsort(s[ok], kind="stable")]
-        lo, hi = order[:m], order[-m:]
-        for side, idx in ((1.0, hi), (-1.0, lo)):
-            if inv_vol is None:
-                ww = np.full(idx.size, 1.0)
-            else:
-                ww = np.nan_to_num(inv_vol[i, idx], nan=0.0)
-                if ww.sum() <= 0:
-                    ww = np.full(idx.size, 1.0)
-            w[i, idx] = side * 0.5 * ww / ww.sum()
+        row = np.zeros(n)
+        for side, top in ((1.0, True), (-1.0, False)):
+            sl = _slots(s[ok], m, top)
+            if inv_vol is not None:
+                iv = np.nan_to_num(inv_vol[i, ok], nan=0.0)
+                sl = sl * (iv if (iv * sl).sum() > 0 else 1.0)
+            if sl.sum() > 0:
+                row[ok] += side * 0.5 * sl / sl.sum()
+        w[i] = row
     return w
 
 
@@ -239,11 +281,12 @@ def xs_volshock(mp: MultiPanel, dec: np.ndarray, k: dict[str, float]) -> np.ndar
 
 
 def fund_ts(mp: MultiPanel, dec: np.ndarray, k: dict[str, float]) -> np.ndarray:
-    """H-018 generalizada a todo el universo: z del funding liquidado frente a 90 días;
-    contraria."""
-    z = np.full(mp.fund_rate.shape, np.nan)
+    """H-018 generalizada a todo el universo: z del funding liquidado (por 8 h) frente a 90
+    días; contraria."""
+    f8 = funding_8h(mp)
+    z = np.full(f8.shape, np.nan)
     for j in range(mp.N):
-        x = mp.fund_rate[:, j]
+        x = f8[:, j]
         z[:, j] = (x - roll_mean(x, 2160)) / roll_std(x, 2160)
     zz = _elig(mp, dec, z)
     sig = np.where(zz >= k["z"], -1.0, np.where(zz <= -k["z"], 1.0, 0.0))

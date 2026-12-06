@@ -23,6 +23,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m007_common as cm
 
@@ -37,7 +39,7 @@ from oracle.futures.multi import (
     simulate_portfolio,
     summary,
 )
-from oracle.futures.multi_families import BENCHMARKS, family
+from oracle.futures.multi_families import BENCHMARKS
 from oracle.storage.datasets import code_version
 from oracle.workspace import Workspace
 
@@ -56,10 +58,28 @@ SUB = {
     "2026-07…2026-11 (tras el corte de conocimiento)": ("2026-07-01", "2026-12-01"),
 }
 CODE = [
+    "src/oracle/futures/lab.py",
     "src/oracle/futures/multi.py",
     "src/oracle/futures/multi_families.py",
+    "src/oracle/futures/multi_families_extra.py",
+    "experiments/m007_common.py",
+    "experiments/m007_data.py",
+    "experiments/m007_screen.py",
     "experiments/m007_confirm.py",
 ]
+
+
+def family(name: str) -> Any:
+    """Busca la familia entre las del cribado (incluidas las de la adenda); falla ANTES de abrir
+    ninguna ventana (auditoría M007, hallazgo 7)."""
+    import m007_screen as scr  # noqa: PLC0415
+
+    for f in scr.families():
+        if f.name == name:
+            return f
+    raise SystemExit(f"familia desconocida: {name}")
+
+
 EXCLUDED = ("BTCUSDT", "ETHUSDT")
 
 
@@ -78,6 +98,7 @@ def freeze() -> None:
         raise SystemExit("no hay nada que congelar: ninguna familia con media de selección > 0")
     strategies = []
     for n in names:
+        family(n)  # valida que existe antes de congelar
         pick = sel["families"][n]["freeze_pick"]
         strategies.append(
             {
@@ -147,6 +168,8 @@ def confirm() -> None:
         if frozen["code_sha256"][c] != sha(c):
             raise SystemExit(f"el código cambió desde el congelamiento: {c}")
     syms = frozen["confirmation_universe"]
+    for st in frozen["strategies"]:
+        family(st["family"])  # antes de abrir las ventanas protegidas
     cmd = [
         sys.executable,
         str(ROOT / "experiments" / "m007_data.py"),
@@ -175,7 +198,9 @@ def confirm() -> None:
         fam = family(st["family"])
         dec = decision_grid(mp, int(st["rebalance_h"]), start=cm.ts(C_START))
         w = fam.fn(mp, dec, {k: float(v) for k, v in st["params"].items()})
-        run = simulate_portfolio(mp, dec, w, PortfolioCosts(), band=float(frozen["band"]))
+        run = simulate_portfolio(
+            mp, dec, w, PortfolioCosts(), band=float(frozen["band"]), tick=cm.tick_array(mp.symbols)
+        )
         x, _ = daily(run, cm.ts(C_START), cm.ts(C_END))
         res: dict[str, Any] = {"full": summary(x), "sub": {}}
         for name, (a, b) in SUB.items():
@@ -186,10 +211,12 @@ def confirm() -> None:
         res["turnover_total"] = float(run.turnover.sum())
         res["delist_closes"] = run.delist_closes
         out["results"][st["family"]] = res
-        pvals[st["family"]] = res["full"].get("p_mean_le_0") or 1.0
+        p_ = res["full"].get("p_mean_le_0")
+        pvals[st["family"]] = float(p_) if p_ is not None and np.isfinite(p_) else 1.0
     bdec = decision_grid(mp, 24, start=cm.ts(C_START))
     bw = BENCHMARKS[0].fn(mp, bdec, {})
-    bx, _ = daily(simulate_portfolio(mp, bdec, bw, PortfolioCosts()), cm.ts(C_START), cm.ts(C_END))
+    brun = simulate_portfolio(mp, bdec, bw, PortfolioCosts(), tick=cm.tick_array(mp.symbols))
+    bx, _ = daily(brun, cm.ts(C_START), cm.ts(C_END))
     out["benchmark_market_long"] = summary(bx)
     adj = holm(pvals)
     for n, r in out["results"].items():

@@ -165,6 +165,46 @@ REAL:
     verification: VERIFIED
     license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
 
+  - asset: AVAXUSDT_PERP
+    display: AVAX/USDT perpetuo USD-M (universo M007)
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: MANAUSDT_PERP
+    display: MANA/USDT perpetuo USD-M (universo M007)
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: NEARUSDT_PERP
+    display: NEAR/USDT perpetuo USD-M (universo M007)
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: XRPUSDT_PERP
+    display: XRP/USDT perpetuo USD-M (universo M007)
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
 OTC:
   - asset: EURUSD_OTC
     display: EUR/USD (OTC)

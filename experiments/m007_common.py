@@ -35,6 +35,30 @@ def ts(s: str) -> int:
     return int(datetime.fromisoformat(s).replace(tzinfo=UTC).timestamp())
 
 
+CODE_FILES = (
+    "src/oracle/futures/lab.py",
+    "src/oracle/futures/multi.py",
+    "src/oracle/futures/multi_families.py",
+    "src/oracle/futures/multi_families_extra.py",
+    "experiments/m007_common.py",
+)
+
+
+def code_hash(files: tuple[str, ...] = CODE_FILES) -> str:
+    h = hashlib.sha256()
+    for f in files:
+        h.update((ROOT / f).read_bytes())
+    return h.hexdigest()[:16]
+
+
+def tick_array(symbols: list[str]) -> Any:
+    """Tick de producción por símbolo (M007_production_specs.json); NaN si ya no cotiza."""
+    import numpy as np  # noqa: PLC0415
+
+    specs = json.loads((RES / "M007_production_specs.json").read_text()).get("symbols", {})
+    return np.array([float(specs[s]["tickSize"]) if s in specs else np.nan for s in symbols])
+
+
 def universe() -> list[str]:
     data: list[str] = json.loads((RES / "M007_universe.json").read_text())["universe"]
     return data

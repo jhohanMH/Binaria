@@ -44,6 +44,7 @@ class MultiPanel:
     fund_at: np.ndarray  # (T, N) tasa liquidada en la APERTURA de la vela (0 si no hay liquidación)
     premium: np.ndarray | None = None  # cierre de la prima horaria (perp/índice − 1)
     meta: dict[str, Any] = field(default_factory=dict)
+    fund_mask: np.ndarray | None = None  # (T, N) True en las velas cuya apertura es liquidación
 
     @property
     def T(self) -> int:  # noqa: N802
@@ -70,6 +71,7 @@ def from_panels(
 
     o, h, l_, c, v, qv, tb, fr, prem = (blank() for _ in range(9))
     fund_at = np.zeros((n_t, n_a))
+    fund_mask = np.zeros((n_t, n_a), dtype=bool)
     has_prem = False
     for j, s in enumerate(syms):
         p = panels[s]
@@ -88,7 +90,10 @@ def from_panels(
             tk = int(p.t[k])
             if lo <= tk < hi:
                 fund_at[(tk - lo) // HOUR, j] = r
-    return MultiPanel(syms, t, o, h, l_, c, v, qv, tb, fr, fund_at, prem if has_prem else None)
+                fund_mask[(tk - lo) // HOUR, j] = True
+    return MultiPanel(
+        syms, t, o, h, l_, c, v, qv, tb, fr, fund_at, prem if has_prem else None, {}, fund_mask
+    )
 
 
 def decision_grid(
@@ -134,6 +139,8 @@ class PortfolioRun:
     npos: np.ndarray  # (K,) posiciones abiertas tras cada reequilibrio
     stops: int = 0
     delist_closes: int = 0
+    valid: np.ndarray | None = None  # (T,) hay dato de al menos un activo en la vela
+    first_active: int = -1  # primera vela con posición abierta (−1 si nunca)
 
     @property
     def net(self) -> np.ndarray:
@@ -148,8 +155,10 @@ def _marks(mp: MultiPanel) -> tuple[np.ndarray, np.ndarray]:
         ok = np.flatnonzero(np.isfinite(mp.c[:, j]))
         if ok.size:
             last[j] = ok[-1]
-            if ok[-1] + 1 < mp.T:
-                m[ok[-1] + 1, j] = mp.c[ok[-1], j]  # cierre final: base para la retirada
+    # antes de cada hueco (o de la retirada) la valoración es el último cierre: la posición se
+    # cierra ahí (auditoría M007, hallazgo 5) y nunca se arrastra un salto a través del hueco
+    gap_next = np.isfinite(mp.c[:-1]) & ~np.isfinite(mp.o[1:])
+    m[1:][gap_next] = mp.c[:-1][gap_next]
     # relleno hacia delante por columnas
     idx = np.where(np.isfinite(m), np.arange(mp.T)[:, None], 0)
     np.maximum.accumulate(idx, axis=0, out=idx)
@@ -166,6 +175,7 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
     stop_k: float | None = None,
     atr: np.ndarray | None = None,
     band: float = 0.25,
+    tick: np.ndarray | None = None,
 ) -> PortfolioRun:
     """Simula una cartera con pesos objetivo ``weights[k]`` (fracciones con signo del capital)
     decididos al cierre de ``dec[k]`` y ejecutados en ``o[dec[k]+1]``. Entre reequilibrios la
@@ -179,6 +189,10 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
       decisión) desde el precio de ejecución; se fija al abrir o redimensionar la posición y se
       revisa con el máximo/mínimo de cada vela. Tras saltar, el activo queda plano hasta el
       siguiente reequilibrio.
+    - ``tick``: tamaño de tick por activo (NaN si se desconoce). El deslizamiento de cada orden es
+      max(``costs.slippage``, ½ tick / precio): los ticks gruesos cuestan al menos medio tick.
+    - Huecos de datos: una posición se cierra al último cierre antes del hueco (con costes) y el
+      activo queda plano hasta un reequilibrio con dato; igual en una retirada.
     """
     n_t, n_a = mp.T, mp.N
     dec = np.asarray(dec, dtype=np.int64)
@@ -201,7 +215,14 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
     q = np.zeros(n_a)
     stop_px = np.full(n_a, np.nan)
     n_stops = n_delist = 0
-    rt = costs.fee + costs.slippage
+    first_active = -1
+    half_tick = np.zeros(n_a) if tick is None else np.nan_to_num(np.asarray(tick) / 2.0)
+
+    def slip(px_row: np.ndarray) -> np.ndarray:
+        with np.errstate(invalid="ignore", divide="ignore"):
+            ht = np.where(np.isfinite(px_row) & (px_row > 0), half_tick / px_row, 0.0)
+        return np.asarray(np.maximum(costs.slippage, ht))
+
     dmarks = np.nan_to_num(np.diff(marks, axis=0))  # (T-1, N): marks[j+1] − marks[j]
     fund_val = np.nan_to_num(marks) * mp.fund_at  # (T, N)
     for k, d in enumerate(dec):
@@ -217,7 +238,7 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
         target = np.where(tradable & ~keep, tgt_w / safe_px, q)
         dq = target - q
         traded = np.abs(dq) * np.where(tradable, px, 0.0)
-        fees[e] -= float(traded.sum()) * rt
+        fees[e] -= float((traded * (costs.fee + slip(px))).sum())
         turnover[k] = float(traded.sum())
         changed = tradable & (np.abs(dq) > 0)
         q = np.where(np.abs(target) > 0, target, 0.0)
@@ -229,8 +250,11 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
         npos[k] = int(np.count_nonzero(q))
         if not np.any(q):
             continue
+        if first_active < 0:
+            first_active = e
         held = q != 0
-        if stop_k is None and np.all(last[held] >= x):
+        no_gap = bool(np.isfinite(mp.o[e : x + 1][:, held]).all())
+        if stop_k is None and no_gap and np.all(last[held] >= x):
             # tramo sin stops ni retiradas: cálculo vectorial
             price[e:x] += dmarks[e:x] @ q
             fund[e + 1 : x + 1] -= fund_val[e + 1 : x + 1] @ q
@@ -239,40 +263,65 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
             held = q != 0
             if not held.any():
                 break
-            gone = held & (last < j)
-            if gone.any():  # retirada: cierre al último precio
-                fees[j] -= float((np.abs(q[gone]) * marks[j, gone]).sum()) * rt
+            gone = held & ~np.isfinite(mp.o[j])
+            if gone.any():  # hueco o retirada: cierre al último cierre (= marca de la vela)
+                mk = marks[j, gone]
+                fees[j] -= float((np.abs(q[gone]) * mk * (costs.fee + slip(mk))).sum())
                 q[gone] = 0.0
+                stop_px[gone] = np.nan
                 n_delist += int(gone.sum())
                 held = q != 0
+                if not held.any():
+                    break
             if stop_k is not None:
                 hit = held & (((q > 0) & (mp.l[j] <= stop_px)) | ((q < 0) & (mp.h[j] >= stop_px)))
                 if hit.any():
                     gap = np.where(q > 0, np.fmin(mp.o[j], stop_px), np.fmax(mp.o[j], stop_px))
                     exit_px = np.where((j == e) & changed, stop_px, gap)
                     price[j] += float((q[hit] * (exit_px[hit] - marks[j, hit])).sum())
-                    fees[j] -= float((np.abs(q[hit]) * exit_px[hit]).sum()) * (
-                        costs.fee + costs.stop_slippage
+                    fees[j] -= float(
+                        (
+                            np.abs(q[hit])
+                            * exit_px[hit]
+                            * (costs.fee + np.maximum(costs.stop_slippage, slip(exit_px)[hit]))
+                        ).sum()
                     )
                     q[hit] = 0.0
                     stop_px[hit] = np.nan
                     n_stops += int(hit.sum())
             price[j] += float(dmarks[j] @ q)
             fund[j + 1] -= float(fund_val[j + 1] @ q)
-    return PortfolioRun(mp.t, price, fees, fund, turnover, gross, npos, n_stops, n_delist)
+    valid = np.isfinite(mp.c).any(axis=1)
+    return PortfolioRun(
+        mp.t, price, fees, fund, turnover, gross, npos, n_stops, n_delist, valid, first_active
+    )
 
 
 # ----------------------------------------------------------------------------------- estadística
-def daily(run: PortfolioRun, lo: int, hi: int) -> tuple[np.ndarray, np.ndarray]:
-    """PnL neto diario (días UTC con inicio en [lo, hi)) y los días correspondientes."""
+def daily(
+    run: PortfolioRun, lo: int, hi: int, from_active: bool = False
+) -> tuple[np.ndarray, np.ndarray]:
+    """PnL neto diario (días UTC con inicio en [lo, hi)) y los días correspondientes.
+
+    Se omiten los días sin ningún dato (p. ej., la semana sandbox excluida). Con ``from_active``
+    se omiten también los días anteriores a la primera posición (calentamiento sin operar).
+    """
     day = run.t // DAY
     m = (run.t >= lo) & (run.t < hi)
+    if from_active:
+        if run.first_active < 0:
+            return np.zeros(0), np.zeros(0, dtype=np.int64)
+        m &= run.t >= (run.t[run.first_active] // DAY) * DAY
     if not m.any():
         return np.zeros(0), np.zeros(0, dtype=np.int64)
     d0 = int(day[m][0])
     idx = (day[m] - d0).astype(np.int64)
     out = np.bincount(idx, weights=run.net[m], minlength=int(idx.max()) + 1)
-    return out, d0 + np.arange(out.size, dtype=np.int64)
+    days = d0 + np.arange(out.size, dtype=np.int64)
+    if run.valid is not None:
+        has = np.bincount(idx, weights=run.valid[m].astype(float), minlength=out.size) > 0
+        return out[has], days[has]
+    return out, days
 
 
 def summary(x: np.ndarray) -> dict[str, Any]:

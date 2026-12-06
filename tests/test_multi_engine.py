@@ -195,3 +195,24 @@ def test_dsr_pbo_and_holm() -> None:
     assert pbo_cscv(signal)["pbo"] < 0.05
     adj = holm({"a": 0.01, "b": 0.04, "c": 0.03})
     assert adj == {"a": 0.03, "c": 0.06, "b": 0.06}
+
+
+def test_gap_closes_position_at_last_close_and_skips_gap_days() -> None:
+    px = np.full((24 * 6, 1), 100.0)
+    px[24 * 3 :, 0] = 150.0  # salto que ocurre DURANTE el hueco: no debe ganarse
+    mp = panel(px, spread=0.0)
+    for arr in (mp.o, mp.h, mp.l, mp.c):
+        arr[24 * 2 : 24 * 4, 0] = np.nan  # dos días sin datos
+    run = simulate_portfolio(mp, np.array([5]), np.array([[1.0]]), ZERO)
+    assert run.net.sum() == pytest.approx(0.0)  # cerrada antes del hueco, sin reentrada
+    assert run.delist_closes == 1
+    x, days = daily(run, int(mp.t[0]), int(mp.t[-1]) + HOUR)
+    assert days.size == 4  # los dos días sin ningún dato no cuentan
+
+
+def test_tick_slippage_is_at_least_half_tick() -> None:
+    px = np.full((30, 1), 0.02)  # precio bajo frente a un tick de 0,0001 → medio tick = 25 pb
+    mp = panel(px, spread=0.0)
+    costs = PortfolioCosts(fee=0.0, slippage=0.0001)
+    run = simulate_portfolio(mp, np.array([5]), np.array([[1.0]]), costs, tick=np.array([1e-4]))
+    assert run.fees.sum() == pytest.approx(-0.0025)

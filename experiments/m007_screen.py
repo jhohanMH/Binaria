@@ -45,6 +45,8 @@ from oracle.storage.datasets import code_version
 
 ROOT = cm.ROOT
 COSTS = PortfolioCosts()
+BAND = 0.25
+SWITCH_COST = 2 * (COSTS.fee + COSTS.slippage)  # cambio de variante entre pliegues: rotación total
 DEV_FOLDS = ("2022-07-01", cm.DEV_END)
 SEL_FOLDS = (cm.SEL_START, cm.SEL_END)
 
@@ -60,10 +62,38 @@ def families() -> list[MFamily]:
     return fams
 
 
+def pval(p: Any) -> float:
+    """p del bootstrap; solo un p ausente o no finito cuenta como 1 (auditoría M007, hallazgo 2)."""
+    return float(p) if p is not None and np.isfinite(p) else 1.0
+
+
 def run_variant(
-    mp: MultiPanel, fam: MFamily, kw: dict[str, float], r: int, lo: str, hi: str
+    mp: MultiPanel,
+    fam: MFamily,
+    kw: dict[str, float],
+    r: int,
+    lo: str,
+    hi: str,
+    perm: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
-    tag = json.dumps([fam.name, kw, r, mp.meta.get("start"), mp.meta.get("end"), mp.symbols])
+    """PnL diario de una variante (desde su primera posición; sin días sin datos). ``perm``:
+    placebo que aplica los pesos de cada activo a otro activo fijo durante todo el periodo."""
+    tag = json.dumps(
+        [
+            fam.name,
+            kw,
+            r,
+            mp.meta.get("start"),
+            mp.meta.get("end"),
+            mp.symbols,
+            lo,
+            hi,
+            COSTS.__dict__,
+            BAND,
+            cm.code_hash(),
+            None if perm is None else perm.tolist(),
+        ]
+    )
     key = hashlib.sha256(tag.encode()).hexdigest()[:20]
     path = cm.CACHE / "variants" / f"{key}.npz"
     if path.exists():
@@ -72,8 +102,10 @@ def run_variant(
         return np.asarray(z["x"]), np.asarray(z["days"]), stats
     dec = decision_grid(mp, r, start=cm.ts(lo))
     w = fam.fn(mp, dec, kw)
-    run = simulate_portfolio(mp, dec, w, COSTS)
-    x, days = daily(run, cm.ts(lo), cm.ts(hi))
+    if perm is not None:
+        w = w[:, perm]
+    run = simulate_portfolio(mp, dec, w, COSTS, band=BAND, tick=cm.tick_array(mp.symbols))
+    x, days = daily(run, cm.ts(lo), cm.ts(hi), from_active=True)
     stats = {
         "turnover_per_day": float(run.turnover.sum() / max(days.size, 1)),
         "avg_gross": float(run.gross.mean()) if run.gross.size else 0.0,
@@ -86,6 +118,26 @@ def run_variant(
     path.parent.mkdir(parents=True, exist_ok=True)
     np.savez(path, x=x, days=days, stats=np.array(json.dumps(stats)))
     return x, days, stats
+
+
+def charge_switches(wf: dict[str, Any]) -> np.ndarray:
+    """Cobra una rotación completa el primer día de cada pliegue en que cambia la variante
+    (auditoría M007, hallazgo menor: el cambio de cartera entre pliegues tiene coste)."""
+    oof = np.array(wf["oof"], dtype=float)
+    days = wf["oof_days"]
+    prev = None
+    for pk in wf["picks"]:
+        if prev is not None and pk["variant"] != prev:
+            idx = np.flatnonzero(days >= pk["fold"][0] // DAY)
+            if idx.size:
+                oof[idx[0]] -= SWITCH_COST
+        prev = pk["variant"]
+    wf["switches"] = sum(
+        1
+        for a, b in zip(wf["picks"], wf["picks"][1:], strict=False)
+        if a["variant"] != b["variant"]
+    )
+    return oof
 
 
 def market_daily(mp: MultiPanel, lo: str, hi: str) -> tuple[np.ndarray, np.ndarray]:
@@ -131,7 +183,7 @@ def evaluate(
             if x.size > 2 and x.std() > 0:
                 all_sr.append(float(x.mean() / x.std(ddof=1)))
         wf = walk_forward(series, folds, cm.ts(cm.DEV_START), embargo_days=2, min_train_days=90)
-        oof = wf["oof"]
+        oof = charge_switches(wf)
         s = summary(oof)
         all_days = sorted({int(d) for _, (_, dd) in series.items() for d in dd})
         mat = np.full((len(all_days), len(series)), 0.0)
@@ -145,6 +197,7 @@ def evaluate(
             "picks": wf["picks"],
             "oof": s,
             "positive_folds": wf["positive_folds"],
+            "switches": wf.get("switches", 0),
             "folds": wf["folds"],
             "pbo": pbo_cscv(mat) if len(series) > 1 else {"pbo": float("nan")},
             "beta_to_market": beta(oof, wf["oof_days"], mx, mdays) if oof.size else None,
@@ -176,7 +229,7 @@ def phase_dev() -> None:
         f["passes_dev"] = bool(
             s.get("mean_bps_day") is not None
             and s["mean_bps_day"] > 0
-            and (s.get("p_mean_le_0") or 1.0) < 0.10
+            and pval(s.get("p_mean_le_0")) < 0.10
             and f["positive_folds"] >= 4
         )
     res["panel"] = cm.describe_panel(mp)
@@ -196,27 +249,30 @@ def phase_dev() -> None:
 
 
 def placebo(
-    mp: MultiPanel, fam: MFamily, kw: dict[str, float], r: int, lo: str, hi: str, reps: int = 200
-) -> dict[str, float]:
-    dec = decision_grid(mp, r, start=cm.ts(lo))
-    w = fam.fn(mp, dec, kw)
-    real, _ = daily(simulate_portfolio(mp, dec, w, COSTS), cm.ts(SEL_FOLDS[0]), cm.ts(hi))
+    mp: MultiPanel, fam: MFamily, lo: str, hi: str, fold_range: tuple[str, str], reps: int = 50
+) -> dict[str, Any]:
+    """Placebo con la MISMA rotación: cada repetición aplica todos los pesos de cada activo a otro
+    activo fijo (permutación aleatoria constante en el tiempo) y repite el walk-forward de la
+    familia. Se compara la media OOF real con la distribución (auditoría M007, hallazgo 1)."""
+    folds = quarterly_folds(*fold_range)
     rng = np.random.default_rng(20261206)
     means = []
     for _ in range(reps):
-        wp = np.zeros_like(w)
-        for i in range(w.shape[0]):
-            ok = np.flatnonzero(np.isfinite(mp.c[dec[i]]))
-            wp[i, ok] = w[i, rng.permutation(ok)]
-        x, _ = daily(simulate_portfolio(mp, dec, wp, COSTS), cm.ts(SEL_FOLDS[0]), cm.ts(hi))
-        means.append(float(x.mean()))
+        perm = rng.permutation(mp.N)
+        series = {}
+        for key, kw, r in fam.variants():
+            x, d, _ = run_variant(mp, fam, kw, r, lo, hi, perm=perm)
+            series[key] = (x, d)
+        wf = walk_forward(series, folds, cm.ts(cm.DEV_START), embargo_days=2, min_train_days=90)
+        oof = charge_switches(wf)
+        if oof.size:
+            means.append(float(oof.mean()))
     arr = np.asarray(means)
     return {
-        "strategy_mean_bps_day": float(real.mean() * 1e4),
-        "placebo_median_bps_day": float(np.median(arr) * 1e4),
-        "placebo_p95_bps_day": float(np.quantile(arr, 0.95) * 1e4),
-        "percentile": float((arr < real.mean()).mean()),
-        "reps": reps,
+        "placebo_median_bps_day": float(np.median(arr) * 1e4) if arr.size else float("nan"),
+        "placebo_p95_bps_day": float(np.quantile(arr, 0.95) * 1e4) if arr.size else float("nan"),
+        "reps": int(arr.size),
+        "_means": arr.tolist(),
     }
 
 
@@ -232,7 +288,7 @@ def phase_sel() -> None:
         return
     mp = cm.load_panel(end=cm.SEL_END)
     res = evaluate(mp, fams, cm.DEV_START, cm.SEL_END, SEL_FOLDS, int(dev["n_trials"]))
-    pv = {n: (f["oof"].get("p_mean_le_0") or 1.0) for n, f in res["families"].items()}
+    pv = {n: pval(f["oof"].get("p_mean_le_0")) for n, f in res["families"].items()}
     adj = holm(pv)
     cutoff_day = cm.ts(cm.SEL_END) // DAY - 2
     for n, f in res["families"].items():
@@ -258,8 +314,12 @@ def phase_sel() -> None:
             if best
             else None
         )
-        if best:
-            f["placebo"] = placebo(mp, fam, best[1], best[2], cm.DEV_START, cm.SEL_END)
+        pl = placebo(mp, fam, cm.DEV_START, cm.SEL_END, SEL_FOLDS)
+        real = f["oof"].get("mean_bps_day")
+        means = np.asarray(pl.pop("_means")) * 1e4
+        pl["strategy_oof_mean_bps_day"] = real
+        pl["percentile"] = float((means < real).mean()) if means.size and real is not None else None
+        f["placebo"] = pl
     ranked = sorted(
         res["families"].items(), key=lambda kv: kv[1]["oof"].get("t") or -np.inf, reverse=True
     )
