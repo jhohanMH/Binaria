@@ -1,0 +1,85 @@
+{
+ "strategies": [
+  {
+   "family": "M7_XS_CARRY",
+   "variant": "M7_XS_CARRY[H=72,q=0.333333,R=72]",
+   "params": {
+    "H": 72,
+    "q": 0.3333333333333333
+   },
+   "rebalance_h": 72,
+   "selection_oof": {
+    "days": 939,
+    "mean_bps_day": 3.1794881751218655,
+    "ann_return": 0.11605131839194809,
+    "ann_vol": 0.1522525241766897,
+    "sharpe_ann": 0.7622291914009257,
+    "t": 1.2225649507580734,
+    "p_mean_le_0": 0.113,
+    "ci95_mean_bps_day": [
+     -1.9518644624317099,
+     8.145680118672502
+    ],
+    "max_drawdown": 0.16537626457865756,
+    "total": 0.29855393964394317,
+    "pos_days": 0.5154419595314164,
+    "skew": 0.371520660878137,
+    "kurt": 8.990182414225512
+   }
+  }
+ ],
+ "status": "MEJOR CANDIDATA (ninguna pasó la selección/Holm); máximo posible: PROMETEDORA",
+ "confirmation_universe": [
+  "LUNAUSDT",
+  "SANDUSDT",
+  "MATICUSDT",
+  "SOLUSDT",
+  "GALAUSDT",
+  "1000SHIBUSDT",
+  "AVAXUSDT",
+  "MANAUSDT",
+  "NEARUSDT",
+  "XRPUSDT",
+  "BNBUSDT",
+  "ADAUSDT",
+  "DOGEUSDT",
+  "DOTUSDT",
+  "FTMUSDT",
+  "SUSHIUSDT",
+  "ATOMUSDT",
+  "LINKUSDT",
+  "EOSUSDT",
+  "LTCUSDT",
+  "CRVUSDT",
+  "LRCUSDT",
+  "ALICEUSDT",
+  "XTZUSDT",
+  "DYDXUSDT",
+  "FILUSDT",
+  "AXSUSDT",
+  "EGLDUSDT"
+ ],
+ "costs": {
+  "fee": 0.0005,
+  "slippage": 0.0001,
+  "stop_slippage": 0.0003
+ },
+ "band": 0.25,
+ "confirmation_window": [
+  "2025-02-19",
+  "2026-12-01"
+ ],
+ "source": "M007_r2.json",
+ "frozen_at": "2026-12-06T23:50:10.696824+00:00",
+ "freeze_code_version": "610f64b622822640371b33e8377bc39280dac5c5",
+ "code_sha256": {
+  "src/oracle/futures/lab.py": "2cadb3ed9edb4896facf7cb6c199374194132d887831522cd88dbce7e4d870d8",
+  "src/oracle/futures/multi.py": "47703200d8c43044c83d07f5c43603482fbb12b02d3dd067ce1eeee574d289f3",
+  "src/oracle/futures/multi_families.py": "9625d59dd5c0a2c3355f7ab47b12fa5e02ed6f585b74e67aac91da8391b9e3a6",
+  "src/oracle/futures/multi_families_extra.py": "409e18d64f9c4e44fd9c8a133d64b9ccddcbb8d9f129366f16d48d839b5eaacc",
+  "experiments/m007_common.py": "5e4aee5270e9afa2c8aafeb2a061c641c99af8cf5075cd764bf2c8a877892bd2",
+  "experiments/m007_data.py": "43399665938e6c77510a93a0b1c6c52da1fc13f0654ac0cd4e8be8556171b6a1",
+  "experiments/m007_screen.py": "86b246a544157718664f416f8f7368ac7fbc0019b8279a54a332d714ebec389d",
+  "experiments/m007_confirm.py": "380f2e347a73da74bd717a7db151e1fbab2f3af7cbe2e0cb938c521bb78c34b1"
+ }
+}
