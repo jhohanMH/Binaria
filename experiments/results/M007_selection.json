@@ -1,0 +1,284 @@
+{
+ "passing_dev": [
+  "M7_XS_PREMIUM"
+ ],
+ "code_version": "0d18a9a279fce50ffee98c15a51a87db586b730a",
+ "families": {
+  "M7_XS_PREMIUM": {
+   "mechanism": "Prima perpetuo/\u00edndice: largo con descuento, corto con prima",
+   "n_variants": 12,
+   "picks": [
+    {
+     "fold": [
+      1704672000,
+      1711929600
+     ],
+     "variant": "M7_XS_PREMIUM[H=8,q=0.333333,R=24]",
+     "train_t": 1.1069796032367003,
+     "oof_days": 84,
+     "oof_mean_bps": 11.0347285322504
+    },
+    {
+     "fold": [
+      1711929600,
+      1719792000
+     ],
+     "variant": "M7_XS_PREMIUM[H=8,q=0.333333,R=24]",
+     "train_t": 1.4290016053882082,
+     "oof_days": 91,
+     "oof_mean_bps": 4.494138081627907
+    },
+    {
+     "fold": [
+      1719792000,
+      1727740800
+     ],
+     "variant": "M7_XS_PREMIUM[H=8,q=0.333333,R=24]",
+     "train_t": 1.5694696230105847,
+     "oof_days": 92,
+     "oof_mean_bps": -14.809928192724367
+    },
+    {
+     "fold": [
+      1727740800,
+      1735689600
+     ],
+     "variant": "M7_XS_PREMIUM[H=8,q=0.333333,R=24]",
+     "train_t": 0.9708820985825168,
+     "oof_days": 92,
+     "oof_mean_bps": -6.789960500680452
+    },
+    {
+     "fold": [
+      1735689600,
+      1738368000
+     ],
+     "variant": "M7_XS_PREMIUM[H=8,q=0.333333,R=24]",
+     "train_t": 0.663755748322154,
+     "oof_days": 31,
+     "oof_mean_bps": -1.7949630497775249
+    }
+   ],
+   "oof": {
+    "days": 390,
+    "mean_bps_day": -1.8126919287158298,
+    "ann_return": -0.06616325539812778,
+    "ann_vol": 0.137689902697077,
+    "sharpe_ann": -0.4805236557083597,
+    "t": -0.49670741543807295,
+    "p_mean_le_0": 0.69675,
+    "ci95_mean_bps_day": [
+     -9.308802507471786,
+     5.4017762878282305
+    ],
+    "max_drawdown": 0.24448911451431862,
+    "total": -0.07069498521991736,
+    "pos_days": 0.4948717948717949,
+    "skew": 0.05340866040295778,
+    "kurt": 4.990233787152598
+   },
+   "positive_folds": 2,
+   "switches": 0,
+   "folds": 5,
+   "pbo": {
+    "pbo": 0.6048174048174049,
+    "combos": 12870,
+    "logit_median": -0.15415067982725822
+   },
+   "beta_to_market": -0.0036759880370725935,
+   "dsr": {
+    "sr": -0.025151757676825898,
+    "sr0": 0.08093392160129448,
+    "dsr": 0.018296589511025307
+   },
+   "p_holm": 0.69675,
+   "passes_sel": false,
+   "freeze_pick": {
+    "variant": "M7_XS_PREMIUM[H=8,q=0.333333,R=24]",
+    "params": {
+     "H": 8,
+     "q": 0.3333333333333333
+    },
+    "rebalance_h": 24,
+    "train_t": 0.6826494760398527
+   },
+   "placebo": {
+    "placebo_median_bps_day": -4.511692843245651,
+    "placebo_p95_bps_day": 2.833929245139414,
+    "reps": 50,
+    "strategy_oof_mean_bps_day": -1.8126919287158298,
+    "percentile": 0.66
+   }
+  }
+ },
+ "variants": {
+  "M7_XS_PREMIUM[H=8,q=0.2,R=8]": {
+   "family": "M7_XS_PREMIUM",
+   "mean_bps_day": -9.266515796779693,
+   "sharpe_ann": -1.4067579015601208,
+   "turnover_per_day": 3.12401813596119,
+   "avg_gross": 0.9667939624353908,
+   "avg_positions": 9.815976331360947,
+   "fees_total": -2.069762758315817,
+   "funding_total": 0.2881641086187813,
+   "price_total": 0.7709616426767507,
+   "delist_closes": 22
+  },
+  "M7_XS_PREMIUM[H=8,q=0.2,R=24]": {
+   "family": "M7_XS_PREMIUM",
+   "mean_bps_day": -0.9053220920747977,
+   "sharpe_ann": -0.16997872785373158,
+   "turnover_per_day": 1.1664995425249685,
+   "avg_gross": 0.9666931381904064,
+   "avg_positions": 9.813499111900533,
+   "fees_total": -0.7731290154189916,
+   "funding_total": 0.2659200169224779,
+   "price_total": 0.4080253052354928,
+   "delist_closes": 21
+  },
+  "M7_XS_PREMIUM[H=8,q=0.333333,R=8]": {
+   "family": "M7_XS_PREMIUM",
+   "mean_bps_day": -6.613822631858932,
+   "sharpe_ann": -1.3881055682780092,
+   "turnover_per_day": 2.5975652427817217,
+   "avg_gross": 0.9673779091368145,
+   "avg_positions": 17.532544378698226,
+   "fees_total": -1.720820142469421,
+   "funding_total": 0.1961861869290743,
+   "price_total": 0.8031362856790055,
+   "delist_closes": 34
+  },
+  "M7_XS_PREMIUM[H=8,q=0.333333,R=24]": {
+   "family": "M7_XS_PREMIUM",
+   "mean_bps_day": 1.5799236181721614,
+   "sharpe_ann": 0.38098312567286124,
+   "turnover_per_day": 0.9706185112938932,
+   "avg_gross": 0.966852359310388,
+   "avg_positions": 17.53197158081705,
+   "fees_total": -0.643080509456827,
+   "funding_total": 0.18267994986861325,
+   "price_total": 0.6318557303218382,
+   "delist_closes": 34
+  },
+  "M7_XS_PREMIUM[H=24,q=0.2,R=8]": {
+   "family": "M7_XS_PREMIUM",
+   "mean_bps_day": -0.5212310147479968,
+   "sharpe_ann": -0.07903425205525313,
+   "turnover_per_day": 1.5467710432900923,
+   "avg_gross": 0.9654701022828353,
+   "avg_positions": 9.799704142011834,
+   "fees_total": -1.0241671659412517,
+   "funding_total": 0.3078202935275708,
+   "price_total": 0.6589436093041426,
+   "delist_closes": 21
+  },
+  "M7_XS_PREMIUM[H=24,q=0.2,R=24]": {
+   "family": "M7_XS_PREMIUM",
+   "mean_bps_day": -0.1151233980562242,
+   "sharpe_ann": -0.020291489853984216,
+   "turnover_per_day": 0.9416837504613665,
+   "avg_gross": 0.9644643677501025,
+   "avg_positions": 9.812611012433393,
+   "fees_total": -0.6240912567849636,
+   "funding_total": 0.28565800064895885,
+   "price_total": 0.3253134853869344,
+   "delist_closes": 19
+  },
+  "M7_XS_PREMIUM[H=24,q=0.333333,R=8]": {
+   "family": "M7_XS_PREMIUM",
+   "mean_bps_day": -1.2014569496532552,
+   "sharpe_ann": -0.261485148945678,
+   "turnover_per_day": 1.2336527339514423,
+   "avg_gross": 0.9651549660733586,
+   "avg_positions": 17.498224852071004,
+   "fees_total": -0.8180855537692167,
+   "funding_total": 0.2111104273335714,
+   "price_total": 0.47542564047033586,
+   "delist_closes": 34
+  },
+  "M7_XS_PREMIUM[H=24,q=0.333333,R=24]": {
+   "family": "M7_XS_PREMIUM",
+   "mean_bps_day": 0.6454500910882032,
+   "sharpe_ann": 0.15393179390383127,
+   "turnover_per_day": 0.7774738491622899,
+   "avg_gross": 0.9646613205755467,
+   "avg_positions": 17.52486678507993,
+   "fees_total": -0.5157464612189834,
+   "funding_total": 0.19557755487018355,
+   "price_total": 0.38986848885144887,
+   "delist_closes": 35
+  },
+  "M7_XS_PREMIUM[H=72,q=0.2,R=8]": {
+   "family": "M7_XS_PREMIUM",
+   "mean_bps_day": -1.3655438457676854,
+   "sharpe_ann": -0.20909662169644197,
+   "turnover_per_day": 0.7130702543672266,
+   "avg_gross": 0.9609146760326408,
+   "avg_positions": 9.767751479289942,
+   "fees_total": -0.4728254529555861,
+   "funding_total": 0.3029121708567171,
+   "price_total": 0.020495251194534214,
+   "delist_closes": 18
+  },
+  "M7_XS_PREMIUM[H=72,q=0.2,R=24]": {
+   "family": "M7_XS_PREMIUM",
+   "mean_bps_day": 0.191274276852968,
+   "sharpe_ann": 0.03329703372777544,
+   "turnover_per_day": 0.4803172794596327,
+   "avg_gross": 0.9593582871948718,
+   "avg_positions": 9.769982238010657,
+   "fees_total": -0.3188508083663366,
+   "funding_total": 0.2868680979850825,
+   "price_total": 0.0522383606677439,
+   "delist_closes": 18
+  },
+  "M7_XS_PREMIUM[H=72,q=0.333333,R=8]": {
+   "family": "M7_XS_PREMIUM",
+   "mean_bps_day": 0.7229491176240184,
+   "sharpe_ann": 0.15928994342915093,
+   "turnover_per_day": 0.5781314396625082,
+   "avg_gross": 0.9601508784530203,
+   "avg_positions": 17.43698224852071,
+   "fees_total": -0.3839360887711626,
+   "funding_total": 0.2064309808792925,
+   "price_total": 0.2557217948381526,
+   "delist_closes": 31
+  },
+  "M7_XS_PREMIUM[H=72,q=0.333333,R=24]": {
+   "family": "M7_XS_PREMIUM",
+   "mean_bps_day": 1.4488610769349657,
+   "sharpe_ann": 0.3409297351395693,
+   "turnover_per_day": 0.38699390800876815,
+   "avg_gross": 0.9580682460822157,
+   "avg_positions": 17.44227353463588,
+   "fees_total": -0.2572581989403101,
+   "funding_total": 0.19542926428181367,
+   "price_total": 0.21902228862872736,
+   "delist_closes": 32
+  }
+ },
+ "market_benchmark": {
+  "days": 1089,
+  "mean_bps_day": 3.946823144725487,
+  "ann_return": 0.14405904478248027,
+  "ann_vol": 0.745308769781079,
+  "sharpe_ann": 0.19328773606782465,
+  "t": 0.3338657025039689,
+  "p_mean_le_0": 0.3685,
+  "ci95_mean_bps_day": [
+   -18.301654644952873,
+   27.381890442715545
+  ],
+  "max_drawdown": 1.2120431200869783,
+  "total": 0.42980904046060553,
+  "pos_days": 0.5224977043158862,
+  "skew": -0.4812749800365055,
+  "kurt": 6.348327015143968
+ },
+ "var_daily_sharpe_trials": 0.0009609255620192293,
+ "principal": null,
+ "alternative": null,
+ "best_candidate_if_none": null,
+ "rule": "media OOF > 0, Holm < 0,05 entre las que pasaron DEV y PBO \u2264 0,5",
+ "written_at": "2026-12-06T23:41:43.010969+00:00"
+}
