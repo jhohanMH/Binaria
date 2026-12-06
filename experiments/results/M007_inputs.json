@@ -19,6 +19,10 @@
   "dataset_id": "real_bars.ADAUSDT_PERP.a53544fbf632f4a9",
   "rows": 17520
  },
+ "ADAUSDT_PERP|premium|2022-01|2023-12": {
+  "dataset_id": "real_premium.ADAUSDT_PERP.3c2581b2fca0cd82",
+  "rows": 17472
+ },
  "ALICEUSDT_PERP|funding|2022-01|2023-12": {
   "dataset_id": "real_funding.ALICEUSDT_PERP.6a4971a4f63dd168",
   "rows": 2190
