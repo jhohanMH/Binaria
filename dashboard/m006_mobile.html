@@ -37,7 +37,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pos{color:var(--long)}.neg{color:var(--short)}
-.status{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.status{display:grid;grid-template-columns:12px 1fr;gap:8px;align-items:baseline;font-size:14px;color:var(--mute);margin-top:6px}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--flat);display:inline-block}
 .dot.ok{background:var(--long)}.dot.err{background:var(--short)}
 details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
@@ -126,11 +127,13 @@ function render(){
   $("dot-db").className="dot "+(L?"ok":"");
   $("st-db").textContent=L?`Señal calculada ${utc(L.computed_at_s)} UTC con funding de la API oficial de Binance`:"Señal: sin datos guardados todavía";
   const tb=$("hist").tBodies[0];tb.replaceChildren();
+  if(!(L&&L.recent_simulated_trades&&L.recent_simulated_trades.length)){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.className="empty";td.textContent="Sin operaciones simuladas en la ventana reciente.";tr.append(td);tb.append(tr)}
   for(const r of (L&&L.recent_simulated_trades||[]).slice().reverse()){
     const tr=document.createElement("tr");
     for(const [v,c] of [[utc(r.entry_time_s)],[r.side],[utc(r.exit_time_s)],[`${fmt(r.net_bps,1)} pb`,"n "+(r.net_bps>=0?"pos":"neg")],[r.stopped?"stop":"horizonte"]]){const td=document.createElement("td");td.textContent=v;if(c)td.className=c;tr.append(td)}
     tb.append(tr)}
   const vb=$("val").tBodies[0];vb.replaceChildren();
+  if(!(state.validation&&state.validation.length)){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.className="empty";td.textContent="La validación se publicará al terminar la selección y la confirmación.";tr.append(td);vb.append(tr)}
   for(const v of state.validation||[]){const tr=document.createElement("tr");
     for(const [x,c] of [[v.name],[String(v.trades),"n"],[`${fmt(v.mean_net_bps,1)} pb`,"n "+(v.mean_net_bps>=0?"pos":"neg")],[`${fmt(v.hit_rate*100,1)} %`,"n"],[fmt(v.p,3),"n"],[v.verdict]]){const td=document.createElement("td");td.textContent=x;if(c)td.className=c;tr.append(td)}
     vb.append(tr)}
@@ -140,7 +143,7 @@ function render(){
 
 function draw(){
   const s=$("chart"),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const rows=live?live.rows:[];if(rows.length<2){s.innerHTML="";return}
+  const rows=live?live.rows:[];if(rows.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="var(--mute)">Esperando precios en vivo de tu conector</text>`;return}
   const cl=rows.map(r=>+r[4]),ts=rows.map(r=>+r[0]/1000),lo=Math.min(...cl),hi=Math.max(...cl),pad=(hi-lo)*.08||1;
   const X=t=>12+(W-24)*(t-ts[0])/(ts[ts.length-1]-ts[0]),Y=v=>12+(H-36)*(1-(v-lo+pad)/(hi-lo+2*pad));
   let d="";cl.forEach((v,i)=>d+=(i?"L":"M")+X(ts[i]).toFixed(1)+" "+Y(v).toFixed(1));
