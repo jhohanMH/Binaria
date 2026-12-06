@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORACLE · señal ETH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mesa de operaciones, sobria y exacta; nada promete beneficios.
+   IDEA: un boleto de operación impreso (dirección, entrada, stop, salida) y la cinta de operaciones.
+   PICTURE: el boleto con la señal a todo color y el precio de 7 días con las entradas marcadas.
+   COLOUR y TYPE: blanco, tinta #0b0b10; verde #00a862 LARGO, rojo #c8102e CORTO, gris FUERA. Space Grotesk + Inter.
+   LAYOUT: una columna en el teléfono; estado, boleto, gráfico, historial, validación y notas. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef3ef);--mute:light-dark(#5b6168,#9aa8a0);--line:light-dark(#e6e8ea,#1d2a23);--card:light-dark(#f6f8f7,#0d1d15);--long:#00a862;--short:#c8102e;--flat:light-dark(#6b7078,#55605a);--warn:light-dark(#fff4e5,#2a1f0d);--warnink:light-dark(#7a4b00,#f3c77a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-0.01em}
+h1{font-size:clamp(28px,6.5vw,44px);line-height:1.08;margin:4px 0 8px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 10px}
+.band{padding:clamp(18px,4vw,44px) max(5vw,16px);max-width:1080px;margin:0 auto}
+.eyebrow{color:var(--mute);font-size:14px}
+.verdict{background:var(--warn);color:var(--warnink);border-radius:12px;padding:10px 14px;font-size:15px;margin:12px 0 0}
+.verdict b{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
+.tag b{color:var(--ink);font-weight:600}
+.ticket{border-radius:18px;padding:18px;color:#fff;background:var(--flat);display:grid;gap:14px}
+.ticket.long{background:var(--long)}.ticket.short{background:var(--short)}
+.ticket .big{font-size:clamp(38px,10vw,60px);line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.kv{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}
+.kv span{display:block;font-size:13px;opacity:.88}.kv strong{font-size:18px;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:240px;background:var(--card);border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--long)}.neg{color:var(--short)}
+.status{display:grid;grid-template-columns:12px 1fr;gap:8px;align-items:baseline;font-size:14px;color:var(--mute);margin-top:6px}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--flat);display:inline-block}
+.dot.ok{background:var(--long)}.dot.err{background:var(--short)}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);margin-top:10px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--long);outline-offset:2px}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:no-preference){.ticket{transition:background .4s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band">
+  <div class="eyebrow">ORACLE · ETHUSDT perpetuo (Binance USDⓈ-M) · panel de observación</div>
+  <h1 id="title">Cargando la señal…</h1>
+  <div class="eyebrow">Candidata H-023 «tendencia eficiente»: tendencia de 24 h con eficiencia ≥ 0,40, 48 h de tenencia, stop a 15 × ATR</div>
+  <p class="verdict"><b>NO CONFIRMADA.</b> En la prueba única sobre 2026 (datos no vistos) perdió −42,8 pb por operación. Solo para observar: no deposite dinero para esta estrategia.</p>
+  <div class="tags">
+    <span class="tag"><b>HISTÓRICO</b> = backtest y validación</span>
+    <span class="tag"><b>SIMULADO</b> = la regla aplicada a velas reales recientes</span>
+    <span class="tag"><b>REAL</b> = ninguna operación: esta página no envía órdenes</span>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="ticket" id="ticket">
+    <div><div style="font-size:14px;opacity:.92" id="ticket-label">Señal en la última vela cerrada (SIMULADO)</div><div class="big" id="side">—</div></div>
+    <div class="grid" id="ticket-grid"></div>
+    <div style="font-size:14px;opacity:.95" id="ticket-note"></div>
+  </div>
+  <div class="status" style="margin-top:10px"><span class="dot" id="dot-live"></span><span id="st-live">Conectando con tu conector de Binance (solo lectura)…</span></div>
+  <div class="status"><span class="dot" id="dot-bar"></span><span id="st-bar">Última vela cerrada: —</span></div>
+  <button id="approve" type="button" hidden>Permitir que el panel lea velas de Binance</button>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Precio de los últimos 7 días</h2>
+  <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Precio horario de ETHUSDT de los últimos 7 días con las entradas simuladas"></svg></div>
+  <p class="note">Línea: cierre horario del perpetuo (API oficial, por tu conector). Triángulos: entradas simuladas (verde LARGO, rojo CORTO). Discontinua: stop de la operación simulada abierta.</p>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Operaciones simuladas recientes</h2>
+  <table class="stack" id="hist"><thead><tr><th>Entrada (UTC)</th><th>Lado</th><th>Salida (UTC)</th><th class="n">Neto</th><th>Motivo</th></tr></thead><tbody></tbody></table>
+  <p class="note" id="hist-note">SIMULADO: la regla congelada sobre las velas que devuelve tu conector (≈ 20 días), con 0,05 % de comisión y 0,01 % de deslizamiento por lado. No incluye el funding (en el backtest, ≈ 0–2 pb por operación). No son operaciones ejecutadas.</p>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Validación (HISTÓRICO)</h2>
+  <table class="stack" id="val"><thead><tr><th>Tramo</th><th class="n">Operaciones</th><th class="n">Neto medio</th><th class="n">Acierto</th><th class="n">p</th><th>Veredicto</th></tr></thead><tbody></tbody></table>
+  <p class="note" id="val-note"></p>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Cómo leerla</h2>
+  <details open><summary>La regla</summary><p id="rule-text">—</p></details>
+  <details><summary>Con 50 USDT</summary><p id="cap-text">—</p></details>
+  <details><summary>Qué NO es</summary><p>No es una recomendación de inversión ni una promesa de rentabilidad. La estrategia no superó su prueba en datos no vistos. La página no puede operar: solo lee velas con tu conector, en solo lectura. Operar es decisión suya, en la app de Binance y bajo su responsabilidad.</p></details>
+  <details><summary>Cómo se actualiza</summary><p>Mientras la página está abierta, lee las velas de 1 h de ETHUSDT cada minuto con tu conector de Binance. Calcula la regla en el propio teléfono con el mismo código probado contra el backtest. No hace falta pedirle nada a Claude. La señal cambia solo al cierre de cada hora (UTC).</p></details>
+  <details><summary>Datos y licencias</summary><p>La señal en vivo usa la API oficial de Binance a través de tu conector. La investigación histórica usó Binance Vision bajo su licencia de investigación. Ningún dato de Vision se usa aquí. Detalle en el repositorio ORACLE: docs/research/M006_REPORT.md.</p></details>
+</section>
+
+<script type="application/json" id="validation">{"variant":"H023_EFFICIENT_TREND[L=24,er=0.4,h=48]","status":"NO CONFIRMADA — candidata en observación prospectiva (simulada); sin dinero real","rows":[{"name":"DEV 2022-2023 · walk-forward de la familia","trades":142,"mean_net_bps":41.69741144977928,"hit_rate":0.4295774647887324,"p":0.1225,"verdict":"No pasó el cribado (p ≥ 0,10)"},{"name":"Selección 2024-2025 · walk-forward","trades":185,"mean_net_bps":57.88105006922912,"hit_rate":0.518918918918919,"p":0.05075,"verdict":"No elegible; positiva pero no significativa"},{"name":"Holdout 2026 · congelada, prueba única","trades":98,"mean_net_bps":-42.7506428529925,"hit_rate":0.4387755102040816,"p":0.77475,"verdict":"NO CONFIRMADA"},{"name":"2026 enero-junio","trades":55,"mean_net_bps":-29.3820307878719,"hit_rate":0.4909090909090909,"p":0.653,"verdict":"—"},{"name":"2026 julio-noviembre","trades":43,"mean_net_bps":-59.85003037814674,"hit_rate":0.37209302325581395,"p":0.7855,"verdict":"—"},{"name":"Referencia: siempre largo 48 h (2026)","trades":166,"mean_net_bps":-40.31459527616137,"hit_rate":0.40963855421686746,"p":0.8755,"verdict":"Referencia"}],"note":"DEV y selección: walk-forward por familia (la variante se elige con datos anteriores a cada pliegue). Holdout 2026: la única prueba limpia, una sola vez, con la estrategia congelada y publicada antes: NO CONFIRMADA (media neta −42,8 pb por operación). Sin ventaja demostrada: no deposite dinero para esta estrategia.","rule_text":"Cada hora, al cierre de la vela de 1 h de ETHUSDT: si el rendimiento de las últimas 24 h es positivo (negativo) y su ratio de eficiencia |R_24h| / Σ|r_1h| ≥ 0.4 (tendencia limpia, poco ruido), se abre LARGO (CORTO). Entrada a mercado en la apertura siguiente; salida a mercado 48 h después; stop de protección a 15.0 × ATR relativo de 24 h desde la entrada (precio de marca). Sin solapes: mientras hay posición no se abre otra.","capital":{"min_order_notional_usdt_median":21.28,"stop_distance_median":0.1421,"risk_to_stop_pct_of_50_median":0.0607,"capital_needed_1_5pct_median":202.5,"capital_needed_1pct_median":303.7,"share_trades_allowed_at_50usdt":{"DEV":0.004807692307692308,"SELECCION":0.0,"HOLDOUT_2026":0.0}},"by_side":{"LARGO":{"trades":43,"mean_net_bps":-82.03104044905129,"hit_rate":0.3488372093023256},"CORTO":{"trades":55,"mean_net_bps":-12.040513823346538,"hit_rate":0.509090909090909}},"holdout_hit_rate":0.4387755102040816,"holdout_mean_net_bps":-42.7506428529925}</script>
+<script id="core">
+// Núcleo de la regla H-023: réplica exacta de oracle.futures (efficiency, simulate, open_position) y
+// oracle.live.sizing.size_position con los filtros de producción de ETHUSDT. Probado contra Python
+// en tests/test_dashboard_core.py. Sin DOM.
+const ORACLE_H023=(()=>{
+const P=Object.freeze({L:24,er:0.4,h:48,k:15,atrW:24,fee:0.0005,slip:0.0001,stopSlip:0.0003,minValid:0.8,capital:50,riskFrac:0.01,maxRiskFrac:0.015,maxNotionalFrac:0.5,maxMarginFrac:0.5,lev:1,minNotional:20,minQtyMilli:1});
+const HOUR=3600,RT=2*(P.fee+P.slip),fin=Number.isFinite;
+function grid(rows,nowS){
+  const last=Math.floor(nowS/HOUR)*HOUR-HOUR,m=new Map();
+  for(const k of rows||[]){if(!Array.isArray(k)||k.length<5)continue;const t=Math.floor(Number(k[0])/1000);if(fin(t)&&t<=last&&t%HOUR===0)m.set(t,k)}
+  if(!m.size)return null;
+  let t0=Infinity;for(const t of m.keys())if(t<t0)t0=t;
+  const n=(last-t0)/HOUR+1;if(n>5000)return null;
+  const g={n,t:new Array(n),o:new Float64Array(n),h:new Float64Array(n),l:new Float64Array(n),c:new Float64Array(n)};
+  for(let i=0;i<n;i++){const t=t0+i*HOUR,k=m.get(t);g.t[i]=t;g.o[i]=k?Number(k[1]):NaN;g.h[i]=k?Number(k[2]):NaN;g.l[i]=k?Number(k[3]):NaN;g.c[i]=k?Number(k[4]):NaN}
+  return g;
+}
+function roll(x,w){ // suma móvil con huecos: NaN si < 80 % de datos válidos (como roll_sum de Python)
+  const n=x.length,sum=new Float64Array(n).fill(NaN),cnt=new Float64Array(n);
+  if(w>n)return{sum,cnt};
+  const cs=new Float64Array(n+1),ok=new Float64Array(n+1);
+  for(let i=0;i<n;i++){cs[i+1]=cs[i]+(fin(x[i])?x[i]:0);ok[i+1]=ok[i]+(fin(x[i])?1:0)}
+  for(let i=w-1;i<n;i++){cnt[i]=ok[i+1]-ok[i+1-w];if(cnt[i]>=P.minValid*w)sum[i]=cs[i+1]-cs[i+1-w]}
+  return{sum,cnt};
+}
+function features(g){
+  const n=g.n,L=P.L,lc=Float64Array.from(g.c,Math.log),r1=new Float64Array(n).fill(NaN),lr=new Float64Array(n).fill(NaN),hl=new Float64Array(n);
+  for(let i=1;i<n;i++)r1[i]=lc[i]-lc[i-1];
+  for(let i=L;i<n;i++)lr[i]=Math.log(g.c[i]/g.c[i-L]);
+  const path=roll(r1.map(Math.abs),L).sum,er=lr.map((v,i)=>Math.abs(v)/path[i]);
+  for(let i=0;i<n;i++)hl[i]=(g.h[i]-g.l[i])/g.c[i];
+  const a=roll(hl,P.atrW),atr=a.sum.map((s,i)=>s/a.cnt[i]),side=new Int8Array(n);
+  for(let i=0;i<n;i++){if(er[i]>=P.er&&lr[i]>0)side[i]=1;else if(er[i]>=P.er&&lr[i]<0)side[i]=-1}
+  return{lr,er,atr,side};
+}
+function simulate(g,f){
+  const n=g.n,h=P.h,out=[];let free=0;
+  for(let i=0;i<n-h-1;i++){
+    if(!f.side[i]||i<free)continue;
+    const s=f.side[i],entry=g.o[i+1];let px=g.c[i+h],ok=fin(entry)&&fin(px);
+    for(let j=i+1;ok&&j<=i+h;j++)if(!fin(g.l[j]))ok=false;
+    if(!ok)continue;
+    let stopped=false,extra=0,last=i+h;
+    if(fin(f.atr[i])){const sp=entry*(1-s*P.k*f.atr[i]);
+      for(let j=i+1;j<=i+h;j++){if(s>0?g.l[j]<=sp:g.h[j]>=sp){px=j===i+1?sp:(s>0?Math.min(g.o[j],sp):Math.max(g.o[j],sp));extra=P.stopSlip-P.slip;stopped=true;last=j;break}}}
+    const gross=s*(px/entry-1);
+    out.push({entryI:i+1,exitI:last,side:s,gross,net:gross-RT-extra,stopped});
+    free=last;
+  }
+  return out;
+}
+function openPosition(g,f,done){
+  const n=g.n,h=P.h,free=done.length?done[done.length-1].exitI:0;
+  for(let i=0;i<n;i++){
+    if(!f.side[i]||i<free||i<n-h-1)continue;
+    const s=f.side[i],pending=i+1>=n,entry=pending?g.c[i]:g.o[i+1];
+    if(!fin(entry)||!fin(f.atr[i]))return null;
+    const stop=entry*(1-s*P.k*f.atr[i]);let hit=false;
+    for(let j=i+1;j<n;j++)if(s<0?g.h[j]>=stop:g.l[j]<=stop){hit=true;break}
+    return{side:s,decisionOpenS:g.t[i],entryTimeS:g.t[i]+HOUR,entryPrice:entry,pending,stopPrice:stop,stopDist:P.k*f.atr[i],exitTimeS:g.t[i]+(h+1)*HOUR,stopped:hit,lastClose:g.c[n-1],unrealized:pending?0:s*(g.c[n-1]/entry-1)};
+  }
+  return null;
+}
+function milliFloor(x){if(!(x>0))return 0;const s=x.toFixed(12),d=s.indexOf(".");return Number(s.slice(0,d))*1000+Number(s.slice(d+1,d+4))}
+function sizing(price,stopDist){ // size_position: cantidades en milésimas de ETH y precio en céntimos
+  if(!(price>0)||!(stopDist>0&&stopDist<0.5))return{ok:false,reason:"entrada inválida"};
+  const pc=Math.round(price*100),cap=P.capital*P.maxNotionalFrac*P.lev,notional=Math.min(P.capital*P.riskFrac/stopDist,cap);
+  let q=milliFloor(notional/price);
+  if(q*pc<P.minNotional*1e5||q<P.minQtyMilli){let c=Math.floor(P.minNotional*1e5/pc);while(c*pc<P.minNotional*1e5)c++;q=Math.max(c,P.minQtyMilli)}
+  const n=q*pc/1e5,risk=n*stopDist+2*n*P.fee,margin=n/P.lev,r={qtyMilli:q,notional:n,risk,riskFrac:risk/P.capital,margin,need:risk/P.maxRiskFrac,ok:false};
+  if(n>cap+1e-9)r.reason="minimo_supera_nocional";
+  else if(risk/P.capital>P.maxRiskFrac)r.reason="riesgo";
+  else if(margin>P.capital*P.maxMarginFrac)r.reason="margen";
+  else{r.reason="OK";r.ok=true}
+  return r;
+}
+function state(rows,nowMs){
+  const g=grid(rows,Math.floor(nowMs/1000));if(!g||g.n<P.L+2)return null;
+  const f=features(g),done=simulate(g,f),pos=openPosition(g,f,done),i=g.n-1;
+  return{n:g.n,lastOpenS:g.t[i],lastClose:g.c[i],signalNow:f.side[i],er:f.er[i],ret24:Math.expm1(f.lr[i]),atr:f.atr[i],
+    trades:done.map(d=>({entryTimeS:g.t[d.entryI],exitTimeS:g.t[d.exitI]+HOUR,side:d.side,netBps:d.net*1e4,stopped:d.stopped})),
+    pos,sizing:pos?sizing(pos.entryPrice,pos.stopDist):sizing(g.c[i],P.k*f.atr[i]),
+    series:{t:g.t.slice(Math.max(0,g.n-168)),c:Array.from(g.c.slice(Math.max(0,g.n-168)))}};
+}
+return Object.freeze({P,RT,grid,features,simulate,openPosition,sizing,state});
+})();
+</script>
+<script>
+{
+const C=ORACLE_H023,$=id=>document.getElementById(id);
+let V={};try{V=JSON.parse($("validation").textContent)}catch(e){V={}}
+const fmt=(x,d=2)=>x==null||!Number.isFinite(x)?"—":Number(x).toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const iso=s=>new Date(s*1000).toISOString();
+const when=s=>{const x=iso(s);return x.slice(8,10)+"/"+x.slice(5,7)+" "+x.slice(11,16)};
+const SIDE={1:"LARGO","-1":"CORTO",0:"FUERA"};
+const READS={symbol:"ETHUSDT",interval:"1h"},SERVER="Binance MCP",TOOL="futures_usds_klineCandlestickData";
+let rows=null,storedAt=null,limit=500,unwatch=null,mcp=null,st=null,liveMsg=null;
+
+function kv(label,value){const d=document.createElement("div");d.className="kv";const s=document.createElement("span");s.textContent=label;const b=document.createElement("strong");b.textContent=value;d.append(s,b);return d}
+function cell(tr,text,cls){const td=document.createElement("td");td.textContent=text;if(cls)td.className=cls;tr.append(td)}
+function emptyRow(tb,cols,text){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=cols;td.className="empty";td.textContent=text;tr.append(td);tb.append(tr)}
+function sizeText(z){
+  if(!z||z.reason==="entrada inválida")return["—","—"];
+  const q=fmt(z.qtyMilli/1000,3)+" ETH ≈ "+fmt(z.notional)+" USDT";
+  const r=fmt(z.risk)+" USDT ("+fmt(z.riskFrac*100,1)+" % de 50)";
+  return[z.ok?q:"no compatible (mínimo "+q+")",r];
+}
+function confText(side){
+  const b=V.by_side&&V.by_side[SIDE[side]];
+  if(!b)return"Confianza calibrada (2026, fuera de muestra): acierto "+fmt((V.holdout_hit_rate||0)*100,1)+" % y "+fmt(V.holdout_mean_net_bps,1)+" pb netos de media por operación. Sin ventaja demostrada.";
+  return"Confianza calibrada (2026, fuera de muestra): las señales "+SIDE[side]+" acertaron el "+fmt(b.hit_rate*100,1)+" % con "+fmt(b.mean_net_bps,1)+" pb netos de media ("+b.trades+" operaciones). Sin ventaja demostrada.";
+}
+
+function render(){
+  const now=Date.now()/1000,g=$("ticket-grid"),t=$("ticket");g.replaceChildren();
+  const livePx=rows&&rows.length?Number(rows[rows.length-1][4]):null;
+  if(!st){
+    t.className="ticket";$("side").textContent="—";
+    $("title").textContent=liveMsg?"Sin datos en vivo ahora":"Cargando la señal…";
+    $("ticket-note").textContent="Con datos en vivo, aquí aparecen la señal, la entrada, el stop, la salida y el tamaño para 50 USDT.";
+  }else{
+    const p=st.pos,open=p&&!p.stopped&&p.exitTimeS>now,closed=p&&!open;
+    const side=open?p.side:st.signalNow;
+    t.className="ticket "+(side>0?"long":side<0?"short":"");
+    $("side").textContent=open?SIDE[p.side]+" abierta":SIDE[st.signalNow];
+    if(open){
+      $("title").textContent="ETH: operación simulada "+SIDE[p.side]+" abierta hasta el "+when(p.exitTimeS)+" UTC";
+      const px=livePx??p.lastClose,un=p.side*(px/p.entryPrice-1)-C.RT,[q,r]=sizeText(st.sizing);
+      const usd=st.sizing&&st.sizing.qtyMilli?un*st.sizing.qtyMilli/1000*p.entryPrice:null;
+      g.append(kv("Entrada"+(p.pending?" (estimada)":""),fmt(p.entryPrice)+" · "+when(p.entryTimeS)),kv("Stop (precio de marca)",fmt(p.stopPrice)+" ("+fmt(p.stopDist*100,1)+" %)"),
+        kv("Objetivo","sin objetivo: salida por tiempo"),kv("Salida programada",when(p.exitTimeS)+" UTC"),kv("Tamaño con 50 USDT",q),kv("Riesgo hasta el stop",r),
+        kv("PnL estimado (neto de comisiones)",fmt(un*100)+" %"+(usd!=null?" ≈ "+fmt(usd)+" USDT":"")),kv("Precio",fmt(px)));
+    }else{
+      $("title").textContent=st.signalNow?"ETH: señal "+SIDE[st.signalNow]+" al cierre de las "+when(st.lastOpenS+3600).slice(6)+" UTC":"ETH: sin señal ahora (FUERA)";
+      const [q,r]=sizeText(st.sizing);
+      g.append(kv("Precio",fmt(livePx??st.lastClose)),kv("Rendimiento 24 h",fmt(st.ret24*100)+" %"),kv("Eficiencia 24 h (umbral 0,40)",fmt(st.er,2)),
+        kv("Tamaño con 50 USDT",q),kv("Riesgo hasta el stop",r));
+      if(closed)g.append(kv("Última simulada",SIDE[p.side]+(p.stopped?" cerrada por stop":" cerrada a las "+when(p.exitTimeS))));
+    }
+    $("ticket-note").textContent=confText(side)+(st.sizing&&st.sizing.reason==="riesgo"?" Con 50 USDT el motor se abstendría: el riesgo hasta el stop supera el 1,5 %; harían falta ≥ "+fmt(st.sizing.need,0)+" USDT.":"");
+    $("dot-bar").className="dot ok";
+    $("st-bar").textContent="Última vela cerrada: "+when(st.lastOpenS)+"–"+when(st.lastOpenS+3600).slice(6)+" UTC · la señal se evalúa a cada cierre de hora";
+  }
+  const tb=$("hist").tBodies[0];tb.replaceChildren();
+  const list=st?st.trades.slice():[];
+  if(st&&st.pos&&(st.pos.stopped||st.pos.exitTimeS<=now))list.push({entryTimeS:st.pos.entryTimeS,exitTimeS:st.pos.exitTimeS,side:st.pos.side,netBps:null,stopped:st.pos.stopped,last:true});
+  if(!list.length)emptyRow(tb,5,st?"Sin operaciones simuladas en la ventana de velas disponible.":"Esperando velas de tu conector.");
+  for(const r of list.reverse().slice(0,25)){const tr=document.createElement("tr");
+    cell(tr,when(r.entryTimeS));cell(tr,SIDE[r.side]);cell(tr,r.stopped&&r.last?"—":when(r.exitTimeS));
+    cell(tr,r.netBps==null?"—":fmt(r.netBps,1)+" pb","n "+(r.netBps==null?"":r.netBps>=0?"pos":"neg"));cell(tr,r.stopped?"stop":"horizonte 48 h");tb.append(tr)}
+  draw();
+}
+
+function renderStatic(){
+  const vb=$("val").tBodies[0];vb.replaceChildren();
+  if(!(V.rows&&V.rows.length))emptyRow(vb,6,"Validación no disponible.");
+  for(const v of V.rows||[]){const tr=document.createElement("tr");
+    cell(tr,v.name);cell(tr,String(v.trades),"n");cell(tr,fmt(v.mean_net_bps,1)+" pb","n "+(v.mean_net_bps>=0?"pos":"neg"));cell(tr,fmt(v.hit_rate*100,1)+" %","n");cell(tr,fmt(v.p,3),"n");cell(tr,v.verdict);vb.append(tr)}
+  $("val-note").textContent=V.note||"";
+  $("rule-text").textContent=V.rule_text||"—";
+  const c=V.capital||{};
+  $("cap-text").textContent="ETHUSDT exige al menos 20 USDT por orden, en pasos de 0,001 ETH (orden mínima ≈ "+fmt(c.min_order_notional_usdt_median,1)+" USDT, el 42 % de 50). El stop de esta regla está lejos: mediana "+fmt((c.stop_distance_median||0)*100,1)+" % del precio. Con la orden mínima, el riesgo hasta el stop es ≈ "+fmt((c.risk_to_stop_pct_of_50_median||0)*100,1)+" % de 50 USDT, por encima del máximo del 1,5 %: el motor se abstiene en casi todas las señales. Para respetar el 1,5 % harían falta ≈ "+fmt(c.capital_needed_1_5pct_median,0)+" USDT (≈ "+fmt(c.capital_needed_1pct_median,0)+" USDT para el 1 %). BTCUSDT no es compatible (orden mínima ≈ 88 USDT). Nunca 5× ni apalancamiento para compensar.";
+}
+
+function draw(){
+  const s=$("chart"),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  if(!st||st.series.c.filter(Number.isFinite).length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="var(--mute)">${esc(liveMsg?"Sin precios en vivo":"Esperando precios de tu conector")}</text>`;return}
+  const ts=st.series.t,cl=st.series.c,ok=cl.filter(Number.isFinite),lo=Math.min(...ok),hi=Math.max(...ok),pad=(hi-lo)*.08||1;
+  const X=t=>12+(W-24)*(t-ts[0])/Math.max(1,ts[ts.length-1]-ts[0]),Y=v=>12+(H-36)*(1-(v-lo+pad)/(hi-lo+2*pad));
+  let d="",pen=false;cl.forEach((v,i)=>{if(!Number.isFinite(v)){pen=false;return}d+=(pen?"L":"M")+X(ts[i]).toFixed(1)+" "+Y(v).toFixed(1);pen=true});
+  let out=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+  const marks=st.trades.map(r=>({t:r.entryTimeS,s:r.side}));if(st.pos)marks.push({t:st.pos.entryTimeS,s:st.pos.side});
+  for(const m of marks){const i=ts.indexOf(m.t);if(i<0||!Number.isFinite(cl[i]))continue;const x=X(ts[i]),y=Y(cl[i]),up=m.s>0;
+    out+=`<path d="M${(x-6).toFixed(1)} ${(up?y+13:y-13).toFixed(1)} L${(x+6).toFixed(1)} ${(up?y+13:y-13).toFixed(1)} L${x.toFixed(1)} ${(up?y+4:y-4).toFixed(1)}Z" fill="${up?"var(--long)":"var(--short)"}"/>`}
+  const p=st.pos;if(p&&!p.stopped&&p.exitTimeS>Date.now()/1000){const y=Y(p.stopPrice);if(y>4&&y<H-4)out+=`<line x1="12" x2="${W-12}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--short)" stroke-dasharray="5 5" stroke-width="1.5"/>`}
+  const last=ok[ok.length-1];out+=`<text x="${W-14}" y="${Math.max(14,Y(last)-8).toFixed(1)}" text-anchor="end" font-size="13" fill="var(--ink)">${esc(fmt(last))}</text>`;
+  if(W>520)out+=`<text x="12" y="${H-8}" font-size="12" fill="var(--mute)">${esc(when(ts[0]))}</text><text x="${W-12}" y="${H-8}" text-anchor="end" font-size="12" fill="var(--mute)">${esc(when(ts[ts.length-1]))} UTC</text>`;
+  s.innerHTML=out;
+}
+
+function setLive(ok,text){$("dot-live").className="dot "+(ok?"ok":"err");$("st-live").textContent=text;liveMsg=ok?null:text}
+const MSG={server_not_connected:"Añade el conector Binance en claude.ai → Ajustes → Conectores.",needs_reauth:"Vuelve a conectar Binance en claude.ai → Ajustes → Conectores.",
+  selection_required:"Tienes más de un conector Binance: elige cuál usar cuando Claude lo pregunte.",approval_required:"El panel necesita tu permiso para leer velas de Binance (solo lectura).",
+  not_in_manifest:"Desactivaste o rechazaste la lectura de velas para este panel.",blocked_by_policy:"Tu organización bloquea esta herramienta de Binance.",
+  server_unavailable:"Binance no responde ahora; se reintentará solo.",tool_error:"Binance devolvió un error al pedir las velas.",
+  not_granted:"Esta vista no permite usar conectores.",capability_disabled:"Esta vista no permite usar conectores.",capability_removed:"Esta vista no permite usar conectores."};
+const DENY=new Set(["needs_reauth","server_not_connected","blocked_by_policy","approval_required","not_in_manifest","selection_required","not_granted","capability_disabled","capability_removed","server_not_found"]);
+function accept(result){const p=result&&result.payload;
+  if(!Array.isArray(p)||!p.length){setLive(false,"Precio en vivo: Binance no devolvió velas.");return}
+  rows=p;storedAt=result.cache?result.cache.storedAt:Date.now();
+  st=C.state(rows,Date.now());
+  setLive(true,"Velas de tu conector de Binance (API oficial, solo lectura) · "+new Date(storedAt).toISOString().slice(11,16)+" UTC");
+  $("approve").hidden=true;render()}
+function onEvent(ev){
+  if(ev.type==="data"){accept(ev.result);return}
+  const e=ev.error||{},c=e.code;
+  if(c==="response_too_large"&&limit>200){limit=200;watch();return}
+  if(DENY.has(c)){rows=null;st=null}
+  setLive(false,"Precio en vivo: "+(MSG[c]||"no disponible ahora ("+(c||"error")+")."));
+  $("approve").hidden=c!=="approval_required";render()}
+function watch(){if(unwatch)unwatch();unwatch=mcp.watchTool(SERVER,TOOL,{...READS,limit},onEvent,{cache:{staleTime:50000,gcTime:3600000},refetchInterval:60000})}
+$("approve").addEventListener("click",async()=>{
+  if(!mcp)return;$("approve").disabled=true;
+  try{accept(await mcp.callTool(SERVER,TOOL,{...READS,limit},{cache:{staleTime:50000,gcTime:3600000}}))}
+  catch(e){const c=e&&e.code;setLive(false,"Precio en vivo: "+(MSG[c]||"no disponible ahora ("+(c||"error")+")."))}
+  finally{$("approve").disabled=false}});
+const ro=new ResizeObserver(draw);ro.observe($("fig"));
+setInterval(()=>{if(rows){st=C.state(rows,Date.now());render()}},60000);
+renderStatic();render();
+(async()=>{
+  if(!window.claude){setLive(false,"Precio en vivo: abra esta página en la app de Claude o en claude.ai para usar su conector.");render();return}
+  mcp=await claude.use("mcp");
+  if(!mcp){setLive(false,"Precio en vivo: el conector no está disponible en esta vista.");render();return}
+  watch();
+})();
+}
+</script>
+</body>
+</html>
