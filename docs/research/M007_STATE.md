@@ -1,35 +1,34 @@
 # Misión 007 — Punto de control para reanudar
 
-**Actualizado:** 2026-12-06 (etapa A en curso).
+**Actualizado:** 2026-12-06 23:45 UTC (etapa C: cribado DEV en ejecución).
 
-## Hecho
-- **Auditoría y capacidades:** `docs/research/M007_CAPABILITIES.md`.
-- **Prerregistro publicado** (`25ad42d`): `docs/research/PREREGISTRATION_M007.md`, con universo,
-  ventanas, criterios y capital.
-- **Motor de carteras y familias:**
-  - motor: `src/oracle/futures/multi.py` (11 pruebas);
-  - familias: `multi_families.py`, 10 familias y 102 variantes.
-- **Scripts:**
-  - universo: `experiments/m007_universe.py`;
-  - ingesta: `m007_data.py`;
-  - carga: `m007_common.py`;
-  - cribado y selección: `m007_screen.py`.
-- **Configuración de Claude Code:** `CLAUDE.md`, `.claude/` (7 especialistas, 3 skills, reglas y
-  hook `guard.py` que bloquea órdenes, cuenta, modo real, secretos y registros inmutables).
+## Hecho y publicado
+- **Prerregistro** (`25ad42d`) y **adenda** (`7b7fec8`): 14 familias y 126 variantes; criterios,
+  ventanas, confirmación y capital.
+- **Universo por regla** (`8a899b4`): top 30 por volumen de 2021-12, incluidos los retirados.
+- **Ingesta completa DEV + SELECCIÓN:** 165 conjuntos en `M007_inputs.json`. Calidad DEV ≥ 98 %
+  (LUNA 17 %, retirada).
+- **Motor** `multi.py` con las correcciones de la auditoría (`43bd982`). Familias en
+  `multi_families.py` y `multi_families_extra.py`; capital en `capital.py`.
+- **Informes de especialistas:**
+  - literatura y derechos;
+  - microestructura (ninguna familia de alta frecuencia);
+  - capital y filtros de producción;
+  - auditoría previa.
+- **Interrumpidos por el límite de uso:** funding/posicionamiento y ML. El director integró
+  M7_ML_RANK.
 
-## En curso
-- **Universo:** escaneo de Vision; resultado en `experiments/results/M007_universe.json`.
-- **Especialistas en marcha:**
-  - 1, literatura y derechos;
-  - 2, microestructura;
-  - 6, filtros de producción y capital;
-  - 7, auditoría previa al cribado.
+## En curso / siguiente
+1. `experiments/m007_screen.py --phase dev`: resultado en `experiments/results/M007_dev_screen.json`.
+   Publicarlo tal cual.
+2. `--phase sel`, solo con las familias que pasen DEV. Publicar.
+3. `experiments/m007_confirm.py --freeze`, publicar y después `--confirm`, una sola vez. La
+   confirmación ingiere 2025-02…2026-11 de los 28 activos sin BTC ni ETH; usar 3 procesos como en
+   la ingesta DEV.
+4. Capital (`capital.py` con la cartera congelada), panel, manual de Binance App, informe y
+   auditoría final.
 
-## Siguiente
-1. **Ingesta del universo:**
-   - DEV: `m007_data.py --start 2022-01 --end 2023-12`;
-   - SELECCIÓN: `--start 2024-01 --end 2025-01`.
-2. **Exploración en DEV** por los especialistas 3, 4 y 5.
-3. **Adenda de familias** y cribado `m007_screen.py --phase dev`, publicado.
-4. **Selección** (`--phase sel`), congelamiento, confirmación única, capital, panel y auditoría
-   final.
+## Lecciones operativas
+- El límite de uso de 5 h se agotó dos veces con 3-4 especialistas en paralelo: como mucho 1-2 a
+  la vez.
+- La ingesta va en 3 procesos con candado (`M007_inputs.json`), cada uno a ≥ 1 s entre peticiones.
