@@ -85,12 +85,23 @@ def load(ws: Workspace, dataset_id: str) -> pl.DataFrame:
 NEEDS_POSITIONING = {"H020_OI_PRICE", "H021_LIQ_CASCADE"}
 
 
-def validate(frozen: dict[str, Any]) -> None:
-    """Todo se comprueba ANTES de tocar el holdout (auditoría D, hallazgo 7)."""
-    sel = json.loads((ROOT / "experiments/results/EXP-0010_selection.json").read_text())
+def validate(frozen: dict[str, Any], reference: str = "EXP-0010") -> None:
+    """Todo se comprueba ANTES de tocar el holdout (auditoría D, hallazgo 7).
+
+    ``reference``: «EXP-0010» (principal seleccionada) o «EXP-0012» (mejor candidata, prerregistro
+    EXP-0012); el archivo congelado debe coincidir con lo que congeló ese experimento.
+    """
+    if reference == "EXP-0012":
+        sel = {
+            "frozen_principal": json.loads(
+                (ROOT / "experiments/results/EXP-0012_freeze.json").read_text()
+            ).get("frozen")
+        }
+    else:
+        sel = json.loads((ROOT / "experiments/results/EXP-0010_selection.json").read_text())
     ref = sel.get("frozen_principal")
     if not ref:
-        raise SystemExit("EXP-0010 no congeló ninguna principal: no hay nada que confirmar")
+        raise SystemExit(f"{reference} no congeló ninguna estrategia: no hay nada que confirmar")
     for k in ("asset", "family", "params", "stop_k"):
         if frozen.get(k) != ref.get(k):
             raise SystemExit(f"m006_frozen.json no coincide con EXP-0010 en {k!r}")
@@ -105,8 +116,14 @@ def validate(frozen: dict[str, Any]) -> None:
 
 
 def main() -> None:
+    import argparse  # noqa: PLC0415
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--reference", choices=("EXP-0010", "EXP-0012"), default="EXP-0010")
+    args = ap.parse_args()
+    out_path = OUT if args.reference == "EXP-0010" else OUT.with_name("EXP-0012_confirmation.json")
     frozen = json.loads(FROZEN.read_text())
-    validate(frozen)
+    validate(frozen, args.reference)
     asset, fam_name, params = frozen["asset"], frozen["family"], frozen["params"]
     fam = next(f for f in families() if f.name == fam_name)
     h = int(params["h"])
@@ -171,6 +188,11 @@ def main() -> None:
             panel.size, int(np.searchsorted(panel.t, ts(b))) + h + 1
         )  # incluye salidas tras el corte
         out["periods"][name] = summarize(panel, tr.select(m), lo, hi)
+    bl = simulate(panel, np.ones(panel.size), h, Costs())
+    m_bl = (panel.t[bl.entry_i] >= ts(H_LO)) & (panel.t[bl.entry_i] < ts(H_HI))
+    lo_b = int(np.searchsorted(panel.t, ts(H_LO)))
+    hi_b = min(panel.size, int(np.searchsorted(panel.t, ts(H_HI))) + h + 1)
+    out["benchmark_always_long_same_h"] = summarize(panel, bl.select(m_bl), lo_b, hi_b)
     full = out["periods"]["2026_FULL"]
     out["verdict"] = (
         "CONFIRMADA"
@@ -181,7 +203,8 @@ def main() -> None:
         else "NO_CONFIRMADA"
     )
     out["written_at"] = datetime.now(UTC).isoformat()
-    OUT.write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8")
+    out["reference"] = args.reference
+    out_path.write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8")
     print(json.dumps({k: out["periods"][k] for k in out["periods"]}, indent=1, default=float))
     print("VEREDICTO:", out["verdict"])
 
