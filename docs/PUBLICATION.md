@@ -101,6 +101,18 @@ Ejecución posterior:
 
 Verificación: `git ls-remote origin` → `refs/heads/main = 6d9ecd1…` = HEAD local. En HEAD, la huella combinada de los archivos congelados sigue siendo `a6e170fc…`, igual que en el prerregistro.
 
+## Publicación 5 — 2026-12-06: programa de descubrimiento (EXP-0005 → EXP-0007)
+
+| Hora GitHub (UTC) | Antes → después | Contenido |
+|---|---|---|
+| 01:16:51 | `e69b979` → `8d7a3fa` | Laboratorio, gobernanza y rejillas fijas, **antes** de explorar |
+| 02:11:03 | `8d7a3fa` → `917cd3c` | EXP-0005 y **prerregistro de EXP-0006/0007** (27 candidatas, SHA-256 `5bb57415…`), antes del cribado |
+| 03:09:36 | `917cd3c` → `c0741c0` | Resultado del cribado (5 avanzan), **antes** de descargar la reserva |
+| 03:10:34 | `c0741c0` → `269bf56` | Script de confirmación, **antes** de descargar la reserva |
+| 03:12:22 | `269bf56` → `e15d7f2` | Insumos de la reserva (primer acceso auditado 03:11Z) |
+| ver `git log` | `e15d7f2` → siguiente | Resultados de EXP-0007 (3 CONFIRMADAS), diagnósticos, H-017 → PENDIENTE_VALIDACION_PROSPECTIVA |
+
+
 ## Recomendaciones al titular del repositorio
 1. **Proteger `main`** (Settings → Rules → Rulesets, o Branch protection): bloquear force push, bloquear la eliminación de la rama y exigir pull request para los cambios. Hoy el repositorio no tiene reglas (`/rulesets` vacío).
 2. Publicar las etiquetas desde su equipo (comandos arriba) y protegerlas contra borrado (ruleset de etiquetas `prereg/*`, `audit/*`).

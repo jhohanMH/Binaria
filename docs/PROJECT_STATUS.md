@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Versión:** 1.3 · **Última actualización:** 2026-12-05 22:30Z (Mission 001: ORACLE-SR-01 prerregistrada, evaluada y RECHAZADA) · v1.0 en `docs/history/v1.0/PROJECT_STATUS.md`.
+**Versión:** 1.4 · **Última actualización:** 2026-12-06 03:20Z (programa de descubrimiento: 3 estrategias CONFIRMADAS en datos independientes de 2025; pendiente la validación prospectiva y la de la plataforma) · v1.0 en `docs/history/v1.0/PROJECT_STATUS.md`.
 
 ## Fases
 | Fase | Estado |
@@ -9,7 +9,8 @@
 | 1 — Núcleo de datos | 🟢 Velas spot de 1 s de BTCUSDT y ETHUSDT 2022-01-01 … 2025-02-18 ingeridas (38 meses por activo, SHA-256). Falta una fuente Forex; después de 2025-02-18 hay que reconstruir desde aggTrades |
 | 2 — Biblioteca y laboratorio | 🟡 Especificación en curso: módulo `features/` con pruebas de no anticipación (132 pruebas en verde) y borrador `knowledge/hypotheses/drafts/SPEC_DRAFT_v0.md` (no registrado). Evaluación con datos: no autorizada |
 | SR-01 (Mission 001) | 🔴 **Estrategia RECHAZADA** con la regla prerregistrada (EXP-0004): REFUTED en 6/6 celdas con pago 0,80. Hay reversión real pero pequeña (acierto de 51,2–54,6 % a 300/900 s según periodo), muy por debajo del 55,6 % de equilibrio. El motor, las pruebas y el prerregistro quedan como infraestructura reutilizable |
-| 3–7 | ⏳ No iniciadas. Diseño de un experimento de aprendizaje automático en `docs/strategies/EXP-0005_ML_DESIGN.md` (no ejecutado) |
+| Programa de descubrimiento (EXP-0005 → 0007) | 🟢 **3 estrategias con ventaja CONFIRMADA** en datos históricos independientes (2025-02-19 … 2025-12-31), con reglas prerregistradas: C13 (reversión horaria ETH, 15 min, 62,7 %), C20 (LightGBM BTC, 15 min, 60,9 %), C25 (reversión de 5 min con meta-modelo ETH, 15 min, 57,8 %). Referencia Binance spot; pendiente la prueba prospectiva y verificar el pago y la liquidación de la plataforma. `docs/strategies/ORACLE-CONFIRMED-2025.md` |
+| 3–7 | 🟡 Modelos en marcha (laboratorio `src/oracle/lab`); validación prospectiva programada; dinero real NO autorizado |
 
 ## Mission 001 — ORACLE-SR-01 (2026-12-05)
 | Elemento | Estado | Evidencia |

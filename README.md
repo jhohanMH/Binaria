@@ -6,7 +6,7 @@ Infraestructura de investigación cuantitativa para determinar, con evidencia re
 
 ## Estado
 Fase 0 completada y auditada (AUD-0001…0006) · núcleo de la Fase 1 corregido · Fase 2 autorizada solo para especificación.
-**ORACLE-SR-01** (primera estrategia, prerregistrada): **rechazada** en la prueba histórica EXP-0004. No existe ninguna estrategia con ventaja demostrada. Ver `docs/PROJECT_STATUS.md` y `audits/README.md`.
+**ORACLE-SR-01** (primera estrategia, prerregistrada): **rechazada** en EXP-0004. **Programa de descubrimiento** (EXP-0005 → EXP-0007): 3 estrategias con ventaja estadística **confirmada en datos históricos independientes** de 2025 (`docs/strategies/ORACLE-CONFIRMED-2025.md`). Pendiente: prueba prospectiva y verificación de pago y liquidación en la plataforma. Sin dinero real. Ver `docs/PROJECT_STATUS.md` y `audits/README.md`.
 
 ## Salvaguardas activas
 - **Ventanas protegidas** (`config/settings.yaml`): sandbox metodológico 2024-W01, holdout histórico ciego 2026-01-01→2026-12-01, exclusión 1–6 dic 2026 y prueba prospectiva desde 2026-12-06. La carga y la ingesta dentro de ellas exigen autorización nominal y quedan registradas en `logs/holdout_access.jsonl`.

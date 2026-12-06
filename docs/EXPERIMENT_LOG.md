@@ -173,3 +173,19 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
   - Los modelos de 300 s casi no operan en 2024 (39–95 operaciones): el régimen cambia la distribución de p̂.
 - **Siguiente paso:** EXP-0007, confirmación de C13, C20, C22, C25 y C26 en la reserva 2025, con Holm sobre 5, según el prerregistro §5.
 
+## EXP-0007 — Confirmación en la reserva 2025 — RESULTADO
+- **Ejecución:** 2026-12-06T03:12:37Z sobre `e15d7f2` (árbol limpio).
+  - Datos: velas de 1 min publicadas de [2025-02-19, 2026-01-01), 455.040 min por activo, descargados con acceso auditado tras publicar el cribado (`c0741c0`) y el script (`269bf56`).
+  - Salidas: `experiments/results/EXP-0007.json`, `docs/research/EXP-0007_CONFIRMATION.md`.
+- **Veredictos (prerregistrados):**
+  - **CONFIRMADAS 3 de 5:**
+    - C13 HOUR_REV[θ=2] ETH 900 s: 62,7 %, n = 271, EV(0,80) +0,129 [+0,027, +0,231];
+    - C20 GBM τ = 0,60 BTC 900 s: 60,9 %, n = 481, EV +0,097 [+0,021, +0,177];
+    - C25 meta REV_Z[k=5] τ = 0,57 ETH 900 s: 57,8 %, n = 2.380, EV +0,041 [+0,005, +0,078].
+    Holm = 0,0496 para las tres.
+  - **NO CONCLUYENTES:** C22 (conjunto BTC 900 s, 60,0 %, n = 250) y C26 (meta BTC 900 s, n = 93).
+- **Diagnósticos (no confirmatorios; `EXP-0007_diagnostics.json`):**
+  - C13 y C25 superan con claridad al aleatorio con la misma proporción CALL y al placebo de 24 h, y resisten 60 s de retraso;
+  - C20 opera PUT el 86 % de las veces: parte de su ventaja puede deberse a la tendencia de 2025.
+- **Consecuencia:** H-017 → VALIDADA_INTERNAMENTE → PENDIENTE_VALIDACION_PROSPECTIVA. Estrategias documentadas en `docs/strategies/ORACLE-CONFIRMED-2025.md`.
+

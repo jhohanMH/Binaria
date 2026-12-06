@@ -261,3 +261,16 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
 - **Decisión:** congelar las 27 candidatas que cumplen la regla mecánica y cribarlas una sola vez en 2024 + ADDITIONAL, según `docs/PREREGISTRATION_EXP-0006.md`. H-017 queda REGISTRADA.
 - **Licencia:** los modelos entrenados con datos de Binance Vision se guardan en local y no se publican (MODEL_DISTRIBUTION prohibida por prudencia). Se publican sus huellas.
 
+## DEC-035 — Primera ventaja confirmada en datos independientes; siguiente fase
+- **Hecho:** EXP-0007 confirma 3 candidatas (C13, C20, C25) con reglas fijadas antes de ver la reserva 2025. Es el primer resultado positivo de ORACLE.
+- **Alcance del resultado:** ventaja estadística sobre precios de referencia de Binance spot (MA0).
+  - **No** es rentabilidad demostrada en Quotex ni en otra plataforma.
+  - La significación es justa: Holm 0,0496.
+  - C20 tiene un posible componente de tendencia.
+- **Decisiones:**
+  1. **Congelar** C13, C20 y C25 tal como están. Cualquier mejora (combinarlas, filtrar por régimen, nuevas variables) es una candidata NUEVA y solo puede validarse con datos posteriores a su congelamiento (prospectiva).
+  2. **Prospectiva** de las 27 candidatas congeladas desde 2026-12-06T02:07Z, con puntos de control 2027-03-07 y 2027-06-07 y α = 0,025 por mirada. C13, C20 y C25 son las primarias.
+  3. **Prioridad de investigación:** medir el acuerdo de signo entre la referencia de la plataforma y Binance, y su pago real, sin acceso no autorizado.
+  4. **Continuidad del programa:** nuevas familias (variables de 1 s en tiempo real, microestructura, modelos secuenciales si se justifican) solo con descubrimiento en DEV y confirmación en datos nuevos.
+- **Prohibido:** dinero real, distribución de señales, martingala.
+
