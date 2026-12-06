@@ -22,7 +22,15 @@ from oracle.domain import Market, PriceType, UseCase, VolumeType
 from oracle.ingestion import binance_vision as bv
 from oracle.logging_setup import get_logger
 from oracle.quality.validators import QualityParams, assess
-from oracle.schemas import REAL_BARS, REAL_FUNDING, REAL_QUOTES, REAL_TRADES, TableSchema
+from oracle.schemas import (
+    REAL_BARS,
+    REAL_FUNDING,
+    REAL_POSITIONING,
+    REAL_PREMIUM,
+    REAL_QUOTES,
+    REAL_TRADES,
+    TableSchema,
+)
 from oracle.storage.datasets import DatasetManifest
 from oracle.workspace import Workspace
 
@@ -30,7 +38,13 @@ log = get_logger("ingestion.pipeline")
 
 BinanceDataType = Literal["klines", "aggTrades"]
 UMKind = Literal[
-    "klines_monthly", "fundingRate_monthly", "indexPriceKlines", "markPriceKlines", "bookTicker"
+    "klines_monthly",
+    "fundingRate_monthly",
+    "indexPriceKlines",
+    "markPriceKlines",
+    "bookTicker",
+    "metrics_daily",
+    "premiumIndexKlines_monthly",
 ]
 
 
@@ -178,7 +192,7 @@ def ingest_binance_um(
     if asset_cfg.source != bv.SOURCE or asset_cfg.venue != bv.VENUE_UM:
         raise ValueError(f"{asset} no está configurado como futuro USD-M de {bv.SOURCE}")
     symbol = asset.split("_", maxsplit=1)[0]
-    if kind in ("klines_monthly", "fundingRate_monthly"):
+    if kind in ("klines_monthly", "fundingRate_monthly", "premiumIndexKlines_monthly"):
         months = list(_months(start, end))
         last_day = date(
             months[-1].year + (months[-1].month == 12), months[-1].month % 12 + 1, 1
@@ -224,6 +238,31 @@ def ingest_binance_um(
             lambda c: bv.parse_funding(c, asset),
             QualityParams(),
             "binance_vision.parse_funding v1; mensual",
+        )
+    elif kind == "premiumIndexKlines_monthly":
+        plan = _Plan(
+            REAL_PREMIUM,
+            f"um_monthly_premiumIndexKlines_{interval}",
+            [
+                f"{b}/monthly/premiumIndexKlines/{symbol}/{interval}/"
+                f"{symbol}-{interval}-{m:%Y-%m}.zip"
+                for m in months
+            ],
+            lambda c: bv.parse_premium_klines(c, asset, interval),
+            QualityParams(),
+            f"binance_vision.parse_premium_klines({interval}) v1; mensual",
+        )
+    elif kind == "metrics_daily":
+        plan = _Plan(
+            REAL_POSITIONING,
+            "um_daily_metrics",
+            [
+                f"{b}/daily/metrics/{symbol}/{symbol}-metrics-{d:%Y-%m-%d}.zip"
+                for d in bv.days(start, end)
+            ],
+            lambda c: bv.parse_metrics(c, asset),
+            QualityParams(),
+            "binance_vision.parse_metrics v1; diaria; ratios vacías como nulos",
         )
     elif kind in ("indexPriceKlines", "markPriceKlines"):
         plan = _Plan(

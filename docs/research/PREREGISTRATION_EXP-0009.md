@@ -1,0 +1,72 @@
+# Prerregistro — EXP-0009 (Misión 006): descubrimiento de estrategias de FUTUROS en DEV
+
+**Escrito y publicado antes de ejecutar el cribado.** Fecha: 2026-12-06. El código que lo implementa
+(`src/oracle/futures/lab.py`, `hypotheses.py`, `ml.py`, `experiments/exp_0009_dev_screen.py`) se
+publica en el mismo commit; su SHA-256 queda en `experiments/results/EXP-0009_dev_screen.json`.
+
+## 1. Gobernanza de datos (verificada en `config/settings.yaml` y `logs/holdout_access.jsonl`)
+
+| Tramo | Uso en la Misión 006 | Estado |
+|---|---|---|
+| DEV 2022-01-01 … 2023-12-31 | **Descubrimiento** (este experimento) | Ya usado en EXP-0005 y EXP-0008 para OTRAS familias |
+| 2024-01-08 … 2025-02-18 | **Selección** (EXP-0010) | Visto en EXP-0006 y EXP-0008 (de forma descriptiva) |
+| Reserva 2025 (2025-02-19 … 2025-12-31) | **Selección** (EXP-0010), con acceso auditado | Abierta en EXP-0007/0008: **no** vale como confirmación |
+| Holdout 2026-01-01 … 2026-12-01 | **Confirmación única** de la estrategia CONGELADA y publicada | Intacto. Se informa por separado 2026-H1 (posible conocimiento previo del investigador) y 2026-H2 |
+| Semana sandbox 2024-W01, exclusión 2026-12-01…06 | No se usan | Protegidos |
+
+## 2. Datos y costes
+- **Datos:** perpetuos ETHUSDT (principal) y BTCUSDT de Binance Vision.
+  - **Velas de 1 h**, con volumen tomador comprador, número de operaciones y funding liquidado.
+  - **Prima** perpetuo/índice de 1 h.
+  - **Posicionamiento** cada 5 min: OI, ratios largo/corto global y de grandes operadores. Se usa
+    con 5 min de retraso.
+  - **Activo de contexto:** BTC para ETH y ETH para BTC.
+- **Costes:**
+  - comisión taker de 5 pb por lado (tarifa real de la cuenta, verificada por la API de producción);
+  - deslizamiento de 1 pb por lado y de 3 pb en stops;
+  - funding real liquidado durante la tenencia (al decidir solo se usa un funding liquidado ≥ 60 s antes).
+- **Ejecución simulada:**
+  - decisión al cierre de la vela y entrada en la apertura siguiente;
+  - salida al cierre de la vela i + h;
+  - sin solape de operaciones; huecos de datos dentro de la tenencia → no se opera.
+
+## 3. Hipótesis (familias, rejillas y horizontes FIJOS)
+H-018 FUNDING_CROWD, H-019 PREMIUM_REV, H-020 OI_PRICE, H-021 LIQ_CASCADE, H-022 TAKER_FLOW,
+H-023 EFFICIENT_TREND, H-024 SQUEEZE, H-025 SEASONAL_HOUR, H-026 FUNDING_SETTLE, H-027 LEAD_LAG,
+H-028 VARIANCE_RATIO: definiciones, mecanismos y rejillas en `src/oracle/futures/hypotheses.py`
+(290 variantes). Además:
+- **H-029 GBM:** LightGBM con 27 variables causales, h ∈ {8, 24}, umbral τ ∈ {0,55; 0,60; 0,65}
+  elegido en una validación interna temporal (`src/oracle/futures/ml.py`).
+- **Referencia:** siempre largo (h = 24).
+
+## 4. Protocolo de descubrimiento (DEV)
+- **Pliegues:** trimestrales de 2022-07 a 2023-12 (6), con entrenamiento expansivo desde 2022-01-01
+  y embargo de 2 días.
+- **Elección dentro de la familia, en cada pliegue:** la variante con mayor t de la media neta por
+  operación entre las operaciones que terminan antes del pliegue menos el embargo (mínimo 20). Se
+  aplica al pliegue. El resultado de la familia es su concatenación fuera de muestra (OOF), **no** el
+  del mejor parámetro a posteriori.
+- **Pasa el cribado DEV** una familia × activo que cumpla todo lo siguiente:
+  1. al menos 30 operaciones OOF;
+  2. media neta OOF > 0 y total neto OOF > 0;
+  3. p < 0,10 (unilateral, bootstrap de bloques de 7 días sobre el PnL diario OOF);
+  4. al menos 4 de 6 pliegues positivos.
+
+  El cribado es deliberadamente permisivo: la multiplicidad se controla en la selección y en la
+  confirmación.
+
+## 5. Etapas siguientes (fijadas ahora)
+- **Selección (EXP-0010, 2024-01-08 … 2025-12-31):** las familias que pasen siguen el mismo
+  walk-forward con 8 pliegues trimestrales (entrenamiento expansivo desde 2022-01).
+  - **Pasa** si: media neta OOF > 0; p de Holm < 0,05 sobre las familias × activo que avanzaron;
+    ≥ 5 de 8 trimestres positivos; ≥ 40 operaciones.
+  - **Principal:** la de mayor Sharpe diario OOF entre las que pasen, con preferencia por ETHUSDT.
+  - **Alternativa:** solo si también pasa y la correlación de su PnL diario con la principal es < 0,3.
+- **Congelamiento:** variante final = la que la regla de elección escoge con los datos anteriores a
+  2026-01-01. Se publican reglas, parámetros y huellas antes de abrir el holdout.
+- **Confirmación (holdout 2026):** una sola evaluación de la estrategia congelada.
+  - **CONFIRMADA** si la media neta por operación es > 0 y p < 0,05 (unilateral, bootstrap del PnL
+    diario).
+  - Se informan aparte 2026-H1 y 2026-H2.
+- **Si nada pasa:** no se declara ganadora. Se entrega la mejor candidata implementada, con el
+  motivo exacto por el que no alcanza los criterios.

@@ -1,0 +1,13 @@
+{
+ "source": "Binance MCP del usuario (API oficial de producción), solo consultas de lectura; recuperado 2026-12-06T05:32Z–05:34Z por el agente C",
+ "caveat": "exchangeInfo servido con serverTime ~26,7 h anterior a la hora en vivo: posible caché del MCP. El motor vuelve a leer los filtros al arrancar.",
+ "ETHUSDT": {"status": "TRADING", "tickSize": "0.01", "stepSize": "0.001", "minQty": "0.001", "marketMaxQty": "2000", "minNotional": "20", "percentPrice": ["0.9700", "1.0300"], "marketTakeBound": "0.03", "triggerProtect": "0.0300", "maxNumOrders": 200},
+ "BTCUSDT": {"status": "TRADING", "tickSize": "0.10", "stepSize": "0.001", "minQty": "0.001", "marketMaxQty": "120", "minNotional": "50", "percentPrice": ["0.9700", "1.0300"], "marketTakeBound": "0.03", "triggerProtect": "0.0300", "maxNumOrders": 200},
+ "commission_account": {"maker": "0.000200", "taker": "0.000500", "note": "tarifa de la cuenta conectada (equivale a VIP 0 sin descuento BNB)"},
+ "funding": {"interval_hours": 8, "cap_floor": "±0.00300", "settlements_utc": ["00:00", "08:00", "16:00"], "snapshot": {"ETHUSDT_last": "0.00005445", "BTCUSDT_last": "0.00007970"}},
+ "book_snapshot": {"ETHUSDT_spread_bps": 0.072, "BTCUSDT_spread_bps": 0.023, "note": "spread de 1 tick; despreciable frente a 10 pb de comisiones de ida y vuelta"},
+ "implications_50_usdt": [
+  "ETHUSDT: orden mínima 0,015 ETH (≈ 20,8 USDT a 1.388); tamaños válidos 0,015–0,018 ETH dentro del 50 % del capital.",
+  "BTCUSDT: paso 0,001 BTC ⇒ la orden mínima que cumple 50 USDT es 0,002 BTC (≈ 88 USDT): incompatible con 50 USDT (testnet usaba paso 0,0001)."
+ ]
+}

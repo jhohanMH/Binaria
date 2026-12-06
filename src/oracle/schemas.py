@@ -168,9 +168,61 @@ OTC_CONTRACTS = TableSchema(
     time_column="decision_ts",
 )
 
+# Posicionamiento del perpetuo USD-M (archivo diario ``metrics`` de Binance Vision, cada 5 min).
+# Las ratios pueden faltar en tramos de 2022 (el origen las deja vacías): se guardan como nulos.
+REAL_POSITIONING = TableSchema(
+    name="real_positioning",
+    market=Market.REAL,
+    columns={
+        "ts": TS,
+        "open_interest": pl.Float64,  # contratos abiertos en unidades del activo base
+        "open_interest_value": pl.Float64,  # en USDT
+        "top_trader_ls_accounts": pl.Float64,  # count_toptrader_long_short_ratio
+        "top_trader_ls_positions": pl.Float64,  # sum_toptrader_long_short_ratio
+        "global_ls_accounts": pl.Float64,  # count_long_short_ratio
+        "taker_ls_volume": pl.Float64,  # sum_taker_long_short_vol_ratio
+        "market": pl.String,
+        "source": pl.String,
+        "venue": pl.String,
+        "asset": pl.String,
+    },
+    key=("asset", "ts"),
+    time_column="ts",
+)
+
+# Índice de prima del perpetuo (premiumIndexKlines): (perpetuo − índice) / índice; puede ser < 0.
+REAL_PREMIUM = TableSchema(
+    name="real_premium",
+    market=Market.REAL,
+    columns={
+        "ts_open": TS,
+        "ts_close": TS,
+        "open": pl.Float64,
+        "high": pl.Float64,
+        "low": pl.Float64,
+        "close": pl.Float64,
+        "interval": pl.String,
+        "market": pl.String,
+        "source": pl.String,
+        "venue": pl.String,
+        "asset": pl.String,
+    },
+    key=("asset", "interval", "ts_open"),
+    time_column="ts_open",
+)
+
 ALL_SCHEMAS: dict[str, TableSchema] = {
     s.name: s
-    for s in (REAL_BARS, REAL_TRADES, REAL_QUOTES, REAL_FUNDING, OTC_QUOTES, OTC_CONTRACTS)
+    for s in (
+        REAL_BARS,
+        REAL_TRADES,
+        REAL_QUOTES,
+        REAL_FUNDING,
+        REAL_POSITIONING,
+        REAL_PREMIUM,
+        OTC_QUOTES,
+        OTC_CONTRACTS,
+    )
 }
 
 

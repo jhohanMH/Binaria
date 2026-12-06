@@ -13,6 +13,7 @@ Los klines NO contienen bid/ask: son precios de operaciones (LAST_TRADE).
 
 from __future__ import annotations
 
+import http.client
 import io
 import re
 import time
@@ -28,7 +29,16 @@ import polars as pl
 from oracle.config import NetworkCfg
 from oracle.domain import Market, PriceType, VolumeType
 from oracle.logging_setup import get_logger
-from oracle.schemas import REAL_BARS, REAL_FUNDING, REAL_QUOTES, REAL_TRADES, DType, validate_frame
+from oracle.schemas import (
+    REAL_BARS,
+    REAL_FUNDING,
+    REAL_POSITIONING,
+    REAL_PREMIUM,
+    REAL_QUOTES,
+    REAL_TRADES,
+    DType,
+    validate_frame,
+)
 from oracle.storage.raw_store import IntegrityError, sha256_bytes
 
 log = get_logger("ingestion.binance_vision")
@@ -113,7 +123,13 @@ class HttpClient:
                     raise RateLimitedError(f"{url}: HTTP {exc.code}") from exc
                 if exc.code < 500 or attempt >= self.cfg.max_retries:
                     raise
-            except (urllib.error.URLError, TimeoutError):
+            except (
+                urllib.error.URLError,
+                TimeoutError,
+                ConnectionError,
+                http.client.HTTPException,
+            ):
+                # Cortes de red y respuestas truncadas (p. ej., RemoteDisconnected) se reintentan.
                 if attempt >= self.cfg.max_retries:
                     raise
             attempt += 1
@@ -403,3 +419,78 @@ def days(start: date, end_inclusive: date) -> Iterable[date]:
     while d <= end_inclusive:
         yield d
         d += timedelta(days=1)
+
+
+def parse_metrics(zip_bytes: bytes, asset: str) -> pl.DataFrame:
+    """Normaliza un ZIP diario ``metrics`` de futuros USD-M al esquema ``real_positioning``.
+
+    El CSV trae cabecera y ``create_time`` como texto UTC («2022-01-01 00:05:00»). Las ratios
+    vacías («""») son ausencias del origen y quedan como nulos, nunca como cero.
+    """
+    raw = pl.read_csv(
+        io.BytesIO(_single_csv(zip_bytes)),
+        has_header=True,
+        infer_schema_length=0,  # todo como texto: se convierte explícitamente
+    )
+    num = {
+        "open_interest": "sum_open_interest",
+        "open_interest_value": "sum_open_interest_value",
+        "top_trader_ls_accounts": "count_toptrader_long_short_ratio",
+        "top_trader_ls_positions": "sum_toptrader_long_short_ratio",
+        "global_ls_accounts": "count_long_short_ratio",
+        "taker_ls_volume": "sum_taker_long_short_vol_ratio",
+    }
+    df = (
+        raw.select(
+            pl.col("create_time")
+            .str.strptime(pl.Datetime("us"), "%Y-%m-%d %H:%M:%S", strict=True)
+            .dt.replace_time_zone("UTC")
+            .alias("ts"),
+            *[
+                pl.when(pl.col(src).str.strip_chars() == "")
+                .then(None)
+                .otherwise(pl.col(src))
+                .cast(pl.Float64, strict=True)
+                .alias(dst)
+                for dst, src in num.items()
+            ],
+        )
+        .with_columns(
+            pl.lit(Market.REAL.value).alias("market"),
+            pl.lit(SOURCE).alias("source"),
+            pl.lit(VENUE_UM).alias("venue"),
+            pl.lit(asset).alias("asset"),
+        )
+        .select(list(REAL_POSITIONING.columns))
+    )
+    validate_frame(df, REAL_POSITIONING)
+    return df
+
+
+def parse_premium_klines(zip_bytes: bytes, asset: str, interval: str) -> pl.DataFrame:
+    """Normaliza un ZIP mensual ``premiumIndexKlines`` al esquema ``real_premium``."""
+    raw = _read(_single_csv(zip_bytes), _KLINE_COLS)
+    t_open, _ = _epoch_to_us(raw.get_column("open_time"))
+    t_close, _ = _epoch_to_us(raw.get_column("close_time"))
+    df = (
+        pl.DataFrame(
+            {
+                "ts_open": t_open.cast(pl.Datetime("us")).dt.replace_time_zone("UTC"),
+                "ts_close": t_close.cast(pl.Datetime("us")).dt.replace_time_zone("UTC"),
+                "open": raw["open"],
+                "high": raw["high"],
+                "low": raw["low"],
+                "close": raw["close"],
+            }
+        )
+        .with_columns(
+            pl.lit(interval).alias("interval"),
+            pl.lit(Market.REAL.value).alias("market"),
+            pl.lit(SOURCE).alias("source"),
+            pl.lit(VENUE_UM).alias("venue"),
+            pl.lit(asset).alias("asset"),
+        )
+        .select(list(REAL_PREMIUM.columns))
+    )
+    validate_frame(df, REAL_PREMIUM)
+    return df
