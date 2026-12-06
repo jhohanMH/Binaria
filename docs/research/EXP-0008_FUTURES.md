@@ -173,7 +173,14 @@ confirmarse en datos posteriores a su congelamiento.
 | Deslizamiento | 1 pb a mercado, 3 pb en stops (supuesto) | ⚠️ supuesto. El motor mide el real (`slippage_bps` en el diario) |
 | Elegibilidad regional | — | ⚠️ La API respondió 451 («restricted location», cláusula «b. Eligibility») desde el entorno de desarrollo. El usuario debe confirmar que su país y su cuenta pueden operar futuros |
 
-## 6. Conclusión
+## 6. Reproducibilidad
+Todos los scripts de EXP-0008 se reejecutaron y sus resultados coinciden con los publicados:
+- **descubrimiento y evaluación reciente:** sobre el commit limpio `2db5a27`, cifras idénticas;
+- **señales binarias como futuros y entrada maker:** dos veces, JSON idénticos byte a byte.
+
+Los artefactos congelados de EXP-0006/0007 se cargan con verificación SHA-256.
+
+## 7. Conclusión
 
 - Las tres señales confirmadas para binarias **no tienen ventaja neta como futuros**.
 - Las familias nativas de tendencia, ruptura y reversión **no superan el walk-forward**.

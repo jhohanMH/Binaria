@@ -18,7 +18,7 @@ preparación, y `oracle-live run --mode live` termina con «BLOQUEADO».
 | Repositorio | `main` publicado en GitHub hasta `1dd1592` (EXP-0007) antes de esta entrega; el resto se publica en esta entrega | `docs/PUBLICATION.md` |
 | SR-01 (EXP-0004) | REFUTED 6/6; H-016 RECHAZADA | `experiments/results/EXP-0004.json` |
 | C13, C20, C25 (EXP-0005 → 0007) | CONFIRMADAS **como señales binarias** sobre precios de referencia de Binance (Holm 0,0496); prospectiva desde 2026-12-06T02:07Z | `docs/strategies/ORACLE-CONFIRMED-2025.md` |
-| Reproducibilidad | Los scripts de EXP-0008 que usan los artefactos congelados se reejecutaron dos veces y sus JSON coinciden byte a byte. Los artefactos se cargan con verificación SHA-256 | `experiments/results/EXP-0008_*.json` |
+| Reproducibilidad | Todos los scripts de EXP-0008 se reejecutaron con resultados idénticos (descubrimiento y evaluación reciente sobre el commit limpio `2db5a27`). Los artefactos congelados se cargan con verificación SHA-256 | `experiments/results/EXP-0008_*.json` |
 | Pruebas | Suite completa en verde; ruff y mypy (estricto) sin incidencias | `uv run pytest`, `uv run ruff check`, `uv run mypy` |
 | Holdout 2026 | Sin tocar | `logs/holdout_access.jsonl` (local) |
 | Experimentos anteriores | Ninguno alterado ni repetido | `git log` |

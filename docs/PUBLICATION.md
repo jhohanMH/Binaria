@@ -113,6 +113,15 @@ Verificación: `git ls-remote origin` → `refs/heads/main = 6d9ecd1…` = HEAD 
 | ver `git log` | `e15d7f2` → siguiente | Resultados de EXP-0007 (3 CONFIRMADAS), diagnósticos, H-017 → PENDIENTE_VALIDACION_PROSPECTIVA |
 
 
+## Publicación 6 — 2026-12-06: misión final de despliegue (EXP-0008, motor `oracle-live`, NOT READY)
+
+| Hora GitHub (UTC) | Antes → después | Contenido |
+|---|---|---|
+| 05:01:58 | `1dd1592` → `2db5a27` | EXP-0008 (futuros), backtester de futuros, motor de ejecución `oracle-live` con pruebas, panel, autoprueba, manual, DEC-036/037 y decisión **NOT READY** |
+| ver `git log` | `2db5a27` → siguiente | Reproducción de EXP-0008 sobre el commit limpio `2db5a27` (cifras idénticas) y registro de esta publicación |
+
+Verificación: `git ls-remote origin` → `refs/heads/main = 2db5a27…` = HEAD local tras el primer envío. La hora es la del servidor de GitHub (API de actividad del repositorio).
+
 ## Recomendaciones al titular del repositorio
 1. **Proteger `main`** (Settings → Rules → Rulesets, o Branch protection): bloquear force push, bloquear la eliminación de la rama y exigir pull request para los cambios. Hoy el repositorio no tiene reglas (`/rulesets` vacío).
 2. Publicar las etiquetas desde su equipo (comandos arriba) y protegerlas contra borrado (ruleset de etiquetas `prereg/*`, `audit/*`).

@@ -191,7 +191,7 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
 
 
 ## EXP-0008 — Futuros perpetuos USDⓈ-M: selección y validación económica — RESULTADO
-- **Ejecución:** 2026-12-06, sobre el árbol de trabajo posterior a `1dd1592` (código de futuros aún sin publicar en ese momento; se publica en esta entrega, con las mismas cifras reproducidas).
+- **Ejecución:** 2026-12-06, primero sobre el árbol de trabajo posterior a `1dd1592` (código de futuros aún sin publicar). **Reproducción** sobre el commit publicado y limpio `2db5a27`: descubrimiento y evaluación reciente con cifras idénticas. `EXP-0008_discovery.json` registra ahora `code_version = 2db5a27…`. Los scripts de señales binarias y de entrada maker se reejecutaron dos veces con JSON idénticos byte a byte.
 - **Datos:** velas de 1 h y funding de perpetuos de Binance Vision 2022–2025 (`EXP-0008_inputs.json`). El descubrimiento usa solo DEV.
 - **Resultados** (`docs/research/EXP-0008_FUTURES.md`):
   - **Señales binarias C12, C13, C20 y C25 como futuros:** ventaja bruta de 0,6–6 pb frente a un coste de 7–11 pb → netas negativas en todos los periodos. Maker: selección adversa.
