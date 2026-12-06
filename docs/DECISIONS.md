@@ -306,3 +306,28 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
 - **No verificado:** ejecución en **Binance Demo Trading**. La API respondió 451 («restricted location») desde el entorno de desarrollo, y las claves de Demo deben crearse en el equipo del usuario. No se presenta la simulación como ejecución en Demo.
 - **Decisión: NOT READY.** No hay una estrategia con expectativa neta positiva demostrada; la ruta de binarias tampoco está habilitada (no hay plataforma legítima verificada). `live` queda bloqueado por código hasta que exista un certificado `READY_FOR_LIVE_PILOT` con la evidencia de `docs/LAUNCH_DECISION.md` §5, más la confirmación explícita del usuario.
 - **Prohibido:** dinero real, martingala, apalancamiento > 1× y credenciales en archivos versionados.
+
+## DEC-038 — Misión 006: programa de descubrimiento de futuros y gobernanza de ventanas
+- **Contexto:** la Misión 006 pide una estrategia propia de futuros (no traducir señales binarias), con validación sobre precios del perpetuo y el holdout 2026 protegido hasta congelar.
+- **Ventanas:**
+  - DEV 2022–2023: descubrimiento;
+  - 2024-01-08 … 2025-12-31: selección; la reserva 2025 ya no es confirmación, porque se abrió en EXP-0007/0008;
+  - holdout 2026: una sola confirmación de la estrategia congelada y publicada, informada por semestres (2026-H2 es posterior al corte de conocimiento del modelo).
+  Protocolo en `docs/research/PREREGISTRATION_EXP-0009.md`, publicado antes de ejecutar (`8b0e44e`, adenda `60ef600`).
+- **Mínimo privilegio en el acceso:** nuevo modo de carga `allow_only`. Abre solo la ventana nombrada, con motivo y auditoría, y recorta las demás. Así la selección lee la reserva 2025 sin tocar la semana sandbox 2024-W01, y la confirmación lee el holdout sin abrir nada más. Tiene pruebas.
+- **Datos nuevos** (Binance Vision, gobernados): posicionamiento (`metrics`: OI y ratios largo/corto cada 5 min, con ratios ausentes en tramos de 2022 guardadas como nulos) y prima perpetuo/índice de 1 h.
+- **Datos descartados:** profundidad del libro (solo desde 2023), mejores precios (solo 2023-05…2024-03) y liquidaciones (no publicadas para UM). No se simulan flujos de órdenes a partir de velas OHLC; el desequilibrio tomador sale del volumen tomador real de las velas.
+- **H-018** registrada (PROPOSE + REGISTER) antes del cribado.
+
+## DEC-039 — Derechos de datos: re-derivar con la API oficial antes de operar
+- **Hechos** (`docs/research/M006_DATA_RIGHTS.md`):
+  - los términos de Binance Vision (§2.4) extienden su régimen a modelos e indicadores derivados;
+  - §4.2 prohíbe usar los datos para operar en vivo;
+  - los términos de Binance contemplan sistemas de trading automatizados mediante la API (sujetos a sus términos).
+- **Decisión:**
+  - la investigación se hace con Vision (§4.1);
+  - una estrategia que vaya a operarse se re-deriva y comprueba con datos de la API oficial (conector Binance del usuario en solo lectura, o su clave);
+  - se prefieren insumos con historia completa en la API (velas, funding y prima);
+  - una estrategia que dependa de OI o ratios históricos necesitaría un proveedor con licencia antes de operarse;
+  - el panel móvil usa solo datos de la API oficial.
+- No es asesoramiento jurídico: el usuario debe confirmar su caso.
