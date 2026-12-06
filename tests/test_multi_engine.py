@@ -216,3 +216,19 @@ def test_tick_slippage_is_at_least_half_tick() -> None:
     costs = PortfolioCosts(fee=0.0, slippage=0.0001)
     run = simulate_portfolio(mp, np.array([5]), np.array([[1.0]]), costs, tick=np.array([1e-4]))
     assert run.fees.sum() == pytest.approx(-0.0025)
+
+
+def test_tick_slippage_on_forced_closes_uses_each_assets_own_tick() -> None:
+    px = np.full((40, 3), 100.0)
+    px[:, 2] = 0.02  # activo de precio bajo con tick grueso
+    mp = panel(px, spread=0.0)
+    for arr in (mp.o, mp.h, mp.l, mp.c):
+        arr[25:, 1:] = np.nan  # dos de tres activos dejan de cotizar
+    tick = np.array([0.01, 0.01, 1e-4])
+    costs = PortfolioCosts(fee=0.0, slippage=0.0001)
+    w = np.array([[0.2, 0.3, 0.5]])
+    run = simulate_portfolio(mp, np.array([5]), w, costs, tick=tick)
+    assert run.delist_closes == 2
+    # entrada: 0,2·1 pb + 0,3·1 pb + 0,5·25 pb; cierre forzado: 0,3·1 pb + 0,5·25 pb
+    expected = -(0.2 * 1e-4 + 0.3 * 1e-4 + 0.5 * 25e-4) - (0.3 * 1e-4 + 0.5 * 25e-4)
+    assert run.fees.sum() == pytest.approx(expected)

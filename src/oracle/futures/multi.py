@@ -266,7 +266,7 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
             gone = held & ~np.isfinite(mp.o[j])
             if gone.any():  # hueco o retirada: cierre al último cierre (= marca de la vela)
                 mk = marks[j, gone]
-                fees[j] -= float((np.abs(q[gone]) * mk * (costs.fee + slip(mk))).sum())
+                fees[j] -= float((np.abs(q[gone]) * mk * (costs.fee + slip(marks[j])[gone])).sum())
                 q[gone] = 0.0
                 stop_px[gone] = np.nan
                 n_delist += int(gone.sum())
