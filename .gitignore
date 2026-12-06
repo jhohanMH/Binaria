@@ -11,3 +11,6 @@ logs/
 # Secretos: nunca en el repositorio.
 .env
 *.key
+
+# candados locales de la ingesta paralela
+experiments/results/*.lock
