@@ -125,6 +125,46 @@ REAL:
     verification: VERIFIED
     license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
 
+  - asset: MATICUSDT_PERP
+    display: MATIC/USDT perpetuo USD-M (universo M007)
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: SOLUSDT_PERP
+    display: SOL/USDT perpetuo USD-M (universo M007)
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: GALAUSDT_PERP
+    display: GALA/USDT perpetuo USD-M (universo M007)
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: 1000SHIBUSDT_PERP
+    display: 1000SHIB/USDT perpetuo USD-M (universo M007)
+    source: binance_vision
+    venue: BINANCE_USDM_FUTURES
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
 OTC:
   - asset: EURUSD_OTC
     display: EUR/USD (OTC)
