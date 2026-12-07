@@ -67,6 +67,50 @@ def months_available(sym: str) -> list[str]:
     return sorted(set(re.findall(r"-(\d{4}-\d{2})\.zip</Key>", body)))
 
 
+def days_available(sym: str, month: str) -> list[str]:
+    """Días con archivo DIARIO de velas spot de 1 h en ``month`` (AAAA-MM)."""
+    q = urllib.parse.urlencode({"prefix": f"data/spot/daily/klines/{sym}/1h/{sym}-1h-{month}-"})
+    time.sleep(1.0)
+    req = urllib.request.Request(
+        f"{d7.LIST_URL}?{q}", headers={"User-Agent": "ORACLE-research/0.1"}
+    )
+    with urllib.request.urlopen(req, timeout=60) as r:
+        body = r.read().decode()
+    return sorted(set(re.findall(r"-(\d{4}-\d{2}-\d{2})\.zip</Key>", body)))
+
+
+def day_runs(days: list[str]) -> list[tuple[str, str]]:
+    """Tramos de días consecutivos (AAAA-MM-DD) → [(primero, último), ...]."""
+    out: list[tuple[str, str]] = []
+    for d in sorted(days):
+        if (
+            out
+            and date.fromisoformat(d).toordinal() == date.fromisoformat(out[-1][1]).toordinal() + 1
+        ):
+            out[-1] = (out[-1][0], d)
+        else:
+            out.append((d, d))
+    return out
+
+
+def _ingest_days(sym: str, lo: str, hi: str, allow: tuple[str, ...], reason: str) -> None:
+    key = f"{sym}|spot_klines|{lo}|{hi}"
+    if key in load_done():
+        return
+    man = ingest_binance(
+        Workspace.open(ROOT),
+        symbol=sym,
+        data_type="klines",
+        start=date.fromisoformat(lo),
+        end=date.fromisoformat(hi),
+        interval="1h",
+        allow_windows=allow,
+        reason=reason or None,
+    )
+    record(key, {"dataset_id": man.dataset_id, "rows": man.n_rows, "files": "diarios"})
+    print(f"{key} → {man.dataset_id} ({man.n_rows} filas, diarios)", flush=True)
+
+
 def load_done() -> dict[str, Any]:
     data: dict[str, Any] = json.loads(INPUTS.read_text()) if INPUTS.exists() else {}
     return data
@@ -124,7 +168,15 @@ def main() -> None:
     allow = tuple(w for w in a.allow.split(",") if w)
     for sym in [s for s in a.symbols.split(",") if s]:
         ensure_spot(sym)
-        for lo, hi in d7.ranges(months_available(sym), a.start, a.end):
+        monthly = months_available(sym)
+        # Regla M008: un mes del rango sin archivo MENSUAL todavía (Vision lo publica días después
+        # de cerrar el mes) se ingiere con sus archivos DIARIOS, por tramos de días consecutivos.
+        if monthly:
+            for m in _months(max(a.start, monthly[0]), a.end):
+                if m not in monthly:
+                    for lo, hi in day_runs(days_available(sym, m)):
+                        _ingest_days(sym, lo, hi, allow, a.reason)
+        for lo, hi in d7.ranges(monthly, a.start, a.end):
             try:
                 _ingest(sym, lo, hi, allow, a.reason)
             except IntegrityError as e:
