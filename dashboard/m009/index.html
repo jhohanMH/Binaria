@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORACLE · panel M009</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cuaderno de laboratorio; exacto, sin promesas; lo que no está demostrado se dice.
+   IDEA: libro de bitácora de un laboratorio: cada señal se apunta antes de saber el resultado.
+   PICTURE: la señal binaria en vivo (C13/C25) con su z, la hora de la marca y el registro sellado.
+   COLOUR y TYPE: blanco/tinta del panel ORACLE; verde CALL #00a862, rojo PUT #c8102e, ámbar avisos. Space Grotesk + Inter.
+   LAYOUT: una columna: señal en vivo, registro demo, libro prospectivo, ETH TREND, comparación, hallazgos, exportar. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef3ef);--mute:light-dark(#5b6168,#9aa8a0);--line:light-dark(#e6e8ea,#1d2a23);--card:light-dark(#f6f8f7,#0d1d15);--call:#00a862;--put:#c8102e;--warn:light-dark(#fff4e5,#2a1f0d);--warnink:light-dark(#7a4b00,#f3c77a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-0.01em}
+h1{font-size:clamp(28px,6.5vw,40px);line-height:1.08;margin:4px 0 8px;text-wrap:balance}h2{font-size:20px;margin:0 0 10px}
+.band{padding:clamp(18px,4vw,36px) max(5vw,16px);max-width:1080px;margin:0 auto}
+.eyebrow,.note{color:var(--mute);font-size:14px}
+.verdict{background:var(--warn);color:var(--warnink);border-radius:12px;padding:12px 14px;font-size:15px;margin:12px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}.tag b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--card);border-radius:12px;padding:10px 12px}.kpi span{display:block;font-size:13px;color:var(--mute)}.kpi strong{font-size:20px;font-variant-numeric:tabular-nums}
+.sig{font:700 clamp(30px,8vw,48px)/1.1 "Space Grotesk",Inter,sans-serif}.CALL{color:var(--call)}.PUT{color:var(--put)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+input,select,textarea{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;margin-top:8px}
+button.ghost{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px solid var(--call);outline-offset:2px}
+.status{font-size:14px;color:var(--mute);margin-top:6px}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band">
+  <div class="eyebrow">ORACLE · Misión 009 · señales binarias, registro demo, ETH TREND y hallazgos</div>
+  <h1>Bitácora prospectiva: se apunta antes de saber</h1>
+  <p class="verdict" id="verdict">Ninguna estrategia tiene ventaja demostrada en una plataforma. C13, C25 y C20 superaron una confirmación histórica con precios de Binance y un contrato hipotético (pago 0,80); su prueba prospectiva acaba de empezar. Practique solo en DEMO.</p>
+  <div class="tags"><span class="tag"><b>HISTÓRICO</b> = validación pasada</span><span class="tag"><b>SIMULADO</b> = referencia Binance (contrato MA0)</span><span class="tag"><b>DEMO</b> = lo que usted anota de una cuenta demo</span><span class="tag"><b>REAL</b> = deshabilitado</span></div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Señal en vivo (ETHUSDT spot, velas de 1 min)</h2>
+  <div class="kpis" id="live"></div>
+  <p class="status" id="st">Conectando con su conector de Binance (solo lectura de velas)…</p>
+  <p class="note">C13: solo a las HH:00 UTC; CALL si z15 ≤ −2, PUT si z15 ≥ +2. C25: evento base si |z5| ≥ 2; el filtro de su meta-modelo se resuelve al día siguiente (T+1) con datos anteriores a la señal. C20 solo se evalúa T+1. Vencimiento 15 min; entrada en la apertura del minuto siguiente. Cada señal se guarda aquí <b>antes</b> de su resultado.</p>
+  <table class="stack" id="lt"><thead><tr><th>Señal (UTC)</th><th>Estrategia</th><th>Dirección</th><th class="n">z</th><th>Resultado referencia (Binance)</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Registrar una operación DEMO</h2>
+  <form id="f">
+    <label>Estrategia<select name="strategy"><option>C13</option><option>C25</option><option>C20</option><option>otra</option></select></label>
+    <label>Hora de la señal (UTC)<input name="signal" placeholder="2026-12-08 14:00"></label>
+    <label>Plataforma<input name="platform" placeholder="nombre de la plataforma"></label>
+    <label>Tipo de precio<select name="venue"><option value="MERCADO_REAL">Mercado real (cotización externa)</option><option value="OTC">OTC / precio propio</option><option value="DESCONOCIDO">Desconocido</option></select></label>
+    <label>Dirección<select name="dir"><option>CALL</option><option>PUT</option></select></label>
+    <label>Pago ofrecido (%)<input name="payout" inputmode="decimal" placeholder="82"></label>
+    <label>Precio de entrada (plataforma)<input name="entry" inputmode="decimal"></label>
+    <label>Precio de cierre (plataforma)<input name="exit" inputmode="decimal"></label>
+    <label>Resultado<select name="result"><option>WIN</option><option>LOSS</option><option>TIE</option><option value="NO_EJECUTADA">No ejecutada</option></select></label>
+    <label>Hora de ejecución (UTC)<input name="exec" placeholder="2026-12-08 14:00:20"></label>
+    <label style="grid-column:1/-1">Notas<textarea name="notes" rows="2"></textarea></label>
+    <div><button type="submit">Guardar (cuenta DEMO)</button></div>
+  </form>
+  <p class="status" id="fst"></p>
+  <table class="stack" id="dt"><thead><tr><th>Señal</th><th>Estrategia</th><th>Plataforma</th><th>Tipo</th><th>Dirección</th><th class="n">Pago</th><th>Resultado</th><th>Referencia Binance</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Libro prospectivo (SIMULADO, referencia Binance T+1)</h2>
+  <p class="note" id="lb-note"></p>
+  <table class="stack" id="lb"><thead><tr><th>Estrategia</th><th class="n">Operaciones</th><th class="n">Acierto</th><th class="n">Equilibrio</th><th class="n">e-valor / umbral</th><th class="n">Intervalo siempre válido</th><th>Estado</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>ETH TREND (auditoría independiente)</h2>
+  <p id="eth"></p>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Comparación de estrategias e hipótesis</h2>
+  <table class="stack" id="cmp"><thead><tr><th>Estrategia / hipótesis</th><th>Evidencia</th><th>Estado</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Exportar para auditoría cruzada</h2>
+  <p class="note">Copia en JSON sus señales en vivo, sus operaciones demo y el resumen del libro, para pegarlo en ChatGPT o enviarlo a Claude.</p>
+  <button type="button" class="ghost" id="exp">Copiar JSON</button> <span class="status" id="est"></span>
+  <details><summary>Qué hace y qué no hace esta página</summary><p>Lee velas de ETHUSDT spot con su conector de Binance (solo lectura) y guarda sus registros en el almacenamiento privado del panel (solo su cuenta los ve). No envía órdenes, no conecta con ninguna plataforma de opciones y no transfiere fondos. Una plataforma OTC usa precios propios: su resultado puede diferir del de Binance y aquí se registra por separado.</p></details>
+  <p class="note" id="updated"></p>
+</section>
+
+<script type="application/json" id="data">{"binary":{"protocol":"PREREGISTRATION_EXP-0006 §6 + PREREGISTRATION_M009_BINARY","frozen_at":"2026-12-06T02:07:10.416432+00:00","data_days":["2026-11-22","2026-12-06"],"payout":0.8,"checkpoints":["2027-03-07","2027-06-07"],"strategies":{"C13":{"label":"HOUR_REV[theta=2]","asset":"ETHUSDT","trades":0,"ties":0,"n_nontie":0,"wins":0,"losses":0,"win_rate":null,"breakeven":0.5555555555555556,"e_value":1.0,"threshold":60.0,"cs_low":5e-05,"cs_high":0.99995,"alpha":0.016666666666666666,"state":"EN_CURSO"},"C20":{"label":"GBM(tau=0.6)","asset":"BTCUSDT","trades":3,"ties":0,"n_nontie":3,"wins":2,"losses":1,"win_rate":0.6666666666666666,"breakeven":0.5555555555555556,"e_value":0.8200000100000003,"threshold":60.0,"cs_low":0.038,"cs_high":0.9986,"alpha":0.016666666666666666,"state":"EN_CURSO"},"C25":{"label":"META[REV_Z[k=5,theta=2]](tau=0.57)","asset":"ETHUSDT","trades":4,"ties":0,"n_nontie":4,"wins":2,"losses":2,"win_rate":0.5,"breakeven":0.5555555555555556,"e_value":0.4879999989583337,"threshold":60.0,"cs_low":0.0242,"cs_high":0.9758,"alpha":0.016666666666666666,"state":"EN_CURSO"}},"ledger_head":"b331dddde6c4a49604194eeb958cb7a6e2c6838e6fdb54d826cf805d17fd1c38","ledger_added":7,"code_version":"411be8e75c54c1b20c473c2c2e162fe310d67eaf+dirty","written_at":"2026-12-07T04:35:40.177582+00:00"},"eth_trend":"Auditoría independiente en curso (M009, línea B).","compare":[{"name":"C13 · reversión en la marca horaria (ETH, 15 min)","evidence":"Confirmación histórica 2025: 62,7 % (n 271), EV +0,129 con pago 0,80","state":"Prospectiva en curso"},{"name":"C25 · reversión de 5 min con meta-modelo (ETH, 15 min)","evidence":"Confirmación 2025: 57,8 % (n 2.380), EV +0,041","state":"Prospectiva en curso"},{"name":"C20 · LightGBM (BTC, 15 min)","evidence":"Confirmación 2025: 60,9 %, pero 86 % PUT; posible sesgo de tendencia","state":"Prospectiva; sesgo direccional en estudio"},{"name":"ETH TREND v8.3 (paquete del usuario)","evidence":"Auditoría independiente en curso","state":"EN_AUDITORÍA"},{"name":"M8 carry cubierto pasivo","evidence":"Desarrollo +0,81 pb/día; confirmación -0.065 pb/día (p 0.77)","state":"C · observación simulada"},{"name":"H1-H5 (familia de descubrimiento ETH)","evidence":"Registradas sin atribuirles ventaja","state":"Descubrimiento"}],"written_at":"2026-12-07T04:37:33.550291+00:00"}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let D={};try{D=JSON.parse($("data").textContent)}catch(e){D={}}
+const fmt=(x,d=2)=>x==null||!Number.isFinite(Number(x))?"—":Number(x).toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
+const iso=ms=>new Date(ms).toISOString().slice(0,16).replace("T"," ");
+let live=[],demo=[],db=null,K=[],lastErr="";
+function cell(tr,t,c){const td=document.createElement("td");td.textContent=t;if(c)td.className=c;tr.append(td)}
+function kpi(l,v,c){const d=document.createElement("div");d.className="kpi";const s=document.createElement("span");s.textContent=l;const b=document.createElement("strong");b.textContent=v;if(c)b.className=c;d.append(s,b);return d}
+// Variables idénticas a src/oracle/lab/features.py (σp = desviación de r(t−64)…r(t−5), ddof 1)
+function zAt(k,t,k0){const lr=i=>Math.log(k[i].c/k[i-1].c);const r=[];for(let i=t-64;i<=t-5;i++)r.push(lr(i));const m=r.reduce((a,b)=>a+b,0)/r.length;const sd=Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/(r.length-1));return Math.log(k[t].c/k[t-k0].c)/(sd*Math.sqrt(k0))}
+function okWindow(k,t){if(t<306)return false;for(let i=t-305;i<=t;i++){if(k[i].o_t-k[i-1].o_t!==60000||!(k[i].n>0))return false}return true}
+function outcome(k,ot,dir){const e=k.find(x=>x.o_t===ot+60000),x=k.find(x=>x.o_t===ot+15*60000);if(!e||!x)return null;const pe=Math.round(e.o*100)/100,px=Math.round(x.c*100)/100;if(px===pe)return"TIE";return(px>pe)===(dir==="CALL")?"WIN":"LOSS"}
+function signals(k){const out=[];const now=Date.now();for(let t=306;t<k.length;t++){if(k[t].o_t+60000>now||!okWindow(k,t))continue;const st=k[t].o_t+60000;const z15=zAt(k,t,15),z5=zAt(k,t,5);
+  if(new Date(st).getUTCMinutes()===0&&Math.abs(z15)>=2)out.push({strategy:"C13",signal_ms:st,dir:z15<=-2?"CALL":"PUT",z:z15,open_t:k[t].o_t});
+  if(Math.abs(z5)>=2)out.push({strategy:"C25-base",signal_ms:st,dir:z5<=-2?"CALL":"PUT",z:z5,open_t:k[t].o_t,note:"filtro del meta-modelo pendiente (T+1)"})}return out}
+async function record(s){if(!db)return;const id=s.strategy+"_"+new Date(s.signal_ms).toISOString().replace(/[:.]/g,"-");
+  if(live.some(x=>x.id===id))return;const prev=live.filter(x=>x.strategy===s.strategy).sort((a,b)=>b.signal_ms-a.signal_ms)[0];
+  if(prev&&s.signal_ms<prev.signal_ms+15*60000)return; // sin solapes, como select()
+  if(Date.now()>s.signal_ms+15*60000)return; // solo se apunta ANTES del vencimiento
+  const doc={id,strategy:s.strategy,signal_ms:s.signal_ms,dir:s.dir,z:s.z,registered_ms:Date.now(),source:"PANEL_LIVE",note:s.note||""};
+  try{await db.doc("live/"+id).set(doc);live.push(doc)}catch(e){lastErr=(e&&e.code)||"db"}}
+function render(){
+  const last=K.length?K[K.length-1]:null;const t=K.length-2;let z15=null,z5=null;if(t>306&&okWindow(K,t)){z15=zAt(K,t,15);z5=zAt(K,t,5)}
+  const nowS=signals(K).filter(s=>s.signal_ms===((K[t]||{}).o_t+60000));const s0=nowS.find(s=>s.strategy==="C13")||nowS[0];
+  const nh=new Date();nh.setUTCMinutes(60,0,0);
+  $("live").replaceChildren(kpi("Señal ahora",s0?s0.strategy+" "+s0.dir:"ABSTENERSE",s0?s0.dir:""),kpi("z15 / z5",fmt(z15,2)+" / "+fmt(z5,2)),kpi("Próxima marca C13",iso(nh.getTime())+" UTC"),kpi("ETH último cierre",last?fmt(last.c,2):"—"));
+  const tb=$("lt").tBodies[0];tb.replaceChildren();for(const x of [...live].sort((a,b)=>b.signal_ms-a.signal_ms).slice(0,30)){const tr=document.createElement("tr");cell(tr,iso(x.signal_ms));cell(tr,x.strategy);cell(tr,x.dir,x.dir);cell(tr,fmt(x.z,2),"n");cell(tr,outcome(K,x.signal_ms-60000,x.dir)||"pendiente");tb.append(tr)}
+  const dt=$("dt").tBodies[0];dt.replaceChildren();for(const x of [...demo].sort((a,b)=>(b.saved_ms||0)-(a.saved_ms||0)).slice(0,50)){const tr=document.createElement("tr");cell(tr,x.signal||"—");cell(tr,x.strategy);cell(tr,x.platform||"—");cell(tr,x.venue);cell(tr,x.dir,x.dir);cell(tr,x.payout?x.payout+" %":"—","n");cell(tr,x.result);const ref=live.find(l=>iso(l.signal_ms)===(x.signal||"").trim()&&l.strategy.startsWith(x.strategy));cell(tr,ref?(outcome(K,ref.signal_ms-60000,ref.dir)||"pendiente"):"sin señal registrada");dt.append(tr)}
+  const P=D.binary||{};$("lb-note").textContent="Datos "+((P.data_days||[]).join(" … ")||"—")+". Veredicto oficial en los puntos de control "+((P.checkpoints||[]).join(" y ")||"—")+"; el monitor secuencial puede consultarse siempre sin inflar el error.";
+  const lb=$("lb").tBodies[0];lb.replaceChildren();for(const [k,s] of Object.entries(P.strategies||{})){const tr=document.createElement("tr");cell(tr,k+" · "+s.asset);cell(tr,String(s.trades),"n");cell(tr,s.win_rate==null?"—":fmt(s.win_rate*100,1)+" %","n");cell(tr,fmt(s.breakeven*100,1)+" %","n");cell(tr,fmt(s.e_value,2)+" / "+fmt(s.threshold,0),"n");cell(tr,fmt(s.cs_low*100,0)+"–"+fmt(s.cs_high*100,0)+" %","n");cell(tr,s.state);lb.append(tr)}
+  $("eth").textContent=D.eth_trend||"Auditoría en curso.";
+  const cb=$("cmp").tBodies[0];cb.replaceChildren();for(const r of D.compare||[]){const tr=document.createElement("tr");cell(tr,r.name);cell(tr,r.evidence);cell(tr,r.state);cb.append(tr)}
+  $("updated").textContent="Datos incrustados: "+(D.written_at||"—").slice(0,16).replace("T"," ")+" UTC.";
+}
+$("f").addEventListener("submit",async ev=>{ev.preventDefault();const f=new FormData(ev.target);const x=Object.fromEntries(f.entries());x.account="DEMO";x.saved_ms=Date.now();
+  if(!db){$("fst").textContent="El almacenamiento no está disponible en esta vista.";return}
+  try{const id="d"+x.saved_ms;await db.doc("demo/"+id).set({...x,id});demo.push({...x,id});$("fst").textContent="Guardado.";ev.target.reset();render()}catch(e){$("fst").textContent="No se pudo guardar ("+((e&&e.code)||"error")+")."}});
+$("exp").addEventListener("click",async()=>{const payload={exported_utc:new Date().toISOString(),panel_live:live,demo,prospective:D.binary||{},compare:D.compare||[]};
+  try{await navigator.clipboard.writeText(JSON.stringify(payload,null,1));$("est").textContent="Copiado."}catch(e){$("est").textContent="El navegador no permitió copiar."}});
+render();
+(async()=>{
+  if(!window.claude){$("st").textContent="Abra esta página en la app de Claude para ver señales en vivo.";return}
+  db=await claude.use("db");
+  if(db){const tmo=setTimeout(()=>{$("fst").textContent="El almacenamiento tarda en responder."},10000);
+    try{const a=await db.collection("live").get();live=a.docs?a.docs.map(d=>d.data()):a.map?a.map(d=>d.data?d.data():d):[];const b=await db.collection("demo").get();demo=b.docs?b.docs.map(d=>d.data()):b.map?b.map(d=>d.data?d.data():d):[]}catch(e){lastErr=(e&&e.code)||"db"}clearTimeout(tmo);render()}
+  const mcp=await claude.use("mcp");if(!mcp){$("st").textContent="El conector no está disponible en esta vista.";return}
+  mcp.watchTool("Binance MCP","spot_klines",{symbol:"ETHUSDT",interval:"1m",limit:420},async ev=>{
+    if(ev.type==="data"){const rows=[].concat(ev.result.payload||[]);K=rows.map(r=>({o_t:Number(r[0]),o:Number(r[1]),c:Number(r[4]),n:Number(r[8])})).filter(r=>Number.isFinite(r.c));
+      for(const s of signals(K))await record(s);$("st").textContent="Velas en vivo de su conector · "+new Date().toISOString().slice(11,16)+" UTC"+(lastErr?" · registro: "+lastErr:"")}
+    else{const c=(ev.error||{}).code||"error";$("st").textContent=c==="approval_required"?"El panel necesita su permiso para leer velas de Binance (solo lectura).":c==="server_not_connected"?"Añada el conector Binance en claude.ai → Ajustes → Conectores.":"Velas no disponibles ("+c+")."}
+    render()},{refetchInterval:30000});
+})();
+}
+</script>
+</body>
+</html>
