@@ -2,8 +2,17 @@
 
 **Inicio:** 2026-12-07.
 
-**Estado:** etapa A (recuperación, capacidades y fuentes) completa. Siguiente: universo nuevo y
-prerregistro.
+**Estado (2026-12-07, punto de control 2):**
+- Etapa A completa: recuperación, capacidades y fuentes (`M008_DATA_SOURCES.md`).
+- Universo nuevo fijado por regla: `experiments/results/M008_universe.json`, 20 activos, 0 accesos
+  previos en ventanas protegidas.
+- Prerregistro publicado antes de calcular: `PREREGISTRATION_M008.md` (commit 942039e); H-020
+  registrada.
+- Ingesta spot mensual de 1 h del universo de desarrollo: `M008_inputs.json`. LUNA 2022-05 quedó
+  excluido por integridad.
+- H-018 descompuesta (descriptivo): `experiments/results/M008_H018_decomposition.json`.
+- **Siguiente:** `experiments/m008_screen.py --phase dev` (una sola vez), publicar; después
+  `--phase freeze`, publicar; después `--phase confirm`, publicar.
 
 ## Decisiones de partida (con evidencia)
 - **Ya probado, no se repite:**
@@ -13,7 +22,8 @@ prerregistro.
 - **Conectividad comprobada el 2026-12-07 (curl, sin eludir nada):**
   - Bybit API: bloqueada por geolocalización (403). No se elude.
   - public.bybit.com (archivo histórico): accesible.
-  - OKX: API pública de funding accesible, con historia limitada (~3 meses).
+  - OKX: API pública de funding accesible (~3 meses); su archivo histórico tiene funding desde
+    2022-03 (ver `M008_DATA_SOURCES.md`).
   - Deribit: API pública accesible; casi solo BTC y ETH.
   - Binance: api y fapi bloqueadas (451); se usa el conector MCP de solo lectura.
   - Binance Vision: no publica liquidaciones de UM (404).
