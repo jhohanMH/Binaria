@@ -368,3 +368,18 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
   - el PnL del panel omite el funding (≈ 0-2 pb por operación en el backtest).
 - `oracle.futures.live_state` y `experiments/m006_update_state.py` quedan como implementación de
   referencia en Python.
+
+## DEC-043 — Misión 007: sin ventaja demostrada; el carry de funding queda en observación
+- **Protocolo:** prerregistro, adenda y ronda 2 publicados antes de cada paso
+  (`docs/research/PREREGISTRATION_M007*.md`).
+- **Resultado por etapa:**
+  - universo de 30 perpetuos sin sesgo de supervivencia, 14 familias y 126 variantes;
+  - DEV: pasa XS_PREMIUM; en selección falla (PBO 0,60);
+  - ronda 2: ninguna pasa Holm; mejor candidata XS_CARRY;
+  - confirmación única con 26 activos nunca abiertos: +3,45 pb/día, p 0,162 → **NO CONFIRMADA**.
+- **Decisión:** resultado C. Sin dinero real y sin depósito. M7_XS_CARRY [H=72, q=1/3, R=72] pasa
+  a observación prospectiva simulada.
+- **Capital** si algún día se validara: mínimo técnico ≈ 281 USDT y recomendado ≈ 500 USDT. Con 50
+  USDT no es operable.
+- **Ventanas usadas:** la confirmación 2025-02-19 … 2026-12-01 de los activos distintos de BTC y
+  ETH queda usada. Lo limpio que queda es prospectivo.

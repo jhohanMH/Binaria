@@ -11,6 +11,14 @@ La infraestructura de ejecución sí está construida y probada. Puede usarse si
 testnet o Binance Demo Trading. El modo `live` está **bloqueado por código**: no hay certificado de
 preparación, y `oracle-live run --mode live` termina con «BLOQUEADO».
 
+## 0bis. Misión 007 (2026-12-07): sigue NOT READY
+- **Búsqueda:** universo multiactivo de 30 perpetuos, 14 familias y 126 variantes, con un protocolo
+  prerregistrado de cribado, selección, ronda 2 y confirmación única.
+- **Resultado:** **sin ventaja demostrada.** La mejor candidata, el carry de funding transversal,
+  no se confirmó (+3,45 pb/día, p 0,16; −10,7 pb/día en 2026-H2).
+- **Decisión:** no depositar. Si algún día se validara, haría falta ≈ 500 USDT, no 50.
+- **Informe:** `docs/research/M007_REPORT.md`.
+
 ## 0. Actualización de la Misión 006 (2026-12-06): sigue NOT READY
 - **Búsqueda:** se buscó una estrategia propia de futuros con 14 familias (318 variantes) y un modelo
   LightGBM, con un protocolo prerregistrado de tres tramos (`docs/research/M006_REPORT.md`).

@@ -236,3 +236,16 @@ El resultado numérico de EXP-0001 es correcto y reproducible: EXP-0001-v2 obtie
 - **Capital** (`M006_capital.json`): con 50 USDT, el riesgo hasta el stop de la orden mínima es
   ≈ 6 %; 0 % de señales operables; capital necesario ≈ 200 USDT (1,5 %).
 - **Consecuencia:** DEC-041; observación prospectiva EXP-0013 (`PREREGISTRATION_EXP-0013.md`).
+
+## M007 — Descubrimiento multiactivo — RESULTADO
+- **Universo:** `M007_universe.json`, 30 perpetuos por volumen de 2021-12, incluidos los retirados.
+- **Cribado DEV** (`M007_dev_screen.json`): pasa XS_PREMIUM (+6,69 pb/día, p 0,037, PBO 0,15). Las
+  otras 13 familias no pasan.
+- **Selección** (`M007_selection.json`): XS_PREMIUM −1,81 pb/día, PBO 0,60 → no pasa; nada que
+  congelar.
+- **Ronda 2** (`M007_r2.json`): ninguna pasa Holm. Mejor candidata XS_CARRY (+3,18, p 0,113,
+  PBO 0,29, placebo percentil 1,0).
+- **Confirmación** (`M007_confirmation.json`): XS_CARRY +3,45 pb/día, p 0,162 → **NO CONFIRMADA**.
+  Por tramos: 2025 +11,3; 2026-H1 +1,8; 2026-H2 −10,7.
+- **Capital** (`M007_capital.json`): mínimo técnico ≈ 281 USDT, recomendado ≈ 500. Un stop de
+  15 × ATR anula el resultado.
