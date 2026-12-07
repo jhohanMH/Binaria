@@ -412,3 +412,13 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
 - **Descubrimiento:**
   - base forense v1 y H1-H5 propuestas (H-021…H-025);
   - nada de M009 es confirmatorio.
+
+## DEC-046 — M010.1: C25 se evalúa con su meta-modelo congelado solo en local (T+1)
+- **Evaluador:** `experiments/m010_c25.py` reproduce exactamente el canal congelado: decisiones
+  idénticas y EXP-0006 reproducido (2.415/1.400/1.012/3). Usa solo información ≤ t.
+- **Requisito:** ≥ 31 días de velas de 1 min por la variable de régimen a 30 días.
+- **Ejecución en vivo dentro del Artifact: bloqueada.** El modelo se entrenó con Binance Vision, y
+  la licencia no permite alojarlo, distribuirlo ni usarlo en vivo (`config/licenses.yaml`, DEC-039).
+- **Alternativa:** el evento base se registra en el panel antes del vencimiento y la decisión del
+  modelo se calcula T+1 en local.
+- **Sin cambios:** C13, C20 y los protocolos prospectivos.

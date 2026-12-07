@@ -36,6 +36,8 @@ modo `live` del motor está bloqueado por código y por el hook `.claude/hooks/g
   - forense: `src/oracle/forensics/`;
   - panel: `dashboard/m009/index.html` (artifact 5WYjEKCnRZ5fM7wnFAChb3);
   - estado: `docs/research/M009_STATE.md`.
+- M010.1 (C25 con meta-modelo congelado, solo local y T+1): `experiments/m010_c25.py`,
+  `experiments/m010_c25_fidelity.py --prospective-only`; informe `docs/research/M010_1_C25_REPORT.md`.
 - Flujo de investigación M007: `docs/research/M007_WORKFLOW.md`. Especialistas en `.claude/agents/`.
 
 ## Comandos

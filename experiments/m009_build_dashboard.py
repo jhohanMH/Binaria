@@ -76,7 +76,24 @@ def payload() -> dict[str, Any]:
             "state": "Descubrimiento",
         },
     ]
+    c25 = _load("M010_c25_prospective.json")
+    c25_events = [
+        {
+            "t": e["signal_ts"][:16].replace("T", " "),
+            "base": e["base"],
+            "p": e["p"],
+            "status": e["status"],
+            "operated": e["operated"],
+            "outcome": e["outcome_ma0"],
+        }
+        for e in c25.get("events", [])
+    ]
     return {
+        "c25": {
+            "events": c25_events,
+            "counts": c25.get("counts", {}),
+            "days": c25.get("data_days"),
+        },
         "binary": binary,
         "eth_trend": eth.get("summary_text", "Auditoría independiente en curso (M009, línea B)."),
         "compare": compare,
