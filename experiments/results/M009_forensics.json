@@ -1,0 +1,199 @@
+{
+ "source_observed": "knowledge/eth_lineage/operaciones_v8_eth_diagnostico.csv",
+ "n_observed": 153,
+ "n_reconstructed": 156,
+ "pre_entry_features": [
+  "x_dist_ema_atr",
+  "x_btc_dist_ema_atr",
+  "x_er_45",
+  "x_n_cross_45",
+  "x_vol_30d",
+  "x_fund_last"
+ ],
+ "post_hoc_diagnostics": [
+  "res_R",
+  "mfe_R",
+  "mae_R",
+  "fomc_en_op",
+  "ipc_en_op",
+  "stop_tras_evento_8h",
+  "evento_registro_en_op"
+ ],
+ "concentration_observed": {
+  "total": 12206.5181,
+  "top": 13099.7235,
+  "rest": -893.2054000000016,
+  "share_top": 1.0731744624210242
+ },
+ "concentration_reconstructed": {
+  "total": 1268.1792553152504,
+  "top": 1350.3507711398943,
+  "rest": -82.17151582464362,
+  "share_top": 1.0647948746048659
+ },
+ "autopsy_categories": {
+  "GANADORA": {
+   "n": 53,
+   "net": 19678.0151
+  },
+  "GIRO_BTC (cambio de régimen del filtro)": {
+   "n": 24,
+   "net": -1276.4497999999999
+  },
+  "PÉRDIDA ORDINARIA (ruido dentro del stop)": {
+   "n": 17,
+   "net": -1653.1043
+  },
+  "DIRECCIÓN INCORRECTA (nunca fue a favor)": {
+   "n": 51,
+   "net": -4361.302099999999
+  },
+  "MOVIMIENTO INSUFICIENTE PARA COSTES": {
+   "n": 3,
+   "net": -36.8759
+  },
+  "DEVOLVIÓ GANANCIA (salida tardía o stop holgado)": {
+   "n": 5,
+   "net": -143.7649
+  }
+ },
+ "author_vs_oracle_labels": {
+  "GANADORA → GANADORA": 53,
+  "GIRO_BTC → GIRO_BTC (cambio de régimen del filtro)": 22,
+  "DESGASTE → PÉRDIDA ORDINARIA (ruido dentro del stop)": 9,
+  "FALLO_INMEDIATO → DIRECCIÓN INCORRECTA (nunca fue a favor)": 47,
+  "COSTE → GIRO_BTC (cambio de régimen del filtro)": 2,
+  "DESGASTE → MOVIMIENTO INSUFICIENTE PARA COSTES": 2,
+  "SHOCK → PÉRDIDA ORDINARIA (ruido dentro del stop)": 2,
+  "LATIGAZO → PÉRDIDA ORDINARIA (ruido dentro del stop)": 6,
+  "SHOCK → DIRECCIÓN INCORRECTA (nunca fue a favor)": 4,
+  "DEVOLUCION → DEVOLVIÓ GANANCIA (salida tardía o stop holgado)": 2,
+  "SHOCK → DEVOLVIÓ GANANCIA (salida tardía o stop holgado)": 2,
+  "COSTE → DEVOLVIÓ GANANCIA (salida tardía o stop holgado)": 1,
+  "COSTE → MOVIMIENTO INSUFICIENTE PARA COSTES": 1
+ },
+ "filters": {
+  "evitar entradas a ≤ 0,25 ATR de la EMA (afirmación g)": {
+   "sin_estratos": {
+    "kept": 113,
+    "removed": 40,
+    "losers_avoided": 35,
+    "winners_sacrificed": 5,
+    "net_kept": 11926.0715,
+    "net_removed": 280.4465999999999,
+    "ev_before": 79.7811640522876,
+    "ev_after": 105.5404557522124,
+    "dd_before": 1660.872699999998,
+    "dd_after": 1112.8495000000003,
+    "random_pct_net": 0.922,
+    "random_pct_dd": 0.23333333333333334
+   },
+   "por_bloque": {
+    "kept": 113,
+    "removed": 40,
+    "losers_avoided": 35,
+    "winners_sacrificed": 5,
+    "net_kept": 11926.0715,
+    "net_removed": 280.4465999999999,
+    "ev_before": 79.7811640522876,
+    "ev_after": 105.5404557522124,
+    "dd_before": 1660.872699999998,
+    "dd_after": 1112.8495000000003,
+    "random_pct_net": 0.9383333333333334,
+    "random_pct_dd": 0.106
+   }
+  },
+  "evitar entradas a ≤ 0,5 ATR de la EMA (aprox. de la banda de v8.1)": {
+   "sin_estratos": {
+    "kept": 82,
+    "removed": 71,
+    "losers_avoided": 58,
+    "winners_sacrificed": 13,
+    "net_kept": 8128.5588,
+    "net_removed": 4077.959299999998,
+    "ev_before": 79.7811640522876,
+    "ev_after": 99.12876585365854,
+    "dd_before": 1660.872699999998,
+    "dd_after": 945.2795999999989,
+    "random_pct_net": 0.737,
+    "random_pct_dd": 0.313
+   },
+   "por_bloque": {
+    "kept": 82,
+    "removed": 71,
+    "losers_avoided": 58,
+    "winners_sacrificed": 13,
+    "net_kept": 8128.5588,
+    "net_removed": 4077.959299999998,
+    "ev_before": 79.7811640522876,
+    "ev_after": 99.12876585365854,
+    "dd_before": 1660.872699999998,
+    "dd_after": 945.2795999999989,
+    "random_pct_net": 0.797,
+    "random_pct_dd": 0.2723333333333333
+   }
+  },
+  "evitar entradas con vol 30 d en el tercio alto": {
+   "sin_estratos": {
+    "kept": 102,
+    "removed": 51,
+    "losers_avoided": 31,
+    "winners_sacrificed": 20,
+    "net_kept": 9558.876600000003,
+    "net_removed": 2647.6415,
+    "ev_before": 79.7811640522876,
+    "ev_after": 93.71447647058827,
+    "dd_before": 1660.872699999998,
+    "dd_after": 1213.0892999999996,
+    "random_pct_net": 0.711,
+    "random_pct_dd": 0.47
+   },
+   "por_bloque": {
+    "kept": 102,
+    "removed": 51,
+    "losers_avoided": 31,
+    "winners_sacrificed": 20,
+    "net_kept": 9558.876600000003,
+    "net_removed": 2647.6415,
+    "ev_before": 79.7811640522876,
+    "ev_after": 93.71447647058827,
+    "dd_before": 1660.872699999998,
+    "dd_after": 1213.0892999999996,
+    "random_pct_net": 0.539,
+    "random_pct_dd": 0.178
+   }
+  },
+  "evitar entradas con ≥ 3 cruces de EMA en 45 velas": {
+   "sin_estratos": {
+    "kept": 62,
+    "removed": 91,
+    "losers_avoided": 65,
+    "winners_sacrificed": 26,
+    "net_kept": 5267.45,
+    "net_removed": 6939.0681,
+    "ev_before": 79.7811640522876,
+    "ev_after": 84.95887096774193,
+    "dd_before": 1660.872699999998,
+    "dd_after": 1000.2681999999995,
+    "random_pct_net": 0.5566666666666666,
+    "random_pct_dd": 0.5673333333333334
+   },
+   "por_bloque": {
+    "kept": 62,
+    "removed": 91,
+    "losers_avoided": 65,
+    "winners_sacrificed": 26,
+    "net_kept": 5267.45,
+    "net_removed": 6939.0681,
+    "ev_before": 79.7811640522876,
+    "ev_after": 84.95887096774193,
+    "dd_before": 1660.872699999998,
+    "dd_after": 1000.2681999999995,
+    "random_pct_net": 0.5993333333333334,
+    "random_pct_dd": 0.558
+   }
+  }
+ },
+ "note": "Descriptivo sobre datos ya usados; los filtros son hipótesis, no mejoras demostradas. La evaluación por operación ignora la dependencia de trayectoria (reentradas): la banda real de v8.1 se mide por reejecución completa en M009_eth_trend_audit.json.",
+ "written_at": "2026-12-07T05:03:27.988496+00:00"
+}
