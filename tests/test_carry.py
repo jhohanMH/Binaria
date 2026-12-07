@@ -1,0 +1,73 @@
+"""Carry cubierto spot–perpetuo (M008): contabilidad exacta de la cobertura, comisiones por pata,
+máquina de estados causal y bruto ≤ 1."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from oracle.futures.carry import CARRY_FAMILIES, hedged_carry, hedged_panel
+from oracle.futures.lab import HOUR, Panel
+from oracle.futures.multi import PortfolioCosts, decision_grid, simulate_portfolio
+
+T0 = 1_700_000_000 // 86400 * 86400
+
+
+def mk(name: str, px: np.ndarray, rate: float | None) -> Panel:
+    n = px.size
+    t = T0 + HOUR * np.arange(n, dtype=np.int64)
+    c = px.astype(float)
+    o = np.concatenate([[c[0]], c[:-1]])
+    v = np.full(n, 1000.0)
+    fund_at = {i: rate for i in range(0, n, 8)} if rate is not None else {}
+    fr = np.full(n, rate if rate is not None else np.nan)
+    return Panel(name, t, o, np.maximum(o, c), np.minimum(o, c), c, v, v / 2, v, fr, fund_at)
+
+
+def test_perfect_hedge_earns_funding_minus_fees() -> None:
+    n = 24 * 60
+    px = 100 * np.exp(np.cumsum(0.01 * np.random.default_rng(0).standard_normal(n)))
+    mp = hedged_panel({"A": mk("A", px, 0.0003)}, {"A": mk("A", px, None)})
+    i_s, i_p, _ = mp.meta["pairs"][0]
+    dec = np.array([24 * 31])  # tras ≥ 30 días
+    w = np.zeros((1, mp.N))
+    w[0, i_s], w[0, i_p] = 0.25, -0.25
+    zero = PortfolioCosts(fee=0.0, slippage=0.0, stop_slippage=0.0)
+    run = simulate_portfolio(mp, dec, w, zero, band=0.0)
+    assert abs(run.price.sum()) < 1e-9  # el precio se compensa
+    flat = np.full(n, 100.0)  # con precio constante el funding es exacto
+    mpf = hedged_panel({"A": mk("A", flat, 0.0003)}, {"A": mk("A", flat, None)})
+    runf = simulate_portfolio(mpf, dec, w, zero, band=0.0)
+    n_settle = sum(1 for j in range(dec[0] + 2, n) if (j % 8) == 0)
+    assert runf.funding.sum() == pytest.approx(0.25 * 0.0003 * n_settle)
+    run2 = simulate_portfolio(
+        mp, dec, w, PortfolioCosts(slippage=0.0), band=0.0, fee=mp.meta["fee"]
+    )
+    assert run2.fees.sum() == pytest.approx(-(0.25 * 0.001 + 0.25 * 0.0005))
+
+
+def test_state_machine_is_causal_and_unlevered() -> None:
+    n = 24 * 120
+    rng = np.random.default_rng(1)
+    perp, spot = {}, {}
+    for k in range(6):
+        px = 50 * np.exp(np.cumsum(0.01 * rng.standard_normal(n)))
+        rate = 0.0001 * (k + 1)
+        perp[f"S{k}"], spot[f"S{k}"] = mk(f"S{k}", px, rate), mk(f"S{k}", px, None)
+    mp = hedged_panel(perp, spot)
+    dec = decision_grid(mp, 8)
+    for fam in CARRY_FAMILIES:
+        _key, kw, _r = fam.variants()[0]
+        w = fam.fn(mp, dec, kw)
+        assert np.all(np.abs(w).sum(axis=1) <= 1 + 1e-9)
+    kw = {"H": 72.0, "enter": 0.10, "K": 3.0}
+    w = hedged_carry(mp, dec, kw)
+    assert (w > 0).sum(axis=1).max() <= 3  # como mucho K coberturas
+    cut = n - 24 * 10
+    perp2 = dict(perp)
+    for key, p in perp.items():
+        fa = {i: (r * 10 if i >= cut else r) for i, r in p.fund_at.items()}
+        perp2[key] = Panel(p.asset, p.t, p.o, p.h, p.l, p.c, p.v, p.tb, p.n, p.fund_rate, fa)
+    w2 = hedged_carry(hedged_panel(perp2, spot), dec, kw)
+    before = dec < cut - 1
+    np.testing.assert_allclose(w[before], w2[before])

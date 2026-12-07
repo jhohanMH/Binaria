@@ -176,6 +176,7 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
     atr: np.ndarray | None = None,
     band: float = 0.25,
     tick: np.ndarray | None = None,
+    fee: np.ndarray | None = None,
 ) -> PortfolioRun:
     """Simula una cartera con pesos objetivo ``weights[k]`` (fracciones con signo del capital)
     decididos al cierre de ``dec[k]`` y ejecutados en ``o[dec[k]+1]``. Entre reequilibrios la
@@ -191,6 +192,8 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
       siguiente reequilibrio.
     - ``tick``: tamaño de tick por activo (NaN si se desconoce). El deslizamiento de cada orden es
       max(``costs.slippage``, ½ tick / precio): los ticks gruesos cuestan al menos medio tick.
+    - ``fee``: comisión por columna (p. ej., spot 0,10 % y perpetuo 0,05 % en una cartera
+      cubierta); por defecto ``costs.fee`` para todas.
     - Huecos de datos: una posición se cierra al último cierre antes del hueco (con costes) y el
       activo queda plano hasta un reequilibrio con dato; igual en una retirada.
     """
@@ -217,6 +220,7 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
     n_stops = n_delist = 0
     first_active = -1
     half_tick = np.zeros(n_a) if tick is None else np.nan_to_num(np.asarray(tick) / 2.0)
+    fee_vec = np.full(n_a, costs.fee) if fee is None else np.asarray(fee, dtype=float)
 
     def slip(px_row: np.ndarray) -> np.ndarray:
         with np.errstate(invalid="ignore", divide="ignore"):
@@ -238,7 +242,7 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
         target = np.where(tradable & ~keep, tgt_w / safe_px, q)
         dq = target - q
         traded = np.abs(dq) * np.where(tradable, px, 0.0)
-        fees[e] -= float((traded * (costs.fee + slip(px))).sum())
+        fees[e] -= float((traded * (fee_vec + slip(px))).sum())
         turnover[k] = float(traded.sum())
         changed = tradable & (np.abs(dq) > 0)
         q = np.where(np.abs(target) > 0, target, 0.0)
@@ -266,7 +270,9 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
             gone = held & ~np.isfinite(mp.o[j])
             if gone.any():  # hueco o retirada: cierre al último cierre (= marca de la vela)
                 mk = marks[j, gone]
-                fees[j] -= float((np.abs(q[gone]) * mk * (costs.fee + slip(marks[j])[gone])).sum())
+                fees[j] -= float(
+                    (np.abs(q[gone]) * mk * (fee_vec[gone] + slip(marks[j])[gone])).sum()
+                )
                 q[gone] = 0.0
                 stop_px[gone] = np.nan
                 n_delist += int(gone.sum())
@@ -283,7 +289,7 @@ def simulate_portfolio(  # noqa: PLR0912, PLR0915, PLR0917
                         (
                             np.abs(q[hit])
                             * exit_px[hit]
-                            * (costs.fee + np.maximum(costs.stop_slippage, slip(exit_px)[hit]))
+                            * (fee_vec[hit] + np.maximum(costs.stop_slippage, slip(exit_px)[hit]))
                         ).sum()
                     )
                     q[hit] = 0.0

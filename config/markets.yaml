@@ -385,6 +385,276 @@ REAL:
     verification: VERIFIED
     license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
 
+  - asset: LUNAUSDT
+    display: LUNA/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: SANDUSDT
+    display: SAND/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: MATICUSDT
+    display: MATIC/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: SOLUSDT
+    display: SOL/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: GALAUSDT
+    display: GALA/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: AVAXUSDT
+    display: AVAX/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: MANAUSDT
+    display: MANA/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: NEARUSDT
+    display: NEAR/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: XRPUSDT
+    display: XRP/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: BNBUSDT
+    display: BNB/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: ADAUSDT
+    display: ADA/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: DOGEUSDT
+    display: DOGE/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: DOTUSDT
+    display: DOT/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: FTMUSDT
+    display: FTM/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: SUSHIUSDT
+    display: SUSHI/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: ATOMUSDT
+    display: ATOM/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: LINKUSDT
+    display: LINK/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: EOSUSDT
+    display: EOS/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: LTCUSDT
+    display: LTC/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: CRVUSDT
+    display: CRV/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: LRCUSDT
+    display: LRC/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: ALICEUSDT
+    display: ALICE/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: XTZUSDT
+    display: XTZ/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: DYDXUSDT
+    display: DYDX/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: FILUSDT
+    display: FIL/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: AXSUSDT
+    display: AXS/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
+  - asset: EGLDUSDT
+    display: EGLD/USDT spot (cobertura del carry M008)
+    source: binance_vision
+    venue: BINANCE_SPOT
+    price_type: LAST_TRADE
+    volume_type: EXCHANGE_TRADED_BASE
+    price_decimals: 8
+    verification: VERIFIED
+    license: "Binance Vision Dataset Terms (CC BY-NC-SA 4.0): solo investigación no comercial; §4.2 prohíbe ejecución en vivo"
+
 OTC:
   - asset: EURUSD_OTC
     display: EUR/USD (OTC)
