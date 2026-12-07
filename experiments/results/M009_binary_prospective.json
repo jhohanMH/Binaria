@@ -1,0 +1,70 @@
+{
+ "protocol": "PREREGISTRATION_EXP-0006 \u00a76 + PREREGISTRATION_M009_BINARY",
+ "frozen_at": "2026-12-06T02:07:10.416432+00:00",
+ "data_days": [
+  "2026-11-22",
+  "2026-12-06"
+ ],
+ "payout": 0.8,
+ "checkpoints": [
+  "2027-03-07",
+  "2027-06-07"
+ ],
+ "strategies": {
+  "C13": {
+   "label": "HOUR_REV[theta=2]",
+   "asset": "ETHUSDT",
+   "trades": 0,
+   "ties": 0,
+   "n_nontie": 0,
+   "wins": 0,
+   "losses": 0,
+   "win_rate": null,
+   "breakeven": 0.5555555555555556,
+   "e_value": 1.0,
+   "threshold": 60.0,
+   "cs_low": 5e-05,
+   "cs_high": 0.99995,
+   "alpha": 0.016666666666666666,
+   "state": "EN_CURSO"
+  },
+  "C20": {
+   "label": "GBM(tau=0.6)",
+   "asset": "BTCUSDT",
+   "trades": 3,
+   "ties": 0,
+   "n_nontie": 3,
+   "wins": 2,
+   "losses": 1,
+   "win_rate": 0.6666666666666666,
+   "breakeven": 0.5555555555555556,
+   "e_value": 0.8200000100000003,
+   "threshold": 60.0,
+   "cs_low": 0.038,
+   "cs_high": 0.9986,
+   "alpha": 0.016666666666666666,
+   "state": "EN_CURSO"
+  },
+  "C25": {
+   "label": "META[REV_Z[k=5,theta=2]](tau=0.57)",
+   "asset": "ETHUSDT",
+   "trades": 4,
+   "ties": 0,
+   "n_nontie": 4,
+   "wins": 2,
+   "losses": 2,
+   "win_rate": 0.5,
+   "breakeven": 0.5555555555555556,
+   "e_value": 0.4879999989583337,
+   "threshold": 60.0,
+   "cs_low": 0.0242,
+   "cs_high": 0.9758,
+   "alpha": 0.016666666666666666,
+   "state": "EN_CURSO"
+  }
+ },
+ "ledger_head": "b331dddde6c4a49604194eeb958cb7a6e2c6838e6fdb54d826cf805d17fd1c38",
+ "ledger_added": 7,
+ "code_version": "411be8e75c54c1b20c473c2c2e162fe310d67eaf+dirty",
+ "written_at": "2026-12-07T04:35:40.177582+00:00"
+}

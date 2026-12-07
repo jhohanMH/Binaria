@@ -40,7 +40,7 @@ from oracle.ingestion.binance_vision import SourceUnavailableError
 from oracle.ingestion.pipeline import ingest_binance
 from oracle.lab import features as F  # noqa: N812
 from oracle.lab.artifacts import load_verified
-from oracle.lab.data import MINUTE_COLUMNS, with_ma0
+from oracle.lab.data import HORIZONS, MINUTE_COLUMNS, with_ma0
 from oracle.lab.evaluate import classify_idx, select
 from oracle.storage.datasets import code_version
 from oracle.workspace import Workspace
@@ -101,8 +101,9 @@ def minutes(ws: Workspace, done: dict[str, Any], a: str) -> pl.DataFrame:
             use=UseCase.HISTORICAL_RESEARCH,
         )
         parts.append(df.filter(pl.col("n_trades") > 0).select(MINUTE_COLUMNS))
-    out = pl.concat(parts).unique(subset=["ts_open"]).sort("ts_open")
-    return with_ma0(out)
+    out = with_ma0(pl.concat(parts).unique(subset=["ts_open"]).sort("ts_open"))
+    # L1 no existe sin velas de 1 s (igual que en EXP-0007): no evaluable.
+    return out.with_columns(pl.lit("NOT_EVALUABLE").alias(f"out_l1_{h}") for h in HORIZONS)
 
 
 def main() -> None:

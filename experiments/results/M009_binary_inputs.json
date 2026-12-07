@@ -1,0 +1,122 @@
+{
+ "BTCUSDT|klines_1m|2026-11-22": {
+  "dataset_id": "real_bars.BTCUSDT.3f7ec651d044e3a2",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-11-23": {
+  "dataset_id": "real_bars.BTCUSDT.ab5a6a0697fad192",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-11-24": {
+  "dataset_id": "real_bars.BTCUSDT.75b6a4985b6f6b8e",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-11-25": {
+  "dataset_id": "real_bars.BTCUSDT.390202645a52d598",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-11-26": {
+  "dataset_id": "real_bars.BTCUSDT.3c310c4773a87f36",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-11-27": {
+  "dataset_id": "real_bars.BTCUSDT.a1e7c5c27fb615c3",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-11-28": {
+  "dataset_id": "real_bars.BTCUSDT.7bb4589abf658c1e",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-11-29": {
+  "dataset_id": "real_bars.BTCUSDT.80fae4972d56e5ef",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-11-30": {
+  "dataset_id": "real_bars.BTCUSDT.6e1877faf224d02b",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-12-01": {
+  "dataset_id": "real_bars.BTCUSDT.382d25b60e42f4a5",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-12-02": {
+  "dataset_id": "real_bars.BTCUSDT.6493ae09013e336a",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-12-03": {
+  "dataset_id": "real_bars.BTCUSDT.e2df824152bc7d3f",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-12-04": {
+  "dataset_id": "real_bars.BTCUSDT.2c6413de17476130",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-12-05": {
+  "dataset_id": "real_bars.BTCUSDT.1250c8065359f093",
+  "rows": 1440
+ },
+ "BTCUSDT|klines_1m|2026-12-06": {
+  "dataset_id": "real_bars.BTCUSDT.0928c1e19a82af61",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-11-22": {
+  "dataset_id": "real_bars.ETHUSDT.1236a0ec189a7af7",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-11-23": {
+  "dataset_id": "real_bars.ETHUSDT.cc42887ccf128979",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-11-24": {
+  "dataset_id": "real_bars.ETHUSDT.6f4272d1c882536e",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-11-25": {
+  "dataset_id": "real_bars.ETHUSDT.481ed79d846c65f3",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-11-26": {
+  "dataset_id": "real_bars.ETHUSDT.400930c2ad471917",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-11-27": {
+  "dataset_id": "real_bars.ETHUSDT.7d22192c0fdbf4ec",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-11-28": {
+  "dataset_id": "real_bars.ETHUSDT.9ce36d417dec7a45",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-11-29": {
+  "dataset_id": "real_bars.ETHUSDT.61292fb7d08995dd",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-11-30": {
+  "dataset_id": "real_bars.ETHUSDT.edc6c13d9e698e6c",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-12-01": {
+  "dataset_id": "real_bars.ETHUSDT.07ef7ee67395bbda",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-12-02": {
+  "dataset_id": "real_bars.ETHUSDT.d31d14f4ddd9f8dc",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-12-03": {
+  "dataset_id": "real_bars.ETHUSDT.7d460b1f852054e6",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-12-04": {
+  "dataset_id": "real_bars.ETHUSDT.3da843b2d1efe4e2",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-12-05": {
+  "dataset_id": "real_bars.ETHUSDT.f7920de367a69e6c",
+  "rows": 1440
+ },
+ "ETHUSDT|klines_1m|2026-12-06": {
+  "dataset_id": "real_bars.ETHUSDT.e6416c82aeb1da64",
+  "rows": 1440
+ }
+}
