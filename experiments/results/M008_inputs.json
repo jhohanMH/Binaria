@@ -1,0 +1,263 @@
+{
+ "ADAUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.ADAUSDT.7f8262d1840da2c6",
+  "rows": 27047
+ },
+ "ALICEUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.ALICEUSDT.08983e866e087031",
+  "rows": 27047
+ },
+ "ATOMUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.ATOMUSDT.5dc589b755bb1a88",
+  "rows": 27047
+ },
+ "AVAXUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.AVAXUSDT.26086c9c84e66171",
+  "rows": 27047
+ },
+ "AXSUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.AXSUSDT.e3259a892a3d9280",
+  "rows": 27047
+ },
+ "BNBUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.BNBUSDT.c1f39253fc22db31",
+  "rows": 27047
+ },
+ "BTCUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.BTCUSDT.a0344374a73627aa",
+  "rows": 27047
+ },
+ "CRVUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.CRVUSDT.a950b8c34d475370",
+  "rows": 27047
+ },
+ "DOGEUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.DOGEUSDT.5583325f85879d74",
+  "rows": 27047
+ },
+ "DOTUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.DOTUSDT.d2f03fc1c3fdf6fb",
+  "rows": 27047
+ },
+ "DYDXUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.DYDXUSDT.209d5d99577c08b0",
+  "rows": 27047
+ },
+ "EGLDUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.EGLDUSDT.e5f89d437aebd920",
+  "rows": 27047
+ },
+ "EOSUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.EOSUSDT.be8ba82f2e403ebc",
+  "rows": 27047
+ },
+ "ETHUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.ETHUSDT.aadbf3cd9c2d0776",
+  "rows": 27047
+ },
+ "FILUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.FILUSDT.4d38c47138263dee",
+  "rows": 27047
+ },
+ "FTMUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.FTMUSDT.114a6296ff507b03",
+  "rows": 26594
+ },
+ "GALAUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.GALAUSDT.c3f6c66cf7724436",
+  "rows": 27047
+ },
+ "LINKUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.LINKUSDT.d5f29d778452eb27",
+  "rows": 27047
+ },
+ "LRCUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.LRCUSDT.c2defeebdb36b220",
+  "rows": 27047
+ },
+ "LTCUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.LTCUSDT.9d64201a346c3d5d",
+  "rows": 27047
+ },
+ "LUNAUSDT|spot_klines|2022-01|2022-01": {
+  "dataset_id": "real_bars.LUNAUSDT.d647ab4d0286e6cc",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2022-02|2022-02": {
+  "dataset_id": "real_bars.LUNAUSDT.6729a230fb7940c5",
+  "rows": 672
+ },
+ "LUNAUSDT|spot_klines|2022-03|2022-03": {
+  "dataset_id": "real_bars.LUNAUSDT.2bf90f9fb9b8b839",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2022-04|2022-04": {
+  "dataset_id": "real_bars.LUNAUSDT.133a84e48afdab4e",
+  "rows": 720
+ },
+ "LUNAUSDT|spot_klines|2022-05|2022-05": {
+  "dataset_id": null,
+  "excluded": "integridad: 1 velas con close_time incoherente con el intervalo 1h",
+  "rows": 0
+ },
+ "LUNAUSDT|spot_klines|2022-06|2022-06": {
+  "dataset_id": "real_bars.LUNAUSDT.9b3e031e62dae021",
+  "rows": 720
+ },
+ "LUNAUSDT|spot_klines|2022-07|2022-07": {
+  "dataset_id": "real_bars.LUNAUSDT.19410319f85c8716",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2022-08|2022-08": {
+  "dataset_id": "real_bars.LUNAUSDT.d48e2739ebabb564",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2022-09|2022-09": {
+  "dataset_id": "real_bars.LUNAUSDT.8f902644daaaed9f",
+  "rows": 720
+ },
+ "LUNAUSDT|spot_klines|2022-10|2022-10": {
+  "dataset_id": "real_bars.LUNAUSDT.7973915afbbffd64",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2022-11|2022-11": {
+  "dataset_id": "real_bars.LUNAUSDT.15fe009faaa4bdef",
+  "rows": 720
+ },
+ "LUNAUSDT|spot_klines|2022-12|2022-12": {
+  "dataset_id": "real_bars.LUNAUSDT.544699b73bdea604",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2023-01|2023-01": {
+  "dataset_id": "real_bars.LUNAUSDT.4217ad553517e60c",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2023-02|2023-02": {
+  "dataset_id": "real_bars.LUNAUSDT.facf4e99495fbc6c",
+  "rows": 672
+ },
+ "LUNAUSDT|spot_klines|2023-03|2023-03": {
+  "dataset_id": "real_bars.LUNAUSDT.479b3af8644d6f69",
+  "rows": 743
+ },
+ "LUNAUSDT|spot_klines|2023-04|2023-04": {
+  "dataset_id": "real_bars.LUNAUSDT.a69222cad72d2b4b",
+  "rows": 720
+ },
+ "LUNAUSDT|spot_klines|2023-05|2023-05": {
+  "dataset_id": "real_bars.LUNAUSDT.29319aa7044f0c76",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2023-06|2023-06": {
+  "dataset_id": "real_bars.LUNAUSDT.ad059dbd629fe599",
+  "rows": 720
+ },
+ "LUNAUSDT|spot_klines|2023-07|2023-07": {
+  "dataset_id": "real_bars.LUNAUSDT.08c70086a3788eae",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2023-08|2023-08": {
+  "dataset_id": "real_bars.LUNAUSDT.0fc0d65487b94ac0",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2023-09|2023-09": {
+  "dataset_id": "real_bars.LUNAUSDT.5f0fbc2d439b2835",
+  "rows": 720
+ },
+ "LUNAUSDT|spot_klines|2023-10|2023-10": {
+  "dataset_id": "real_bars.LUNAUSDT.d78aac4c1f4b1701",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2023-11|2023-11": {
+  "dataset_id": "real_bars.LUNAUSDT.189e2dcc63d9be0f",
+  "rows": 720
+ },
+ "LUNAUSDT|spot_klines|2023-12|2023-12": {
+  "dataset_id": "real_bars.LUNAUSDT.c528ddf87141a33e",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2024-01|2024-01": {
+  "dataset_id": "real_bars.LUNAUSDT.855a37c018194a43",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2024-02|2024-02": {
+  "dataset_id": "real_bars.LUNAUSDT.fdb92517646e8045",
+  "rows": 696
+ },
+ "LUNAUSDT|spot_klines|2024-03|2024-03": {
+  "dataset_id": "real_bars.LUNAUSDT.fa6b199ef17607ac",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2024-04|2024-04": {
+  "dataset_id": "real_bars.LUNAUSDT.d3b4f2bf1f5e2f9a",
+  "rows": 720
+ },
+ "LUNAUSDT|spot_klines|2024-05|2024-05": {
+  "dataset_id": "real_bars.LUNAUSDT.f59b20b679c18588",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2024-06|2024-06": {
+  "dataset_id": "real_bars.LUNAUSDT.4fb17c06ce76535b",
+  "rows": 720
+ },
+ "LUNAUSDT|spot_klines|2024-07|2024-07": {
+  "dataset_id": "real_bars.LUNAUSDT.622fba49151a0683",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2024-08|2024-08": {
+  "dataset_id": "real_bars.LUNAUSDT.9cfea5b7947efed0",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2024-09|2024-09": {
+  "dataset_id": "real_bars.LUNAUSDT.edbc1a1ae2837ebd",
+  "rows": 720
+ },
+ "LUNAUSDT|spot_klines|2024-10|2024-10": {
+  "dataset_id": "real_bars.LUNAUSDT.32b21953ee68b05d",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2024-11|2024-11": {
+  "dataset_id": "real_bars.LUNAUSDT.4cb013161ec412aa",
+  "rows": 720
+ },
+ "LUNAUSDT|spot_klines|2024-12|2024-12": {
+  "dataset_id": "real_bars.LUNAUSDT.516544e6878f8efe",
+  "rows": 744
+ },
+ "LUNAUSDT|spot_klines|2025-01|2025-01": {
+  "dataset_id": "real_bars.LUNAUSDT.966c8ff55e83e71b",
+  "rows": 744
+ },
+ "MANAUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.MANAUSDT.395ac58e9003e4c5",
+  "rows": 27047
+ },
+ "MATICUSDT|spot_klines|2022-01|2024-09": {
+  "dataset_id": "real_bars.MATICUSDT.85870fbc43a1ffdb",
+  "rows": 23594
+ },
+ "NEARUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.NEARUSDT.af4ffcd413cabfa3",
+  "rows": 27047
+ },
+ "SANDUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.SANDUSDT.08b326cf63f918c9",
+  "rows": 27047
+ },
+ "SOLUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.SOLUSDT.3f93bb03f91a78ee",
+  "rows": 27047
+ },
+ "SUSHIUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.SUSHIUSDT.67118a435551adb0",
+  "rows": 27047
+ },
+ "XRPUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.XRPUSDT.ac36e28b315e7475",
+  "rows": 27047
+ },
+ "XTZUSDT|spot_klines|2022-01|2025-01": {
+  "dataset_id": "real_bars.XTZUSDT.34ab89962884b486",
+  "rows": 27047
+ }
+}

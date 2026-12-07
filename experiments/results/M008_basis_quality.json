@@ -1,0 +1,205 @@
+{
+ "ADAUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 5.656108597285048,
+  "p99_abs_bps": 16.033478344018523,
+  "max_abs": 0.013226784238082212,
+  "share_gt_5pct": 0.0
+ },
+ "ALICEUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 8.547008547008517,
+  "p99_abs_bps": 28.990131475233795,
+  "max_abs": 0.013077593722755076,
+  "share_gt_5pct": 0.0
+ },
+ "ATOMUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 6.491398896462108,
+  "p99_abs_bps": 18.187019742285653,
+  "max_abs": 0.011992296918767353,
+  "share_gt_5pct": 0.0
+ },
+ "AVAXUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 5.80046403712231,
+  "p99_abs_bps": 18.222248813368818,
+  "max_abs": 0.009357277882797721,
+  "share_gt_5pct": 0.0
+ },
+ "AXSUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 9.891196834816984,
+  "p99_abs_bps": 33.06921083829178,
+  "max_abs": 0.03205645161290316,
+  "share_gt_5pct": 0.0
+ },
+ "BNBUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 5.403158769742289,
+  "p99_abs_bps": 21.022168567492084,
+  "max_abs": 0.013516941474904787,
+  "share_gt_5pct": 0.0
+ },
+ "BTCUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 4.362568896065788,
+  "p99_abs_bps": 10.519479793496709,
+  "max_abs": 0.01857549857549856,
+  "share_gt_5pct": 0.0
+ },
+ "CRVUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 10.917030567685337,
+  "p99_abs_bps": 43.6774539724421,
+  "max_abs": 0.07002801120448165,
+  "share_gt_5pct": 3.720376502102013e-05
+ },
+ "DOGEUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 5.02680965147384,
+  "p99_abs_bps": 14.795465163294466,
+  "max_abs": 0.016888297872340474,
+  "share_gt_5pct": 0.0
+ },
+ "DOTUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 6.379585326954373,
+  "p99_abs_bps": 21.419392798304973,
+  "max_abs": 0.012980691221807561,
+  "share_gt_5pct": 0.0
+ },
+ "DYDXUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 6.734006734006037,
+  "p99_abs_bps": 22.961067285790747,
+  "max_abs": 0.011098130841121434,
+  "share_gt_5pct": 0.0
+ },
+ "EGLDUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 7.141156867412901,
+  "p99_abs_bps": 20.20383352678888,
+  "max_abs": 0.028577219294689926,
+  "share_gt_5pct": 0.0
+ },
+ "EOSUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 9.049773755656076,
+  "p99_abs_bps": 34.24657534246502,
+  "max_abs": 0.014744145706851786,
+  "share_gt_5pct": 0.0
+ },
+ "ETHUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 4.4762757385852225,
+  "p99_abs_bps": 11.096456588851618,
+  "max_abs": 0.02522464124457946,
+  "share_gt_5pct": 0.0
+ },
+ "FILUSDT": {
+  "hours_both": 26759,
+  "median_abs_bps": 5.595970900951208,
+  "p99_abs_bps": 22.155844542316718,
+  "max_abs": 0.017132867132867102,
+  "share_gt_5pct": 0.0
+ },
+ "FTMUSDT": {
+  "hours_both": 26306,
+  "median_abs_bps": 5.988023952097077,
+  "p99_abs_bps": 20.832567964730774,
+  "max_abs": 0.23607767613545172,
+  "share_gt_5pct": 0.005017866646392458
+ },
+ "GALAUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 5.420054200542257,
+  "p99_abs_bps": 18.29015768761693,
+  "max_abs": 0.02961184473789502,
+  "share_gt_5pct": 0.0
+ },
+ "LINKUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 5.436998776675583,
+  "p99_abs_bps": 16.854974412077134,
+  "max_abs": 0.01470187857337324,
+  "share_gt_5pct": 0.0
+ },
+ "LRCUSDT": {
+  "hours_both": 26759,
+  "median_abs_bps": 8.093889113718333,
+  "p99_abs_bps": 23.666444008378885,
+  "max_abs": 0.01735419630156476,
+  "share_gt_5pct": 0.0
+ },
+ "LTCUSDT": {
+  "hours_both": 26759,
+  "median_abs_bps": 5.521048999310718,
+  "p99_abs_bps": 16.995707506103212,
+  "max_abs": 0.02026364527726332,
+  "share_gt_5pct": 0.0
+ },
+ "LUNAUSDT": {
+  "hours_both": 2760,
+  "median_abs_bps": 5.965586193550365,
+  "p99_abs_bps": 15.094303805627982,
+  "max_abs": 0.002160359576627524,
+  "share_gt_5pct": 0.0
+ },
+ "MANAUSDT": {
+  "hours_both": 26759,
+  "median_abs_bps": 6.540222367561466,
+  "p99_abs_bps": 18.277886531938663,
+  "max_abs": 0.013026052104208485,
+  "share_gt_5pct": 0.0
+ },
+ "MATICUSDT": {
+  "hours_both": 23426,
+  "median_abs_bps": 5.696454917413218,
+  "p99_abs_bps": 23.85689023620019,
+  "max_abs": 0.06952169076751957,
+  "share_gt_5pct": 0.0003841885084948348
+ },
+ "NEARUSDT": {
+  "hours_both": 26759,
+  "median_abs_bps": 6.4756354217254675,
+  "p99_abs_bps": 21.127073185769856,
+  "max_abs": 0.015616999487967242,
+  "share_gt_5pct": 0.0
+ },
+ "SANDUSDT": {
+  "hours_both": 26759,
+  "median_abs_bps": 6.293926361061741,
+  "p99_abs_bps": 16.720526196164794,
+  "max_abs": 0.016553217821782096,
+  "share_gt_5pct": 0.0
+ },
+ "SOLUSDT": {
+  "hours_both": 26759,
+  "median_abs_bps": 5.099675475196408,
+  "p99_abs_bps": 21.81446882734742,
+  "max_abs": 0.23912397921306605,
+  "share_gt_5pct": 0.0010837475241974662
+ },
+ "SUSHIUSDT": {
+  "hours_both": 26759,
+  "median_abs_bps": 7.64525993883769,
+  "p99_abs_bps": 24.35731995902922,
+  "max_abs": 0.013320647002854402,
+  "share_gt_5pct": 0.0
+ },
+ "XRPUSDT": {
+  "hours_both": 26759,
+  "median_abs_bps": 5.532503457813531,
+  "p99_abs_bps": 14.495695603140932,
+  "max_abs": 0.017008387698042915,
+  "share_gt_5pct": 0.0
+ },
+ "XTZUSDT": {
+  "hours_both": 26879,
+  "median_abs_bps": 9.615384615385691,
+  "p99_abs_bps": 30.864197530864335,
+  "max_abs": 0.014860139860139787,
+  "share_gt_5pct": 0.0
+ }
+}

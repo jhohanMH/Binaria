@@ -17,7 +17,7 @@ from typing import Any
 
 import numpy as np
 
-from oracle.futures.lab import HOUR, Panel, build_panel
+from oracle.futures.lab import HOUR, Panel
 from oracle.futures.multi import MultiPanel, from_panels
 from oracle.futures.multi_families import MFamily, age_ok, funding_sum, premium_mean
 
@@ -25,16 +25,31 @@ SPOT_FEE, PERP_FEE = 0.001, 0.0005
 
 
 def spot_panel(asset: str, bars: Any) -> Panel:
-    """Panel de un activo spot (sin funding) con la misma alineación que ``build_panel``."""
-    import polars as pl  # noqa: PLC0415
+    """Panel de un activo spot (sin funding) sobre la misma rejilla horaria completa que
+    ``build_panel`` (las horas ausentes quedan en NaN). ``bars``: DataFrame ``real_bars`` de 1 h."""
+    bt = np.asarray(bars.get_column("ts_open").dt.epoch("s").to_numpy(), dtype=np.int64)
+    grid = np.arange(bt.min(), bt.max() + HOUR, HOUR, dtype=np.int64)
+    idx = np.searchsorted(grid, bt)
+    ok = (idx < grid.size) & (grid[np.minimum(idx, grid.size - 1)] == bt)
 
-    empty = pl.DataFrame(
-        {
-            "ts": pl.Series([], dtype=pl.Datetime("us", "UTC")),
-            "funding_rate": pl.Series([], dtype=pl.Float64),
-        }
+    def put(col: str) -> np.ndarray:
+        out = np.full(grid.size, np.nan)
+        out[idx[ok]] = np.asarray(bars.get_column(col).to_numpy(), dtype=float)[ok]
+        return out
+
+    return Panel(
+        asset,
+        grid,
+        put("open"),
+        put("high"),
+        put("low"),
+        put("close"),
+        put("volume_base"),
+        put("taker_buy_base"),
+        put("n_trades"),
+        np.full(grid.size, np.nan),
+        {},
     )
-    return build_panel(asset, bars, empty)
 
 
 def hedged_panel(

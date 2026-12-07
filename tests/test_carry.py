@@ -3,11 +3,20 @@ máquina de estados causal y bruto ≤ 1."""
 
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
+
 import numpy as np
+import polars as pl
 import pytest
 
-from oracle.futures.carry import CARRY_FAMILIES, hedge_spells, hedged_carry, hedged_panel
-from oracle.futures.lab import HOUR, Panel
+from oracle.futures.carry import (
+    CARRY_FAMILIES,
+    hedge_spells,
+    hedged_carry,
+    hedged_panel,
+    spot_panel,
+)
+from oracle.futures.lab import HOUR, Panel, build_panel
 from oracle.futures.multi import PortfolioCosts, decision_grid, simulate_portfolio
 
 T0 = 1_700_000_000 // 86400 * 86400
@@ -99,3 +108,41 @@ def test_hedge_spells_measures_runup_of_short_leg() -> None:
     assert sp["spells"] == 1
     assert sp["max_runup"] == pytest.approx(0.9)
     assert sp["over_80pct"] == 1
+
+
+def test_spot_panel_from_real_bars_schema_aligns_with_perp() -> None:
+    """Regresión M008: ``spot_panel`` con un DataFrame real_bars (sin funding) no falla, deja
+    las horas ausentes en NaN y se empareja con el perpetuo construido por ``build_panel``."""
+    t0 = datetime(2023, 1, 1, tzinfo=UTC)
+    hours = [t0 + timedelta(hours=k) for k in range(48) if k != 5]  # falta la hora 5
+
+    def bars(px: float) -> pl.DataFrame:
+        n = len(hours)
+        return pl.DataFrame(
+            {
+                "ts_open": pl.Series(hours, dtype=pl.Datetime("us", "UTC")),
+                "open": [px] * n,
+                "high": [px] * n,
+                "low": [px] * n,
+                "close": [px] * n,
+                "volume_base": [1.0] * n,
+                "taker_buy_base": [0.5] * n,
+                "n_trades": [10] * n,
+            }
+        )
+
+    fund = pl.DataFrame(
+        {
+            "ts": pl.Series(
+                [t0 + timedelta(hours=8 * k) for k in range(6)], dtype=pl.Datetime("us", "UTC")
+            ),
+            "funding_rate": [0.0001] * 6,
+        }
+    )
+    sp = spot_panel("AUSDT", bars(10.0))
+    assert sp.size == 48 and np.isnan(sp.c[5]) and sp.c[6] == 10.0
+    assert np.isnan(sp.fund_rate).all() and sp.fund_at == {}
+    mp = hedged_panel({"AUSDT": build_panel("AUSDT_PERP", bars(10.1), fund)}, {"AUSDT": sp})
+    i_s, i_p, _ = mp.meta["pairs"][0]
+    assert mp.c[10, i_p] == pytest.approx(10.1) and mp.c[10, i_s] == pytest.approx(10.0)
+    assert np.isnan(mp.fund_rate[:, i_s]).all()
