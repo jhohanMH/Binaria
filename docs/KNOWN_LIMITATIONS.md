@@ -70,3 +70,15 @@ Marcas: **[nueva]** detectada en la auditoría · **[resuelta]** · **[vigente]*
 - [nueva] **Filtros de producción** leídos con el conector el 2026-12-06. El `exchangeInfo` llegó
   con un `serverTime` ≈ 27 h anterior (posible caché del conector). El motor los vuelve a leer al
   arrancar.
+
+## Misión 007 (multiactivo, DEC-043)
+- [nueva] **Ventana de confirmación usada:** la de 2025-02-19…2026-12-01 de los activos distintos de
+  BTC y ETH ya se usó en la confirmación del carry. Lo limpio que queda es prospectivo.
+- [nueva] **Datos históricos:** sin OI multiactivo; sin libro de órdenes después de 2024-03; las
+  velas de 1 h, el funding y la prima vienen de Binance Vision (solo investigación).
+- [nueva] **Desempate del funding:** el backtest desempata el funding exacto por redondeo de coma
+  flotante y la cartera simulada suma de forma exacta. Pueden diferir solo con empates exactos.
+- [nueva] **Cartera simulada (paper):** no aplica el filtro de antigüedad ni la banda del 25 %; la
+  banda la aplica quien ejecuta (guía de Android).
+- [nueva] **Especialistas interrumpidos:** funding/posicionamiento y ML no terminaron por el límite
+  de uso. Las redes secuenciales no se probaron (decisión de coste/beneficio).
