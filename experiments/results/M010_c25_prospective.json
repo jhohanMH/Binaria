@@ -1,0 +1,610 @@
+{
+ "events": [
+  {
+   "signal_ts": "2026-12-06T03:08:00+00:00",
+   "z5": 2.3096427726543776,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T03:10:00+00:00",
+   "z5": 3.4812294650976456,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T03:11:00+00:00",
+   "z5": 3.3493436083115453,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T03:12:00+00:00",
+   "z5": 2.7886495255659476,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T03:23:00+00:00",
+   "z5": 2.3408867561565465,
+   "base": "PUT",
+   "p": 0.5693501454898154,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T03:24:00+00:00",
+   "z5": 2.5392255204726424,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T03:25:00+00:00",
+   "z5": 2.6163919426265516,
+   "base": "PUT",
+   "p": 0.5608646188850969,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T03:26:00+00:00",
+   "z5": 3.81001389883288,
+   "base": "PUT",
+   "p": 0.5864306784660767,
+   "status": "ACEPTADA",
+   "operated": true,
+   "outcome_ma0": "WIN"
+  },
+  {
+   "signal_ts": "2026-12-06T03:27:00+00:00",
+   "z5": 3.666884727337226,
+   "base": "PUT",
+   "p": 0.5864306784660767,
+   "status": "ACEPTADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T04:43:00+00:00",
+   "z5": -2.2374335021410445,
+   "base": "CALL",
+   "p": 0.5245245245245242,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T06:28:00+00:00",
+   "z5": 2.548325865138125,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T07:04:00+00:00",
+   "z5": -2.243310462742479,
+   "base": "CALL",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T07:15:00+00:00",
+   "z5": 2.3234326741310856,
+   "base": "PUT",
+   "p": 0.5245245245245242,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T07:16:00+00:00",
+   "z5": 2.9416399585260904,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T07:32:00+00:00",
+   "z5": 2.343993379480249,
+   "base": "PUT",
+   "p": 0.5245245245245242,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T07:33:00+00:00",
+   "z5": 2.6595535589005657,
+   "base": "PUT",
+   "p": 0.5245245245245242,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T08:03:00+00:00",
+   "z5": 2.5714082066494437,
+   "base": "PUT",
+   "p": 0.624031007751938,
+   "status": "ACEPTADA",
+   "operated": true,
+   "outcome_ma0": "WIN"
+  },
+  {
+   "signal_ts": "2026-12-06T08:08:00+00:00",
+   "z5": -2.2207603810056558,
+   "base": "CALL",
+   "p": 0.5608646188850969,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T08:09:00+00:00",
+   "z5": -2.1094916660092906,
+   "base": "CALL",
+   "p": 0.5608646188850969,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T08:10:00+00:00",
+   "z5": -2.2339441223200844,
+   "base": "CALL",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T09:04:00+00:00",
+   "z5": -2.29434152196159,
+   "base": "CALL",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T09:36:00+00:00",
+   "z5": 2.272276813551349,
+   "base": "PUT",
+   "p": 0.487987987987988,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T09:37:00+00:00",
+   "z5": 2.539013553677556,
+   "base": "PUT",
+   "p": 0.5244956772334293,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T09:38:00+00:00",
+   "z5": 2.1899408912076384,
+   "base": "PUT",
+   "p": 0.5245245245245242,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T09:39:00+00:00",
+   "z5": 2.2601081459537435,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T09:54:00+00:00",
+   "z5": 2.6994654839384915,
+   "base": "PUT",
+   "p": 0.5608646188850969,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T09:55:00+00:00",
+   "z5": 2.9995112768501744,
+   "base": "PUT",
+   "p": 0.5864306784660767,
+   "status": "ACEPTADA",
+   "operated": true,
+   "outcome_ma0": "LOSS"
+  },
+  {
+   "signal_ts": "2026-12-06T09:56:00+00:00",
+   "z5": 2.178892013445823,
+   "base": "PUT",
+   "p": 0.5693501454898154,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T09:57:00+00:00",
+   "z5": 2.4316836932843455,
+   "base": "PUT",
+   "p": 0.5864306784660767,
+   "status": "ACEPTADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T09:58:00+00:00",
+   "z5": 2.8306362983978155,
+   "base": "PUT",
+   "p": 0.5864306784660767,
+   "status": "ACEPTADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T12:19:00+00:00",
+   "z5": 2.3064511987872485,
+   "base": "PUT",
+   "p": 0.5244956772334293,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T12:20:00+00:00",
+   "z5": 2.049096346271526,
+   "base": "PUT",
+   "p": 0.5244956772334293,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T12:31:00+00:00",
+   "z5": 2.2210042637012477,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T12:32:00+00:00",
+   "z5": 7.4814703089083245,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T12:33:00+00:00",
+   "z5": 8.831128942106968,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T12:34:00+00:00",
+   "z5": 7.046945863634328,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T12:35:00+00:00",
+   "z5": 6.852548468722829,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T12:36:00+00:00",
+   "z5": 5.344785064765058,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T13:37:00+00:00",
+   "z5": -3.31109462175628,
+   "base": "CALL",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T13:38:00+00:00",
+   "z5": -3.4609932562209855,
+   "base": "CALL",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T13:39:00+00:00",
+   "z5": -3.6306121979125625,
+   "base": "CALL",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T13:40:00+00:00",
+   "z5": -3.4983716401722558,
+   "base": "CALL",
+   "p": 0.5608646188850969,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T15:12:00+00:00",
+   "z5": 2.153797179559716,
+   "base": "PUT",
+   "p": 0.5158371040723981,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T15:27:00+00:00",
+   "z5": 2.080903646499487,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T15:29:00+00:00",
+   "z5": 2.20489049948297,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T15:30:00+00:00",
+   "z5": 2.370610397759606,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T15:33:00+00:00",
+   "z5": 2.039721317777352,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T16:14:00+00:00",
+   "z5": 2.584282618354491,
+   "base": "PUT",
+   "p": 0.5864306784660767,
+   "status": "ACEPTADA",
+   "operated": true,
+   "outcome_ma0": "LOSS"
+  },
+  {
+   "signal_ts": "2026-12-06T16:15:00+00:00",
+   "z5": 3.227395992069371,
+   "base": "PUT",
+   "p": 0.5693501454898154,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T16:16:00+00:00",
+   "z5": 2.152720909014615,
+   "base": "PUT",
+   "p": 0.5608646188850969,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T16:22:00+00:00",
+   "z5": 2.9172753876396675,
+   "base": "PUT",
+   "p": 0.5693501454898154,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T16:23:00+00:00",
+   "z5": 2.2285123789054104,
+   "base": "PUT",
+   "p": 0.5864306784660767,
+   "status": "ACEPTADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T18:22:00+00:00",
+   "z5": -2.0642254545201495,
+   "base": "CALL",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T19:21:00+00:00",
+   "z5": -2.193194743240464,
+   "base": "CALL",
+   "p": 0.5244956772334293,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T19:46:00+00:00",
+   "z5": 2.8271616552568513,
+   "base": "PUT",
+   "p": 0.5244956772334293,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T19:48:00+00:00",
+   "z5": 2.261368917836076,
+   "base": "PUT",
+   "p": 0.5244956772334293,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T19:49:00+00:00",
+   "z5": 2.529810757635441,
+   "base": "PUT",
+   "p": 0.5158371040723981,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T19:53:00+00:00",
+   "z5": 3.6041178172436643,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T19:54:00+00:00",
+   "z5": 3.3228396089446055,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T19:55:00+00:00",
+   "z5": 2.6430724886650374,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T22:01:00+00:00",
+   "z5": -3.9922638243250694,
+   "base": "CALL",
+   "p": 0.5693501454898154,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T22:02:00+00:00",
+   "z5": -3.575835964840367,
+   "base": "CALL",
+   "p": 0.5693501454898154,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T22:03:00+00:00",
+   "z5": -2.5850589139001663,
+   "base": "CALL",
+   "p": 0.5693501454898154,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T22:39:00+00:00",
+   "z5": -2.3396556093361984,
+   "base": "CALL",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T23:07:00+00:00",
+   "z5": 3.3485213306120674,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  },
+  {
+   "signal_ts": "2026-12-06T23:09:00+00:00",
+   "z5": 2.448324129051678,
+   "base": "PUT",
+   "p": 0.525128327563567,
+   "status": "RECHAZADA",
+   "operated": false,
+   "outcome_ma0": null
+  }
+ ],
+ "counts": {
+  "ACEPTADA": 8,
+  "RECHAZADA": 58,
+  "DATOS_INSUFICIENTES": 0
+ },
+ "operated": 4,
+ "matches_m009_ledger": true,
+ "m009_ledger_c25": 4,
+ "data_days": [
+  "2026-11-22",
+  "2026-12-06"
+ ]
+}

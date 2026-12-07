@@ -1,0 +1,67 @@
+{
+ "candidates_sha256": "5bb574152de6517b14ef03ab11899d8a68edd3103e3353f0523afe3d9e65e86d",
+ "model_sha256": "7c550394e20c04d2b6b36bcdf88c92054bde59fa2489d06e01a9426cea404258",
+ "identical_decisions_validation_frames": true,
+ "rows": 632160,
+ "status_counts_2023_12_to_2025_02": {
+  "RECHAZADA": 29571,
+  "DATOS_INSUFICIENTES": 33,
+  "SIN_EVENTO": 594655,
+  "ACEPTADA": 7901
+ },
+ "exp0006_validation_published": {
+  "evaluable": 2415,
+  "wins": 1400,
+  "losses": 1012,
+  "ties": 3
+ },
+ "exp0006_validation_original_pipeline": {
+  "evaluable": 2415,
+  "wins": 1400,
+  "losses": 1012,
+  "ties": 3
+ },
+ "exp0006_validation_m010_evaluator": {
+  "evaluable": 2415,
+  "wins": 1400,
+  "losses": 1012,
+  "ties": 3
+ },
+ "reproduces_published": true,
+ "prefix_and_history": {
+  "prefix_events": 6,
+  "prefix_identical": 6,
+  "prefix_max_abs_dp": 0.0,
+  "window_events": 30,
+  "history_window_vs_full": {
+   "400_min": {
+    "same_status": 27,
+    "max_abs_dp": 0.027849116084410153
+   },
+   "5000_min": {
+    "same_status": 27,
+    "max_abs_dp": 0.027849116084410153
+   },
+   "20160_min": {
+    "same_status": 27,
+    "max_abs_dp": 0.027849116084410153
+   },
+   "44640_min": {
+    "same_status": 30,
+    "max_abs_dp": 0.0
+   },
+   "64800_min": {
+    "same_status": 30,
+    "max_abs_dp": 0.0
+   }
+  }
+ },
+ "code_version": "512604df4b216e08333317961774195ff49aaf99",
+ "written_at": "2026-12-07T22:34:34.334968+00:00",
+ "prospective_matches_m009_ledger": true,
+ "prospective_counts": {
+  "ACEPTADA": 8,
+  "RECHAZADA": 58,
+  "DATOS_INSUFICIENTES": 0
+ }
+}
