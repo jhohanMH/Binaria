@@ -1,0 +1,14 @@
+{
+ "ETHUSDT_PERP|funding|2025-02|2026-11": {
+  "dataset_id": "real_funding.ETHUSDT_PERP.5aa6c872a0cadddb",
+  "rows": 2004
+ },
+ "ETHUSDT_PERP|klines|2025-02|2026-11": {
+  "dataset_id": "real_bars.ETHUSDT_PERP.e345cb57d46aa95c",
+  "rows": 16032
+ },
+ "ETHUSDT_PERP|premium|2025-02|2026-11": {
+  "dataset_id": "real_premium.ETHUSDT_PERP.411797d998093bbf",
+  "rows": 16008
+ }
+}
