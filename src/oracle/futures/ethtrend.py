@@ -47,6 +47,7 @@ class TrendSpec:
     funding: bool = True
     intrabar: bool = True  # stop evaluado con velas de 1 h (si no, con el mínimo de 8 h)
     blocked_entries: frozenset[int] = field(default_factory=frozenset)  # para reejecuciones
+    block_episode: bool = False  # True: se pierde TODO el episodio de tendencia
 
 
 V8 = TrendSpec("v8")
@@ -152,6 +153,8 @@ def simulate(  # noqa: PLR0912, PLR0915, PLR0917
                 qty, stop, best = q, st0, c8[i - 1]
                 cash -= qty * epx * spec.fee
                 cur = {
+                    "stop0": st0,
+                    "equity_at_entry": cash + qty * 0.0,
                     "entry_ts": int(t8[i]),
                     "entry_px": epx,
                     "qty": qty,
@@ -202,16 +205,13 @@ def simulate(  # noqa: PLR0912, PLR0915, PLR0917
                 stop = max(stop, best - spec.stop_k * at[i])
             if leave[i]:
                 pend = ("close", 0.0, np.nan)
-        elif (
-            enter[i]
-            and armed
-            and i not in spec.blocked_entries
-            and np.isfinite(vo[i])
-            and vo[i] > 0
-        ):
-            ex = min(spec.max_expo, spec.vol_target / vo[i]) * spec.k
-            pend = ("open", mark * ex / c8[i], c8[i] - spec.stop_k * at[i])
-            armed = False
+        elif enter[i] and armed and np.isfinite(vo[i]) and vo[i] > 0:
+            if i in spec.blocked_entries:  # reejecución sin esta entrada
+                armed = not spec.block_episode  # episodio: no reentra hasta que la señal se apague
+            else:
+                ex = min(spec.max_expo, spec.vol_target / vo[i]) * spec.k
+                pend = ("open", mark * ex / c8[i], c8[i] - spec.stop_k * at[i])
+                armed = False
     for tr in trades:
         tr["net"] = tr["qty"] * (tr["exit_px"] - tr["entry_px"]) - tr["fees"] - tr["funding"]
     return {
