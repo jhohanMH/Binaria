@@ -120,17 +120,21 @@ Referencia «mercado largo»: −2,2 pb/día.
 
 - **Veredicto: NO CONFIRMADA** (p 0,162 ≥ 0,05).
 - **Componentes:** comisiones −11,3 %, funding cobrado +16,5 %.
-- **Lectura honesta:**
-  - la media se replicó (+3,2 en desarrollo, +3,45 en confirmación), pero el ruido es grande;
-  - los últimos 5 meses fueron muy negativos;
-  - con un Sharpe de ≈ 0,8, hacen falta ≈ 4 años para p < 0,05.
+- **Lectura honesta** (corregida tras la auditoría final):
+  - la media fue parecida en desarrollo (+3,2) y en confirmación (+3,45), pero ninguna es
+    significativa (p 0,113 y 0,162);
+  - los sub-tramos caen de +11,3 a −10,7 pb/día;
+  - con un Sharpe de ≈ 0,8, harían falta ≈ 4 años para p < 0,05.
+  - No se puede afirmar que «se replicó».
 
 ## 6. La candidata en observación (NO es una recomendación)
 - **Instrumento:** perpetuos USDⓈ-M de Binance, contrato lineal USDT. Universo: los 23 que
   cotizan hoy de la lista de §3.
 - **Señal:** cada 72 h, a las 00:00 UTC (rejilla de 72 h desde el epoch), se calcula para cada
   activo el funding liquidado acumulado de las últimas 72 h.
-  - Si falta una liquidación, el dato es ausente: el activo se abstiene.
+  - Si la última liquidación conocida tiene más de 9 h, el dato es ausente y el activo se
+    abstiene. Una liquidación aislada ausente dentro de las 72 h da una suma parcial (auditoría
+    final, MENOR 2).
   - Hace falta ≥ 30 días cotizando.
 - **Cartera:**
   - **LARGO** en el tercio con el funding más bajo (cobran funding o pagan poco);
@@ -146,8 +150,9 @@ Referencia «mercado largo»: −2,2 pb/día.
   - salida por reequilibrio;
   - en la simulación sin stop, la pérdida máxima por posición es su nocional (1×, margen
     aislado);
-  - un stop de 15 × ATR24 respeta el riesgo, pero en la confirmación casi anula el resultado
-    (+0,35 pb/día).
+  - ningún stop de la rejilla {4…15} × ATR24 cumple la regla de ≤ 5 % de stops (k = 15 da
+    7,1 %). Con ese stop, el más amplio, el riesgo cabe en el 1-1,5 %, pero la media de
+    confirmación cae a +0,35 pb/día.
 - **Economía:**
   - coste de ida y vuelta ≈ 12 pb del nocional negociado; rotación ≈ 0,3 del capital al día;
   - funding cobrado neto positivo;
@@ -177,7 +182,8 @@ Referencia «mercado largo»: −2,2 pb/día.
 2. **El carry replicó el signo,** pero no alcanzó significación, y empeoró en 2026-H2.
 3. **Costes:** comisiones y deslizamiento consumen una parte grande del bruto (rotación alta). La
    alta frecuencia no cubre costes (microestructura: ≤ 2,5 pb frente a 10-12 pb).
-4. **Riesgo:** las reglas de riesgo con stop deshacen el resultado del carry.
+4. **Riesgo:** con el stop más amplio probado (15 × ATR, que no cumple la regla de ≤ 5 % de
+   stops), la media del carry en confirmación cae de +3,45 a +0,35 pb/día.
 5. **Aprendizaje automático:** no aportó valor fuera de muestra (M7_ML_RANK negativo; PBO 0,94 en
    DEV).
 
@@ -191,6 +197,13 @@ Referencia «mercado largo»: −2,2 pb/día.
   tramo 2026-H2 es el más limpio.
 - **Ventanas usadas:** la confirmación 2025-2026 de los activos distintos de BTC y ETH queda usada
   por esta prueba. Lo que queda limpio es la prueba prospectiva.
+- **Auditoría final** (`M007_AUDIT_FINAL.md`): ningún hallazgo crítico ni mayor. Menores
+  documentados:
+  - el backtest desempata el funding exacto por redondeo de coma flotante y la cartera simulada
+    suma de forma exacta;
+  - la cartera simulada no aplica el filtro de antigüedad ni la banda (la banda la aplica quien
+    ejecuta, según la guía);
+  - pequeñas erratas en el prerregistro de la ronda 2, que no se reescribe.
 
 ## 10. Siguiente paso
 - **Observación prospectiva simulada del carry** (prerregistro R2 §4), en el panel móvil, sin
