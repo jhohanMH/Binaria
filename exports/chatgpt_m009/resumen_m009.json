@@ -1,0 +1,494 @@
+{
+ "aviso": "Resultados agregados de ORACLE M009 (2026-12-07). Sin secretos ni datos brutos. Nada aquí es una recomendación de inversión.",
+ "binarias": {
+  "historico_2025": {
+   "C13": [
+    271,
+    0.627,
+    0.129
+   ],
+   "C20": [
+    481,
+    0.609,
+    0.096
+   ],
+   "C25": [
+    2380,
+    0.578,
+    0.041
+   ]
+  },
+  "formato_historico": "[n, acierto, EV con pago 0,80]",
+  "prospectivo": {
+   "C13": {
+    "label": "HOUR_REV[theta=2]",
+    "asset": "ETHUSDT",
+    "trades": 0,
+    "ties": 0,
+    "n_nontie": 0,
+    "wins": 0,
+    "losses": 0,
+    "win_rate": null,
+    "breakeven": 0.5555555555555556,
+    "e_value": 1.0,
+    "threshold": 60.0,
+    "cs_low": 5e-05,
+    "cs_high": 0.99995,
+    "alpha": 0.016666666666666666,
+    "state": "EN_CURSO"
+   },
+   "C20": {
+    "label": "GBM(tau=0.6)",
+    "asset": "BTCUSDT",
+    "trades": 3,
+    "ties": 0,
+    "n_nontie": 3,
+    "wins": 2,
+    "losses": 1,
+    "win_rate": 0.6666666666666666,
+    "breakeven": 0.5555555555555556,
+    "e_value": 0.8200000100000003,
+    "threshold": 60.0,
+    "cs_low": 0.038,
+    "cs_high": 0.9986,
+    "alpha": 0.016666666666666666,
+    "state": "EN_CURSO"
+   },
+   "C25": {
+    "label": "META[REV_Z[k=5,theta=2]](tau=0.57)",
+    "asset": "ETHUSDT",
+    "trades": 4,
+    "ties": 0,
+    "n_nontie": 4,
+    "wins": 2,
+    "losses": 2,
+    "win_rate": 0.5,
+    "breakeven": 0.5555555555555556,
+    "e_value": 0.4879999989583337,
+    "threshold": 60.0,
+    "cs_low": 0.0242,
+    "cs_high": 0.9758,
+    "alpha": 0.016666666666666666,
+    "state": "EN_CURSO"
+   }
+  },
+  "datos": [
+   "2026-11-22",
+   "2026-12-06"
+  ],
+  "plataformas_chile": "Ninguna autorizada por la CMF; solo DEMO o sombra de datos públicos"
+ },
+ "eth_trend": {
+  "perp_2020_2026": {
+   "perp|v8": {
+    "cagr": 0.47317683272795574,
+    "sharpe": 1.3800386752123486,
+    "max_dd_intrabar": 0.23086482700281075,
+    "trades": 156,
+    "net": 1268.1792553152507,
+    "funding": 111.5808255961771
+   },
+   "perp|v8.1": {
+    "cagr": 0.4813251457445962,
+    "sharpe": 1.4125888041511268,
+    "max_dd_intrabar": 0.23553021814251673,
+    "trades": 115,
+    "net": 1320.0993907945806,
+    "funding": 113.89222095877227
+   },
+   "perp|v8.3": {
+    "cagr": 0.4813251457445962,
+    "sharpe": 1.4125888041511268,
+    "max_dd_intrabar": 0.23553021814251673,
+    "trades": 115,
+    "net": 1320.0993907945806,
+    "funding": 113.89222095877227
+   },
+   "perp|v8.3_k1.25": {
+    "cagr": 0.6107829151596644,
+    "sharpe": 1.4047616833313374,
+    "max_dd_intrabar": 0.2823162990606297,
+    "trades": 115,
+    "net": 2400.459383893217,
+    "funding": 197.70889388544802
+   },
+   "perp|v8_stop_8h": {
+    "cagr": 0.47317683272795574,
+    "sharpe": 1.3800386752123486,
+    "max_dd_intrabar": 0.23086482700281075,
+    "trades": 156,
+    "net": 1268.1792553152507,
+    "funding": 111.5808255961771
+   },
+   "perp|v8.1_costes_x2": {
+    "cagr": 0.4585421188145433,
+    "sharpe": 1.3530473363127196,
+    "max_dd_intrabar": 0.23772928183559894,
+    "trades": 115,
+    "net": 1178.9829332314016,
+    "funding": 108.57529094323483
+   },
+   "spot|v8_spot": {
+    "cagr": 0.2842496206215648,
+    "sharpe": 0.992424491882937,
+    "max_dd_intrabar": 0.2221304020445195,
+    "trades": 111,
+    "net": 235.18750775176488,
+    "funding": 0.0
+   },
+   "perp_misma_ventana|v8": {
+    "cagr": 0.27947567927730566,
+    "sharpe": 0.9709538526369971,
+    "max_dd_intrabar": 0.23086482700281086,
+    "trades": 110,
+    "net": 229.20628819451065,
+    "funding": 16.671051324916807
+   },
+   "spot|v8.1_spot": {
+    "cagr": 0.30190424401558635,
+    "sharpe": 1.0599447436630887,
+    "max_dd_intrabar": 0.22310315588487628,
+    "trades": 78,
+    "net": 258.0598819629805,
+    "funding": 0.0
+   },
+   "perp_misma_ventana|v8.1": {
+    "cagr": 0.28545359636849765,
+    "sharpe": 1.000385545308241,
+    "max_dd_intrabar": 0.2355302181425165,
+    "trades": 77,
+    "net": 236.70947942956715,
+    "funding": 16.98860538950036
+   },
+   "perp|ema90_simple": {
+    "cagr": 0.5673729645115428,
+    "sharpe": 0.8023964400928185,
+    "max_dd_intrabar": 0.4703910353010443,
+    "trades": 171,
+    "net": 1979.2347780869486,
+    "funding": 444.8286451492391
+   },
+   "perp|btc_trend_v8": {
+    "cagr": 0.2570963252341689,
+    "sharpe": 0.9919689023220127,
+    "max_dd_intrabar": 0.2341847185774758,
+    "trades": 171,
+    "net": 368.7996885721157,
+    "funding": 0.0
+   }
+  },
+  "benchmarks": {
+   "buy_hold_eth_perp_price": {
+    "cagr": 0.4523493559194789,
+    "max_dd": 0.8138406621490165,
+    "frac": 1.0
+   },
+   "buy_hold_eth_spot_2022": {
+    "cagr": -0.098440222515907,
+    "max_dd": 0.7666656344991666,
+    "frac": 1.0
+   },
+   "buy_hold_eth_20_7pct_sin_reequilibrar": {
+    "cagr": 0.19690041797667246,
+    "max_dd": 0.7119024764208128,
+    "frac": 0.207
+   }
+  },
+  "concentracion_reejecucion": {
+   "1|vela": {
+    "cagr": 0.47315557237346595,
+    "sharpe": 1.37999395778901,
+    "max_dd_intrabar": 0.23086482700281075,
+    "trades": 156,
+    "net": 1268.0459320559166,
+    "funding": 111.53166082434312
+   },
+   "1|episodio": {
+    "cagr": 0.4281953520649855,
+    "sharpe": 1.3170296791812528,
+    "max_dd_intrabar": 0.23086482700281075,
+    "trades": 155,
+    "net": 1009.698859677111,
+    "funding": 107.06933491232716
+   },
+   "3|vela": {
+    "cagr": 0.4665534245264551,
+    "sharpe": 1.3647731403550063,
+    "max_dd_intrabar": 0.23086482700281075,
+    "trades": 156,
+    "net": 1227.1756026771434,
+    "funding": 110.46704542150194
+   },
+   "3|episodio": {
+    "cagr": 0.3169327079522748,
+    "sharpe": 1.0410817607828171,
+    "max_dd_intrabar": 0.23086482700281075,
+    "trades": 153,
+    "net": 541.7331390290327,
+    "funding": 81.98177331944119
+   },
+   "5|vela": {
+    "cagr": 0.46430394537521247,
+    "sharpe": 1.3576112341499371,
+    "max_dd_intrabar": 0.23086482700281075,
+    "trades": 156,
+    "net": 1213.4900535026704,
+    "funding": 110.15422297979605
+   },
+   "5|episodio": {
+    "cagr": 0.26230099796056217,
+    "sharpe": 0.909264867788463,
+    "max_dd_intrabar": 0.239350948828832,
+    "trades": 151,
+    "net": 382.0630116907757,
+    "funding": 77.07378678965787
+   },
+   "10|vela": {
+    "cagr": 0.45379608575308583,
+    "sharpe": 1.3367032942846724,
+    "max_dd_intrabar": 0.2300678938088112,
+    "trades": 156,
+    "net": 1151.142297265288,
+    "funding": 107.37924592745392
+   },
+   "10|episodio": {
+    "cagr": 0.1220590964665842,
+    "sharpe": 0.5041919168904354,
+    "max_dd_intrabar": 0.43481957940371874,
+    "trades": 146,
+    "net": 117.63653044834848,
+    "funding": 44.18156921642345
+   }
+  },
+  "sensibilidad_v8_1": {
+   "ema60": {
+    "cagr": 0.4018413179969966,
+    "sharpe": 1.1534152858744326,
+    "max_dd_intrabar": 0.30803073741359577,
+    "trades": 173,
+    "net": 878.556039339374,
+    "funding": 116.85291520451628
+   },
+   "ema75": {
+    "cagr": 0.4524949856846252,
+    "sharpe": 1.2914833771704808,
+    "max_dd_intrabar": 0.23052523208379705,
+    "trades": 143,
+    "net": 1143.6007328800101,
+    "funding": 120.06438645637508
+   },
+   "ema105": {
+    "cagr": 0.4152571999902792,
+    "sharpe": 1.2726207479296379,
+    "max_dd_intrabar": 0.21926737252479878,
+    "trades": 115,
+    "net": 943.5603698517041,
+    "funding": 92.67996201779445
+   },
+   "ema120": {
+    "cagr": 0.29974265118172605,
+    "sharpe": 0.9986471369519186,
+    "max_dd_intrabar": 0.27252236694809184,
+    "trades": 114,
+    "net": 487.25022876561036,
+    "funding": 54.45096810340367
+   },
+   "banda0": {
+    "cagr": 0.47317683272795574,
+    "sharpe": 1.3800386752123486,
+    "max_dd_intrabar": 0.23086482700281075,
+    "trades": 156,
+    "net": 1268.1792553152507,
+    "funding": 111.5808255961771
+   },
+   "banda0.25": {
+    "cagr": 0.4913405514322948,
+    "sharpe": 1.4294244334347195,
+    "max_dd_intrabar": 0.21777641030471162,
+    "trades": 127,
+    "net": 1386.207696502509,
+    "funding": 118.17707248669736
+   },
+   "banda0.75": {
+    "cagr": 0.4339302467072568,
+    "sharpe": 1.298900075422505,
+    "max_dd_intrabar": 0.23553021814251673,
+    "trades": 114,
+    "net": 1040.1376311616093,
+    "funding": 107.40670264996407
+   },
+   "banda1.0": {
+    "cagr": 0.3819434587562218,
+    "sharpe": 1.1643582808278725,
+    "max_dd_intrabar": 0.29344011178410034,
+    "trades": 111,
+    "net": 788.5097188871642,
+    "funding": 97.22017325121628
+   },
+   "atr10": {
+    "cagr": 0.47722484370821494,
+    "sharpe": 1.3969134985817988,
+    "max_dd_intrabar": 0.2347023651460305,
+    "trades": 116,
+    "net": 1293.7668171174837,
+    "funding": 107.65120909948016
+   },
+   "atr20": {
+    "cagr": 0.4584123263812798,
+    "sharpe": 1.3882355143277523,
+    "max_dd_intrabar": 0.2604879783407966,
+    "trades": 115,
+    "net": 1178.2146005281052,
+    "funding": 106.46519529799293
+   },
+   "vol0.30": {
+    "cagr": 0.3716463224278663,
+    "sharpe": 1.4226578681955087,
+    "max_dd_intrabar": 0.18491365636296297,
+    "trades": 115,
+    "net": 744.7518278861593,
+    "funding": 64.20527412954306
+   },
+   "vol0.50": {
+    "cagr": 0.5732324825669308,
+    "sharpe": 1.397733225242339,
+    "max_dd_intrabar": 0.28189972494311166,
+    "trades": 115,
+    "net": 2032.2903212984386,
+    "funding": 174.6830553286559
+   },
+   "stop2": {
+    "cagr": 0.42927554529754874,
+    "sharpe": 1.525449526646614,
+    "max_dd_intrabar": 0.21777641030471173,
+    "trades": 125,
+    "net": 1015.3786091085115,
+    "funding": 55.04270511418642
+   },
+   "stop4": {
+    "cagr": 0.4410161097615628,
+    "sharpe": 1.1699745733026843,
+    "max_dd_intrabar": 0.2562287581109812,
+    "trades": 112,
+    "net": 1078.7267145840049,
+    "funding": 131.85695548362247
+   }
+  },
+  "capital": {
+   "50": {
+    "capital": 50,
+    "trades": 115,
+    "feasible": 114,
+    "infeasible_min_notional": 1,
+    "risk_to_stop_median": 0.05293560193688683,
+    "over_1_5pct": 114
+   },
+   "100": {
+    "capital": 100,
+    "trades": 115,
+    "feasible": 115,
+    "infeasible_min_notional": 0,
+    "risk_to_stop_median": 0.05293736051807064,
+    "over_1_5pct": 115
+   }
+  },
+  "estado": "PROMETEDORA_NO_CONFIRMADA (todo dentro de muestra)"
+ },
+ "forense": {
+  "concentration_observed": {
+   "total": 12206.5181,
+   "top": 13099.7235,
+   "rest": -893.2054000000016,
+   "share_top": 1.0731744624210242
+  },
+  "autopsy_categories": {
+   "GANADORA": {
+    "n": 53,
+    "net": 19678.0151
+   },
+   "GIRO_BTC (cambio de régimen del filtro)": {
+    "n": 24,
+    "net": -1276.4497999999999
+   },
+   "PÉRDIDA ORDINARIA (ruido dentro del stop)": {
+    "n": 17,
+    "net": -1653.1043
+   },
+   "DIRECCIÓN INCORRECTA (nunca fue a favor)": {
+    "n": 51,
+    "net": -4361.302099999999
+   },
+   "MOVIMIENTO INSUFICIENTE PARA COSTES": {
+    "n": 3,
+    "net": -36.8759
+   },
+   "DEVOLVIÓ GANANCIA (salida tardía o stop holgado)": {
+    "n": 5,
+    "net": -143.7649
+   }
+  }
+ },
+ "filtros": {
+  "evitar entradas a ≤ 0,25 ATR de la EMA (afirmación g)": {
+   "kept": 113,
+   "removed": 40,
+   "losers_avoided": 35,
+   "winners_sacrificed": 5,
+   "net_kept": 11926.0715,
+   "net_removed": 280.4465999999999,
+   "ev_before": 79.7811640522876,
+   "ev_after": 105.5404557522124,
+   "dd_before": 1660.872699999998,
+   "dd_after": 1112.8495000000003,
+   "random_pct_net": 0.922,
+   "random_pct_dd": 0.23333333333333334
+  },
+  "evitar entradas a ≤ 0,5 ATR de la EMA (aprox. de la banda de v8.1)": {
+   "kept": 82,
+   "removed": 71,
+   "losers_avoided": 58,
+   "winners_sacrificed": 13,
+   "net_kept": 8128.5588,
+   "net_removed": 4077.959299999998,
+   "ev_before": 79.7811640522876,
+   "ev_after": 99.12876585365854,
+   "dd_before": 1660.872699999998,
+   "dd_after": 945.2795999999989,
+   "random_pct_net": 0.737,
+   "random_pct_dd": 0.313
+  },
+  "evitar entradas con vol 30 d en el tercio alto": {
+   "kept": 102,
+   "removed": 51,
+   "losers_avoided": 31,
+   "winners_sacrificed": 20,
+   "net_kept": 9558.876600000003,
+   "net_removed": 2647.6415,
+   "ev_before": 79.7811640522876,
+   "ev_after": 93.71447647058827,
+   "dd_before": 1660.872699999998,
+   "dd_after": 1213.0892999999996,
+   "random_pct_net": 0.711,
+   "random_pct_dd": 0.47
+  },
+  "evitar entradas con ≥ 3 cruces de EMA en 45 velas": {
+   "kept": 62,
+   "removed": 91,
+   "losers_avoided": 65,
+   "winners_sacrificed": 26,
+   "net_kept": 5267.45,
+   "net_removed": 6939.0681,
+   "ev_before": 79.7811640522876,
+   "ev_after": 84.95887096774193,
+   "dd_before": 1660.872699999998,
+   "dd_after": 1000.2681999999995,
+   "random_pct_net": 0.5566666666666666,
+   "random_pct_dd": 0.5673333333333334
+  }
+ },
+ "m008_carry_cubierto": {
+  "confirmacion": -0.06486430983383812,
+  "p": 0.768,
+  "veredicto": "NO_CONFIRMADA"
+ }
+}

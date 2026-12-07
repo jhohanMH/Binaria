@@ -397,3 +397,18 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
   `M008_universe.json`. Queda sin usar el resto de perpetuos elegibles (~170) y todo lo prospectivo.
 - **Panel:** el mismo artifact pasa a «ORACLE · panel M008». Su declaración añade solo
   `spot_tickerPrice` (lectura) a `futures_usds_symbolPriceTicker`.
+
+## DEC-045 — Misión 009: recuperación binaria, auditoría ETH TREND y motor forense
+- **Binarias:**
+  - C13, C25 y C20 quedan en prospectiva con el protocolo de EXP-0006 §6 sin cambios, más el addendum
+    `PREREGISTRATION_M009_BINARY.md` (monitor siempre válido y libro con cadena de hashes);
+  - ninguna plataforma está autorizada por la CMF: solo DEMO o sombra de datos públicos.
+- **ETH TREND:**
+  - reproducción independiente: los números de v8 y v8.1 cuadran;
+  - estado **PROMETEDORA_NO_CONFIRMADA**: todo dentro de muestra, concentración en ~10 tendencias y
+    riesgo por operación ~5 % (más que el techo del 1,5 %);
+  - v8, v8.1 y v8.3 quedan congeladas;
+  - `eth81.py` NO se ejecuta: escribe en Binance sin modo de solo lectura.
+- **Descubrimiento:**
+  - base forense v1 y H1-H5 propuestas (H-021…H-025);
+  - nada de M009 es confirmatorio.

@@ -1,0 +1,48 @@
+"""Indicadores con la semántica de Pine Script v5 (ta.ema, ta.rma, ta.atr)."""
+import numpy as np
+
+
+def pine_ema(src, length, seed="sma"):
+    """ta.ema: alpha = 2/(length+1). seed='sma' -> na hasta length-1 y primer valor = SMA(length);
+    seed='first' -> arranca en la primera vela con src[0] (variante del manual de referencia)."""
+    src = np.asarray(src, dtype=float)
+    out = np.full(len(src), np.nan)
+    a = 2.0 / (length + 1.0)
+    if seed == "first":
+        out[0] = src[0]
+        for i in range(1, len(src)):
+            out[i] = a * src[i] + (1 - a) * out[i - 1]
+    else:
+        if len(src) >= length:
+            out[length - 1] = src[:length].mean()
+            for i in range(length, len(src)):
+                out[i] = a * src[i] + (1 - a) * out[i - 1]
+    return out
+
+
+def pine_rma(src, length):
+    """ta.rma: alpha = 1/length, semilla = SMA(length) de los primeros valores no-na."""
+    src = np.asarray(src, dtype=float)
+    out = np.full(len(src), np.nan)
+    a = 1.0 / length
+    valid = np.where(~np.isnan(src))[0]
+    if len(valid) < length:
+        return out
+    start = valid[length - 1]
+    out[start] = src[valid[:length]].mean()
+    for i in range(start + 1, len(src)):
+        out[i] = a * src[i] + (1 - a) * out[i - 1]
+    return out
+
+
+def pine_tr(high, low, close, handle_na=True):
+    high, low, close = (np.asarray(x, dtype=float) for x in (high, low, close))
+    pc = np.roll(close, 1)
+    tr = np.maximum(high - low, np.maximum(np.abs(high - pc), np.abs(low - pc)))
+    tr[0] = (high[0] - low[0]) if handle_na else np.nan
+    return tr
+
+
+def pine_atr(high, low, close, length):
+    """ta.atr(length) = ta.rma(ta.tr(true), length)."""
+    return pine_rma(pine_tr(high, low, close, True), length)

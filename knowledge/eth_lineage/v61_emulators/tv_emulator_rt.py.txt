@@ -1,0 +1,313 @@
+"""Emulador de 'ETH GRID v6.1 LONG Breakout' con flujo de ticks configurable y dos regímenes de información.
+
+Misma máquina de estados que tv_emulator.py (mismas reglas de llenado, mismo retroceso de las variables `var`),
+con dos diferencias:
+
+  1. El recorrido del precio dentro de cada vela del gráfico puede venir de sub-velas (p. ej. 1 minuto, 4 ticks cada una)
+     en lugar de los 4 ticks de la propia vela.
+  2. `live`: qué ve el script cuando se reejecuta dentro de la vela tras ejecutarse una orden (calc_on_order_fills):
+        live=False -> los valores FINALES de la vela (cierre, máximo, mínimo, EMA, ATR): lo que hace TradingView en históricos.
+        live=True  -> solo lo ocurrido hasta ese instante (cierre = último precio; máximo y mínimo acumulados; EMA y ATR en
+                      formación): lo que el script tiene disponible en tiempo real.
+
+Con sub=None y live=False reproduce exactamente tv_emulator.run (prueba de validación).
+"""
+import math
+import numpy as np
+from tvlib import pine_ema, pine_atr
+from tv_emulator import Params, Props, _round_qty, tick_path  # noqa: F401
+
+
+def run_stream(bars, P=None, pr=None, sub=None, live=False, close_now="fill", dur_ms=None, keep_trades=True,
+               t_start=0, allow=None, stop_from_entry=False, min_bars_after_exit=0):
+    """t_start: primera vela en la que se permite entrar (fecha de inicio). allow: máscara booleana por vela (filtros de entrada).
+    stop_from_entry: objetivo y stop colocados en la misma ejecución que la entrada (M1).
+    min_bars_after_exit: velas mínimas entre la vela de una salida y una nueva señal (M2 = 1)."""
+    P = P or Params(); pr = pr or Props()
+    O = bars["open"].to_numpy(float); H = bars["high"].to_numpy(float)
+    L = bars["low"].to_numpy(float); C = bars["close"].to_numpy(float)
+    T = bars["open_time"].to_numpy("int64")
+    n = len(T)
+    EMA = pine_ema(C, P.ema_len, pr.ema_seed)
+    ATR = pine_atr(H, L, C, P.atr_len)
+    alpha = 2.0 / (P.ema_len + 1.0)
+    slip = pr.slippage_ticks * pr.mintick
+    if sub is None:
+        st_, so, sh, sl, sc = T, O, H, L, C
+        S = np.arange(n); E = S + 1
+    else:
+        st_, so, sh, sl, sc = sub
+        if dur_ms is None:
+            dur_ms = int(np.median(np.diff(T)))
+        S = np.searchsorted(st_, T, "left"); E = np.searchsorted(st_, T + dur_ms, "left")
+
+    def commission(price, qty):
+        if pr.commission_type == "percent":
+            return price * qty * pr.commission_value / 100.0
+        if pr.commission_type == "per_contract":
+            return qty * pr.commission_value
+        return 0.0
+
+    st = {"netprofit": 0.0, "qty": 0.0, "entry_px": 0.0, "entry_comm": 0.0, "entry_t": -1, "entry_ms": 0, "sig_commit": None,
+          "ord_entry": None, "ord_close": False, "stop": None, "limit": None, "last_exit_bar": -10**9}
+    committed = {"entry_price": 0.0, "last_trade_bar": 0, "peak_equity": pr.initial_capital}
+    trades = []
+    agg = {"n": 0, "wins": 0, "gp": 0.0, "gl": 0.0, "comm": 0.0, "slip_cost": 0.0}
+    dd = {"peak": pr.initial_capital, "max_abs": 0.0, "max_pct": 0.0}
+    nexec = {"close": 0, "fill": 0}
+    per_bar_fills = np.zeros(n, dtype=np.int64)
+
+    def open_profit(px):
+        if st["qty"] <= 0:
+            return 0.0
+        op = (px - st["entry_px"]) * st["qty"]
+        if pr.entry_commission_in_equity:
+            op -= st["entry_comm"]
+        return op
+
+    def track(px):
+        eq = pr.initial_capital + st["netprofit"] + open_profit(px)
+        if eq > dd["peak"]:
+            dd["peak"] = eq
+        d = dd["peak"] - eq
+        if d > dd["max_abs"]:
+            dd["max_abs"] = d
+        if dd["peak"] > 0 and d / dd["peak"] * 100.0 > dd["max_pct"]:
+            dd["max_pct"] = d / dd["peak"] * 100.0
+
+    def track_range(a, b):
+        """equity punto a punto (4 por sub-vela, en el orden del recorrido) para sub-velas [a, b) saltadas con posición abierta."""
+        if b <= a or st["qty"] <= 0:
+            return
+        o_, h_, l_, c_ = so[a:b], sh[a:b], sl[a:b], sc[a:b]
+        up_first = np.abs(h_ - o_) < np.abs(o_ - l_)
+        pts = np.empty((b - a, 4)); pts[:, 0] = o_; pts[:, 3] = c_
+        pts[:, 1] = np.where(up_first, h_, l_); pts[:, 2] = np.where(up_first, l_, h_)
+        base = pr.initial_capital + st["netprofit"] - (st["entry_comm"] if pr.entry_commission_in_equity else 0.0)
+        eq = base + (pts.ravel() - st["entry_px"]) * st["qty"]
+        run_peak = np.maximum.accumulate(np.concatenate(([dd["peak"]], eq)))[1:]
+        d = run_peak - eq
+        i = int(np.argmax(d))
+        if d[i] > dd["max_abs"]:
+            dd["max_abs"] = float(d[i])
+        pct = d / run_peak * 100.0
+        j = int(np.argmax(pct))
+        if pct[j] > dd["max_pct"]:
+            dd["max_pct"] = float(pct[j])
+        dd["peak"] = float(run_peak[-1])
+
+    def script(t, commit, ctx=None):
+        """Una ejecución del script en la vela t. ctx = (precio_actual, max_acumulado, min_acumulado) si es intravela."""
+        nexec["close" if commit else "fill"] += 1
+        entry_price = committed["entry_price"]; last_trade_bar = committed["last_trade_bar"]; peak = committed["peak_equity"]
+        if commit or not live:
+            close = C[t]; ema = EMA[t]; atr = ATR[t]
+        else:
+            close, hi, lo = ctx
+            if t >= 1 and not np.isnan(EMA[t - 1]):
+                ema = alpha * close + (1.0 - alpha) * EMA[t - 1]
+            else:
+                ema = float("nan")
+            if t >= 1 and not np.isnan(ATR[t - 1]):
+                tr = max(hi - lo, abs(hi - C[t - 1]), abs(lo - C[t - 1]))
+                atr = (ATR[t - 1] * (P.atr_len - 1) + tr) / P.atr_len
+            else:
+                atr = float("nan")
+        is_bull = (not np.isnan(ema)) and close > ema
+        is_bear = (not np.isnan(ema)) and close < ema
+        big = False
+        if t >= 1 and C[t - 1] > 0:
+            big = (H[t - 1] - L[t - 1]) >= C[t - 1] * P.thresh_pct / 100.0
+        cooldown_ok = (t - last_trade_bar) >= P.cooldown
+        equity = pr.initial_capital + st["netprofit"] + open_profit(close)
+        if equity > peak:
+            peak = equity
+        dd_pct = (equity - peak) / peak * 100.0 if peak > 0 else 0.0
+        dd_reduce = P.use_dd_ctrl and dd_pct < P.dd_reduce_at
+        dd_stop = P.use_dd_ctrl and dd_pct < P.dd_stop_at
+        pos_pct = 0.0 if dd_stop else (P.qty_reduced if dd_reduce else P.qty_normal)
+        can_enter = big and is_bull and cooldown_ok and (not dd_stop) and st["qty"] == 0
+        can_enter = can_enter and t >= t_start and (allow is None or bool(allow[t])) and (t - st["last_exit_bar"]) >= min_bars_after_exit
+        atr_ok = (not np.isnan(atr)) and atr > 0
+        if can_enter and pos_pct > 0:
+            q = equity * pos_pct / 100.0 / close
+            if q > 0 and atr_ok:
+                q = _round_qty(q, pr)
+                if q > 0:
+                    st["ord_entry"] = {"qty": q, "sig_bar": t, "commit": bool(commit),
+                                       "exit_levels": (close + P.tp_mult * atr, close - P.sl_mult * atr) if stop_from_entry else None}
+                    entry_price = close
+                    last_trade_bar = t
+        if st["qty"] > 0 and entry_price > 0 and atr_ok:
+            st["limit"] = entry_price + P.tp_mult * atr
+            st["stop"] = entry_price - P.sl_mult * atr
+        if st["qty"] > 0 and is_bear:
+            st["ord_close"] = True
+        if commit:
+            committed["entry_price"] = entry_price; committed["last_trade_bar"] = last_trade_bar; committed["peak_equity"] = peak
+
+    def do_entry(px, t, ms):
+        o = st["ord_entry"]; st["ord_entry"] = None
+        fill = px + slip + px * pr.extra_slip_frac
+        st.update(qty=o["qty"], entry_px=fill, entry_comm=commission(fill, o["qty"]), entry_t=t, entry_ms=ms,
+                  sig_commit=o["commit"], stop=None, limit=None, ord_close=False)
+        if o.get("exit_levels") is not None:
+            st["limit"], st["stop"] = o["exit_levels"]
+        agg["slip_cost"] += (fill - px) * o["qty"]
+
+    def do_exit(px, t, ms, reason, slipped=True):
+        fill = px - (slip + px * pr.extra_slip_frac if slipped else 0.0)
+        q = st["qty"]
+        comm_out = commission(fill, q)
+        gross = (fill - st["entry_px"]) * q
+        net = gross - st["entry_comm"] - comm_out
+        st["netprofit"] += net
+        agg["n"] += 1; agg["comm"] += st["entry_comm"] + comm_out; agg["slip_cost"] += (px - fill) * q
+        if net > 0:
+            agg["wins"] += 1; agg["gp"] += net
+        else:
+            agg["gl"] += -net
+        if keep_trades:
+            trades.append((st["entry_t"], t, st["entry_ms"], ms, q, st["entry_px"], fill, reason, net, st["sig_commit"]))
+        st.update(qty=0.0, entry_px=0.0, entry_comm=0.0, stop=None, limit=None, ord_close=False, last_exit_bar=t)
+
+    def exit_hit(j, start, end):
+        stop, limit = st["stop"], st["limit"]
+        if j == 0:
+            if stop is not None and end <= stop:
+                return ("stop_gap", end, True)
+            if limit is not None and end >= limit:
+                return ("limit_gap", end, False)
+            if st["ord_close"]:
+                return ("ema_close", end, True)
+            return None
+        if stop is not None and start <= stop:
+            if pr.stop_beyond == "start":
+                return ("stop_beyond", start, True)
+            if pr.stop_beyond == "end":
+                return ("stop_beyond", end, True)
+            if pr.stop_beyond == "tick" and end <= stop:
+                return ("stop_beyond", end, True)
+        if limit is not None and start >= limit:
+            if pr.stop_beyond == "start":
+                return ("limit_beyond", start, False)
+            if pr.stop_beyond == "end":
+                return ("limit_beyond", end, False)
+            if pr.stop_beyond == "tick" and end >= limit:
+                return ("limit_beyond", end, False)
+        if st["ord_close"]:
+            return ("ema_close", start if pr.market_fill == "start" else end, True)
+        if stop is not None and start > stop and end <= stop:
+            return ("stop", stop, True)
+        if limit is not None and start < limit and end >= limit:
+            return ("limit", limit, False)
+        return None
+
+    for t in range(n):
+        a, b = int(S[t]), int(E[t])
+        if b <= a:                                   # sin sub-velas: se usan los 4 ticks de la propia vela
+            seq = [(O[t], H[t], L[t], C[t], int(T[t]))]
+            sub_iter = None
+        else:
+            seq = None; sub_iter = (a, b)
+        hi_run = -math.inf; lo_run = math.inf; acc_k = a      # extremos acumulados de la vela t hasta la sub-vela acc_k (exclusiva)
+        k = a
+        prev_pt = (sc[a - 1] if a > 0 else O[t]) if sub_iter else (C[t - 1] if t > 0 else O[t])
+        if sub is None and t > 0:
+            prev_pt = C[t - 1]
+        while True:
+            if sub_iter is None:
+                if seq is None:
+                    break
+                o_, h_, l_, c_, ms = seq[0]; seq = None; kk = None
+            else:
+                if k >= b:
+                    break
+                pending_mkt = (st["ord_entry"] is not None and st["qty"] == 0) or (st["qty"] > 0 and st["ord_close"])
+                if st["qty"] == 0 and st["ord_entry"] is None:
+                    break
+                if st["qty"] > 0 and not pending_mkt:
+                    stop, limit = st["stop"], st["limit"]
+                    if stop is None and limit is None:
+                        track_range(k, b); break
+                    cond = np.zeros(b - k, dtype=bool)
+                    if stop is not None:
+                        cond |= sl[k:b] <= stop
+                        if prev_pt <= stop:
+                            cond[0] = True
+                    if limit is not None:
+                        cond |= sh[k:b] >= limit
+                        if prev_pt >= limit:
+                            cond[0] = True
+                    if not cond.any():
+                        track_range(k, b); break
+                    k2 = k + int(np.argmax(cond))
+                    if k2 > k:
+                        track_range(k, k2)
+                        prev_pt = sc[k2 - 1]
+                        k = k2
+                o_, h_, l_, c_, ms = so[k], sh[k], sl[k], sc[k], int(st_[k]); kk = k
+            if sub_iter is not None and kk > acc_k:
+                hi_run = max(hi_run, float(sh[acc_k:kk].max())); lo_run = min(lo_run, float(sl[acc_k:kk].min())); acc_k = kk
+            pts, _ = tick_path(o_, h_, l_, c_)
+            for j in range(4):
+                start = prev_pt; end = pts[j]
+                filled_px = None
+                if st["qty"] > 0:
+                    hit = exit_hit(j, start, end)
+                    if hit is not None:
+                        do_exit(hit[1], t, ms, hit[0], hit[2]); filled_px = hit[1]
+                elif st["ord_entry"] is not None:
+                    filled_px = end if (j == 0 or pr.market_fill == "end") else start
+                    do_entry(filled_px, t, ms)
+                if filled_px is not None:
+                    per_bar_fills[t] += 1
+                    track(filled_px)
+                    if pr.cof:
+                        if live:
+                            # puntos del recorrido ya ocurridos en esta sub-vela en el instante del llenado
+                            level_fill = (j > 0 and filled_px != start)
+                            if j == 0:
+                                rev = [pts[0]]; px_now = pts[0]
+                            elif not level_fill:
+                                rev = pts[:j]; px_now = start
+                            elif close_now == "fill":
+                                rev = pts[:j] + [filled_px]; px_now = filled_px
+                            else:                      # 'tick': el script ve el tick que provocó el llenado
+                                rev = pts[:j + 1]; px_now = end
+                            hi = max(hi_run, max(rev)); lo = min(lo_run, min(rev))
+                            script(t, False, (px_now, hi, lo))
+                        else:
+                            script(t, False)
+                track(end)
+                prev_pt = end
+            if sub_iter is not None:
+                hi_run = max(hi_run, h_); lo_run = min(lo_run, l_); acc_k = kk + 1
+                k = kk + 1
+        # cierre de la vela del gráfico: ejecución normal (confirma las variables `var`)
+        prev_pt = C[t]
+        script(t, True)
+        if pr.poc:
+            px = C[t]; ms_c = int(T[t]) + (dur_ms or 86_400_000) - 1
+            if st["qty"] > 0:
+                hit = None
+                if st["ord_close"]:
+                    hit = ("ema_close", px, True)
+                elif st["stop"] is not None and px <= st["stop"]:
+                    hit = ("stop_at_close", px, True)
+                elif st["limit"] is not None and px >= st["limit"]:
+                    hit = ("limit_at_close", px, False)
+                if hit:
+                    do_exit(hit[1], t, ms_c, hit[0], hit[2])
+            elif st["ord_entry"] is not None:
+                do_entry(px, t, ms_c)
+        track(C[t])
+
+    return {
+        "n_trades": agg["n"], "n_wins": agg["wins"], "win_rate": 100.0 * agg["wins"] / agg["n"] if agg["n"] else float("nan"),
+        "profit_factor": agg["gp"] / agg["gl"] if agg["gl"] > 0 else float("inf"),
+        "net_profit": st["netprofit"], "max_dd_abs": dd["max_abs"], "max_dd_pct": dd["max_pct"],
+        "commission_paid": agg["comm"], "slippage_cost": agg["slip_cost"], "open_qty": st["qty"],
+        "n_exec_close": nexec["close"], "n_exec_fill": nexec["fill"], "per_bar_fills": per_bar_fills,
+        "trades": trades, "T": T,
+    }

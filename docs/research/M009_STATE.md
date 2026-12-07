@@ -2,33 +2,12 @@
 
 **Inicio:** 2026-12-07.
 
-**Estado (punto de control 2):**
-- **Línea A (binaria):**
-  - addendum prospectivo publicado (411be8e);
-  - monitor secuencial y libro con cadena de hashes en `src/oracle/binary`;
-  - colector `experiments/m009_binary_prospective.py`: primera corrida a18fbd4, datos hasta 2026-12-06;
-  - panel M009 publicado (artifact 5WYjEKCnRZ5fM7wnFAChb3; `dashboard/m009`;
-    `experiments/m009_build_dashboard.py`), con prueba de fidelidad JS = Python.
-- **Línea C:** núcleo forense en `src/oracle/forensics/trades.py` (073ed3a).
-- **Línea B (ETH):**
-  - inventario del agente: `docs/research/ETH_TREND_LINEAGE.md`, `M009_eth_inventory.json`,
-    `knowledge/eth_lineage/`;
-  - protocolo de auditoría publicado (283af8f);
-  - datos ETH/BTC 2019-09…2026-11 en `M009_eth_inputs.json` (perpetuo completo; spot sin 5 meses
-    de 2020-2021, excluidos por integridad);
-  - motor independiente en `src/oracle/futures/ethtrend.py` (en curso).
-- **Siguiente:**
-  1. `experiments/m009_eth_audit.py`:
-     - v8, v8.1, v8.3 (k = 1 y k = 1,25) en perpetuo 2020-02…2026-10;
-     - Spot 2022-01…2026-10 con cotizaciones spot;
-     - referencias, concentración por reejecución, sensibilidad uno a uno y temporalidad;
-     - costes ×2 y capital 50/100 con filtros reales;
-     - resultado en `M009_eth_trend_audit.json`.
-  2. Informe del agente de plataformas → `BINARY_PLATFORMS_CHILE.md`.
-  3. Importar las 153 operaciones de v8 al esquema forense y generalizar la autopsia.
-  4. Registrar H1-H5 (H-021…H-025) como descubrimiento.
-  5. Documentos: M009_REPORT, BINARY_RECOVERY, ETH_TREND_AUDIT, DISCOVERY_ENGINE,
-     TRADE_FORENSICS, M009_ANDROID_GUIDE y el paquete para ChatGPT.
+**Estado (cierre de la misión, 2026-12-07):** entregables publicados (`M009_REPORT.md`, DEC-045).
+- **Para retomar:**
+  - actualizar el libro binario a diario (T+1) con `experiments/m009_binary_prospective.py`, luego
+    `experiments/m009_build_dashboard.py`, republicar el panel 5WYjEKCnRZ5fM7wnFAChb3 y hacer commit;
+  - puntos de control binarios: 2027-03-07 y 2027-06-07.
+- **Pendientes exactos:** `M009_REPORT.md` §6.
 
 ## Paquetes recibidos (originales sin modificar; extraídos fuera del repo en `/home/user/m009_pkgs/`)
 

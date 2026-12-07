@@ -22,7 +22,26 @@ def _load(name: str) -> dict[str, Any]:
 
 def payload() -> dict[str, Any]:
     binary = _load("M009_binary_prospective.json")
-    eth = _load("M009_eth_trend_audit.json")
+    audit = _load("M009_eth_trend_audit.json")
+    eth: dict[str, Any] = {}
+    if audit:
+        r = audit["runs"]
+        c10 = audit["concentration_resim"].get("10|episodio", {})
+        cap = audit["capital"]["50"]
+        eth = {
+            "state": "PROMETEDORA_NO_CONFIRMADA",
+            "headline": f"Reproducción propia 2020-2026: CAGR {r['perp|v8.1']['cagr']:.1%}, "
+            f"caída {r['perp|v8.1']['max_dd_intrabar']:.1%} (dentro de muestra)",
+            "summary_text": (
+                f"Reproducción independiente (perpetuo 2020-02…2026-10, datos propios, funding real): "
+                f"v8 CAGR {r['perp|v8']['cagr']:.1%}, Sharpe {r['perp|v8']['sharpe']:.2f}, caída "
+                f"{r['perp|v8']['max_dd_intrabar']:.1%}; v8.1/v8.3 {r['perp|v8.1']['cagr']:.1%}. "
+                f"Sin los 10 mejores episodios de tendencia: {c10.get('cagr', 0):.1%}. Riesgo hasta el "
+                f"stop: mediana {cap['risk_to_stop_median']:.1%} por operación (techo ORACLE 1,5 %). "
+                "Todo dentro de muestra: PROMETEDORA_NO_CONFIRMADA. El bot eth81.py NO se ejecuta: "
+                "escribe en Binance sin modo de solo lectura. Detalle: docs/research/ETH_TREND_AUDIT.md."
+            ).replace(".", ",", 0),
+        }
     m8 = _load("M008_confirmation.json")
     compare = [
         {

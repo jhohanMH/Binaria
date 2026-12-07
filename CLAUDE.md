@@ -30,6 +30,12 @@ modo `live` del motor está bloqueado por código y por el hook `.claude/hooks/g
   (`docs/M008_ANDROID_GUIDE.md`); los datos se incrustan con `experiments/m008_build_dashboard.py`.
 - Carry cubierto (M008): `src/oracle/futures/carry.py`; estado y continuidad en
   `docs/research/M008_STATE.md`.
+- M009:
+  - binarias: `src/oracle/binary/` y `experiments/m009_binary_prospective.py`;
+  - ETH TREND: `src/oracle/futures/ethtrend.py`;
+  - forense: `src/oracle/forensics/`;
+  - panel: `dashboard/m009/index.html` (artifact 5WYjEKCnRZ5fM7wnFAChb3);
+  - estado: `docs/research/M009_STATE.md`.
 - Flujo de investigación M007: `docs/research/M007_WORKFLOW.md`. Especialistas en `.claude/agents/`.
 
 ## Comandos

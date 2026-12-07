@@ -95,3 +95,17 @@ Marcas: **[nueva]** detectada en la auditoría · **[resuelta]** · **[vigente]*
 - [nueva] **Spot de 2026-11:** viene de archivos diarios, porque el mensual aún no estaba publicado.
 - [nueva] **Libro SIMULADO:** el funding es el último liquidado y lo actualiza quien ejecuta
   `m008_paper.py`. El panel solo actualiza precios.
+
+## Misión 009 (DEC-045)
+- [nueva] **Binarias:**
+  - el libro prospectivo usa la referencia de Binance (contrato MA0), no el precio de una
+    plataforma;
+  - ninguna plataforma está autorizada por la CMF;
+  - el panel solo registra señales mientras está abierto.
+- [nueva] **ETH TREND:**
+  - reproducción dentro de muestra, con datos 2025-2026 ya usados;
+  - sin la semana sandbox 2024-W01;
+  - spot sin 5 meses de 2020-2021, excluidos por integridad;
+  - el selector anual no se puede reproducir (falta código del autor).
+- [nueva] **Forense:** la evaluación de filtros por operación ignora la dependencia de trayectoria.
+  La evaluación válida es la reejecución completa.
