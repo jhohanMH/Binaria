@@ -35,6 +35,18 @@
   "dataset_id": "real_premium.1000SHIBUSDT_PERP.8dee6d60108dbc52",
   "rows": 16008
  },
+ "AAVEUSDT_PERP|funding|2024-11|2026-11": {
+  "dataset_id": "real_funding.AAVEUSDT_PERP.f1b549f1d9c5e1d2",
+  "rows": 2280
+ },
+ "AAVEUSDT_PERP|klines|2024-11|2026-11": {
+  "dataset_id": "real_bars.AAVEUSDT_PERP.a3fd51ee292023bc",
+  "rows": 18240
+ },
+ "AAVEUSDT_PERP|premium|2024-11|2026-11": {
+  "dataset_id": "real_premium.AAVEUSDT_PERP.fbe73a63e16fb222",
+  "rows": 18216
+ },
  "ADAUSDT_PERP|funding|2022-01|2023-12": {
   "dataset_id": "real_funding.ADAUSDT_PERP.fed4ca96d014ca92",
   "rows": 2190
@@ -431,6 +443,18 @@
   "dataset_id": "real_premium.EGLDUSDT_PERP.d714bc95e52eb0d7",
   "rows": 16008
  },
+ "ENSUSDT_PERP|funding|2024-11|2026-11": {
+  "dataset_id": "real_funding.ENSUSDT_PERP.9c4d0e2c16df8ca6",
+  "rows": 2280
+ },
+ "ENSUSDT_PERP|klines|2024-11|2026-11": {
+  "dataset_id": "real_bars.ENSUSDT_PERP.d80e1d836b5bb5ba",
+  "rows": 18240
+ },
+ "ENSUSDT_PERP|premium|2024-11|2026-11": {
+  "dataset_id": "real_premium.ENSUSDT_PERP.844545d289e76e6a",
+  "rows": 18216
+ },
  "EOSUSDT_PERP|funding|2022-01|2023-12": {
   "dataset_id": "real_funding.EOSUSDT_PERP.c9ddafdd2dc053e6",
   "rows": 2190
@@ -574,6 +598,18 @@
  "GALAUSDT_PERP|premium|2025-02|2026-11": {
   "dataset_id": "real_premium.GALAUSDT_PERP.435264c388c99d00",
   "rows": 16008
+ },
+ "HBARUSDT_PERP|funding|2024-11|2026-11": {
+  "dataset_id": "real_funding.HBARUSDT_PERP.067709882619db24",
+  "rows": 2280
+ },
+ "HBARUSDT_PERP|klines|2024-11|2026-11": {
+  "dataset_id": "real_bars.HBARUSDT_PERP.dfb0a0de4ddaafb3",
+  "rows": 18240
+ },
+ "HBARUSDT_PERP|premium|2024-11|2026-11": {
+  "dataset_id": "real_premium.HBARUSDT_PERP.7cdccad6b16cd546",
+  "rows": 18216
  },
  "LINKUSDT_PERP|funding|2022-01|2023-12": {
   "dataset_id": "real_funding.LINKUSDT_PERP.01a59742a8fad952",
@@ -799,6 +835,14 @@
   "dataset_id": "real_premium.NEARUSDT_PERP.12eccda890ca6fa9",
   "rows": 16008
  },
+ "ORDIUSDT_PERP|funding|2024-11|2026-11": {
+  "dataset_id": "real_funding.ORDIUSDT_PERP.53b58cf8875822b1",
+  "rows": 4559
+ },
+ "ORDIUSDT_PERP|klines|2024-11|2026-11": {
+  "dataset_id": "real_bars.ORDIUSDT_PERP.da2656123377f457",
+  "rows": 18240
+ },
  "SANDUSDT_PERP|funding|2022-01|2023-12": {
   "dataset_id": "real_funding.SANDUSDT_PERP.8017d06221d856df",
   "rows": 2190
@@ -871,6 +915,18 @@
   "dataset_id": "real_premium.SOLUSDT_PERP.0ee09431bcc5cf7a",
   "rows": 16008
  },
+ "SUIUSDT_PERP|funding|2024-11|2026-11": {
+  "dataset_id": "real_funding.SUIUSDT_PERP.71a47880c31decd0",
+  "rows": 2280
+ },
+ "SUIUSDT_PERP|klines|2024-11|2026-11": {
+  "dataset_id": "real_bars.SUIUSDT_PERP.7f3b6c67cf865e5f",
+  "rows": 18240
+ },
+ "SUIUSDT_PERP|premium|2024-11|2026-11": {
+  "dataset_id": "real_premium.SUIUSDT_PERP.99a56433d94110e3",
+  "rows": 18216
+ },
  "SUSHIUSDT_PERP|funding|2022-01|2023-12": {
   "dataset_id": "real_funding.SUSHIUSDT_PERP.5b5e1e6cab454b0f",
   "rows": 2190
@@ -906,6 +962,54 @@
  "SUSHIUSDT_PERP|premium|2025-02|2026-11": {
   "dataset_id": "real_premium.SUSHIUSDT_PERP.6abf512626eca82a",
   "rows": 16008
+ },
+ "TRXUSDT_PERP|funding|2024-11|2026-11": {
+  "dataset_id": "real_funding.TRXUSDT_PERP.8b8992f180e92ab6",
+  "rows": 2280
+ },
+ "TRXUSDT_PERP|klines|2024-11|2026-11": {
+  "dataset_id": "real_bars.TRXUSDT_PERP.085ac0642e3ccce6",
+  "rows": 18240
+ },
+ "TRXUSDT_PERP|premium|2024-11|2026-11": {
+  "dataset_id": "real_premium.TRXUSDT_PERP.a85f56c01375a5fe",
+  "rows": 18216
+ },
+ "UNIUSDT_PERP|funding|2024-11|2026-11": {
+  "dataset_id": "real_funding.UNIUSDT_PERP.aa24319da49eda47",
+  "rows": 2280
+ },
+ "UNIUSDT_PERP|klines|2024-11|2026-11": {
+  "dataset_id": "real_bars.UNIUSDT_PERP.f3a43a1a79c3a07e",
+  "rows": 18240
+ },
+ "UNIUSDT_PERP|premium|2024-11|2026-11": {
+  "dataset_id": "real_premium.UNIUSDT_PERP.c42d2969236fd89e",
+  "rows": 18216
+ },
+ "WLDUSDT_PERP|funding|2024-11|2026-11": {
+  "dataset_id": "real_funding.WLDUSDT_PERP.e0a95f75555742e9",
+  "rows": 2280
+ },
+ "WLDUSDT_PERP|klines|2024-11|2026-11": {
+  "dataset_id": "real_bars.WLDUSDT_PERP.1ea9675467307715",
+  "rows": 18240
+ },
+ "WLDUSDT_PERP|premium|2024-11|2026-11": {
+  "dataset_id": "real_premium.WLDUSDT_PERP.6e9853669ab48433",
+  "rows": 18216
+ },
+ "XLMUSDT_PERP|funding|2024-11|2026-11": {
+  "dataset_id": "real_funding.XLMUSDT_PERP.5436c4bd1a07052b",
+  "rows": 2280
+ },
+ "XLMUSDT_PERP|klines|2024-11|2026-11": {
+  "dataset_id": "real_bars.XLMUSDT_PERP.86c541edfee340c8",
+  "rows": 18240
+ },
+ "XLMUSDT_PERP|premium|2024-11|2026-11": {
+  "dataset_id": "real_premium.XLMUSDT_PERP.c909e0e21eee2def",
+  "rows": 18216
  },
  "XRPUSDT_PERP|funding|2022-01|2023-12": {
   "dataset_id": "real_funding.XRPUSDT_PERP.618d5744421378f9",
