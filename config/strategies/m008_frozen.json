@@ -1,0 +1,56 @@
+{
+ "strategy": {
+  "family": "M8_ALWAYS_HEDGED",
+  "variant": "M8_ALWAYS_HEDGED[,R=8]",
+  "params": {},
+  "rebalance_h": 8,
+  "train_t": 5.463764798228723
+ },
+ "status": "PRINCIPAL (Holm)",
+ "confirmation_universe": [
+  "SUIUSDT",
+  "HBARUSDT",
+  "WLDUSDT",
+  "AAVEUSDT",
+  "TRXUSDT",
+  "XLMUSDT",
+  "UNIUSDT",
+  "ENSUSDT",
+  "ORDIUSDT",
+  "APTUSDT",
+  "BCHUSDT",
+  "TIAUSDT",
+  "ETCUSDT",
+  "ARBUSDT",
+  "ZENUSDT",
+  "ALGOUSDT",
+  "FETUSDT",
+  "AGLDUSDT",
+  "RSRUSDT",
+  "XVGUSDT"
+ ],
+ "window": [
+  "2025-02-19",
+  "2026-12-01"
+ ],
+ "costs": {
+  "fee": 0.0005,
+  "slippage": 0.0001,
+  "stop_slippage": 0.0003
+ },
+ "band": 0.25,
+ "frozen_at": "2026-12-07T01:34:21.878675+00:00",
+ "code_version": "404b51c5136f11a9262087f835e95b8ebf8cb834",
+ "code_sha256": {
+  "src/oracle/futures/lab.py": "2cadb3ed9edb4896facf7cb6c199374194132d887831522cd88dbce7e4d870d8",
+  "src/oracle/futures/multi.py": "0583822254ee59b16bb439973915e33a52417ec27c168537c99af520fe47414c",
+  "src/oracle/futures/multi_families.py": "9625d59dd5c0a2c3355f7ab47b12fa5e02ed6f585b74e67aac91da8391b9e3a6",
+  "src/oracle/futures/carry.py": "589693336451630fd8d0340678271d35ca2dd8d750989063d33353a9373f1bdb",
+  "experiments/m007_common.py": "5e4aee5270e9afa2c8aafeb2a061c641c99af8cf5075cd764bf2c8a877892bd2",
+  "experiments/m007_data.py": "43399665938e6c77510a93a0b1c6c52da1fc13f0654ac0cd4e8be8556171b6a1",
+  "experiments/m008_data.py": "13a9afe421f049764b6dd137ff61da1bdb1f4af905ab10db4b72795dfb32b713",
+  "experiments/m008_screen.py": "b0a4fbf4b4ea20afd6aa530872739ff7c7aca92f14e6f643be4c2e9c5c00849b"
+ },
+ "dev_result_sha256": "f081fe02921b247a71b28b84369ab931d1b4a7d965385f96ef26fbf78b2282ab",
+ "dev_datasets_sha256": "eb17d4d9ba111513df0b8842a1061c89034f11e2ec8909001e2b96ab35ec7493"
+}
