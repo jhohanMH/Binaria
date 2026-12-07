@@ -6,7 +6,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from oracle.futures.carry import CARRY_FAMILIES, hedged_carry, hedged_panel
+from oracle.futures.carry import CARRY_FAMILIES, hedge_spells, hedged_carry, hedged_panel
 from oracle.futures.lab import HOUR, Panel
 from oracle.futures.multi import PortfolioCosts, decision_grid, simulate_portfolio
 
@@ -71,3 +71,31 @@ def test_state_machine_is_causal_and_unlevered() -> None:
     w2 = hedged_carry(hedged_panel(perp2, spot), dec, kw)
     before = dec < cut - 1
     np.testing.assert_allclose(w[before], w2[before])
+
+
+def test_basis_filter_blocks_mismatched_legs() -> None:
+    """Un símbolo spot reutilizado por otro token (precio 10× distinto) nunca se cubre."""
+    n = 24 * 60
+    px = np.full(n, 100.0)
+    mp = hedged_panel(
+        {"A": mk("A", px, 0.001), "B": mk("B", px, 0.001)},
+        {"A": mk("A", px * 1.01, None), "B": mk("B", px * 10, None)},
+    )
+    dec = decision_grid(mp, 8)
+    w = hedged_carry(mp, dec, {"H": 24.0, "enter": 0.10, "K": 3.0})
+    names = {p[2]: p for p in mp.meta["pairs"]}
+    assert (w[:, names["A"][1]] < 0).any()
+    assert not (w[:, names["B"][1]] != 0).any()
+
+
+def test_hedge_spells_measures_runup_of_short_leg() -> None:
+    n = 24 * 60
+    px = np.full(n, 100.0)
+    px[24 * 45 :] = 190.0  # el perpetuo sube +90 % con la cobertura abierta
+    mp = hedged_panel({"A": mk("A", px, 0.001)}, {"A": mk("A", px, None)})
+    dec = decision_grid(mp, 8)
+    w = hedged_carry(mp, dec, {"H": 24.0, "enter": 0.10, "K": 1.0})
+    sp = hedge_spells(mp, dec, w)
+    assert sp["spells"] == 1
+    assert sp["max_runup"] == pytest.approx(0.9)
+    assert sp["over_80pct"] == 1

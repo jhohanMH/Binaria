@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m007_data as d7
 
 from oracle.ingestion.pipeline import ingest_binance
+from oracle.storage.raw_store import IntegrityError
 from oracle.workspace import Workspace
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +83,36 @@ def record(key: str, value: dict[str, Any]) -> None:
         fcntl.flock(lk, fcntl.LOCK_UN)
 
 
+def _months(lo: str, hi: str) -> list[str]:
+    out, (y, m) = [], (int(lo[:4]), int(lo[5:]))
+    while f"{y:04d}-{m:02d}" <= hi:
+        out.append(f"{y:04d}-{m:02d}")
+        y, m = y + (m == 12), m % 12 + 1
+    return out
+
+
+def _ingest(sym: str, lo: str, hi: str, allow: tuple[str, ...], reason: str) -> None:
+    key = f"{sym}|spot_klines|{lo}|{hi}"
+    if key in load_done():
+        return
+    ws = Workspace.open(ROOT)
+    y1, m1 = int(hi[:4]), int(hi[5:])
+    last = date(y1 + (m1 == 12), m1 % 12 + 1, 1).toordinal() - 1
+    man = ingest_binance(
+        ws,
+        symbol=sym,
+        data_type="klines",
+        start=date(int(lo[:4]), int(lo[5:]), 1),
+        end=date.fromordinal(last),
+        interval="1h",
+        allow_windows=allow,
+        reason=reason or None,
+        monthly=True,
+    )
+    record(key, {"dataset_id": man.dataset_id, "rows": man.n_rows})
+    print(f"{key} → {man.dataset_id} ({man.n_rows} filas)", flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--symbols", required=True)
@@ -94,24 +125,21 @@ def main() -> None:
     for sym in [s for s in a.symbols.split(",") if s]:
         ensure_spot(sym)
         for lo, hi in d7.ranges(months_available(sym), a.start, a.end):
-            key = f"{sym}|spot_klines|{lo}|{hi}"
-            if key in load_done():
-                continue
-            ws = Workspace.open(ROOT)
-            y1, m1 = int(hi[:4]), int(hi[5:])
-            last = date(y1 + (m1 == 12), m1 % 12 + 1, 1).toordinal() - 1
-            man = ingest_binance(
-                ws,
-                symbol=sym,
-                data_type="klines",
-                start=date(int(lo[:4]), int(lo[5:]), 1),
-                end=date.fromordinal(last),
-                interval="1h",
-                allow_windows=allow,
-                reason=a.reason or None,
-            )
-            record(key, {"dataset_id": man.dataset_id, "rows": man.n_rows})
-            print(f"{key} → {man.dataset_id} ({man.n_rows} filas)", flush=True)
+            try:
+                _ingest(sym, lo, hi, allow, a.reason)
+            except IntegrityError as e:
+                # Regla M008: un rango que no supera la verificación de integridad se ingiere mes
+                # a mes; los meses defectuosos se registran y se EXCLUYEN (no se reparan).
+                print(f"{sym} {lo}…{hi}: {e} → mes a mes", flush=True)
+                for m in _months(lo, hi):
+                    try:
+                        _ingest(sym, m, m, allow, a.reason)
+                    except IntegrityError as e2:
+                        record(
+                            f"{sym}|spot_klines|{m}|{m}",
+                            {"dataset_id": None, "rows": 0, "excluded": f"integridad: {e2}"},
+                        )
+                        print(f"{sym} {m}: EXCLUIDO ({e2})", flush=True)
 
 
 if __name__ == "__main__":

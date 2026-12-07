@@ -1,0 +1,1194 @@
+{
+ "rule": "Top 20 por volumen USDT del perpetuo en 2024-12; perpetuo con datos en 2023-12 y 2024-12, par spot USDT con datos en 2024-12; fuera de M007, sin BTC/ETH, sin estables, \u00edndices ni contratos 1000x",
+ "candidates_with_spot": 439,
+ "eligible": 194,
+ "universe": [
+  "SUIUSDT",
+  "HBARUSDT",
+  "WLDUSDT",
+  "AAVEUSDT",
+  "TRXUSDT",
+  "XLMUSDT",
+  "UNIUSDT",
+  "ENSUSDT",
+  "ORDIUSDT",
+  "APTUSDT",
+  "BCHUSDT",
+  "TIAUSDT",
+  "ETCUSDT",
+  "ARBUSDT",
+  "ZENUSDT",
+  "ALGOUSDT",
+  "FETUSDT",
+  "AGLDUSDT",
+  "RSRUSDT",
+  "XVGUSDT"
+ ],
+ "table": [
+  {
+   "symbol": "SUIUSDT",
+   "quote_volume_2024_12": 36819660477.19899,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "4b865a902f465b3b947fb5a4b539aebfcf23d512caa0900e5d655642cb012e9f"
+  },
+  {
+   "symbol": "HBARUSDT",
+   "quote_volume_2024_12": 26267434138.65738,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "b009f131b43bf636134e05eaec884510583e1afde4147e3d5ba5b67a8b01fed9"
+  },
+  {
+   "symbol": "WLDUSDT",
+   "quote_volume_2024_12": 17341554783.4342,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "28e91e17682f49e34b4767780ef71989b0a42654ffbc5351f818879f598d6385"
+  },
+  {
+   "symbol": "AAVEUSDT",
+   "quote_volume_2024_12": 16643701291.788,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f528359b328bb3d29b7a69668a1795cb30bdffb598266583bd4a35d8baceaec7"
+  },
+  {
+   "symbol": "TRXUSDT",
+   "quote_volume_2024_12": 16061196921.48416,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "e57ccfac748da229eaba9c4b50695eb2a162f173a317a087c5e71cd6af269a10"
+  },
+  {
+   "symbol": "XLMUSDT",
+   "quote_volume_2024_12": 15314045303.85815,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "fb3dd58e4b6e51a935111dcbd01e448920101e3a0ad0c5e90be0e3be0209edd9"
+  },
+  {
+   "symbol": "UNIUSDT",
+   "quote_volume_2024_12": 11712611148.724,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "e5236fe29c32b1295b2383b7b82755a8f48a9a42ec51eccb2c18a133b964322e"
+  },
+  {
+   "symbol": "ENSUSDT",
+   "quote_volume_2024_12": 11067524241.9042,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "4650562389aabe4d191a45ceafc194bba0a6ccab0f301385d9fef186d0fc95aa"
+  },
+  {
+   "symbol": "ORDIUSDT",
+   "quote_volume_2024_12": 10034549049.2499,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "18294760724708049ad678b03e584d118f0014f675698681d5ef251fd4b397d7"
+  },
+  {
+   "symbol": "APTUSDT",
+   "quote_volume_2024_12": 9926608645.4838,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "40069451572d6680a97204852710d90acc272abeb51758930ff659c65f4f4938"
+  },
+  {
+   "symbol": "BCHUSDT",
+   "quote_volume_2024_12": 9383887262.65038,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "bd8b5243a3d1a5f5bf8fa13d005e7caa80bd3a5145ec22da8f6e451b34728ba3"
+  },
+  {
+   "symbol": "TIAUSDT",
+   "quote_volume_2024_12": 9277702034.329,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "48aa9dcd9ca28c840d77b97a3703186886a107aa2365932b08d59d7869b0ab63"
+  },
+  {
+   "symbol": "ETCUSDT",
+   "quote_volume_2024_12": 9044727781.90277,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "5b937c08eb17772e74fb580bd4513bea86a4978e38c442d35883562c2c9d7806"
+  },
+  {
+   "symbol": "ARBUSDT",
+   "quote_volume_2024_12": 8678337781.13736,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "966034dcc8f4a4103c0f84ec5b64e965648f2c24091ff4f2c115e1fd34664ac8"
+  },
+  {
+   "symbol": "ZENUSDT",
+   "quote_volume_2024_12": 8461002057.3415,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "1a9ee522ccb2180792957fc2017e95283d0b8cdf65fe52ad62662ec0e5c5cdd5"
+  },
+  {
+   "symbol": "ALGOUSDT",
+   "quote_volume_2024_12": 8254193876.09779,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "94fd49d0612fa0fd9fba557b073ca7d47ab6afb53816e98d44cdd13f56e33cdd"
+  },
+  {
+   "symbol": "FETUSDT",
+   "quote_volume_2024_12": 7862232278.7908,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f0af614260a899fc10ea00a732b047200efb8c907b1583c38e9ab601d33f1399"
+  },
+  {
+   "symbol": "AGLDUSDT",
+   "quote_volume_2024_12": 7805291883.855,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "9d63125cf486275923900f2a053c92eede2c2ec6e0059c99b27df19b8f513b04"
+  },
+  {
+   "symbol": "RSRUSDT",
+   "quote_volume_2024_12": 7637696668.0247345,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "669daafaff894bbc077ea359545f4f41e7cf82679424170ca8888b0b86144ac9"
+  },
+  {
+   "symbol": "XVGUSDT",
+   "quote_volume_2024_12": 7108118584.986363,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "1393ea2664c1bcde64c92ba8b38c346a254d40e6796ee1b46a50bf1effa29398"
+  },
+  {
+   "symbol": "OPUSDT",
+   "quote_volume_2024_12": 6640186175.09523,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f86fe06fdcd395f47b6fa66e3704f7da78340eb6a6d3681686b10cb6269754b2"
+  },
+  {
+   "symbol": "GMTUSDT",
+   "quote_volume_2024_12": 6565286211.65721,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "7919d5a730fe1926d5f57ededb4d23f8d63959fd19da301f37551b094bc07750"
+  },
+  {
+   "symbol": "SEIUSDT",
+   "quote_volume_2024_12": 5542896322.34,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "5f200eb855f867fb08ff9efde2a2e7344479c4d7282a8148ff7a1cbf2fd08c12"
+  },
+  {
+   "symbol": "APEUSDT",
+   "quote_volume_2024_12": 5522099467.475,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "1f9028503717f4c7e8b570f3e4e562a2acdfb11f1b905d2c24c8812253c3bc18"
+  },
+  {
+   "symbol": "JASMYUSDT",
+   "quote_volume_2024_12": 5508532611.720089,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "0741121df42265db126c6260db56a9f147aa0da86df1caf5b25cf16b8084b830"
+  },
+  {
+   "symbol": "IOTAUSDT",
+   "quote_volume_2024_12": 5130744512.31814,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "1e9fea127ebe3af57649ba51526be341e0320a32d035a6d45a7752ae95925392"
+  },
+  {
+   "symbol": "STXUSDT",
+   "quote_volume_2024_12": 5080717568.9984,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "a5f8be934ca82e6f807392024d54684c8310aa55c00f47b9b854e9a201e784de"
+  },
+  {
+   "symbol": "LDOUSDT",
+   "quote_volume_2024_12": 4291337373.0421,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "a17c98e117c9384650efef7944f8ef7a9bce918e3c3342732e78d84209007da3"
+  },
+  {
+   "symbol": "INJUSDT",
+   "quote_volume_2024_12": 4147930016.0543,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "9830fbdb1486dfe920e8b930d27c6b7faf1c13ce89cbe7e65c433d60e7111f75"
+  },
+  {
+   "symbol": "VETUSDT",
+   "quote_volume_2024_12": 4103996119.0391,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "c70651d394fbcda17a28b8fdd7ba251a392a974ecc1287e038327dd035554b0e"
+  },
+  {
+   "symbol": "PEOPLEUSDT",
+   "quote_volume_2024_12": 3672664471.60006,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "56097fa8dde1d9200ce2e43d861ba5fdec479d18060309f71db437c1a680df68"
+  },
+  {
+   "symbol": "THETAUSDT",
+   "quote_volume_2024_12": 3339029027.78286,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "264a3e4088652cdd6e5721a9d26bd595b3cae6d419a181f0aa77b0ed8ef8b889"
+  },
+  {
+   "symbol": "RUNEUSDT",
+   "quote_volume_2024_12": 3214728502.295,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "129424474f7cd6c197dcb45bf638c19b4ae57ecc3eec9fb564dca9b26387cbf2"
+  },
+  {
+   "symbol": "MASKUSDT",
+   "quote_volume_2024_12": 3184270858.5222,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "b34275957f0360fda6023eb540ba537cdbdbf2234a3599dc638456be658ce598"
+  },
+  {
+   "symbol": "ARKMUSDT",
+   "quote_volume_2024_12": 2977010155.4524,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "db9c0541966590ce341538919681a916c115b614cea5a6ea4f2a198b1b01ec0b"
+  },
+  {
+   "symbol": "ICPUSDT",
+   "quote_volume_2024_12": 2974995475.87,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "c99beba0774272727ceb59290fdeb167c229597a57f9b82b6193ec925470fd1b"
+  },
+  {
+   "symbol": "TRBUSDT",
+   "quote_volume_2024_12": 2963974539.3697,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "613df1dab55f4d1f5002d809e1f87ac87e7e2ea228bf14b6a30ee2c1e2796766"
+  },
+  {
+   "symbol": "LPTUSDT",
+   "quote_volume_2024_12": 2922732906.2679,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "2e1c7e6d7b4197591c638f36d1bd854f7f2fb8f1975ac1c6cf34f41299390c94"
+  },
+  {
+   "symbol": "STEEMUSDT",
+   "quote_volume_2024_12": 2769972297.41169,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "4181ac96e36ed064d381c1e1567328af5020d3ec084d4a9610a5afd3b420a598"
+  },
+  {
+   "symbol": "COMPUSDT",
+   "quote_volume_2024_12": 2654735117.54081,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "ef9df51f5059eb94896593754771e7634233db5cdb34e71f354038a48699be69"
+  },
+  {
+   "symbol": "MKRUSDT",
+   "quote_volume_2024_12": 2644008293.269,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "4e88ae14e4d6cc2faac690ff94d92fefbe690fc91c2f0a808d69c9c20652f295"
+  },
+  {
+   "symbol": "PENDLEUSDT",
+   "quote_volume_2024_12": 2624661371.2365,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "9183a90659eec228d50fc6be67bf0d95250dd3b314e9908f23bde6253d6668e5"
+  },
+  {
+   "symbol": "CHZUSDT",
+   "quote_volume_2024_12": 2614102542.77208,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "ab79c94c460ffe199556df472420549e5673f3f6f309703883a28b3cfeefb362"
+  },
+  {
+   "symbol": "BIGTIMEUSDT",
+   "quote_volume_2024_12": 2524349351.05141,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "749eb8c09066c954c7300b6e689eae6bd5151f848e2bde53303e6b58696ec9a4"
+  },
+  {
+   "symbol": "JTOUSDT",
+   "quote_volume_2024_12": 2515824301.2425,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "d3626a98cbe7eb97ef640bc76e2572ec4a7fc9fea1fd0148e7e8dc6cd18a5cb2"
+  },
+  {
+   "symbol": "ATAUSDT",
+   "quote_volume_2024_12": 2497888357.4602,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "a67dd1a4f1fadf9bc2c649a1f06f413416f4c99e5ab2e35e4a3950a4fa72b248"
+  },
+  {
+   "symbol": "ZRXUSDT",
+   "quote_volume_2024_12": 2431684475.34359,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "417208a2fe367be45d61c444a6f24e72bdc4a4d82b21eb45d9075b3beff07216"
+  },
+  {
+   "symbol": "NEOUSDT",
+   "quote_volume_2024_12": 2350323388.41439,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "0b95d40cf5ae6da9decbf6ca5bcf23612bb2e8743a4c42aab3c18d068c26dda6"
+  },
+  {
+   "symbol": "ZECUSDT",
+   "quote_volume_2024_12": 2242681470.88158,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "d6a046955ea54f1fea5d4dccb4f6071a47932bcf4f3666161628c5d9463bde3e"
+  },
+  {
+   "symbol": "ARUSDT",
+   "quote_volume_2024_12": 2237073386.9614,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "a5d8cc7ef0b80157ae582a8dc8faa1bff0055fd7d8c54a4cb59322fa6f30f816"
+  },
+  {
+   "symbol": "FLOWUSDT",
+   "quote_volume_2024_12": 2156999276.9131,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "c3bcd1cf2fdfdf0ac197d8bbf226775017768adc05339d40c83ee6903beb3dca"
+  },
+  {
+   "symbol": "PYTHUSDT",
+   "quote_volume_2024_12": 2153889198.28652,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "580066d511247f4183d96eb475a08f5a1831070226e34e3514cec662d6f93d76"
+  },
+  {
+   "symbol": "BLURUSDT",
+   "quote_volume_2024_12": 2136394984.82781,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "dda50f0aaf7809c94b750965c7fd10a96e938e452c87aaf377cc31768d1b4789"
+  },
+  {
+   "symbol": "YFIUSDT",
+   "quote_volume_2024_12": 2042112874.659,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "615ffb2eb19d55982f996112ca9c36b22cc31c50da73afbbfbfc7bf3b83fce6e"
+  },
+  {
+   "symbol": "SXPUSDT",
+   "quote_volume_2024_12": 1994853248.32706,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "4a8104af8c076c1251cdd9a9f3324dc4a175e70d82c80fe6be47cb1ba2b50395"
+  },
+  {
+   "symbol": "MEMEUSDT",
+   "quote_volume_2024_12": 1948083699.859326,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "5bbd097f5a42c85c8e74e5152ea286813e6d21db1ec1c3e98e37d449cb251239"
+  },
+  {
+   "symbol": "GRTUSDT",
+   "quote_volume_2024_12": 1882656102.0185199,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "ec3945d1d8af79467fbb15e7465cb30736764c3721efe9f7b2a564fc451413b6"
+  },
+  {
+   "symbol": "CAKEUSDT",
+   "quote_volume_2024_12": 1818406841.4265,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "28c68e663addf3e7cec32277c803db40422f6ec1aba8ec6c63eb5f57cabfb63c"
+  },
+  {
+   "symbol": "AUCTIONUSDT",
+   "quote_volume_2024_12": 1785321049.22596,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "0f46518c1fd60eeddc652fedc313c3947d1077430b75917b347c7b2eb30a439c"
+  },
+  {
+   "symbol": "ONEUSDT",
+   "quote_volume_2024_12": 1737440324.73104,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "139bb6be90a8dedabfed3dc9528f4fd155dae903d2fe1576acc623e5f7316f78"
+  },
+  {
+   "symbol": "CFXUSDT",
+   "quote_volume_2024_12": 1627223670.28524,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "e7dd267852e2fabbbdb1c7cdc3e21f1643ee289e852049dc5e81f37f0ca79206"
+  },
+  {
+   "symbol": "1INCHUSDT",
+   "quote_volume_2024_12": 1622572713.4325,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "6f0b184b2c5d3bf9428d77fe6b1c9667d0149be1cda2dac3dc8bbb7181ef2c3f"
+  },
+  {
+   "symbol": "DASHUSDT",
+   "quote_volume_2024_12": 1574448783.35728,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "524cdc71d05c4017b193e9a59b2ce69be08bfed8f5c89d959895687a0c3a9ed2"
+  },
+  {
+   "symbol": "KSMUSDT",
+   "quote_volume_2024_12": 1560151714.963,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "24271d369424ded005a67dc82f55d090b181877a23775b5f8ad870cc6b33579a"
+  },
+  {
+   "symbol": "SSVUSDT",
+   "quote_volume_2024_12": 1475968105.26685,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "9027a393b58a0869cd4d19c9c0106b5d88b7797061dd94db91cbe11728190635"
+  },
+  {
+   "symbol": "XMRUSDT",
+   "quote_volume_2024_12": 1403471584.60408,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "9dd7ebb161d70877ebad14da535c829dd4e4486b3b21aea7e44e2a8b29d1da4e"
+  },
+  {
+   "symbol": "STGUSDT",
+   "quote_volume_2024_12": 1398497314.549,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "c8aad5aa05b3e7ceceb66c085f9f745ee290150c7f3bb445985470161d52eaff"
+  },
+  {
+   "symbol": "CELOUSDT",
+   "quote_volume_2024_12": 1364515667.6177,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "aad70a2a57a460b47c1fc88fdb06b468a5e29ba1cb816dde465d9af58783c7b7"
+  },
+  {
+   "symbol": "LQTYUSDT",
+   "quote_volume_2024_12": 1335731335.10895,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "e7068dd716069d1ad6bb0b156182ecc660916828c67a5a859fba9601cb6f3178"
+  },
+  {
+   "symbol": "FXSUSDT",
+   "quote_volume_2024_12": 1320452966.0625,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f8593ad89bc569e6f8ca1da4b9d7c54fbd2d0eca331ff19af4c90be4c5bd066d"
+  },
+  {
+   "symbol": "ZILUSDT",
+   "quote_volume_2024_12": 1319309849.09699,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "b2ef71eb21c2ac006602182712d7c9f75fa0ef4103b4c66b5f3a889e496ff292"
+  },
+  {
+   "symbol": "BEAMXUSDT",
+   "quote_volume_2024_12": 1286463487.380116,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "0339b00443a009d44fca7740c5af5d06a59c985204b7431bca33d2fc04e1ce17"
+  },
+  {
+   "symbol": "SNXUSDT",
+   "quote_volume_2024_12": 1274033561.1483,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "ec183e77c6d486a349a2a9a50d2bdebdbdfbde65a71afb6e45ae4d5a01324274"
+  },
+  {
+   "symbol": "MINAUSDT",
+   "quote_volume_2024_12": 1262429821.014,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "e9337d00fa90c2a7c56730c5cfa5dce7b6376933001986396db3432038e134cf"
+  },
+  {
+   "symbol": "BATUSDT",
+   "quote_volume_2024_12": 1244904726.63573,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "51030503f02dc36868e5f3c54b34fae45738def8c39b1780ab7dd17a0d233118"
+  },
+  {
+   "symbol": "CKBUSDT",
+   "quote_volume_2024_12": 1156369750.001452,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "bbcdfb8c37e508e0a26049df40c5b045a6f977ef7b0d84aec6358f085b66c75b"
+  },
+  {
+   "symbol": "POLYXUSDT",
+   "quote_volume_2024_12": 1106778483.53262,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "c9828dd17c17a075d27a045b9f55fb07dbcd484826daa45503d90e23e62afdba"
+  },
+  {
+   "symbol": "SUPERUSDT",
+   "quote_volume_2024_12": 1097892515.1118,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "2d3eba824add8c240d2932008340117621261a6901a3f3c376f91229e8f620b2"
+  },
+  {
+   "symbol": "QNTUSDT",
+   "quote_volume_2024_12": 1080107801.492,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "43f9393db3ffd191fc4dd2849cbb607cef9261a8bd46840a3d264a165c2e0760"
+  },
+  {
+   "symbol": "IMXUSDT",
+   "quote_volume_2024_12": 1068284737.0103,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f0a7af13f81b98876899f1ae9f7ba58b550e812c140f942c814a9a623b059ed4"
+  },
+  {
+   "symbol": "ROSEUSDT",
+   "quote_volume_2024_12": 1043746897.98069,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "397af320088f8b8baeb0a5a8737d29ba070f79675b91f5503977947fbe3edddd"
+  },
+  {
+   "symbol": "POWRUSDT",
+   "quote_volume_2024_12": 987915928.4316,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "191ea17b88a077d10e81b103e4e3704c7ba2f1ccfd8250514879410a3dfd60f0"
+  },
+  {
+   "symbol": "IDUSDT",
+   "quote_volume_2024_12": 976516528.75052,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "516391b2702b98dd204ea82f8d01255a7a4af3049d5bc889afb120c28e14d966"
+  },
+  {
+   "symbol": "OGNUSDT",
+   "quote_volume_2024_12": 944425908.7542,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "5697869aa91cdbe048d63453e2b6f3e0ffb0c279354e5e756c59544631827cf7"
+  },
+  {
+   "symbol": "YGGUSDT",
+   "quote_volume_2024_12": 888622948.8128,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "8ac80bf8dca4845ff70e45406090333ff85c923ca9b94ba6cf853f9805cd8a75"
+  },
+  {
+   "symbol": "STORJUSDT",
+   "quote_volume_2024_12": 868218692.0293,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "fa89f64b2aa27221ae2be55c639bd176876008249b310b30a9b70164af3757f0"
+  },
+  {
+   "symbol": "ENJUSDT",
+   "quote_volume_2024_12": 823433585.05189,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f63385fca0124a6b79562c3fedcdc5d369d7af9ad03920cf6e3c8913fda96495"
+  },
+  {
+   "symbol": "GASUSDT",
+   "quote_volume_2024_12": 807221681.5885,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "aa7b01b0816916bfbc5bd3c685f74649244cf1542c3d5e37778f576532a4f8ce"
+  },
+  {
+   "symbol": "BLZUSDT",
+   "quote_volume_2024_12": 805546046.44672,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f9072c92e16292ad499ed30fcc5a4814db2c7adb3f2d89b45c8a140e20867acb"
+  },
+  {
+   "symbol": "HOTUSDT",
+   "quote_volume_2024_12": 804104201.594015,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f4c97b45d9fbff973c5a1e7a0144f0fec7db5b4bd9e131f8b5f41d3b40c3fad3"
+  },
+  {
+   "symbol": "STMXUSDT",
+   "quote_volume_2024_12": 791909582.46169,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "32d714348ae0d4517f5ff4aa3a543192b0da7dfa8b7ef209486cc9e6860f7ff7"
+  },
+  {
+   "symbol": "IOTXUSDT",
+   "quote_volume_2024_12": 779029782.77481,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "ea277db161f09c4cf4d40f1bd7ee5ae5847bc4442a86f0c358965d279ca59241"
+  },
+  {
+   "symbol": "CHRUSDT",
+   "quote_volume_2024_12": 765001738.876,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "c43ae706866824e057a04f8923d6d8654d945bbc00ef4cf2ce34c692bc6e896a"
+  },
+  {
+   "symbol": "CELRUSDT",
+   "quote_volume_2024_12": 729734770.07553,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "b1b4eab8d3b102f08a1d2133a465468e1dbe710ee63111f4eece748cc62822c5"
+  },
+  {
+   "symbol": "TRUUSDT",
+   "quote_volume_2024_12": 728864275.23479,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "c04ee0d7aa0c2fbae69aa8574ddd1f35eeed43aca6bc95f4f6d42ae1d8adb5d7"
+  },
+  {
+   "symbol": "QTUMUSDT",
+   "quote_volume_2024_12": 725203927.5023,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "117fce09471d3be07a415168af31585c005a8a46ea2632e609f6f58d4fbd9d32"
+  },
+  {
+   "symbol": "C98USDT",
+   "quote_volume_2024_12": 721775406.6783,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "99ac43a5d0ba295990f3f03fae71fd9b9ed8edc17bcff7a8c8a7e5fab00904dd"
+  },
+  {
+   "symbol": "BAKEUSDT",
+   "quote_volume_2024_12": 718331869.3031,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "28fd4925e77599109cb2257620fc5ad4d3b5de2124f101fbbf0c2cacbe30ee29"
+  },
+  {
+   "symbol": "AMBUSDT",
+   "quote_volume_2024_12": 705094464.288475,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "ab60c36a418898e2863971a1fa02a79ce04e2c981d69cffd729d988fbc8605db"
+  },
+  {
+   "symbol": "LITUSDT",
+   "quote_volume_2024_12": 698837476.74,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "38fbb6f3284fe4c09513dafe0238705d69ec85c9b78f13277f4036abf4230275"
+  },
+  {
+   "symbol": "COTIUSDT",
+   "quote_volume_2024_12": 697745330.72762,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "c3778ccd1def9dffeb33bb844bdf9743215155847add240ea78a9196124386ad"
+  },
+  {
+   "symbol": "ONTUSDT",
+   "quote_volume_2024_12": 694378726.95181,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f88d39469c1604788d4a4f08a3ad83cac278829ad3646c29b62d6f7f856203b7"
+  },
+  {
+   "symbol": "GTCUSDT",
+   "quote_volume_2024_12": 689839252.3684,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "b7d17fb3770adacf8ac730dd020f06531725705eef301f67fbe384cb2913ab65"
+  },
+  {
+   "symbol": "IOSTUSDT",
+   "quote_volume_2024_12": 688211179.639366,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "0255648f3fdff2b924a2f98b184db75dfc3c0e4b975da5f0cd9caf944e236e73"
+  },
+  {
+   "symbol": "GMXUSDT",
+   "quote_volume_2024_12": 685773406.46655,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "796cb9b62d4039b0aee65cfaf1c741c45d8ae9105977873ad163da4138450fae"
+  },
+  {
+   "symbol": "RDNTUSDT",
+   "quote_volume_2024_12": 684626347.81827,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "53b193b5ff8401deb7d02103a1bd2d785ee75a8b814b7e6529fec82cc7e1aa06"
+  },
+  {
+   "symbol": "ARKUSDT",
+   "quote_volume_2024_12": 683022633.1336,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "bcc45bbd4771013ecab22e9089b5396d7d56a8f589c56d277fb93fd7ad569112"
+  },
+  {
+   "symbol": "KAVAUSDT",
+   "quote_volume_2024_12": 680890141.88032,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "fe2080e7b23ae3762e2ec36b9116b3c23e9ecb4de7746130b4e3bd1e75f9b7b6"
+  },
+  {
+   "symbol": "TLMUSDT",
+   "quote_volume_2024_12": 666106725.335469,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "215780c961b35230488665a8c485831aa786a06d0a3366b2846c3f2bf5ce31ac"
+  },
+  {
+   "symbol": "DARUSDT",
+   "quote_volume_2024_12": 661322840.55888,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "d2c3798c96e1e27cf6097fbf536297455d3c40339393f295288d743ff4796e85"
+  },
+  {
+   "symbol": "API3USDT",
+   "quote_volume_2024_12": 650987015.0414,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "a54f3a423fd93dda4d2ae3d2ca221f61762098b7cf5eeead5f661f76b70a9af0"
+  },
+  {
+   "symbol": "ASTRUSDT",
+   "quote_volume_2024_12": 649959400.135212,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "20f13e72ac9ee2ee1db8afc8d444bf13f1cb2ad55adea29eba44602b1a312c76"
+  },
+  {
+   "symbol": "REEFUSDT",
+   "quote_volume_2024_12": 644130587.141868,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "c613060f78117c9495d9a4770b6e885c730b1c1613924bcd6e2638074b938452"
+  },
+  {
+   "symbol": "ANKRUSDT",
+   "quote_volume_2024_12": 632017780.92468,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "9d55c9008bbfb86b0f2d765c05cc8d6d5987866819fd4e11456cce2bd4682a1d"
+  },
+  {
+   "symbol": "BNXUSDT",
+   "quote_volume_2024_12": 602827761.30487,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f36c5f9fcff093c1fd94371221f588241b702f91e411f223c8b970a484feab49"
+  },
+  {
+   "symbol": "ICXUSDT",
+   "quote_volume_2024_12": 595617276.0705,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "36b65b7f88e985737e335f8054ead0e9a446a94bb4b689a011917e7d0548d8e9"
+  },
+  {
+   "symbol": "USTCUSDT",
+   "quote_volume_2024_12": 585239715.513256,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "bc7767c922d13511a3d57ee79ed0730cfcd39cb3e4dc71612b57d93351d2df21"
+  },
+  {
+   "symbol": "LINAUSDT",
+   "quote_volume_2024_12": 577465283.78482,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "6c5982b1190698d27b2877ba0a1c5a75c08ac2f1e7ba946b9a9052ec0a7b5bad"
+  },
+  {
+   "symbol": "EDUUSDT",
+   "quote_volume_2024_12": 576502814.6073,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "5278de368113903fb44eede273218597c285f82443f73d085e9f424cf4bfa6d2"
+  },
+  {
+   "symbol": "NFPUSDT",
+   "quote_volume_2024_12": 575123017.66839,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "2e2f9d961f5ea8b4614b56a0ab48014da5e916bae28e45ddc85182709d7b6144"
+  },
+  {
+   "symbol": "WOOUSDT",
+   "quote_volume_2024_12": 568702936.78147,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "5088f0bb33c1b74f2e0224f4303a78cea0d6472cfb976e1e71c9a8056aca3980"
+  },
+  {
+   "symbol": "RVNUSDT",
+   "quote_volume_2024_12": 567005836.59504,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "0c597af11c7a1797b7e71b5568a5ef9e60471f6a928e1c351da1f91e22be1975"
+  },
+  {
+   "symbol": "BADGERUSDT",
+   "quote_volume_2024_12": 563914968.6705,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "1abcdca0ddeebabe2b49eef014db5d669cfce21ef6ddaad8b95ae5d8a503ce53"
+  },
+  {
+   "symbol": "MAGICUSDT",
+   "quote_volume_2024_12": 562902930.57434,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "4bd3b7f208bc375cc2e28e6cac9805c23fe166d98e19884be7ce6aa17f2c2adb"
+  },
+  {
+   "symbol": "HIGHUSDT",
+   "quote_volume_2024_12": 557647752.79044,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "b2c41dbf904b7bcb4031dfb217a843d657d12e62eac13b63fad7e5993b8e642b"
+  },
+  {
+   "symbol": "PHBUSDT",
+   "quote_volume_2024_12": 552370296.1261,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "0fe2743d08ac33d5fc37cc0d0fb8afb2732bbe0ab86760553000dde72d8f4948"
+  },
+  {
+   "symbol": "MOVRUSDT",
+   "quote_volume_2024_12": 535456021.687,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f068fb2cacf8ffb205fc01eac0940165fbaab8c663a57a08c65f00f4883b9103"
+  },
+  {
+   "symbol": "UMAUSDT",
+   "quote_volume_2024_12": 535207979.678,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "921cb0bd95335208fb94b477aa02eb448541daaebb267fcabbc0a09ed4e66ac0"
+  },
+  {
+   "symbol": "ALPHAUSDT",
+   "quote_volume_2024_12": 532180638.7586,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f3a1b59ca7717737260eb0876f73ba1882c4d15b8a260faff1353a6677c8d3b9"
+  },
+  {
+   "symbol": "ACEUSDT",
+   "quote_volume_2024_12": 520892304.612304,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "df46aec964ac7c78c86c41b6a7ab758a99cdf354e303ab3bc3087230fe73697c"
+  },
+  {
+   "symbol": "TUSDT",
+   "quote_volume_2024_12": 520296551.09132,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "ee8cff585afeb3d114fac864f3754168d0bcab6e6a2ee54858b0a89758b16e67"
+  },
+  {
+   "symbol": "MTLUSDT",
+   "quote_volume_2024_12": 516388628.7011,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "fc9f6cf31dbae6d46b795a6b946e679f20916d1cf3dbc16a80e2023b2edf944e"
+  },
+  {
+   "symbol": "ACHUSDT",
+   "quote_volume_2024_12": 501995633.518486,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "2f8e61e7a0cd5c41e6eb0cb6980c38c1850dd0863394050c85ffe3b67c746655"
+  },
+  {
+   "symbol": "BICOUSDT",
+   "quote_volume_2024_12": 487946787.68659997,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "4bec6f0c34bb0cee481c746a7b274f9919b28257af1452a921c29ee483e8eca5"
+  },
+  {
+   "symbol": "SKLUSDT",
+   "quote_volume_2024_12": 487179172.54543,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "e34626e31f7995945e628bd6d44f7fcb276c9aea9cf5f3d73408a08660b41b27"
+  },
+  {
+   "symbol": "WAXPUSDT",
+   "quote_volume_2024_12": 477808796.81668,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "2c4258a6428ec17a10c7c82be73ad2d1a444ae2411d747251a34b7949b6a550e"
+  },
+  {
+   "symbol": "HOOKUSDT",
+   "quote_volume_2024_12": 473861049.88579,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "8e277624de1fbe59d93ca615befa86fffc56022f189fe4de311fa519a2247cb4"
+  },
+  {
+   "symbol": "CYBERUSDT",
+   "quote_volume_2024_12": 468416690.8455,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "9a7390cd8659cb73c7eebe431c183d8a6a32d31e2b448101c666de3264441c84"
+  },
+  {
+   "symbol": "HIFIUSDT",
+   "quote_volume_2024_12": 454530873.2912,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f18efa3c6b3ddf4ab28698876235f2a1907fa6c3774138a4f2731880b27f39af"
+  },
+  {
+   "symbol": "ILVUSDT",
+   "quote_volume_2024_12": 449068310.5621,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "ce385b9a054395b898139415cdcaa0959cefb19f142d0d2e478521e77f910884"
+  },
+  {
+   "symbol": "XVSUSDT",
+   "quote_volume_2024_12": 448576646.3742,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "03a55ec9cbe095793b113ad984b101d9c8d87388f6c3392e65723fdbc49ce3ab"
+  },
+  {
+   "symbol": "DENTUSDT",
+   "quote_volume_2024_12": 446620882.054087,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "b817f1995c801f92c31d30a585080d198ab463a7e00f0d8654fb884fc705d2a7"
+  },
+  {
+   "symbol": "DUSKUSDT",
+   "quote_volume_2024_12": 445610131.0537,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "dc1dfc8921fe428bfca08a3b447d8a7a4f908fb747a6d0dc4204cc30870ef7ad"
+  },
+  {
+   "symbol": "BANDUSDT",
+   "quote_volume_2024_12": 434983753.57481,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "71f5e10155a2d4f81048bb8d23da570f76219da153f67255508ec4fbd58de429"
+  },
+  {
+   "symbol": "TWTUSDT",
+   "quote_volume_2024_12": 431720525.3191,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "656b8388254f8692263d2b9d5fc6b22aeae98989f421498e3db97d0c3b3510cb"
+  },
+  {
+   "symbol": "FLMUSDT",
+   "quote_volume_2024_12": 420819353.273,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "eaa109583de0c86ef63d4ecaea4b0ef7801a2385cbc2cfea7928f620498203e0"
+  },
+  {
+   "symbol": "SPELLUSDT",
+   "quote_volume_2024_12": 415069643.5773445,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "b93d122502820a92def4d02715ef7e28ee314052f2ba68e3c94a47712504b4ae"
+  },
+  {
+   "symbol": "RLCUSDT",
+   "quote_volume_2024_12": 413820288.68871,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "6a90a0131b3fe71b3f1ef39152a91946a2cb91a10cc0639cd66f0115a432e066"
+  },
+  {
+   "symbol": "NTRNUSDT",
+   "quote_volume_2024_12": 387104700.3828,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "06c1a47d7b3db397116d34b05c2b2c2baac82a0ed3995f461e82194aa623a1bd"
+  },
+  {
+   "symbol": "MAVUSDT",
+   "quote_volume_2024_12": 386984323.77784,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "fab4861492256106059e7202b8d1d59708c0b3868d6dd19bfa1cecd1e6aaf6e1"
+  },
+  {
+   "symbol": "ONGUSDT",
+   "quote_volume_2024_12": 374785475.9088,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "863bd689051779768917f6bd21579d3c769157d2e3d83f3b89670ad3518646e2"
+  },
+  {
+   "symbol": "ARPAUSDT",
+   "quote_volume_2024_12": 374097391.52023,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "ee0a34fecc1ceeb239d0cca4282b1fc06c68181fc9ec5cd88a34c575eb960660"
+  },
+  {
+   "symbol": "JOEUSDT",
+   "quote_volume_2024_12": 372639950.9275,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "7112e17496b82c9a0d192f571d8792690cbe0284acd207a2d419897df677fd98"
+  },
+  {
+   "symbol": "NMRUSDT",
+   "quote_volume_2024_12": 371717897.9408,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "935e6da4319a66a22cd5db9a9582178b4ed203bc00eacb7c55eab88e9c4750a2"
+  },
+  {
+   "symbol": "OMGUSDT",
+   "quote_volume_2024_12": 371113707.36971,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "28da75a2a6227055e0e2564e68df850355c223b1a1e597921502325c1f00f34b"
+  },
+  {
+   "symbol": "KNCUSDT",
+   "quote_volume_2024_12": 368852773.4313,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f94775b6a20945eb18597e91efdb076b267967ee7f1f057ee4193ee84202aa34"
+  },
+  {
+   "symbol": "LEVERUSDT",
+   "quote_volume_2024_12": 367994630.4642858,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "b06ef8296a926795c84db041c0968a4c2d5b00b60c5a50198638e3be0572b0fa"
+  },
+  {
+   "symbol": "PERPUSDT",
+   "quote_volume_2024_12": 361418977.94467,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "d8515d57406c004e37025495681b254e61a2855897f49d743466914dd5473067"
+  },
+  {
+   "symbol": "SFPUSDT",
+   "quote_volume_2024_12": 358528576.0709,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "5dd657bf35b4bfe7030bb41d40fbc72fca8e5314bc40e562ad26d883fe82b8ef"
+  },
+  {
+   "symbol": "CTSIUSDT",
+   "quote_volume_2024_12": 353196761.1914,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "7b4a3e2fbc9f7400f67329d4bcfa274d2dffce974b55dc1212c8f4a44aa3e0f9"
+  },
+  {
+   "symbol": "OXTUSDT",
+   "quote_volume_2024_12": 347717623.94185,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "36b00511a313e2892eab9d59bf265ad0ac3fd6b92cd7692a835d3c5009565c1e"
+  },
+  {
+   "symbol": "BALUSDT",
+   "quote_volume_2024_12": 339717512.9756,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "015ecd65143b3c474a3028f246278a0a7dcb6f7ea805754357e6164a00391614"
+  },
+  {
+   "symbol": "BELUSDT",
+   "quote_volume_2024_12": 327409627.469,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "867695544cb1b6757066ec7fd45d31e7268263184190039b978e3ddf327ea555"
+  },
+  {
+   "symbol": "COMBOUSDT",
+   "quote_volume_2024_12": 284289929.4215,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "dac3859f4aa878bfbed48209cd7ad47a185b706fde91b9e2fc7e14702e76b5d7"
+  },
+  {
+   "symbol": "XEMUSDT",
+   "quote_volume_2024_12": 255791394.834,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "2282360155dcc913b45854bcb68dbbe9ed0a2ac119cd5ba66f5f0f594c4eb79b"
+  },
+  {
+   "symbol": "HFTUSDT",
+   "quote_volume_2024_12": 253091913.22106,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "d0b4f4ad53391a0edcab166b4a1cb11fce06b6a5b26dc4a36818a2cf320278de"
+  },
+  {
+   "symbol": "BONDUSDT",
+   "quote_volume_2024_12": 241591931.0808,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "c3409f3544a2013024abd1d8aa9fa27f047e063ddab5c0899e8ce33413354981"
+  },
+  {
+   "symbol": "NKNUSDT",
+   "quote_volume_2024_12": 236589061.64002,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "72c3d51cdd10e19b9c8d1a471c13832e2d81dc8c23aa4cdf94971880bb621be0"
+  },
+  {
+   "symbol": "RIFUSDT",
+   "quote_volume_2024_12": 232369110.22636,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "d10cb6abfa287aa541c5264b76e5e88adcaa265fb3820de36ff6aca7e3610d78"
+  },
+  {
+   "symbol": "RENUSDT",
+   "quote_volume_2024_12": 213674667.64809,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "e3f28a1de2614db2d4b8f5dc5bfe23050b8ae947c2c6f0f3d545cb708978e916"
+  },
+  {
+   "symbol": "BNTUSDT",
+   "quote_volume_2024_12": 206164063.27859,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "b00f83c6e01af92473700eca9e80fec0a05b739acd2a01fde91698f79e5f10a9"
+  },
+  {
+   "symbol": "LOOMUSDT",
+   "quote_volume_2024_12": 108398585.66735,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "3599da88a4783ed8223a1410a853de4ecf6f50144700d046a31c7f22bf0ac567"
+  },
+  {
+   "symbol": "KEYUSDT",
+   "quote_volume_2024_12": 52113714.7287296,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "bb3bdc14910dacacacc5ef12e3e820db6f9188c5e5683e656d6e7c743b4accc7"
+  },
+  {
+   "symbol": "AGIXUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "fcec15edce88ca0cd8494040f15fbffb032c24a517ef030ae5fa3fae266caa84"
+  },
+  {
+   "symbol": "BTCSTUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "04ec520e1d854b5033655216bd6f2e840f81345e2ad7516e259e0fa68a687ec7"
+  },
+  {
+   "symbol": "CTKUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "80bb1761309d3241df8553c8cf8d5e26c44395aafda47a6e2ed9bb1c847b8357"
+  },
+  {
+   "symbol": "CVCUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "a0ffed01aa19f5a5f3175f96672a207560d1e24e04f9bd974324dc4088e76ae9"
+  },
+  {
+   "symbol": "CVXUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "2c1fd6b63e1fa72187727aa64a308abc827b35ae13a474d669addb1c197dccf4"
+  },
+  {
+   "symbol": "DGBUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "7c051311e6ff25f3766e31ccf89e8f0e8047c5dd7df010d64cd13391017faf49"
+  },
+  {
+   "symbol": "FTTUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "504b5a0b151aecd04e1a4151c34deb9b64e038b56511c9970e1cde079f818950"
+  },
+  {
+   "symbol": "GLMRUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "7211e9597dd74b6fcfd3ed70628cd4a212b5a15b0f35f0fe6fde6bcb249d64cf"
+  },
+  {
+   "symbol": "IDEXUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "f1c292e45c838add5d79c41e6efb5da83314f340d7de6e0be131e652cce128d3"
+  },
+  {
+   "symbol": "KLAYUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "9d78764197e6fa0048c35815e37591c48c553e928456bf4f8267d7cd2e262107"
+  },
+  {
+   "symbol": "MDTUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "3dffbad03a7e83e22b9c8ca9227c004a3d406d91097ff1b8453defeb9e816459"
+  },
+  {
+   "symbol": "OCEANUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "843e87b18d743ac19ccd571e368ca50a86d9701547158363450224a9a7ebbb1a"
+  },
+  {
+   "symbol": "RADUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "6fc329a27f397bfeccf5e9149d499eca9a5ff04fe88b761f506993cffddc20ba"
+  },
+  {
+   "symbol": "RAYUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "d97390637c55f0e4f7e365319a76b071627af0cb4a8634cd7ead0a25de062a4b"
+  },
+  {
+   "symbol": "SCUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "657fde256ecb7dc962be69ab1a03c7ed5eab3f7a69487ae2b273f45db9bfe716"
+  },
+  {
+   "symbol": "SLPUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "7e42d8ebd2988aca032efce350b3b3f7cc029f48cbc0d196597c218ef6a9f393"
+  },
+  {
+   "symbol": "SNTUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "c9f1009dbe1baa28928a97633f601363089a8265fda105fe87a4526709135a9e"
+  },
+  {
+   "symbol": "STPTUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "25cbddd7f9dd21c298e6b738d7f6beab2b5de9582fba8d1aa9713a514fab7fb6"
+  },
+  {
+   "symbol": "STRAXUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "3ef3b5b3a5b036c945cb04c578940a9e0db4df8024bc7533f44915c16956c1ea"
+  },
+  {
+   "symbol": "UNFIUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "465a424dddc06e0692817b05b1fc6ffadfc36f2224c13a0c951947fb3932211f"
+  },
+  {
+   "symbol": "WAVESUSDT",
+   "quote_volume_2024_12": 0.0,
+   "bars_2024_12": 744,
+   "sha256_2024_12": "5d3aff421332b819dd8ee1207c4325ada87cf4c44e39280ab26442a8c3de0f0a"
+  }
+ ],
+ "written_at": "2026-12-07T01:12:44.868338+00:00"
+}

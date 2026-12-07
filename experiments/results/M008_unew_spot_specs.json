@@ -1,0 +1,71 @@
+{
+ "source": "Binance spot GET /api/v3/exchangeInfo?symbols=[...] v\u00eda MCP de solo lectura",
+ "retrieved_utc": "2026-12-07T01:15:10.951000+00:00",
+ "purpose": "Ticks spot del universo NUEVO de M008 ausentes en M008_spot_specs.json (solo filtros del exchange; ning\u00fan precio ni rendimiento)",
+ "symbols": {
+  "XLMUSDT": {
+   "status": "TRADING",
+   "tickSize": "0.00010000",
+   "stepSize": "1.00000000",
+   "minQty": "1.00000000",
+   "minNotional": "5.00000000",
+   "applyMinToMarket": true
+  },
+  "ALGOUSDT": {
+   "status": "TRADING",
+   "tickSize": "0.00010000",
+   "stepSize": "1.00000000",
+   "minQty": "1.00000000",
+   "minNotional": "5.00000000",
+   "applyMinToMarket": true
+  },
+  "ZENUSDT": {
+   "status": "TRADING",
+   "tickSize": "0.00100000",
+   "stepSize": "0.01000000",
+   "minQty": "0.01000000",
+   "minNotional": "5.00000000",
+   "applyMinToMarket": true
+  },
+  "RSRUSDT": {
+   "status": "TRADING",
+   "tickSize": "0.00000100",
+   "stepSize": "0.10000000",
+   "minQty": "0.10000000",
+   "minNotional": "5.00000000",
+   "applyMinToMarket": true
+  },
+  "XVGUSDT": {
+   "status": "TRADING",
+   "tickSize": "0.00000100",
+   "stepSize": "1.00000000",
+   "minQty": "1.00000000",
+   "minNotional": "5.00000000",
+   "applyMinToMarket": true
+  },
+  "AGLDUSDT": {
+   "status": "TRADING",
+   "tickSize": "0.00010000",
+   "stepSize": "0.10000000",
+   "minQty": "0.10000000",
+   "minNotional": "5.00000000",
+   "applyMinToMarket": true
+  },
+  "ENSUSDT": {
+   "status": "TRADING",
+   "tickSize": "0.01000000",
+   "stepSize": "0.01000000",
+   "minQty": "0.01000000",
+   "minNotional": "5.00000000",
+   "applyMinToMarket": true
+  },
+  "ORDIUSDT": {
+   "status": "TRADING",
+   "tickSize": "0.00100000",
+   "stepSize": "0.01000000",
+   "minQty": "0.01000000",
+   "minNotional": "5.00000000",
+   "applyMinToMarket": true
+  }
+ }
+}

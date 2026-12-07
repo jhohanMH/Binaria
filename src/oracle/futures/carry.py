@@ -59,18 +59,61 @@ def _pairs(mp: MultiPanel) -> list[tuple[int, int, str]]:
     return pairs
 
 
+MAX_BASIS = 0.05  # |perpetuo/spot − 1| máximo para abrir o mantener una cobertura
+
+
 def _eligible(mp: MultiPanel, dec: np.ndarray) -> np.ndarray:
-    """(K, P): hay precio spot y perpetuo en la vela de decisión, funding conocido y ≥ 30 días."""
+    """(K, P): hay precio spot y perpetuo en la vela de decisión, funding conocido, ≥ 30 días y
+    las dos patas cotizan el mismo activo (|perpetuo/spot − 1| ≤ 5 %: protege de símbolos
+    reutilizados por otro token y de dislocaciones extremas)."""
     ok_age = age_ok(mp)
     out = np.zeros((dec.size, len(_pairs(mp))), dtype=bool)
     for p, (i_s, i_p, _s) in enumerate(_pairs(mp)):
+        cs, cp = mp.c[dec, i_s], mp.c[dec, i_p]
+        with np.errstate(invalid="ignore", divide="ignore"):
+            same = np.abs(cp / cs - 1.0) <= MAX_BASIS
         out[:, p] = (
-            np.isfinite(mp.c[dec, i_s])
-            & np.isfinite(mp.c[dec, i_p])
+            np.isfinite(cs)
+            & np.isfinite(cp)
+            & same
             & np.isfinite(mp.fund_rate[dec, i_p])
             & ok_age[dec, i_p]
         )
     return out
+
+
+def hedge_spells(mp: MultiPanel, dec: np.ndarray, w: np.ndarray) -> dict[str, Any]:
+    """Diagnóstico de riesgo de la pata corta (1×, margen aislado): para cada tramo continuo con
+    cobertura activa, máximo del perpetuo (máximos horarios) sobre su cierre de entrada. Un corto
+    a 1× se liquida hacia +90-99 %; se cuentan los tramos que superan +50 % y +80 %."""
+    runups: list[float] = []
+    for i_s, i_p, _s in _pairs(mp):
+        del i_s
+        on = w[:, i_p] < 0
+        k = 0
+        while k < dec.size:
+            if not on[k]:
+                k += 1
+                continue
+            j = k
+            while j + 1 < dec.size and on[j + 1]:
+                j += 1
+            a = int(dec[k])
+            b = int(dec[j + 1]) if j + 1 < dec.size else mp.T
+            entry = mp.c[a, i_p]
+            hi = mp.h[a + 1 : b + 1, i_p] if a + 1 < mp.T else np.array([])
+            hi = hi[np.isfinite(hi)]
+            if np.isfinite(entry) and entry > 0 and hi.size:
+                runups.append(float(hi.max() / entry - 1.0))
+            k = j + 1
+    r = np.array(runups)
+    return {
+        "spells": int(r.size),
+        "max_runup": float(r.max()) if r.size else None,
+        "p99_runup": float(np.quantile(r, 0.99)) if r.size else None,
+        "over_50pct": int((r > 0.5).sum()),
+        "over_80pct": int((r > 0.8).sum()),
+    }
 
 
 def _hedge_weights(
@@ -80,6 +123,9 @@ def _hedge_weights(
     Entre los activos, los ``k_max`` de mayor score; cada pata a 0,5/k_max."""
     pairs = _pairs(mp)
     elig = _eligible(mp, dec)
+    perm = mp.meta.get("score_perm")
+    if perm is not None:  # placebo: cada par recibe la puntuación de otro par (mapa fijo)
+        score = score[:, np.asarray(perm)]
     w = np.zeros((dec.size, mp.N))
     active = np.zeros(len(pairs), dtype=bool)
     a = 0.5 / k_max

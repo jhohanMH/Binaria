@@ -28,7 +28,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m007_common as cm
 import m007_screen as s7
 
-from oracle.futures.carry import CARRY_FAMILIES, always_hedged, hedged_panel, spot_panel
+from oracle.futures.carry import (
+    CARRY_FAMILIES,
+    always_hedged,
+    hedge_spells,
+    hedged_panel,
+    spot_panel,
+)
 from oracle.futures.lab import build_panel, tstat
 from oracle.futures.multi import (
     DAY,
@@ -52,6 +58,7 @@ ROOT = cm.ROOT
 RES = cm.RES
 COSTS = PortfolioCosts()
 BAND = 0.25
+PLACEBO_REPS = 50
 FOLDS = ("2022-07-01", cm.SEL_END)
 FROZEN = ROOT / "config" / "strategies" / "m008_frozen.json"
 C_START, C_END, WARM = "2025-02-19", "2026-12-01", "2024-11-01"
@@ -100,26 +107,55 @@ def load_hedged(syms: list[str], start: str, end: str, mode: str = "exclude") ->
     lo, hi = cm.ts(start), cm.ts(end)
     s8 = json.loads((RES / "M008_inputs.json").read_text())
     perp, spot = {}, {}
+    used: list[str] = []
     for s in syms:
         ids = cm.dataset_ids(s)
         kl = _frames(ws, ids["klines"], "ts_open", lo, hi, mode)
         fu = _frames(ws, ids["funding"], "ts", lo, hi, mode)
         pr = _frames(ws, ids["premium"], "ts_open", lo, hi, mode)
-        sp_ids = [v["dataset_id"] for k, v in sorted(s8.items()) if k.split("|")[0] == s]
+        sp_ids = [
+            v["dataset_id"]
+            for k, v in sorted(s8.items())
+            if k.split("|")[0] == s and v.get("dataset_id")
+        ]
         sp = _frames(ws, sp_ids, "ts_open", lo, hi, mode)
         if kl is None or fu is None or sp is None or not kl.height or not sp.height:
             continue
         perp[s] = build_panel(f"{s}_PERP", kl, fu, premium=pr)
         spot[s] = spot_panel(s, sp)
+        used += ids["klines"] + ids["funding"] + ids["premium"] + sp_ids
     mp = hedged_panel(perp, spot, start=lo, end=hi)
-    mp.meta |= {"start": start, "end": end}
+    mp.meta |= {"start": start, "end": end, "datasets": sorted(set(used))}
     return mp
+
+
+def dataset_digest(ids: list[str]) -> dict[str, Any]:
+    """Huella de los datos: identificador y SHA-256 del parquet de cada conjunto usado."""
+    ws = Workspace.open(ROOT)
+    lines = [f"{i}:{ws.datasets.manifest(i).sha256}" for i in sorted(ids)]
+    return {
+        "n": len(lines),
+        "sha256": hashlib.sha256("\n".join(lines).encode()).hexdigest(),
+        "ids": sorted(ids),
+    }
+
+
+def core_pairs(mp: MultiPanel, lo: str, hi: str) -> np.ndarray:
+    """Pares con perpetuo y spot en ≥ 90 % de las horas de [lo, hi): el placebo solo permuta
+    entre ellos para no cambiar la exposición (los demás conservan su propia puntuación)."""
+    m = (mp.t >= cm.ts(lo)) & (mp.t < cm.ts(hi))
+    keep = []
+    for k, (i_s, i_p, _s) in enumerate(mp.meta["pairs"]):
+        both = np.isfinite(mp.c[m, i_s]) & np.isfinite(mp.c[m, i_p])
+        if both.mean() >= 0.9:
+            keep.append(k)
+    return np.array(keep, dtype=int)
 
 
 def ticks(mp: MultiPanel) -> np.ndarray:
     perp = json.loads((RES / "M007_production_specs.json").read_text()).get("symbols", {})
-    spot = json.loads((RES / "M008_spot_specs.json").read_text())
-    spot = spot.get("symbols", spot.get("pairs", {}))
+    spot = dict(json.loads((RES / "M008_spot_specs.json").read_text())["symbols"])
+    spot |= json.loads((RES / "M008_unew_spot_specs.json").read_text())["symbols"]
     out = []
     for name in mp.symbols:
         s, kind = name.split(":")
@@ -137,18 +173,20 @@ def run(
     lo: str,
     hi: str,
     perm: np.ndarray | None = None,
+    fee_mult: float = 1.0,
 ) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    """Simula una variante. ``perm``: placebo, cada par usa la puntuación de otro par (mapa fijo)
+    con su PROPIA elegibilidad y la misma máquina de estados. ``fee_mult``: sensibilidad a la
+    comisión de ambas patas."""
     dec = decision_grid(mp, r, start=cm.ts(lo))
-    if perm is not None:  # placebo: las señales de un par se aplican a otro par fijo
-        pairs = mp.meta["pairs"]
-        w0 = fam.fn(mp, dec, kw)
-        w = np.zeros_like(w0)
-        for a, b in enumerate(perm):
-            w[:, pairs[b][0]] = w0[:, pairs[a][0]]
-            w[:, pairs[b][1]] = w0[:, pairs[a][1]]
-    else:
+    mp.meta["score_perm"] = perm
+    try:
         w = fam.fn(mp, dec, kw)
-    res = simulate_portfolio(mp, dec, w, COSTS, band=BAND, tick=ticks(mp), fee=mp.meta["fee"])
+    finally:
+        mp.meta.pop("score_perm", None)
+    res = simulate_portfolio(
+        mp, dec, w, COSTS, band=BAND, tick=ticks(mp), fee=mp.meta["fee"] * fee_mult
+    )
     x, days = daily(res, cm.ts(lo), cm.ts(hi), from_active=True)
     st = {
         "turnover_per_day": float(res.turnover.sum() / max(days.size, 1)),
@@ -157,6 +195,7 @@ def run(
         "price_total": float(res.price.sum()),
         "avg_gross": float(res.gross.mean()),
         "avg_positions": float(res.npos.mean()) / 2,
+        "spells": hedge_spells(mp, dec, w),
     }
     return x, days, st
 
@@ -241,11 +280,17 @@ def phase_dev() -> None:
     principal = next((n for n, f in ranked if f["passes"]), None)
     best_cand = None if principal else next((n for n, f in ranked if f["eligible"]), None)
     rng = np.random.default_rng(20261207)
+    core = core_pairs(mp, FOLDS[0], cm.SEL_END)
+    out["placebo_core_pairs"] = [mp.meta["pairs"][i][2] for i in core]
     for n in {principal, best_cand} - {None}:
         fam = next(x for x in fams if x.name == n)
+        if not fam.grid:  # sin puntuación que permutar (cobertura pasiva)
+            out["families"][n]["placebo"] = {"note": "no aplica: no hay selección"}
+            continue
         means = []
-        for _ in range(50):
-            perm = rng.permutation(len(mp.meta["pairs"]))
+        for _ in range(PLACEBO_REPS):
+            perm = np.arange(len(mp.meta["pairs"]))
+            perm[core] = rng.permutation(perm[core])
             ser = {
                 k: run(mp, fam, kw, r, cm.DEV_START, cm.SEL_END, perm)[:2]
                 for k, kw, r in fam.variants()
@@ -262,10 +307,35 @@ def phase_dev() -> None:
             "percentile": float((arr < real).mean()),
             "reps": arr.size,
         }
+    # Diagnósticos descriptivos (no deciden nada): diferencia frente a la cobertura pasiva en los
+    # mismos días fuera de muestra y sensibilidad de la variante a congelar a la comisión.
+    base, base_d = oofs[ALWAYS.name]
+    for n, f in out["families"].items():
+        x, d = oofs[n]
+        common, ia, ib = np.intersect1d(d, base_d, return_indices=True)
+        f["vs_always_hedged"] = summary(x[ia] - base[ib]) if common.size > 2 else None
+        pick = f["freeze_pick"]
+        if pick:
+            fam = next(y for y in fams if y.name == n)
+            f["fee_sensitivity"] = {
+                str(m): summary(
+                    run(
+                        mp,
+                        fam,
+                        pick["params"],
+                        pick["rebalance_h"],
+                        cm.DEV_START,
+                        cm.SEL_END,
+                        fee_mult=m,
+                    )[0]
+                ).get("mean_bps_day")
+                for m in (1.0, 1.5, 2.0)
+            }
     out |= {
         "principal": principal,
         "best_candidate_if_none": best_cand,
         "n_trials": n_trials,
+        "datasets": dataset_digest(mp.meta["datasets"]),
         "rule": "elegible: media > 0, PBO ≤ 0,5 (o 1 variante) y ≥ 6/11 pliegues; pasa: Holm < 0,05",
         "code_version": code_version(ROOT),
         "written_at": datetime.now(UTC).isoformat(),
@@ -299,6 +369,8 @@ def freeze() -> None:
         "frozen_at": datetime.now(UTC).isoformat(),
         "code_version": code_version(ROOT),
         "code_sha256": {c: sha(c) for c in CODE},
+        "dev_result_sha256": sha("experiments/results/M008_dev.json"),
+        "dev_datasets_sha256": dev["datasets"]["sha256"],
     }
     FROZEN.parent.mkdir(parents=True, exist_ok=True)
     FROZEN.write_text(json.dumps(frozen, indent=1, ensure_ascii=False) + "\n")
@@ -333,7 +405,7 @@ def confirm() -> None:
     mp = load_hedged(syms, WARM, C_END, mode="allow_only")
     st = fr["strategy"]
     fam = next(x for x in families() if x.name == st["family"])
-    x, _, stats = run(
+    x, d, stats = run(
         mp,
         fam,
         {k: float(v) for k, v in st["params"].items()},
@@ -341,26 +413,34 @@ def confirm() -> None:
         C_START,
         C_END,
     )
-    xb, _, _ = run(mp, ALWAYS, {}, 8, C_START, C_END)
+    xb, db, _ = run(mp, ALWAYS, {}, 8, C_START, C_END)
+    params = {k: float(v) for k, v in st["params"].items()}
     sub = {}
     for name, (a, b) in {
         "2025": ("2025-02-19", "2026-01-01"),
         "2026-H1": ("2026-01-01", "2026-07-01"),
         "2026-H2": ("2026-07-01", "2026-12-01"),
     }.items():
-        xs, _, _ = run(
-            mp, fam, {k: float(v) for k, v in st["params"].items()}, int(st["rebalance_h"]), a, b
-        )
+        xs, _, _ = run(mp, fam, params, int(st["rebalance_h"]), a, b)
         sub[name] = summary(xs)
     full = summary(x)
     p = s7.pval(full.get("p_mean_le_0"))
+    _, ia, ib = np.intersect1d(d, db, return_indices=True)
     out = {
         "frozen_sha256": hashlib.sha256(FROZEN.read_bytes()).hexdigest(),
         "pairs": [q[2] for q in mp.meta["pairs"]],
+        "datasets": dataset_digest(mp.meta["datasets"]),
         "full": full,
         "sub": sub,
         "stats": stats,
         "benchmark_always_hedged": summary(xb),
+        "vs_always_hedged": summary(x[ia] - xb[ib]) if ia.size > 2 else None,
+        "fee_sensitivity": {
+            str(m): summary(
+                run(mp, fam, params, int(st["rebalance_h"]), C_START, C_END, fee_mult=m)[0]
+            ).get("mean_bps_day")
+            for m in (1.5, 2.0)
+        },
         "p_holm": p,
         "verdict": "CONFIRMADA"
         if (full.get("mean_bps_day") or 0) > 0 and p < 0.05

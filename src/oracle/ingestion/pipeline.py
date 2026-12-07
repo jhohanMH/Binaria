@@ -135,11 +135,41 @@ def ingest_binance(
     client: bv.HttpClient | None = None,
     allow_windows: Sequence[str] = (),
     reason: str | None = None,
+    monthly: bool = False,
 ) -> DatasetManifest:
-    """Spot: descarga (o reutiliza de RAW) los días [start, end] y crea un dataset normalizado."""
+    """Spot: descarga (o reutiliza de RAW) los días [start, end] y crea un dataset normalizado.
+
+    Con ``monthly=True`` (solo velas) usa los archivos MENSUALES de los meses que tocan
+    [start, end]; la comprobación de ventanas cubre los meses completos.
+    """
     asset_cfg = ws.cfg.markets.get(Market.REAL, symbol)
     if asset_cfg.source != bv.SOURCE:
         raise ValueError(f"{symbol} no está configurado con la fuente {bv.SOURCE}")
+    if monthly:
+        if data_type != "klines":
+            raise ValueError("la ingesta mensual de spot solo admite velas")
+        months = list(_months(start, end))
+        last_day = date(
+            months[-1].year + (months[-1].month == 12), months[-1].month % 12 + 1, 1
+        ) - timedelta(days=1)
+        sealed = _guard(
+            ws,
+            first_day=months[0],
+            last_day=last_day,
+            context=f"ingest_binance {symbol} {data_type} mensual",
+            allow_windows=allow_windows,
+            reason=reason,
+        )
+        plan = _Plan(
+            REAL_BARS,
+            f"spot_monthly_klines_{interval}",
+            [bv.klines_month_url(symbol, interval, m) for m in months],
+            lambda c: bv.parse_klines(c, symbol, interval),
+            QualityParams(),
+            f"binance_vision.parse_klines(interval={interval}) v1; concatenación mensual "
+            "sin reordenar",
+        )
+        return _run(ws, plan, symbol, sealed, client)
     sealed = _guard(
         ws,
         first_day=start,

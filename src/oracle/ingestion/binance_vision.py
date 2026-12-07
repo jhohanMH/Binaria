@@ -81,6 +81,17 @@ def klines_url(symbol: str, interval: str, day: date) -> str:
     )
 
 
+def klines_month_url(symbol: str, interval: str, month: date) -> str:
+    """Archivo mensual de velas spot (``month`` = primer día del mes)."""
+    _check_symbol(symbol)
+    if interval not in INTERVAL_SECONDS:
+        raise ValueError(f"intervalo no soportado: {interval}")
+    return (
+        f"{BASE_URL}/spot/monthly/klines/{symbol}/{interval}/"
+        f"{symbol}-{interval}-{month:%Y-%m}.zip"
+    )
+
+
 def aggtrades_url(symbol: str, day: date) -> str:
     _check_symbol(symbol)
     return f"{BASE_URL}/spot/daily/aggTrades/{symbol}/{symbol}-aggTrades-{day:%Y-%m-%d}.zip"
