@@ -1,0 +1,135 @@
+{
+ "eth": {
+  "operaciones": 153,
+  "ganadoras": 53,
+  "perdedoras": 100,
+  "neto": 12206.52,
+  "perdida_total": -7471.5,
+  "ganancia_total": 19678.02
+ },
+ "tipos_eth": [
+  {
+   "tipo": "COSTE",
+   "n": 4,
+   "perdida": -17.55,
+   "res_R_medio": -0.01,
+   "mfe_R_mediana": 0.52,
+   "horas_mediana": 76.0
+  },
+  {
+   "tipo": "DESGASTE",
+   "n": 11,
+   "perdida": -597.69,
+   "res_R_medio": -0.19,
+   "mfe_R_mediana": 0.61,
+   "horas_mediana": 84.55
+  },
+  {
+   "tipo": "DEVOLUCION",
+   "n": 2,
+   "perdida": -66.63,
+   "res_R_medio": -0.17,
+   "mfe_R_mediana": 1.53,
+   "horas_mediana": 64.39
+  },
+  {
+   "tipo": "FALLO_INMEDIATO",
+   "n": 47,
+   "perdida": -3524.49,
+   "res_R_medio": -0.25,
+   "mfe_R_mediana": 0.07,
+   "horas_mediana": 8.0
+  },
+  {
+   "tipo": "GIRO_BTC",
+   "n": 22,
+   "perdida": -1275.32,
+   "res_R_medio": -0.19,
+   "mfe_R_mediana": 0.15,
+   "horas_mediana": 16.0
+  },
+  {
+   "tipo": "LATIGAZO",
+   "n": 6,
+   "perdida": -808.29,
+   "res_R_medio": -0.35,
+   "mfe_R_mediana": 0.32,
+   "horas_mediana": 36.0
+  },
+  {
+   "tipo": "SHOCK",
+   "n": 8,
+   "perdida": -1181.52,
+   "res_R_medio": -0.52,
+   "mfe_R_mediana": 0.3,
+   "horas_mediana": 67.43
+  }
+ ],
+ "tipos_todos": [
+  {
+   "tipo": "COSTE",
+   "n": 14
+  },
+  {
+   "tipo": "DESGASTE",
+   "n": 195
+  },
+  {
+   "tipo": "DEVOLUCION",
+   "n": 35
+  },
+  {
+   "tipo": "FALLO_INMEDIATO",
+   "n": 595
+  },
+  {
+   "tipo": "GIRO_BTC",
+   "n": 180
+  },
+  {
+   "tipo": "LATIGAZO",
+   "n": 129
+  },
+  {
+   "tipo": "SHOCK",
+   "n": 56
+  }
+ ],
+ "salidas_eth": [
+  {
+   "why": "senal_ambos",
+   "net": false,
+   "n": 17
+  },
+  {
+   "why": "senal_btc",
+   "net": false,
+   "n": 24
+  },
+  {
+   "why": "senal_btc",
+   "net": true,
+   "n": 15
+  },
+  {
+   "why": "senal_eth",
+   "net": false,
+   "n": 46
+  },
+  {
+   "why": "senal_eth",
+   "net": true,
+   "n": 1
+  },
+  {
+   "why": "stop",
+   "net": false,
+   "n": 13
+  },
+  {
+   "why": "stop",
+   "net": true,
+   "n": 37
+  }
+ ]
+}

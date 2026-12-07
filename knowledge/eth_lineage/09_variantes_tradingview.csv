@@ -1,0 +1,7 @@
+variante,tv_ops,tv_gan,tv_neto,tv_pf,tv_dd,real_sharpe,real_cagr,real_dd,real_anios_pos,pasa
+v8 (por defecto),155,55,14599.94,2.841,-21.5,1.476,46.6,-23.1,6,True
+Tamano Fijo 50 %,155,55,7918.11,2.832,-21.3,1.424,35.29,-24.6,7,True
+Permitir cortos,345,102,10078.77,1.674,-31.8,1.134,40.5,-33.1,7,True
+Sin filtro BTC,175,40,5777.13,1.913,-26.9,1.066,30.65,-29.2,6,False
+Sin stop,155,54,35542.32,2.897,-23.4,1.422,53.58,-24.6,6,True
+Grafico 1D,98,36,7035.27,2.152,-32.0,0.987,27.57,-33.9,6,True

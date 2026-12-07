@@ -1,0 +1,26 @@
+candidato,familia,eth_sharpe,eth_d_sharpe,eth_d_sh_explora,eth_d_sh_valida,eth_d_sh_test,eth_d_cagr,eth_d_dd,eth_ops,eth_perdedoras,eth_d_perdedoras,eth_d_ganadoras,eth_d_grandes,replica_mejoran,media_d_sharpe_9,c1,c2,c3,placebo_pct,estado
+"A1 entrada > EMA + 0,5 ATR",A,1.544,0.068,0.165,-0.031,0.012,1.58,-3.8,113,64,-36,-4,0,6.0,0.05,False,True,False,,PROMETEDOR_NO_CONFIRMADO
+"A2 salida < EMA - 0,5 ATR",A,1.445,-0.031,0.024,0.004,-0.179,-1.05,-0.2,133,80,-20,0,0,3.0,-0.005,False,False,True,,DESCARTADO
+"A3 banda +-0,5 ATR",A,1.541,0.065,0.078,0.038,0.071,1.61,0.7,106,56,-44,-3,0,5.0,0.032,True,False,True,,PROMETEDOR_NO_CONFIRMADO
+A4 dos cierres de confirmacion,A,1.471,-0.005,0.004,-0.069,0.055,-1.93,-2.2,110,71,-29,-14,-2,4.0,0.018,False,False,True,,DESCARTADO
+A5 EMA subiendo 24 h,A,1.563,0.087,0.235,-0.193,0.152,2.8,-3.0,124,74,-26,-3,0,3.0,0.009,False,False,True,,DESCARTADO
+A6 24 h sin entrar tras perdida,A,1.46,-0.016,0.076,-0.225,0.045,-1.99,-5.8,142,92,-8,-3,-2,6.0,0.011,False,True,False,,PROMETEDOR_NO_CONFIRMADO
+A7 stop a entrada tras +1R,A,1.477,0.001,0.0,0.001,0.0,0.02,0.0,153,100,0,0,0,3.0,-0.006,False,False,True,,DESCARTADO
+A8 salida por tiempo 3 dias,A,1.467,-0.009,-0.014,0.0,-0.013,-0.37,0.0,157,104,4,0,1,4.0,-0.003,False,False,True,,DESCARTADO
+A9 BTC solo para entrar,A,1.398,-0.078,-0.042,-0.125,-0.088,-2.28,-3.3,134,91,-9,-10,1,1.0,-0.04,False,False,False,,DESCARTADO
+"A10 salida con EMA 1,5x",A,1.45,-0.026,-0.047,0.048,-0.074,-0.52,-0.5,179,109,9,17,0,1.0,-0.073,False,False,True,,DESCARTADO
+B1 ADX(14) >= 20,B,1.222,-0.254,-0.213,0.066,-0.882,-13.96,0.5,119,76,-24,-10,-5,2.0,-0.093,False,False,False,,DESCARTADO
+"B2 Choppiness(14) < 61,8",B,1.473,-0.003,-0.016,-0.031,0.052,-0.29,0.8,147,94,-6,0,0,3.0,-0.016,False,False,True,,DESCARTADO
+B3 amplitud >= 50 %,B,1.406,-0.07,0.042,-0.166,-0.166,-4.42,-4.1,130,86,-14,-9,-1,4.0,-0.024,False,False,False,,DESCARTADO
+B4 fuerza relativa frente a BTC,B,1.082,-0.394,-0.341,-0.954,0.026,-21.21,-8.6,103,63,-37,-13,-4,0.0,-0.133,False,False,False,,DESCARTADO
+"B5 funding <= 0,03 %",B,1.514,0.038,0.085,0.0,0.0,1.38,0.0,146,96,-4,-3,1,6.0,0.019,False,True,True,,PROMETEDOR_NO_CONFIRMADO
+B6 RSI(14) <= 70,B,1.453,-0.023,-0.065,-0.012,0.041,-1.36,-0.6,150,99,-1,-2,-1,3.0,-0.001,False,False,True,,DESCARTADO
+B7 VIX <= 30,B,1.445,-0.031,-0.054,0.0,-0.02,-2.04,0.0,143,93,-7,-3,0,1.0,-0.033,False,False,True,,DESCARTADO
+B8 S&P 500 sobre EMA 50,B,1.436,-0.04,0.016,-0.184,0.024,-3.62,-3.6,129,81,-19,-5,-1,3.0,-0.061,False,False,False,,DESCARTADO
+B9 dolar 20 d <= +2 %,B,1.455,-0.021,-0.015,0.023,-0.095,-1.23,-0.8,149,97,-3,-1,0,7.0,0.011,False,True,True,,PROMETEDOR_NO_CONFIRMADO
+B10 sin FOMC ni IPC en 24 h,B,1.485,0.009,0.007,0.017,0.002,0.5,0.0,149,98,-2,-2,0,4.0,-0.004,True,False,True,,PROMETEDOR_NO_CONFIRMADO
+B11 Fear & Greed <= 80,B,1.374,-0.102,-0.238,0.025,0.0,-5.76,0.0,151,98,-2,0,-1,2.0,-0.053,False,False,False,,DESCARTADO
+B12 volumen relativo >= 1,B,1.463,-0.013,-0.02,0.058,-0.072,-2.03,-0.6,113,69,-31,-9,-3,4.0,0.022,False,False,True,,DESCARTADO
+B13 compra agresora >= 50 %,B,1.48,0.004,-0.043,0.031,0.054,-0.34,-0.8,132,86,-14,-7,0,4.0,0.012,True,False,True,,PROMETEDOR_NO_CONFIRMADO
+B14 sin cierres en fin de semana,B,1.449,-0.027,0.004,0.034,-0.162,-1.32,-2.5,141,93,-7,-5,0,3.0,-0.005,False,False,True,,DESCARTADO
+B15 interes abierto 24 h <= +10 %,B,1.453,-0.023,-0.022,0.0,-0.053,-1.04,0.0,152,101,1,-2,-1,,-0.003,False,False,True,,NO_REPLICABLE

@@ -1,0 +1,683 @@
+{
+ "diseno_final": "8h|H30|btc1|stop1|vol|long",
+ "final_metricas": {
+  "final": 13206.52,
+  "ret_pct": 1220.7,
+  "cagr_pct": 46.6,
+  "vol_pct": 28.6,
+  "sharpe": 1.476,
+  "sortino": 1.654,
+  "maxdd_close_pct": -22.5,
+  "maxdd_intra_pct": -23.1,
+  "trades": 153,
+  "win_pct": 34.6,
+  "exposure_avg": 0.207,
+  "time_in_mkt_pct": 30.8,
+  "fees": 615.39,
+  "funding": 1125.18,
+  "calmar": 2.017
+ },
+ "final_anios": {
+  "2020": 145.6,
+  "2021": 66.7,
+  "2022": -3.1,
+  "2023": 23.5,
+  "2024": 66.6,
+  "2025": 38.8,
+  "2026": 16.6
+ },
+ "final_concentracion": {
+  "neto_total": 12206.52,
+  "sin_mejor_1": 9860.46,
+  "sin_mejores_5": 3505.87,
+  "sin_mejores_10": -893.21,
+  "ganancia_media_pct": 8.12,
+  "perdida_media_pct": -1.32,
+  "salidas": {
+   "senal": 103,
+   "stop": 50
+  },
+  "duracion_mediana_dias": 2.0
+ },
+ "final_2022_2026": {
+  "rend_pct": 222.6,
+  "cagr_pct": 27.4,
+  "sharpe": 1.054,
+  "maxdd_pct": -22.5
+ },
+ "referencias": [
+  {
+   "estrategia": "v6.1 como esta escrita",
+   "total_rend_pct": 35.8,
+   "total_cagr_pct": 4.6,
+   "total_sharpe": 0.342,
+   "total_maxdd_pct": -25.4,
+   "desde2022_rend_pct": -7.1,
+   "desde2022_cagr_pct": -1.5,
+   "desde2022_sharpe": -0.12,
+   "desde2022_maxdd_pct": -19.7
+  },
+  {
+   "estrategia": "v6.1 + C3 + control de caida apagado",
+   "total_rend_pct": 98.8,
+   "total_cagr_pct": 10.7,
+   "total_sharpe": 0.512,
+   "total_maxdd_pct": -34.9,
+   "desde2022_rend_pct": 0.7,
+   "desde2022_cagr_pct": 0.1,
+   "desde2022_sharpe": 0.105,
+   "desde2022_maxdd_pct": -29.0
+  },
+  {
+   "estrategia": "mantener ETH perpetuo al 21 %",
+   "total_rend_pct": 101.9,
+   "total_cagr_pct": 11.0,
+   "total_sharpe": 0.708,
+   "total_maxdd_pct": -25.7,
+   "desde2022_rend_pct": 2.5,
+   "desde2022_cagr_pct": 0.5,
+   "desde2022_sharpe": 0.106,
+   "desde2022_maxdd_pct": -22.4
+  },
+  {
+   "estrategia": "mantener ETH spot al 21 %",
+   "total_rend_pct": 144.0,
+   "total_cagr_pct": 14.1,
+   "total_sharpe": 0.874,
+   "total_maxdd_pct": -25.2,
+   "desde2022_rend_pct": 8.7,
+   "desde2022_cagr_pct": 1.7,
+   "desde2022_sharpe": 0.193,
+   "desde2022_maxdd_pct": -22.1
+  },
+  {
+   "estrategia": "mantener ETH perpetuo al 50 %",
+   "total_rend_pct": 294.9,
+   "total_cagr_pct": 22.6,
+   "total_sharpe": 0.708,
+   "total_maxdd_pct": -52.7,
+   "desde2022_rend_pct": -10.0,
+   "desde2022_cagr_pct": -2.2,
+   "desde2022_sharpe": 0.106,
+   "desde2022_maxdd_pct": -47.1
+  },
+  {
+   "estrategia": "mantener ETH spot al 50 %",
+   "total_rend_pct": 523.3,
+   "total_cagr_pct": 31.1,
+   "total_sharpe": 0.874,
+   "total_maxdd_pct": -52.0,
+   "desde2022_rend_pct": 3.8,
+   "desde2022_cagr_pct": 0.8,
+   "desde2022_sharpe": 0.193,
+   "desde2022_maxdd_pct": -46.7
+  },
+  {
+   "estrategia": "mantener ETH perpetuo al 100 %",
+   "total_rend_pct": 405.1,
+   "total_cagr_pct": 27.1,
+   "total_sharpe": 0.708,
+   "total_maxdd_pct": -80.0,
+   "desde2022_rend_pct": -53.9,
+   "desde2022_cagr_pct": -14.8,
+   "desde2022_sharpe": 0.106,
+   "desde2022_maxdd_pct": -74.4
+  },
+  {
+   "estrategia": "mantener ETH spot al 100 %",
+   "total_rend_pct": 1151.5,
+   "total_cagr_pct": 45.4,
+   "total_sharpe": 0.874,
+   "total_maxdd_pct": -79.4,
+   "desde2022_rend_pct": -38.7,
+   "desde2022_cagr_pct": -9.6,
+   "desde2022_sharpe": 0.193,
+   "desde2022_maxdd_pct": -74.0
+  },
+  {
+   "estrategia": "DISENO FINAL v8",
+   "total_rend_pct": 1220.7,
+   "total_cagr_pct": 46.6,
+   "total_sharpe": 1.476,
+   "total_maxdd_pct": -22.5,
+   "desde2022_rend_pct": 222.6,
+   "desde2022_cagr_pct": 27.4,
+   "desde2022_sharpe": 1.054,
+   "desde2022_maxdd_pct": -22.5
+  }
+ ],
+ "spot": {
+  "comision_0.100%": {
+   "final": 15826.58,
+   "ret_pct": 1482.7,
+   "cagr_pct": 50.59,
+   "vol_pct": 28.7,
+   "sharpe": 1.567,
+   "sortino": 1.783,
+   "maxdd_close_pct": -23.2,
+   "maxdd_intra_pct": -23.8,
+   "trades": 153,
+   "win_pct": 35.3,
+   "exposure_avg": 0.207,
+   "time_in_mkt_pct": 30.8,
+   "fees": 1463.19,
+   "funding": 0.0,
+   "calmar": 2.126
+  },
+  "comision_0.075%": {
+   "final": 16642.48,
+   "ret_pct": 1564.2,
+   "cagr_pct": 51.71,
+   "vol_pct": 28.6,
+   "sharpe": 1.594,
+   "sortino": 1.815,
+   "maxdd_close_pct": -22.4,
+   "maxdd_intra_pct": -22.9,
+   "trades": 153,
+   "win_pct": 35.3,
+   "exposure_avg": 0.207,
+   "time_in_mkt_pct": 30.8,
+   "fees": 1134.26,
+   "funding": 0.0,
+   "calmar": 2.258
+  }
+ },
+ "tradingview": {
+  "operaciones": 155,
+  "ganadoras": 55,
+  "pct_ganadoras": 35.48,
+  "beneficio_neto": 14599.94,
+  "factor_ganancias": 2.841,
+  "ganancia_bruta": 22531.84,
+  "perdida_bruta": 7931.9,
+  "posicion_abierta_al_final": 0,
+  "equity_final": 15599.94,
+  "caida_max_pct_intravela": -21.5,
+  "primeras": [
+   {
+    "entrada": "2020-01-05 16:00",
+    "entry_px": 137.17,
+    "salida": "2020-01-06 00:00",
+    "exit_px": 135.31,
+    "why": "senal",
+    "net": -10.93
+   },
+   {
+    "entrada": "2020-01-06 08:00",
+    "entry_px": 138.8,
+    "salida": "2020-01-10 08:00",
+    "exit_px": 136.63,
+    "why": "senal",
+    "net": -12.15
+   },
+   {
+    "entrada": "2020-01-10 16:00",
+    "entry_px": 142.45,
+    "salida": "2020-01-23 16:00",
+    "exit_px": 160.37,
+    "why": "stop",
+    "net": 85.03
+   }
+  ],
+  "ultimas": [
+   {
+    "entrada": "2026-08-04 16:00",
+    "entry_px": 1872.25,
+    "salida": "2026-08-11 00:00",
+    "exit_px": 1872.29,
+    "why": "senal",
+    "net": -11.46
+   },
+   {
+    "entrada": "2026-08-17 16:00",
+    "entry_px": 1912.45,
+    "salida": "2026-09-02 08:00",
+    "exit_px": 2368.05,
+    "why": "stop",
+    "net": 2804.19
+   },
+   {
+    "entrada": "2026-09-17 00:00",
+    "entry_px": 2417.51,
+    "salida": "2026-10-07 00:00",
+    "exit_px": 2656.91,
+    "why": "stop",
+    "net": 969.28
+   }
+  ]
+ },
+ "dial_riesgo": [
+  {
+   "vol_objetivo": 0.3,
+   "tope": 1.0,
+   "cagr_pct": 36.17,
+   "sharpe": 1.462,
+   "maxdd_intra_pct": -18.8,
+   "exposure_avg": 0.163,
+   "desde2022_cagr": 22.8
+  },
+  {
+   "vol_objetivo": 0.4,
+   "tope": 1.0,
+   "cagr_pct": 46.6,
+   "sharpe": 1.476,
+   "maxdd_intra_pct": -23.1,
+   "exposure_avg": 0.207,
+   "desde2022_cagr": 27.4
+  },
+  {
+   "vol_objetivo": 0.5,
+   "tope": 1.0,
+   "cagr_pct": 55.08,
+   "sharpe": 1.479,
+   "maxdd_intra_pct": -25.6,
+   "exposure_avg": 0.244,
+   "desde2022_cagr": 30.8
+  },
+  {
+   "vol_objetivo": 0.6,
+   "tope": 1.0,
+   "cagr_pct": 60.72,
+   "sharpe": 1.482,
+   "maxdd_intra_pct": -28.2,
+   "exposure_avg": 0.267,
+   "desde2022_cagr": 32.1
+  },
+  {
+   "vol_objetivo": 0.8,
+   "tope": 1.0,
+   "cagr_pct": 69.38,
+   "sharpe": 1.499,
+   "maxdd_intra_pct": -33.7,
+   "exposure_avg": 0.293,
+   "desde2022_cagr": 34.4
+  },
+  {
+   "vol_objetivo": 0.8,
+   "tope": 1.5,
+   "cagr_pct": 86.77,
+   "sharpe": 1.504,
+   "maxdd_intra_pct": -36.0,
+   "exposure_avg": 0.364,
+   "desde2022_cagr": 44.7
+  }
+ ],
+ "sensibilidad_horizonte_stop": [
+  {
+   "horizonte": 20,
+   "stop_k": 2.0,
+   "sharpe": 1.194,
+   "cagr": 31.24,
+   "dd": -25.0
+  },
+  {
+   "horizonte": 20,
+   "stop_k": 2.5,
+   "sharpe": 1.148,
+   "cagr": 32.44,
+   "dd": -30.3
+  },
+  {
+   "horizonte": 20,
+   "stop_k": 3.0,
+   "sharpe": 1.133,
+   "cagr": 34.13,
+   "dd": -31.3
+  },
+  {
+   "horizonte": 20,
+   "stop_k": 3.5,
+   "sharpe": 1.185,
+   "cagr": 38.86,
+   "dd": -28.7
+  },
+  {
+   "horizonte": 20,
+   "stop_k": 4.0,
+   "sharpe": 1.065,
+   "cagr": 34.26,
+   "dd": -29.9
+  },
+  {
+   "horizonte": 20,
+   "stop_k": "sin stop",
+   "sharpe": 1.181,
+   "cagr": 39.75,
+   "dd": -28.9
+  },
+  {
+   "horizonte": 25,
+   "stop_k": 2.0,
+   "sharpe": 1.549,
+   "cagr": 42.09,
+   "dd": -16.5
+  },
+  {
+   "horizonte": 25,
+   "stop_k": 2.5,
+   "sharpe": 1.411,
+   "cagr": 41.04,
+   "dd": -21.8
+  },
+  {
+   "horizonte": 25,
+   "stop_k": 3.0,
+   "sharpe": 1.442,
+   "cagr": 46.16,
+   "dd": -23.6
+  },
+  {
+   "horizonte": 25,
+   "stop_k": 3.5,
+   "sharpe": 1.418,
+   "cagr": 48.81,
+   "dd": -21.5
+  },
+  {
+   "horizonte": 25,
+   "stop_k": 4.0,
+   "sharpe": 1.25,
+   "cagr": 42.11,
+   "dd": -22.6
+  },
+  {
+   "horizonte": 25,
+   "stop_k": "sin stop",
+   "sharpe": 1.397,
+   "cagr": 51.29,
+   "dd": -25.1
+  },
+  {
+   "horizonte": 30,
+   "stop_k": 2.0,
+   "sharpe": 1.569,
+   "cagr": 41.35,
+   "dd": -16.2
+  },
+  {
+   "horizonte": 30,
+   "stop_k": 2.5,
+   "sharpe": 1.451,
+   "cagr": 41.22,
+   "dd": -21.2
+  },
+  {
+   "horizonte": 30,
+   "stop_k": 3.0,
+   "sharpe": 1.476,
+   "cagr": 46.6,
+   "dd": -23.1
+  },
+  {
+   "horizonte": 30,
+   "stop_k": 3.5,
+   "sharpe": 1.485,
+   "cagr": 51.1,
+   "dd": -21.3
+  },
+  {
+   "horizonte": 30,
+   "stop_k": 4.0,
+   "sharpe": 1.32,
+   "cagr": 44.73,
+   "dd": -24.4
+  },
+  {
+   "horizonte": 30,
+   "stop_k": "sin stop",
+   "sharpe": 1.422,
+   "cagr": 53.58,
+   "dd": -24.6
+  },
+  {
+   "horizonte": 35,
+   "stop_k": 2.0,
+   "sharpe": 1.387,
+   "cagr": 33.78,
+   "dd": -16.5
+  },
+  {
+   "horizonte": 35,
+   "stop_k": 2.5,
+   "sharpe": 1.277,
+   "cagr": 33.61,
+   "dd": -19.0
+  },
+  {
+   "horizonte": 35,
+   "stop_k": 3.0,
+   "sharpe": 1.292,
+   "cagr": 36.97,
+   "dd": -19.2
+  },
+  {
+   "horizonte": 35,
+   "stop_k": 3.5,
+   "sharpe": 1.336,
+   "cagr": 42.01,
+   "dd": -20.4
+  },
+  {
+   "horizonte": 35,
+   "stop_k": 4.0,
+   "sharpe": 1.224,
+   "cagr": 38.51,
+   "dd": -22.8
+  },
+  {
+   "horizonte": 35,
+   "stop_k": "sin stop",
+   "sharpe": 1.392,
+   "cagr": 56.54,
+   "dd": -32.0
+  },
+  {
+   "horizonte": 40,
+   "stop_k": 2.0,
+   "sharpe": 1.489,
+   "cagr": 35.63,
+   "dd": -17.0
+  },
+  {
+   "horizonte": 40,
+   "stop_k": 2.5,
+   "sharpe": 1.452,
+   "cagr": 38.92,
+   "dd": -18.5
+  },
+  {
+   "horizonte": 40,
+   "stop_k": 3.0,
+   "sharpe": 1.435,
+   "cagr": 41.41,
+   "dd": -20.2
+  },
+  {
+   "horizonte": 40,
+   "stop_k": 3.5,
+   "sharpe": 1.432,
+   "cagr": 45.43,
+   "dd": -21.0
+  },
+  {
+   "horizonte": 40,
+   "stop_k": 4.0,
+   "sharpe": 1.315,
+   "cagr": 42.21,
+   "dd": -23.4
+  },
+  {
+   "horizonte": 40,
+   "stop_k": "sin stop",
+   "sharpe": 1.359,
+   "cagr": 56.52,
+   "dd": -32.0
+  },
+  {
+   "horizonte": 45,
+   "stop_k": 2.0,
+   "sharpe": 1.386,
+   "cagr": 32.43,
+   "dd": -18.3
+  },
+  {
+   "horizonte": 45,
+   "stop_k": 2.5,
+   "sharpe": 1.317,
+   "cagr": 33.57,
+   "dd": -20.0
+  },
+  {
+   "horizonte": 45,
+   "stop_k": 3.0,
+   "sharpe": 1.302,
+   "cagr": 35.79,
+   "dd": -21.7
+  },
+  {
+   "horizonte": 45,
+   "stop_k": 3.5,
+   "sharpe": 1.297,
+   "cagr": 39.22,
+   "dd": -22.5
+  },
+  {
+   "horizonte": 45,
+   "stop_k": 4.0,
+   "sharpe": 1.193,
+   "cagr": 36.54,
+   "dd": -24.0
+  },
+  {
+   "horizonte": 45,
+   "stop_k": "sin stop",
+   "sharpe": 1.225,
+   "cagr": 49.09,
+   "dd": -32.0
+  }
+ ],
+ "sensibilidad_atr_vol": [
+  {
+   "atr": 10,
+   "vol_dias": 20,
+   "sharpe": 1.499,
+   "cagr": 50.42,
+   "dd": -24.3
+  },
+  {
+   "atr": 10,
+   "vol_dias": 30,
+   "sharpe": 1.458,
+   "cagr": 45.82,
+   "dd": -22.8
+  },
+  {
+   "atr": 10,
+   "vol_dias": 60,
+   "sharpe": 1.468,
+   "cagr": 43.73,
+   "dd": -23.0
+  },
+  {
+   "atr": 14,
+   "vol_dias": 20,
+   "sharpe": 1.517,
+   "cagr": 51.25,
+   "dd": -23.7
+  },
+  {
+   "atr": 14,
+   "vol_dias": 30,
+   "sharpe": 1.476,
+   "cagr": 46.6,
+   "dd": -23.1
+  },
+  {
+   "atr": 14,
+   "vol_dias": 60,
+   "sharpe": 1.489,
+   "cagr": 44.55,
+   "dd": -22.4
+  },
+  {
+   "atr": 20,
+   "vol_dias": 20,
+   "sharpe": 1.51,
+   "cagr": 49.78,
+   "dd": -24.9
+  },
+  {
+   "atr": 20,
+   "vol_dias": 30,
+   "sharpe": 1.47,
+   "cagr": 45.32,
+   "dd": -25.3
+  },
+  {
+   "atr": 20,
+   "vol_dias": 60,
+   "sharpe": 1.485,
+   "cagr": 43.25,
+   "dd": -22.6
+  }
+ ],
+ "crisis": [
+  {
+   "dia": "2020-03-12",
+   "diseno_pct": 0.0,
+   "eth_pct": -45.22
+  },
+  {
+   "dia": "2021-05-19",
+   "diseno_pct": 0.0,
+   "eth_pct": -27.64
+  },
+  {
+   "dia": "2022-06-13",
+   "diseno_pct": 0.0,
+   "eth_pct": -15.71
+  },
+  {
+   "dia": "2022-11-09",
+   "diseno_pct": 0.0,
+   "eth_pct": -17.39
+  },
+  {
+   "dia": "2024-08-05",
+   "diseno_pct": 0.0,
+   "eth_pct": -10.01
+  },
+  {
+   "dia": "2025-10-10",
+   "diseno_pct": -0.93,
+   "eth_pct": -12.5
+  },
+  {
+   "dia": "2026-10-08",
+   "diseno_pct": 0.0,
+   "eth_pct": -3.84
+  }
+ ],
+ "vigilancia": {
+  "tras_10_operaciones": {
+   "p05_pct": -10.1,
+   "p01_pct": -14.1,
+   "mediana_pct": 14.4
+  },
+  "tras_20_operaciones": {
+   "p05_pct": -9.5,
+   "p01_pct": -18.1,
+   "mediana_pct": 35.9
+  },
+  "tras_40_operaciones": {
+   "p05_pct": 2.4,
+   "p01_pct": -15.4,
+   "mediana_pct": 89.5
+  },
+  "caida_maxima_bootstrap": {
+   "p50_pct": -25.0,
+   "p95_pct": -37.8,
+   "p99_pct": -44.4
+  }
+ }
+}

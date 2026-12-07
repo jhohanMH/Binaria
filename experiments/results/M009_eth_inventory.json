@@ -1,0 +1,1441 @@
+{
+ "mision": "M009",
+ "linea": "B - linaje ETH TREND",
+ "generado_utc": "2026-12-07T04:44:59Z",
+ "alcance": "inventario forense de solo lectura; sin ordenes, sin claves, sin INSTALAR.sh, sin prueba de compraventa real",
+ "raiz_paquetes": "/home/user/m009_pkgs",
+ "paquetes": {
+  "ETH_GRID_v61_ajustes_en_codigo": {
+   "zip_sha256_M009_STATE": "9a7d6b7d4ac9c5dc2cdb5666901064ec27fa01826a42db8a7e2ab4a149f22222",
+   "zip_bytes": 39999,
+   "zip_verificado": false,
+   "nota_zip": "zip original no presente en este entorno: no se pudo verificar el zip; solo se inventaria lo extraido",
+   "raiz_extraida": "/home/user/m009_pkgs/ETH_GRID_v61_ajustes_en_codigo",
+   "n_archivos": 20,
+   "bytes_total": 100107,
+   "archivos": [
+    {
+     "ruta": "entrega_v61/ETH_GRID_v61_A_ajustes_captura_en_codigo.pine",
+     "bytes": 13508,
+     "sha256": "dfb86a8932a1eab81203f6fd7580f8d857690fab65a5e5fc35fa4d08e8a43734"
+    },
+    {
+     "ruta": "entrega_v61/ETH_GRID_v61_B_como_esta_escrito_mas_C3.pine",
+     "bytes": 13282,
+     "sha256": "8fbb7b54df1546c67544a588b005aaecaea56c16cd188004a617dc76d082242b"
+    },
+    {
+     "ruta": "entrega_v61/LEEME.md",
+     "bytes": 3410,
+     "sha256": "f21e7bee4978cd9b3136f3b6ca9b4f6803c66c408424f82fffb129b3ecdb4fa2"
+    },
+    {
+     "ruta": "entrega_v61/datos/A_resolucion_x_informacion.csv",
+     "bytes": 1573,
+     "sha256": "2f867da110e06193055ccd927b905678ab5b221dae828254bd4e31f28cce12d0"
+    },
+    {
+     "ruta": "entrega_v61/datos/B_fechas_de_inicio.csv",
+     "bytes": 2625,
+     "sha256": "66dba587ab0fff397d9884c9e5cfef911217aa9879eba3e7ca64a7e328df3fce"
+    },
+    {
+     "ruta": "entrega_v61/datos/C_interruptores_codigo_como_esta_escrito.csv",
+     "bytes": 3825,
+     "sha256": "39cbca9920b6f472540b7055734832caeff2da2fe2841dafb1ae145044029309"
+    },
+    {
+     "ruta": "entrega_v61/datos/D_funding_codigo_como_esta_escrito.csv",
+     "bytes": 753,
+     "sha256": "f9d941dbf3eb001cc09066ad047091121971ee5d408c84a80112b29ffc5b15e7"
+    },
+    {
+     "ruta": "entrega_v61/datos/E_variantes_codigo_b.csv",
+     "bytes": 1019,
+     "sha256": "3d4880b98edd5382457f700a761d21c902b4cd0b8e1545e6e916f0a64573b534"
+    },
+    {
+     "ruta": "entrega_v61/datos/E_variantes_codigo_b_por_anio.csv",
+     "bytes": 259,
+     "sha256": "14152c2e32d7cde5580eac88f39cec7fc0f854151aee2daf34cb60c1f33757c4"
+    },
+    {
+     "ruta": "entrega_v61/datos/F_funding_por_inicio.csv",
+     "bytes": 871,
+     "sha256": "f02bdcac3fae7e3acb683e9cd73fff124e23d6f012d79958fd8d299dbd003e85"
+    },
+    {
+     "ruta": "entrega_v61/datos/G_captura_mas_M2.csv",
+     "bytes": 505,
+     "sha256": "cd1390c979d28578d6f299c484db05fef7d01051f871360fd5e3c6e7c4d70750"
+    },
+    {
+     "ruta": "entrega_v61/datos/v61_ajustes_en_codigo_matriz.csv",
+     "bytes": 1204,
+     "sha256": "f6ca117f85e157d427c7c17da9764bcab74a70b4bb2f41c4e5e78abb8c40736e"
+    },
+    {
+     "ruta": "entrega_v61/src/13_v61_ajustes_en_codigo.py",
+     "bytes": 9082,
+     "sha256": "26d4b7814358705cde25fa29b84cd444751aa6134f3c9b930b2dc459c0a5187e"
+    },
+    {
+     "ruta": "entrega_v61/src/14_build_pine_versions.py",
+     "bytes": 9411,
+     "sha256": "b46ec4408c701faa84700ad6279be074f1f6a5a8ea59bea37dd952237792d1df"
+    },
+    {
+     "ruta": "entrega_v61/src/D_funding_codigo_como_esta_escrito.py",
+     "bytes": 1573,
+     "sha256": "657e80e275364bc7a662c8be77d6cdfd5d49a26b77ee2eb4118111f5d7ef67a8"
+    },
+    {
+     "ruta": "entrega_v61/src/E_variantes_codigo_b.py",
+     "bytes": 3654,
+     "sha256": "b14e07dd828e38b6da9efd51c198f19e8bd300dc80d9ab6d2f632ca182c2537a"
+    },
+    {
+     "ruta": "entrega_v61/src/F_funding_por_inicio.py",
+     "bytes": 1825,
+     "sha256": "0df0dd6b93444d8cdc2136144f7dd5290f10466f9e20d93c110bedcd9e1ae5a9"
+    },
+    {
+     "ruta": "entrega_v61/src/tv_emulator.py",
+     "bytes": 14293,
+     "sha256": "b61b877564dd6528ebcf44cc98a9c16dd7ccaed1ca4ff1ec8bb117d4cb65e8aa"
+    },
+    {
+     "ruta": "entrega_v61/src/tv_emulator_rt.py",
+     "bytes": 15695,
+     "sha256": "d60b1575a47728f9e9608421d0b8b2e870e91704bf5e085b0b7e1a6c4cc189e3"
+    },
+    {
+     "ruta": "entrega_v61/src/tvlib.py",
+     "bytes": 1740,
+     "sha256": "e72bff1aba1a7eadba7a8329dd947bdf94ad2fca03299c5bd8bc198ca8b3dc60"
+    }
+   ]
+  },
+  "ETH_TREND_v8_entrega": {
+   "zip_sha256_M009_STATE": "263f5633e2adf27b1ce6718d5dbb890a75ee332e311066d9b9ddcc6c17942bf3",
+   "zip_bytes": 91872,
+   "zip_verificado": false,
+   "nota_zip": "zip original no presente en este entorno: no se pudo verificar el zip; solo se inventaria lo extraido",
+   "raiz_extraida": "/home/user/m009_pkgs/ETH_TREND_v8_entrega",
+   "n_archivos": 18,
+   "bytes_total": 277503,
+   "archivos": [
+    {
+     "ruta": "entrega_v8/ETH_TREND_v8.pine",
+     "bytes": 9005,
+     "sha256": "90b0b9aae79a60809623b7c5b7ae336fcc6073d6fbdb72f5a41f419bf9cfd938"
+    },
+    {
+     "ruta": "entrega_v8/LEEME.md",
+     "bytes": 2440,
+     "sha256": "91e54064bf24ebcbfc0bc3aef5895455d0d6895bd76e8b6c38cfbb8e9fae0b04"
+    },
+    {
+     "ruta": "entrega_v8/protocolo/PROTOCOLO_DISENO_V8.md",
+     "bytes": 4819,
+     "sha256": "092efc959a0f54988870f8273ead5077c7512bd11129adadf7c5d5731487b347"
+    },
+    {
+     "ruta": "entrega_v8/protocolo/SELLO_PROTOCOLO_V8.txt",
+     "bytes": 122,
+     "sha256": "0aadad1a704277d2adf92cd93f692aedfc623ea813f986e2eee132d5467e32bd"
+    },
+    {
+     "ruta": "entrega_v8/resultados/01_rejilla_eth.csv",
+     "bytes": 17552,
+     "sha256": "a371900e2e78acc8fd48e0ae5bd43c8780aaaf33b76c3abdc6db8788ce46e3f0"
+    },
+    {
+     "ruta": "entrega_v8/resultados/02_walk_forward.csv",
+     "bytes": 300,
+     "sha256": "186d646201fcc0019d0f23a16f815b4031e487feb19378cc4cfc93d4d16bdb85"
+    },
+    {
+     "ruta": "entrega_v8/resultados/05_rejilla_otros_activos.csv",
+     "bytes": 158278,
+     "sha256": "20956519e6e8bcb80226ce444cabcf0db45a29a355db16416e8d98e4c667f924"
+    },
+    {
+     "ruta": "entrega_v8/resultados/06_rejilla_eth_con_puertas.csv",
+     "bytes": 23419,
+     "sha256": "db9a6d15eca5889de369d7a7e2d821027f9b0a5aafbb327e75803d5652a16cc0"
+    },
+    {
+     "ruta": "entrega_v8/resultados/07_resumen_validacion.json",
+     "bytes": 5062,
+     "sha256": "d4d349ea7b36b64535033caa7dac6bbc221b3263c7f5f8a02726379112f5087f"
+    },
+    {
+     "ruta": "entrega_v8/resultados/08_final_v8.json",
+     "bytes": 12183,
+     "sha256": "7a20fd650fdcbdcdd9aedb96afaa960b0caae05abf79539d8bef5818665e6181"
+    },
+    {
+     "ruta": "entrega_v8/resultados/09_variantes_tradingview.csv",
+     "bytes": 492,
+     "sha256": "7fcc974f523182a8c1f9bf7dc15c11ddb84f13a8e58861bd6ad2a0dea24d7867"
+    },
+    {
+     "ruta": "entrega_v8/src/20_download_multi.sh",
+     "bytes": 1304,
+     "sha256": "ace4ad9c81b234f17d2634cf1c2df3a07b09a0ad2294fa7fb46abaa65761c112"
+    },
+    {
+     "ruta": "entrega_v8/src/22_eval_v8.py",
+     "bytes": 9212,
+     "sha256": "6a10c4e72ae2cdb39feec1ae93205a7305b02b4b52a406a4abcd87f92340c89b"
+    },
+    {
+     "ruta": "entrega_v8/src/23_final_v8.py",
+     "bytes": 9301,
+     "sha256": "256b884a6383394adecde93ab377143c703326daf471e28065db3bdf98574467"
+    },
+    {
+     "ruta": "entrega_v8/src/chk8.py",
+     "bytes": 2650,
+     "sha256": "d6a0a20371943b6608fe40e27e026b55a360c844b7d36f7606858039897d7c1c"
+    },
+    {
+     "ruta": "entrega_v8/src/data8.py",
+     "bytes": 4021,
+     "sha256": "4ab77d2fbd34d932f6ef319f676d19445050f0124d157f54101144674440dbd8"
+    },
+    {
+     "ruta": "entrega_v8/src/eng8.py",
+     "bytes": 15603,
+     "sha256": "a72d6160bb1b0febf1b7f3d66dce05ca30dfbab0d8b022ec735bf69519cf9fa5"
+    },
+    {
+     "ruta": "entrega_v8/src/tvlib.py",
+     "bytes": 1740,
+     "sha256": "e72bff1aba1a7eadba7a8329dd947bdf94ad2fca03299c5bd8bc198ca8b3dc60"
+    }
+   ]
+  },
+  "ETH_TREND_v8_1_autopsia": {
+   "zip_sha256_M009_STATE": "f5eefc37b2ddf927e31df90b20f99e6340f714f65dea381529e49ed3dd0cf97c",
+   "zip_bytes": 79975,
+   "zip_verificado": false,
+   "nota_zip": "zip original no presente en este entorno: no se pudo verificar el zip; solo se inventaria lo extraido",
+   "raiz_extraida": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia",
+   "n_archivos": 29,
+   "bytes_total": 242107,
+   "archivos": [
+    {
+     "ruta": "ETH_TREND_v8_1.pine",
+     "bytes": 11394,
+     "sha256": "f695dd422a6e01a66211fbd9e24e69bcda14c0aee891581b8dc0c78f7daa3de2"
+    },
+    {
+     "ruta": "LEEME.md",
+     "bytes": 1897,
+     "sha256": "5eec20ee54b66dbd54b1f3dd8674555eea1f682e370d6305ba90ee9089836cb4"
+    },
+    {
+     "ruta": "codigo/31_validar_eng9.py",
+     "bytes": 1168,
+     "sha256": "efd656ccc5e9fba48e8bd8a7ec053c45162d5adac555a9df63c30008a8970374"
+    },
+    {
+     "ruta": "codigo/32_autopsia_v8.py",
+     "bytes": 8793,
+     "sha256": "a38cd1a7e9861cf8bcacfa39bd9710979ca7ffee83c8f425b40bbff0366dfd91"
+    },
+    {
+     "ruta": "codigo/33_candidatos_v8.py",
+     "bytes": 8701,
+     "sha256": "64fef45d83ac9c715cd4099fc7f3daa18f49140f1ab8abd29225715afa650097"
+    },
+    {
+     "ruta": "codigo/34_patrones_y_meta_v8.py",
+     "bytes": 8099,
+     "sha256": "088c4f02179b080ff098d1c70e9fabc3e41c10ce91a52578580a29371f0104fc"
+    },
+    {
+     "ruta": "codigo/35_posthoc_v8.py",
+     "bytes": 4445,
+     "sha256": "a3a7816c21ea0fae6d65648c3875a75339175ae5def981a127e42e3ec4f4a803"
+    },
+    {
+     "ruta": "codigo/36_diagnostico_perdedoras.py",
+     "bytes": 5403,
+     "sha256": "b4d68889f7baf3ed17a317d78aec13e8af142e209214f4fac4ad27dfe99070bb"
+    },
+    {
+     "ruta": "codigo/37_tv_bandas.py",
+     "bytes": 2871,
+     "sha256": "05ef17d6c86aac38678ce111fe0422a8c3c04311946616f0a3d944c319a26d73"
+    },
+    {
+     "ruta": "codigo/38_posthoc_btc_banda.py",
+     "bytes": 3281,
+     "sha256": "068eb6ba9230d60e6d9d6c595c921870db0f5c826e2f4d5ad11b28bf28af85b7"
+    },
+    {
+     "ruta": "codigo/data9.py",
+     "bytes": 4170,
+     "sha256": "85de2c1dfed5732f6bbda6abbc351251ddd982bcd70753418c8a665a7232033d"
+    },
+    {
+     "ruta": "codigo/eng9.py",
+     "bytes": 8622,
+     "sha256": "31af435b60390e43259b966d2bdcc3ec945dbc061e0aed2f7ea4373ff2edc2ad"
+    },
+    {
+     "ruta": "codigo/feat9.py",
+     "bytes": 10960,
+     "sha256": "db9bf7b173528fe1212b3e2bd46f766916982f45c31efffadb161e5de38712f3"
+    },
+    {
+     "ruta": "resultados/33_candidatos_A_B.csv",
+     "bytes": 3445,
+     "sha256": "344fbb77b45ed0c3e8764758f719d462f389faef616ac31dfdb7e407bd0c4fec"
+    },
+    {
+     "ruta": "resultados/33_detalle_por_activo.json",
+     "bytes": 48472,
+     "sha256": "cc234086c99b7bd550687a8b5bb872390f6715382ad151b7db9f390ea9b0f45d"
+    },
+    {
+     "ruta": "resultados/34_cribado_exploracion.csv",
+     "bytes": 4680,
+     "sha256": "9d47215634cfac4eca2713824aca1b5055e1df1e8d95f42f49228eb3b149eb4f"
+    },
+    {
+     "ruta": "resultados/34_patrones_meta.json",
+     "bytes": 10301,
+     "sha256": "420309a4d8a8d5e9e4cecc0272dbea660d6823d05f4dd463589022e248387c12"
+    },
+    {
+     "ruta": "resultados/35_posthoc.json",
+     "bytes": 3691,
+     "sha256": "c717724e31cbf0566e5fd8f08f4903075e36bd271698d6b4b2bd23adb428db09"
+    },
+    {
+     "ruta": "resultados/36_diagnostico.json",
+     "bytes": 8091,
+     "sha256": "b64b6f205251dc5cbc1e1314b0e7577fcf9ffefe3a2d95abe499e68fcec539d4"
+    },
+    {
+     "ruta": "resultados/37_tradingview_bandas.json",
+     "bytes": 1434,
+     "sha256": "d589f14597abb493e60c35e4b53efd4f93d83fd8f7916190717bf210d0dbff28"
+    },
+    {
+     "ruta": "resultados/38_posthoc_btc_banda.json",
+     "bytes": 1607,
+     "sha256": "9252f86211b25487cd985b92dd486efd6c5cec5013d023d90de17b274d655b3e"
+    },
+    {
+     "ruta": "resultados/DESVIACIONES_MEJORAS.md",
+     "bytes": 3788,
+     "sha256": "7a8cee973d1946bebf53111fdde09f90873a0ee36c0d5bd8edc2ea65df781738"
+    },
+    {
+     "ruta": "resultados/INFORME_AUTOPSIA_V8.md",
+     "bytes": 12488,
+     "sha256": "f2d4638a720fca14153b6a01fadb6ef3a85177ca8e99b074898fba5c5dff7612"
+    },
+    {
+     "ruta": "resultados/PROTOCOLO_MEJORAS_V8.md",
+     "bytes": 4041,
+     "sha256": "8ffc33ed88bffa8dad915746e7af74d654268def047b01ef2ca86cc38d0be65b"
+    },
+    {
+     "ruta": "resultados/SELLO_PROTOCOLO_MEJORAS.txt",
+     "bytes": 123,
+     "sha256": "952e6893463c55068bac5147f7dc972d91c5f4a7f144b47a6b1595e29bad062a"
+    },
+    {
+     "ruta": "resultados/autopsia_resumen.json",
+     "bytes": 1934,
+     "sha256": "fa548f411f5374b4718399d91e8e605f65b211760d042e31661684f4aae913f1"
+    },
+    {
+     "ruta": "resultados/operaciones_v8_eth_diagnostico.csv",
+     "bytes": 31959,
+     "sha256": "958078d930ef7fd464a1acb7adc6d8a97525d27d3c47309eed127eb0bef30795"
+    },
+    {
+     "ruta": "resultados/perdedoras_v8_eth_diagnostico.csv",
+     "bytes": 21236,
+     "sha256": "1c8fc142dc124c6226f0e9063c5f7f1f5c9fd0332e2332404168a6ce2da30a2f"
+    },
+    {
+     "ruta": "resultados/top15_perdedoras_contexto.csv",
+     "bytes": 5013,
+     "sha256": "5ff2bd398df1bfc160a6303d302094ef10f128b6410c70dca1b4e4de79187d6d"
+    }
+   ]
+  },
+  "ETH_TREND_v8_3_binance_directo": {
+   "zip_sha256_M009_STATE": "7b778c5d10441f94ad721e88fb75e0bd0508d6a1f8ea3d13c42d6f0c22e0965e",
+   "zip_bytes": 169509,
+   "zip_verificado": false,
+   "nota_zip": "zip original no presente en este entorno: no se pudo verificar el zip; solo se inventaria lo extraido",
+   "raiz_extraida": "/home/user/m009_pkgs/ETH_TREND_v8_3_binance_directo",
+   "n_archivos": 32,
+   "bytes_total": 505732,
+   "archivos": [
+    {
+     "ruta": "auditoria_v8_3/HALLAZGOS_A.md",
+     "bytes": 35886,
+     "sha256": "d387337ffa7a8e28978484cd3cc16625777af267cbda276836b31dc380a4b813"
+    },
+    {
+     "ruta": "auditoria_v8_3/replica/README.md",
+     "bytes": 5723,
+     "sha256": "a3c80d896d4334d063ea29be5633e0028c78a7bd8660daa5e7af4cec1650b7de"
+    },
+    {
+     "ruta": "auditoria_v8_3/replica/backtest_replica.py",
+     "bytes": 13594,
+     "sha256": "8c9afbfe0ff0323f0d10ddce240670bd38784b2d7c2e862bdcaffb51ab116300"
+    },
+    {
+     "ruta": "auditoria_v8_3/replica/trades_replica.csv",
+     "bytes": 3731,
+     "sha256": "f0e24148180bbcbae06750333dc7f061bbf18da0c3044274dddcfc730378ed9b"
+    },
+    {
+     "ruta": "entrega_v8_3/INSTALAR.sh",
+     "bytes": 66459,
+     "sha256": "e2c384e7c61f8e4708413b79b5e9208aedfecb76bfd213a473265040910fb3de"
+    },
+    {
+     "ruta": "entrega_v8_3/RECETA.md",
+     "bytes": 8002,
+     "sha256": "1183c6f0b474c04430eb1550b992aa851a003670a1c515445337b621275bfdbb"
+    },
+    {
+     "ruta": "entrega_v8_3/eth81.py",
+     "bytes": 66239,
+     "sha256": "8630fecc9200c94645831cd8592b129fdc4925210531a85ba9c1358701e67595"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/eth81_rev1.py",
+     "bytes": 52893,
+     "sha256": "592973e74e1dae6d8b3c58bd0101e9db811031bee130443baab4fa2de1de6e77"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/eth81_rev2.py",
+     "bytes": 54874,
+     "sha256": "0d540f1e80335f0cb4256ac56956c858f576afbec2c225db8e404799877ceb66"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/eth81_rev3.py",
+     "bytes": 55343,
+     "sha256": "d219cfb9325288384b3cafe6fc77f728daef2f391b8c50c7f0217bcb16cbf968"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/eth81_rev4.py",
+     "bytes": 64787,
+     "sha256": "d97e3f9675aae57d93e2eee36d0b69c2e00fa4183981ab49049a51d6a1dbdb7e"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p1_paridad.py",
+     "bytes": 4748,
+     "sha256": "5959e47282c754784a8a5d813fc89ca5db9520f32f71e1521ced54fce19f2b95"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p1_resultado.json",
+     "bytes": 1679,
+     "sha256": "dc9e13ad41c10b6a0f6f03ccac0698a81c769fa0cda848238197787250e45101"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_caos.out",
+     "bytes": 828,
+     "sha256": "918a4ab5467d35d35aa2155587d182502876c566cc39b456168f81f6dd7db363"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_caos_fuerte.out",
+     "bytes": 948,
+     "sha256": "2d6933612af4094b6205fce21576d85fd70f37a1276e2c3c019f972733ad53e1"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_caos_fuerte_rev2.out",
+     "bytes": 948,
+     "sha256": "2d6933612af4094b6205fce21576d85fd70f37a1276e2c3c019f972733ad53e1"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_caos_fuerte_rev4.out",
+     "bytes": 951,
+     "sha256": "908541205b87dffbebc6b401d4f0e5732db00204c5e811e2067f1c4baf5a0598"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_caos_fuerte_rev5.out",
+     "bytes": 1055,
+     "sha256": "162a00c8c79adb1063aee31f7748373f690c48fc3d938e2c7c8d76fd12f9e42a"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_caos_rev4.out",
+     "bytes": 731,
+     "sha256": "e1670b0bda8acba55ff96941ba399848fad7ac547bf3a64e2bcb35d94e6d5a1c"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_caos_rev5.out",
+     "bytes": 731,
+     "sha256": "e1670b0bda8acba55ff96941ba399848fad7ac547bf3a64e2bcb35d94e6d5a1c"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_limpio_rev2.out",
+     "bytes": 661,
+     "sha256": "7d89556f321059cbc028ca7be9f638d2f15da01a91a8dcafe8ce6b57caf5a74a"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_limpio_rev4.out",
+     "bytes": 661,
+     "sha256": "697adb2659039341db3c23e88dd13145d22a42736262ffaf55c2e78a66ef2b1f"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_limpio_rev5.out",
+     "bytes": 661,
+     "sha256": "697adb2659039341db3c23e88dd13145d22a42736262ffaf55c2e78a66ef2b1f"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_reinicios.out",
+     "bytes": 591,
+     "sha256": "d9b54f98342f293c9471ec383474f6d1ef83f188a01cf4b7c045c5eec763dada"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_reinicios_rev4.out",
+     "bytes": 664,
+     "sha256": "a5d35a7136e724d90fe7c8737f99828bec82dbdfb6fe3bb4239c78d9f8d9a103"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_reinicios_rev5.out",
+     "bytes": 664,
+     "sha256": "a5d35a7136e724d90fe7c8737f99828bec82dbdfb6fe3bb4239c78d9f8d9a103"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p2_simulacion.py",
+     "bytes": 17354,
+     "sha256": "19357bc06e992f2e276e81a7ca039f860f9f37fb912a14e8af4e4a3225bd4a5c"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p3_comparar.py",
+     "bytes": 3622,
+     "sha256": "c08f9edcc21ae93963c0246f0b2a54ce5b236b83ffaa3f7f8f4176a971442a33"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p4_casos.py",
+     "bytes": 24932,
+     "sha256": "2d018232401b3ac564d33a6f78e2a2c9fe77833062dd53bf9abaa1de7a650e7c"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p4_resultado.json",
+     "bytes": 3671,
+     "sha256": "6c62a620a941523979096f1ea312d59734abae8302ba7037ef6cec017f05c9a5"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/p5_servicio.py",
+     "bytes": 1433,
+     "sha256": "b9f3eba6236c90e4c7bc507d3ce08b0b32a824e2ea77ad85a8881bd66320033e"
+    },
+    {
+     "ruta": "entrega_v8_3/pruebas/simx.py",
+     "bytes": 10668,
+     "sha256": "2081105ce7e810212b68c068ac03ef35f6b50bdce3b7bb388a453ef05361f7d8"
+    }
+   ]
+  },
+  "BTC_ETH_perpetuo_2022-2025": {
+   "zip_sha256_M009_STATE": "744c4156b8573ecde0f432e24133c3f37c40d812736e09fbbe4968bf12a0eea6",
+   "zip_bytes": 18260109,
+   "zip_verificado": true,
+   "nota_zip": "zip presente en ORACLE data/raw/real_market/user_upload/BTC_ETH_PERP_BUNDLE/csv_bundle/; sha256 coincide; los 13 miembros coinciden byte a byte con lo extraido",
+   "raiz_extraida": "/home/user/m009_pkgs/BTC_ETH_perpetuo_2022-2025",
+   "n_archivos": 13,
+   "bytes_total": 45109972,
+   "archivos": [
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/BTCUSDT_perp_15m_2022-2025.csv",
+     "bytes": 16197167,
+     "sha256": "a19969d3ed8868ee9324e72964f0b473c0f19906c8d1528e0c049893d60f530b"
+    },
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/BTCUSDT_perp_1d_2022-2025.csv",
+     "bytes": 185315,
+     "sha256": "3787b7e2f17538ed1f8e10231cfb05a4e0a1f71cd13edeb38b43ed82717e7bc1"
+    },
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/BTCUSDT_perp_1h_2022-2025.csv",
+     "bytes": 4167666,
+     "sha256": "0029aa65746aab3e097c196a2be14b90bbf9e6b634fa748e88b340b503f1dc66"
+    },
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/BTCUSDT_perp_4h_2022-2025.csv",
+     "bytes": 1072117,
+     "sha256": "0548a3a3871cd4c3b4f214d549524c30033ca33942c52e97e3bcd9313878e2d9"
+    },
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/BTCUSDT_perp_8h_2022-2025.csv",
+     "bytes": 543785,
+     "sha256": "f6f55e561802b52356e1c3232ef0f732f326612c5a3f87253075b434f6ad891b"
+    },
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/BTCUSDT_perp_funding_2022-2025.csv",
+     "bytes": 197615,
+     "sha256": "9577ffecc4b656f00e259301db6e8c9eeb2bc81a5f523c52d20eadc32623a68f"
+    },
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/ETHUSDT_perp_15m_2022-2025.csv",
+     "bytes": 16491214,
+     "sha256": "458d6390186be91037c13ab1ccb0dbe8ab7b8772a63cda672fba3d6f7e5f9f38"
+    },
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/ETHUSDT_perp_1d_2022-2025.csv",
+     "bytes": 186662,
+     "sha256": "2c7bb831bcc2a5db97b535ccaaed7b02bf6f2b75cc1b56c01807421af2c53feb"
+    },
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/ETHUSDT_perp_1h_2022-2025.csv",
+     "bytes": 4231697,
+     "sha256": "12b8de74494a97c837da4a3316b2ddc47f386ac43e6d4a7538e892188d122df1"
+    },
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/ETHUSDT_perp_4h_2022-2025.csv",
+     "bytes": 1084665,
+     "sha256": "af9f02f3effacf4095b3fc735c8cc6cd80dd66403f9ccc23449eea2436f5a900"
+    },
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/ETHUSDT_perp_8h_2022-2025.csv",
+     "bytes": 549646,
+     "sha256": "19a6528668f53c7a3d4049ec1e7d2c7dd4d565f60188d9f84addceaf9dcff746"
+    },
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/ETHUSDT_perp_funding_2022-2025.csv",
+     "bytes": 198085,
+     "sha256": "e6165ff780c6e46fa94a7a8d86eae96c6dfe4e9e2c42bcdde77a1cf8623caf1a"
+    },
+    {
+     "ruta": "BTC_ETH_perpetuo_2022-2025/LEEME.txt",
+     "bytes": 4338,
+     "sha256": "320fe9ea5d55ec17ebc9beb251acf3cda90c611ab81d2d1a13a5ce0022bf35ca"
+    }
+   ]
+  }
+ },
+ "versiones": {
+  "v6.1": {
+   "nombre": "ETH GRID v6.1 LONG Breakout (TradingView)",
+   "reglas": {
+    "temporalidad": "1D en la captura del usuario; el encabezado original dice 480 min (8 h)",
+    "instrumento": "BINANCE:ETHUSDT.P en TradingView (perpetuo, sin funding en el probador)",
+    "ema": 45,
+    "atr": 13,
+    "entrada": "rango de la vela anterior >= 1,5 % del cierre anterior y cierre > EMA45; enfriamiento 1 vela; sin posicion",
+    "salidas": "TP = entrada + 5 ATR13; SL = entrada - 0,5 ATR13; salida a mercado si cierre < EMA45",
+    "filtro_btc": "ninguno en el original; C3 opcional (cierre BTC > EMA45 de BTC), encendido en la version B",
+    "stop_trailing": "no",
+    "tamano": "50 % del capital; 25 % si la caida < -15 %; no opera si la caida < -25 % (control de caida)",
+    "exposicion_max": "50 % del capital",
+    "apalancamiento": "no aplica",
+    "k": "no aplica",
+    "ejecucion_A": "calc_on_order_fills=true, process_orders_on_close=false, comision 0,04 por contrato, 1 tick",
+    "ejecucion_B": "process_orders_on_close=true, calc_on_order_fills=false, comision 0,04 %",
+    "capital_inicial_usdt": 1000
+   },
+   "evidencia": [
+    "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/LEEME.md:3",
+    "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/ETH_GRID_v61_A_ajustes_captura_en_codigo.pine:32,36-48,55-75,81-94,149-177",
+    "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/src/13_v61_ajustes_en_codigo.py:26-28"
+   ],
+   "datos": {
+    "fuente": "velas de Binance ETHUSDT perpetuo 1d/1h/1m (parquet de la raiz del autor) y BTC spot 2019 (zip)",
+    "periodo": "desde 2019-11-27 hasta el 2026-11-11",
+    "incluidos_en_paquete": false,
+    "licencia": "no declarada",
+    "evidencia": [
+     "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/LEEME.md:3",
+     "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/src/13_v61_ajustes_en_codigo.py:22-36,101-105"
+    ]
+   },
+   "seleccion": "parametros fijados por el usuario en la captura (umbral 1,5; EMA 45; TP 5; SL 0,5; ATR 13); sin rejilla documentada",
+   "metricas_reportadas": {
+    "captura_probador": {
+     "operaciones": 843,
+     "ganadoras": 404,
+     "neto_usdt": 12113.41,
+     "factor": 1.3873,
+     "caida_pct": 25.03,
+     "evidencia": "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/datos/A_resolucion_x_informacion.csv:2"
+    },
+    "vivo_1min": {
+     "operaciones": 1702,
+     "neto_usdt": -147.31,
+     "se_detiene": "2020-02-03",
+     "evidencia": "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/datos/A_resolucion_x_informacion.csv:11"
+    },
+    "version_B_C3_sin_control": {
+     "operaciones": 170,
+     "neto_usdt": 2314.64,
+     "caida_pct": 31.09,
+     "con_funding_usdt": 1236.28,
+     "nota": "D_funding...csv:12 da 2314,58 sin funding con el motor de 1 minuto (difiere 0,06)",
+     "evidencia": [
+      "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/datos/E_variantes_codigo_b.csv:5",
+      "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/datos/D_funding_codigo_como_esta_escrito.csv:12-13"
+     ]
+    },
+    "afirmacion_autor_original": {
+     "texto": "+35,8 %/ano, 353 operaciones, WR 27,5 %, PF 1,38, DD -20,1 % (sin verificar)",
+     "evidencia": "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/ETH_GRID_v61_A_ajustes_captura_en_codigo.pine:22-23"
+    }
+   }
+  },
+  "diagnostico_ejecucion": {
+   "nombre": "Diagnostico de ejecucion de v6.1 (emuladores de TradingView)",
+   "hallazgo": "La cifra de la captura (+12.113 USDT) depende de que el probador recalcule tras cada llenado con el cierre, EMA y ATR finales de la vela (vision del futuro). Con solo la informacion ya ocurrida y recorrido de 1 minuto: 1.702 operaciones, -147 USDT, se detiene el 3-feb-2020.",
+   "consecuencia": "v8 fija decision solo al cierre y orden en la apertura siguiente, sin recalculo intravela",
+   "evidencia": [
+    "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/ETH_GRID_v61_A_ajustes_captura_en_codigo.pine:12-15",
+    "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/src/tv_emulator.py:1-12",
+    "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/src/tv_emulator_rt.py:1-13",
+    "ETH_GRID_v61_ajustes_en_codigo/entrega_v61/LEEME.md:14-35",
+    "ETH_TREND_v8_entrega/entrega_v8/protocolo/PROTOCOLO_DISENO_V8.md:14-19"
+   ]
+  },
+  "v8": {
+   "nombre": "ETH TREND v8",
+   "reglas": {
+    "temporalidad": "8 h (480 min)",
+    "instrumento": "ETHUSDT perpetuo USDT-M",
+    "ema": "30 dias = 90 velas de 8 h",
+    "atr": 14,
+    "entrada": "cierre ETH > EMA90 y cierre BTC > EMA90 de BTC (banda 0)",
+    "salida": "senal apagada (ETH <= EMA o BTC <= EMA) o stop",
+    "filtro_btc": "si: cierre BTC > EMA de igual longitud",
+    "stop_trailing": "3 x ATR14 bajo el mayor cierre desde la entrada; inicial = cierre de senal - 3 ATR; solo sube",
+    "rearmado": "tras un stop no reentra hasta que la senal se apague al menos un cierre",
+    "tamano": "capital x min(1; 0,40 / vol), vol = desviacion poblacional de 90 log-rendimientos de 8 h x raiz(1095)",
+    "exposicion_max": "100 % del capital",
+    "direccion": "solo largos",
+    "apalancamiento": "no (exposicion <= 1x)",
+    "k": "no aplica",
+    "ejecucion": "decision al cierre; mercado en la apertura siguiente; stop activo desde la vela de entrada; llena al stop o a la apertura si abre por debajo",
+    "costes": "comision 0,05 %/lado; deslizamiento 2 pb/lado (mercado y stop); funding real con precio de referencia = apertura de la vela de 8 h",
+    "spot_vs_perp": "perpetuo; spot solo como aproximacion (mismos precios del perpetuo, comision 0,10 % o 0,075 %, sin funding)",
+    "diseno_elegido": "8h|H30|btc1|stop1|vol|long"
+   },
+   "evidencia": [
+    "ETH_TREND_v8_entrega/entrega_v8/LEEME.md:3-11",
+    "ETH_TREND_v8_entrega/entrega_v8/protocolo/PROTOCOLO_DISENO_V8.md:7-41",
+    "ETH_TREND_v8_entrega/entrega_v8/src/eng8.py:36-48,78-84,92-103,144-289",
+    "ETH_TREND_v8_entrega/entrega_v8/ETH_TREND_v8.pine:15-25,52-58,96-139",
+    "ETH_TREND_v8_entrega/entrega_v8/resultados/07_resumen_validacion.json:47"
+   ],
+   "datos": {
+    "fuente": "ETH perpetuo 1d/8h y funding (parquet del autor); BTC spot 2019 (calentamiento) + BTC perpetuo; 8 perpetuos de data.binance.vision con CHECKSUM",
+    "periodo": "evaluacion 2020-02-01 a 2026-10-31",
+    "incluidos_en_paquete": false,
+    "licencia": "no declarada (Binance Vision: solo investigacion, DEC-039)",
+    "evidencia": [
+     "ETH_TREND_v8_entrega/entrega_v8/protocolo/PROTOCOLO_DISENO_V8.md:21-24",
+     "ETH_TREND_v8_entrega/entrega_v8/src/data8.py:52-91",
+     "ETH_TREND_v8_entrega/entrega_v8/src/20_download_multi.sh:1-32",
+     "ETH_TREND_v8_entrega/entrega_v8/src/22_eval_v8.py:13"
+    ]
+   },
+   "seleccion": {
+    "familia": "96 disenos (temporalidad x horizonte x BTC x stop x tamano x direccion)",
+    "criterio": "mayor Sharpe en la ventana completa 2020-02-01 a 2026-10-31 + puertas G1-G4",
+    "ventana_seleccion": "2020-02-01 a 2026-10-31 (la misma que se reporta: metricas dentro de muestra)",
+    "ventana_evaluacion": "la misma; walk-forward anclado 2022-2026 como estimacion del proceso; PBO y DSR con N=96",
+    "no_ciega": "el protocolo admite que la ventana ya se habia mirado (v6.1, C3, control de caida)",
+    "evidencia": [
+     "ETH_TREND_v8_entrega/entrega_v8/protocolo/PROTOCOLO_DISENO_V8.md:43-58,71-75",
+     "ETH_TREND_v8_entrega/entrega_v8/src/22_eval_v8.py:38-64,112-141",
+     "ETH_TREND_v8_entrega/entrega_v8/resultados/06_rejilla_eth_con_puertas.csv:2"
+    ]
+   },
+   "metricas_reportadas": {
+    "cagr_pct": 46.6,
+    "sharpe": 1.476,
+    "caida_intravela_pct": -23.1,
+    "operaciones": 153,
+    "ganadoras_pct": 34.6,
+    "capital_final": 13206.52,
+    "neto_usdt": 12206.52,
+    "comisiones_usdt": 615.39,
+    "funding_usdt": 1125.18,
+    "exposicion_media": 0.207,
+    "evidencia": [
+     "ETH_TREND_v8_entrega/entrega_v8/resultados/08_final_v8.json:3-19,30",
+     "ETH_TREND_v8_entrega/entrega_v8/resultados/07_resumen_validacion.json:80-95"
+    ],
+    "walk_forward": {
+     "rend_total_pct": 198.7,
+     "sharpe": 0.933,
+     "cagr_pct": 25.4,
+     "caida_pct": -23.6,
+     "evidencia": "ETH_TREND_v8_entrega/entrega_v8/resultados/07_resumen_validacion.json:2-7"
+    },
+    "pbo": 0.067,
+    "dsr": 0.9855,
+    "sharpe_ic95": [
+     0.81,
+     2.106
+    ],
+    "evidencia_validacion": "ETH_TREND_v8_entrega/entrega_v8/resultados/07_resumen_validacion.json:45-74",
+    "tradingview": {
+     "operaciones": 155,
+     "ganadoras": 55,
+     "neto_usdt": 14599.94,
+     "factor": 2.841,
+     "evidencia": "ETH_TREND_v8_entrega/entrega_v8/resultados/08_final_v8.json:186-189"
+    },
+    "spot_aprox_0_10": {
+     "cagr_pct": 50.59,
+     "sharpe": 1.567,
+     "caida_pct": -23.8,
+     "evidencia": "ETH_TREND_v8_entrega/entrega_v8/resultados/08_final_v8.json:150-166"
+    }
+   }
+  },
+  "autopsia_v8": {
+   "nombre": "Autopsia de las 153 operaciones de v8 en ETH (+ 8 perpetuos de replica)",
+   "resultados": {
+    "operaciones": 153,
+    "ganadoras": 53,
+    "perdedoras": 100,
+    "neto_usdt": 12206.52,
+    "perdidas_usdt": -7471.5,
+    "ganancias_usdt": 19678.02,
+    "taxonomia": "FALLO_INMEDIATO 47, GIRO_BTC 22, DESGASTE 11, SHOCK 8, LATIGAZO 6, COSTE 4, DEVOLUCION 2"
+   },
+   "evidencia": [
+    "ETH_TREND_v8_1_autopsia/resultados/autopsia_resumen.json",
+    "ETH_TREND_v8_1_autopsia/resultados/INFORME_AUTOPSIA_V8.md:12-49",
+    "ETH_TREND_v8_1_autopsia/codigo/32_autopsia_v8.py:111-128"
+   ]
+  },
+  "v8.1": {
+   "nombre": "ETH TREND v8.1 = v8 + banda de histeresis A3 (+-0,5 ATR)",
+   "reglas": {
+    "cambios_vs_v8": "entrada si cierre > EMA + 0,5 ATR14 (y BTC > EMA); salida por senal si cierre < EMA - 0,5 ATR14 o BTC <= EMA; resto igual a v8",
+    "banda_entrada_atr": 0.5,
+    "banda_salida_atr": 0.5,
+    "apalancamiento": "no",
+    "k": "no aplica"
+   },
+   "evidencia": [
+    "ETH_TREND_v8_1_autopsia/codigo/eng9.py:55-58",
+    "ETH_TREND_v8_1_autopsia/codigo/33_candidatos_v8.py:65",
+    "ETH_TREND_v8_1_autopsia/ETH_TREND_v8_1.pine:40-41,75-90,142-160"
+   ],
+   "datos": {
+    "fuente": "los de v8 + ETH 1m, metricas 5m de ETH, prima 1h, FRED, Fear & Greed, calendario FOMC, fechas IPC (ALFRED), registro de eventos y noticias",
+    "periodo": "2020-02-01 a 2026-11-01",
+    "incluidos_en_paquete": false,
+    "licencia": "no declarada (FRED/SP500 y noticias con terminos de terceros)",
+    "evidencia": [
+     "ETH_TREND_v8_1_autopsia/codigo/data9.py:1-90",
+     "ETH_TREND_v8_1_autopsia/resultados/top15_perdedoras_contexto.csv"
+    ]
+   },
+   "seleccion": {
+    "protocolo": "lista cerrada A1-A10, B1-B15, C (cribado BH), D (metaetiquetado); sellado despues de ver la taxonomia de perdedoras",
+    "bloques": "exploracion <=2022, validacion 2023-2024, test 2025-2026 (todos ya usados para elegir v8)",
+    "resultado": "ningun candidato CONFIRMADO; A3 = PROMETEDOR_NO_CONFIRMADO (replica 5/8, se pedian 6)",
+    "valor_por_defecto": "banda 0,5/0,5 por decision del usuario, no por confirmacion del protocolo",
+    "evidencia": [
+     "ETH_TREND_v8_1_autopsia/resultados/PROTOCOLO_MEJORAS_V8.md:5-64",
+     "ETH_TREND_v8_1_autopsia/resultados/33_candidatos_A_B.csv:4",
+     "ETH_TREND_v8_1_autopsia/resultados/DESVIACIONES_MEJORAS.md:58-64"
+    ]
+   },
+   "metricas_reportadas": {
+    "cagr_pct": 48.21,
+    "sharpe": 1.541,
+    "caida_intravela_pct": -22.4,
+    "operaciones": 106,
+    "perdedoras": 56,
+    "ganadoras": 50,
+    "evidencia": [
+     "ETH_TREND_v8_1_autopsia/resultados/33_detalle_por_activo.json:222-234",
+     "ETH_TREND_v8_1_autopsia/resultados/38_posthoc_btc_banda.json:14-25",
+     "ETH_TREND_v8_1_autopsia/resultados/INFORME_AUTOPSIA_V8.md:181-191"
+    ],
+    "tradingview": {
+     "operaciones": 106,
+     "ganadoras": 52,
+     "neto_usdt": 16270.88,
+     "factor": 3.41,
+     "evidencia": "ETH_TREND_v8_1_autopsia/resultados/37_tradingview_bandas.json:29-40"
+    }
+   }
+  },
+  "v8.3": {
+   "nombre": "ETH TREND v8.3: bot eth81.py sobre Binance USDS-M (VERSION 8.3.0, sha256 8630fecc...7595, revision 5)",
+   "reglas": {
+    "estrategia": "identica a v8.1 (EMA90, ATR14, vol 90, bandas 0,5/0,5, stop 3 ATR, vol objetivo 40 %, tope 100 %)",
+    "k": "K_PERMITIDOS = (1,0; 1,25): multiplica la exposicion; 1,25 'experimental' sin validacion en los paquetes",
+    "apalancamiento": "3x de cuenta en ETHUSDT, margen cruzado, modo unidireccional, activo unico (solo margen)",
+    "exposicion_max": "min(1; 0,40/vol) x k: hasta 125 % del capital con k=1,25; freno si nocional > 1,3 x k x capital",
+    "entrada_tardia": "solo dentro de la vela posterior a la senal (EDAD_MAX = 8 h) y con precio >= 1 ATR sobre el stop",
+    "stop": "STOP_MARKET reduceOnly en Binance (algoOrder, precio de contrato, priceProtect false), sube en cada cierre",
+    "datos_vivos": "velas de 8 h de /fapi/v1/klines desde 2023-01-01",
+    "instrumento": "perpetuo ETHUSDT (no spot)"
+   },
+   "evidencia": [
+    "ETH_TREND_v8_3_binance_directo/entrega_v8_3/eth81.py:3-6,15-31,306-351,592-596,702-734,736-823",
+    "ETH_TREND_v8_3_binance_directo/entrega_v8_3/RECETA.md:4-10,28-30"
+   ],
+   "metricas_reportadas": {
+    "operaciones_historicas": 107,
+    "evidencia_107": [
+     "ETH_TREND_v8_3_binance_directo/entrega_v8_3/pruebas/p1_resultado.json:2-9",
+     "ETH_TREND_v8_3_binance_directo/auditoria_v8_3/replica/README.md:46"
+    ],
+    "operaciones_2024_2026": 45,
+    "evidencia_45": [
+     "ETH_TREND_v8_3_binance_directo/entrega_v8_3/eth81.py:41-59",
+     "ETH_TREND_v8_3_binance_directo/entrega_v8_3/pruebas/p2_limpio_rev5.out:15"
+    ],
+    "simulacion_100_a": 293.58,
+    "evidencia_293": [
+     "ETH_TREND_v8_3_binance_directo/entrega_v8_3/pruebas/p2_limpio_rev5.out:28",
+     "ETH_TREND_v8_3_binance_directo/entrega_v8_3/pruebas/p2_reinicios_rev5.out:28"
+    ],
+    "simulacion_fallas_severas": 292.09,
+    "evidencia_292": "ETH_TREND_v8_3_binance_directo/entrega_v8_3/pruebas/p2_caos_fuerte_rev5.out:48",
+    "supuestos_simulacion": "capital 100; comision 0,05 %; SIN funding y SIN deslizamiento; stop llena en min(disparo, apertura del minuto); 2024-01-01 a 2026-11-11",
+    "evidencia_supuestos": [
+     "ETH_TREND_v8_3_binance_directo/entrega_v8_3/pruebas/p2_simulacion.py:7-8,53,79-104",
+     "ETH_TREND_v8_3_binance_directo/entrega_v8_3/pruebas/p3_comparar.py:20-24"
+    ],
+    "chequeos_funcionales": "67/67 OK",
+    "evidencia_67": "ETH_TREND_v8_3_binance_directo/entrega_v8_3/pruebas/p4_resultado.json"
+   }
+  }
+ },
+ "afirmaciones": {
+  "a": {
+   "enunciado": "El SHA-256 del protocolo coincide con su sello, pero no hay prueba independiente de la fecha de creacion",
+   "veredicto": "CONFIRMED",
+   "veredicto_es": "CONFIRMADA",
+   "evidencia": [
+    "v8: sha256(PROTOCOLO_DISENO_V8.md) = 092efc95...b347 = ETH_TREND_v8_entrega/entrega_v8/protocolo/SELLO_PROTOCOLO_V8.txt:2",
+    "v8.1: sha256(PROTOCOLO_MEJORAS_V8.md) = 8ffc33ed...be65b = ETH_TREND_v8_1_autopsia/resultados/SELLO_PROTOCOLO_MEJORAS.txt:2",
+    "Las fechas (sellado_utc, linea 1 de cada sello) son texto autodeclarado: sin commit publico, sin sello de tiempo externo ni firma",
+    "Los mtime del zip tambien son autodeclarados; en v8 el protocolo tiene el mismo mtime que los resultados (2026-11-28 03:57:55)",
+    "El protocolo v8 remite a DESVIACIONES_V8.md, que no esta en el paquete (ETH_TREND_v8_entrega/entrega_v8/protocolo/PROTOCOLO_DISENO_V8.md:3)"
+   ]
+  },
+  "b": {
+   "enunciado": "La banda de histeresis no paso todos los criterios de aceptacion (estado PROMETEDORA_NO_CONFIRMADA)",
+   "veredicto": "CONFIRMED",
+   "veredicto_es": "CONFIRMADA",
+   "evidencia": [
+    "ETH_TREND_v8_1_autopsia/resultados/33_candidatos_A_B.csv:4 -> c1=True, c2=False (replica 5/8, se pedian 6), c3=True, estado PROMETEDOR_NO_CONFIRMADO",
+    "ETH_TREND_v8_1_autopsia/resultados/PROTOCOLO_MEJORAS_V8.md:56-61",
+    "ETH_TREND_v8_1_autopsia/resultados/DESVIACIONES_MEJORAS.md:58-64",
+    "Etiqueta literal en los archivos: PROMETEDOR_NO_CONFIRMADO (el Pine dice 'PROMETEDORA': ETH_TREND_v8_1_autopsia/ETH_TREND_v8_1.pine:16)"
+   ]
+  },
+  "c": {
+   "enunciado": "El walk-forward encadena rendimientos precalculados de variantes distintas y en 2024-2025 corre sin stop",
+   "veredicto": "CONFIRMED",
+   "veredicto_es": "CONFIRMADA",
+   "evidencia": [
+    "ETH_TREND_v8_entrega/entrega_v8/src/22_eval_v8.py:39-40 (RET de las 96 corridas completas 2020-02 a 2026-10)",
+    "ETH_TREND_v8_entrega/entrega_v8/src/22_eval_v8.py:49-61 (seleccion anual y concatenacion de tramos de RET)",
+    "ETH_TREND_v8_entrega/entrega_v8/src/22_eval_v8.py:55 (coste de cambio aproximado: 2 x (comision + desliz))",
+    "ETH_TREND_v8_entrega/entrega_v8/resultados/02_walk_forward.csv:4-5 -> 2024 y 2025 = 8h|H30|btc1|stop0|vol|long"
+   ]
+  },
+  "d": {
+   "enunciado": "El motor de funding aproxima el precio de referencia con la apertura de la vela de 8 h",
+   "veredicto": "CONFIRMED",
+   "veredicto_es": "CONFIRMADA",
+   "evidencia": [
+    "ETH_TREND_v8_entrega/entrega_v8/src/eng8.py:78-84",
+    "ETH_TREND_v8_entrega/entrega_v8/src/eng8.py:127-131",
+    "ETH_TREND_v8_entrega/entrega_v8/src/chk8.py:21-28 (usa el mismo fund_p)"
+   ]
+  },
+  "e": {
+   "enunciado": "La prueba independiente de 32 disenos al centimo excluye los stops",
+   "veredicto": "CONFIRMED",
+   "veredicto_es": "CONFIRMADA",
+   "evidencia": [
+    "ETH_TREND_v8_entrega/entrega_v8/LEEME.md:34",
+    "ETH_TREND_v8_entrega/entrega_v8/src/chk8.py:1-2,8 (assert not d.stop)",
+    "El numero 32 y la corrida no son verificables: falta el guion que compara chk8 con eng8 y su salida",
+    "El diseno elegido usa stop (stop1): la prueba al centimo no lo cubre"
+   ]
+  },
+  "f": {
+   "enunciado": "La comparacion de operaciones v8 frente a v8.1 usa solapamiento temporal",
+   "veredicto": "CONFIRMED",
+   "veredicto_es": "CONFIRMADA",
+   "evidencia": [
+    "ETH_TREND_v8_1_autopsia/codigo/36_diagnostico_perdedoras.py:11-20 (solapamiento de intervalos de velas; 'misma' solo si coinciden entrada y salida)",
+    "a3_neto_en_ventana suma todas las operaciones A3 que se solapan: la suma en las 153 filas es 14.401,41 USDT, mayor que el neto total de v8.1 (13.216,20), y hay 10 pares consecutivos con el mismo valor (doble conteo)"
+   ]
+  },
+  "g": {
+   "enunciado": "40 operaciones con distancia de entrada <= 0,25 ATR: 5 ganadoras pero +280,45 USDT netos",
+   "veredicto": "CONFIRMED",
+   "veredicto_es": "CONFIRMADA",
+   "evidencia": [
+    "ETH_TREND_v8_1_autopsia/resultados/35_posthoc.json:96-102 (n=40, 87,5 % perdedoras, aporte 280,4468)",
+    "ETH_TREND_v8_1_autopsia/resultados/36_diagnostico.json:95-99 (5 ganadoras en el tramo)",
+    "recalculo desde operaciones_v8_eth_diagnostico.csv: 40 filas con x_dist_ema_atr <= 0,25; 5 con net > 0; suma +280,4466",
+    "el tramo se rotula '<0,25' pero pd.cut es cerrado a la derecha (<= 0,25): ETH_TREND_v8_1_autopsia/codigo/35_posthoc_v8.py:33-35"
+   ]
+  },
+  "h": {
+   "enunciado": "Las 10 mejores operaciones suman 13.099,72 USDT frente a un total de 12.206,52 (resto -893,21)",
+   "veredicto": "CONFIRMED",
+   "veredicto_es": "CONFIRMADA",
+   "evidencia": [
+    "ETH_TREND_v8_entrega/entrega_v8/resultados/08_final_v8.json:30-33 (neto_total 12206.52; sin_mejores_10 -893.21)",
+    "recalculo desde operaciones_v8_eth_diagnostico.csv: top-10 = 13.099,7235; total 12.206,5181; resto -893,2054"
+   ]
+  }
+ },
+ "auditoria_software": {
+  "archivo": "ETH_TREND_v8_3_binance_directo/entrega_v8_3/eth81.py",
+  "sha256": "8630fecc9200c94645831cd8592b129fdc4925210531a85ba9c1358701e67595",
+  "revision": "5 (difiere de pruebas/eth81_rev4.py en 55 lineas: arreglos N1, N3, N4, N5, N6, N8 y 408 de HALLAZGOS_A); la auditoria incluida cubre rev3 y rev4, no rev5",
+  "version_declarada": "8.3.0 en todas las revisiones (solo el sha256 las distingue)",
+  "produccion": {
+   "fapi": "https://fapi.binance.com fijo (eth81.py:16); sin testnet ni bandera de simulacion global"
+  },
+  "endpoints": [
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v1/time",
+    "firmado": false,
+    "escritura": false,
+    "linea": "eth81.py:178"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v1/klines",
+    "firmado": false,
+    "escritura": false,
+    "linea": "eth81.py:223"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v1/exchangeInfo",
+    "firmado": false,
+    "escritura": false,
+    "linea": "eth81.py:479"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v1/ticker/price",
+    "firmado": false,
+    "escritura": false,
+    "linea": "eth81.py:548"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v3/positionRisk",
+    "firmado": true,
+    "escritura": false,
+    "linea": "eth81.py:539"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v1/openAlgoOrders",
+    "firmado": true,
+    "escritura": false,
+    "linea": "eth81.py:544,608"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v1/openOrders",
+    "firmado": true,
+    "escritura": false,
+    "linea": "eth81.py:547"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v1/order",
+    "firmado": true,
+    "escritura": false,
+    "linea": "eth81.py:563"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v1/userTrades",
+    "firmado": true,
+    "escritura": false,
+    "linea": "eth81.py:759,1050,1136"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v3/account",
+    "firmado": true,
+    "escritura": false,
+    "linea": "eth81.py:770,1043"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v1/positionSide/dual",
+    "firmado": true,
+    "escritura": false,
+    "linea": "eth81.py:704"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v1/multiAssetsMargin",
+    "firmado": true,
+    "escritura": false,
+    "linea": "eth81.py:705"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "/fapi/v1/symbolConfig",
+    "firmado": true,
+    "escritura": false,
+    "linea": "eth81.py:706"
+   },
+   {
+    "metodo": "GET",
+    "ruta": "https://api.binance.com/sapi/v1/account/apiRestrictions",
+    "firmado": true,
+    "escritura": false,
+    "linea": "eth81.py:1023"
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/fapi/v1/order",
+    "firmado": true,
+    "escritura": true,
+    "uso": "MARKET BUY (entrada) y SELL reduceOnly (salida, cierre, prueba-orden)",
+    "linea": "eth81.py:570-590,800,677,1120,1159,1173,1185-1187"
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/fapi/v1/algoOrder",
+    "firmado": true,
+    "escritura": true,
+    "uso": "STOP_MARKET reduceOnly CONDITIONAL",
+    "linea": "eth81.py:592-614"
+   },
+   {
+    "metodo": "DELETE",
+    "ruta": "/fapi/v1/algoOrder",
+    "firmado": true,
+    "escritura": true,
+    "uso": "cancelar stops",
+    "linea": "eth81.py:616-622"
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/fapi/v1/positionSide/dual",
+    "firmado": true,
+    "escritura": true,
+    "uso": "dualSidePosition=false",
+    "linea": "eth81.py:712,719"
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/fapi/v1/multiAssetsMargin",
+    "firmado": true,
+    "escritura": true,
+    "uso": "multiAssetsMargin=false",
+    "linea": "eth81.py:713,719"
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/fapi/v1/marginType",
+    "firmado": true,
+    "escritura": true,
+    "uso": "marginType=CROSSED",
+    "linea": "eth81.py:714,719"
+   },
+   {
+    "metodo": "POST",
+    "ruta": "/fapi/v1/leverage",
+    "firmado": true,
+    "escritura": true,
+    "uso": "leverage=3",
+    "linea": "eth81.py:715,719"
+   }
+  ],
+  "otros_destinos": [
+   {
+    "destino": "https://ntfy.sh (POST JSON con titulo y texto de cada aviso: tamanos, precios, capital)",
+    "linea": "eth81.py:447-462"
+   },
+   {
+    "destino": "URL de healthchecks.io configurada por el usuario (GET)",
+    "linea": "eth81.py:464-471"
+   },
+   {
+    "destino": "sudo/systemd/swap en instalar-servicio (escribe /etc/systemd/system/eth81.service, /swapfile, /etc/fstab)",
+    "linea": "eth81.py:1295-1322"
+   }
+  ],
+  "claves": "API key por input() y secreto por getpass(); se guardan en texto plano en ~/.eth81/config.json (0600, carpeta 0700, escritura atomica); se releen en cada ciclo (eth81.py:367-387,841-848,945-969)",
+  "salvaguardas": [
+   "modo 'prueba' (por defecto): no abre posiciones (eth81.py:765,787-789) PERO con posicion abierta vende y mueve stops reales (eth81.py:893-911) y cancela stops viejos con la cuenta plana (eth81.py:863-865)",
+   "solo 'estado' (forzar_prueba) y 'diagnostico' sin arreglar son de solo lectura en Binance (eth81.py:1246-1249,977-1077)",
+   "'configurar' y 'modo real' llaman a diagnostico(arreglar=True): escriben modo de posicion, multiactivos, margen CROSSED y apalancamiento 3x (eth81.py:974,1214,702-724)",
+   "'prueba-orden' compra y vende ~22 USDT reales y pone/cancela stops (eth81.py:1080-1192)",
+   "k solo 1,0 o 1,25 (eth81.py:31,374-375); freno de tamano anomalo > 1,3 x k x capital (eth81.py:780-781); minimo nocional y margen (eth81.py:776-784)",
+   "bloqueos: posicion corta o Cobertura -> Detener; ordenes ajenas, otras posiciones, otra instalacion -> no entra (eth81.py:861-889)",
+   "diagnostico exige clave sin retiros, con restriccion de IP y Futuros activo; avisa si hay Spot/Margen/transferencias (eth81.py:1022-1033)",
+   "candado flock en ~/.eth81/candado (eth81.py:412-434)"
+  ],
+  "reinicios": "estado reconstruido en cada ciclo desde las velas (desde 2023-01-01) y la cuenta; estado.json guarda sig_operada, amt_prev, stop, huecos (eth81.py:390-409,496-536,803)",
+  "duplicados": "coid determinista e81E<senal> consultado con GET /fapi/v1/order, sig_operada local, userTrades de la vela, espera aleatoria 0-12 s y relectura (eth81.py:748-753,759-760,790-797); con dos instancias sigue siendo posible (HALLAZGOS_A N2)",
+  "respuestas_inciertas": "orden a mercado: si hay error de red o 5xx/408/-1000/-1001/-1006/-1007 consulta la orden por id 6 veces cada 3 s; sin rastro -> Reintento (eth81.py:576-590,801-802); escribir() solo repite ante -1021 y 429/-1003 (eth81.py:203-216)",
+  "stops": "nuevo stop -> verificar visible -> cancelar el viejo; si no se puede poner el inicial, vende y pasa a pausa; -2021 -> vende; sin velas -> stop de proteccion al ultimo nivel o -10 % (eth81.py:634-667,649-658,825-837)",
+  "permisos": "errores permanentes 401/451/-1022/-2014/-2015 -> aviso ATENCION (eth81.py:133-135,1268-1272)",
+  "pruebas": [
+   {
+    "archivo": "pruebas/p1_paridad.py",
+    "red": false,
+    "claves": false,
+    "ejecutable_aqui": false,
+    "motivo": "sin red, pero requiere eng8/eng9/data8 y parquet del autor; escribe p1_resultado.json en la carpeta del bot"
+   },
+   {
+    "archivo": "pruebas/p2_simulacion.py",
+    "red": false,
+    "claves": "ficticias",
+    "ejecutable_aqui": false,
+    "motivo": "mock (reemplaza Cliente.enviar; conf sin ntfy); requiere datos del autor (8h, 1m, live_update)"
+   },
+   {
+    "archivo": "pruebas/p3_comparar.py",
+    "red": false,
+    "claves": false,
+    "ejecutable_aqui": false,
+    "motivo": "requiere p2_<esc>.json (no incluidos) y datos del autor"
+   },
+   {
+    "archivo": "pruebas/p4_casos.py",
+    "red": true,
+    "claves": "ficticias",
+    "ejecutable_aqui": false,
+    "motivo": "NO es sin red: cmd_configurar crea tema ntfy y Bot.avisar publica en https://ntfy.sh (urlopen sin parchear en las secciones 15-21); ademas requiere datos del autor"
+   },
+   {
+    "archivo": "pruebas/p5_servicio.py",
+    "red": false,
+    "claves": "ficticias",
+    "ejecutable_aqui": true,
+    "motivo": "parchea ciclo, latido, avisar, dormir y registrar; ejecutado en copia del scratch con python3 -I dentro de unshare -n: RESULTADO OK"
+   },
+   {
+    "archivo": "pruebas/simx.py",
+    "red": false,
+    "claves": false,
+    "ejecutable_aqui": false,
+    "motivo": "biblioteca de Binance simulado; requiere datos del autor"
+   },
+   {
+    "archivo": "pruebas/eth81_rev1..4.py",
+    "red": true,
+    "claves": true,
+    "ejecutable_aqui": false,
+    "motivo": "revisiones anteriores del bot (mismo codigo de red); no son pruebas"
+   },
+   {
+    "archivo": "INSTALAR.sh",
+    "red": false,
+    "claves": false,
+    "ejecutable_aqui": false,
+    "motivo": "no ejecutado (prohibido): heredoc que escribe ~/eth81/eth81.py identico byte a byte (sha 8630fecc...), verifica sha256 y ejecuta 'eth81.py version'"
+   }
+  ]
+ },
+ "verificaciones_ejecutadas": [
+  {
+   "nombre": "p5_servicio.py (prueba del paquete)",
+   "entorno": "copia en scratch, python3 -I, unshare -n (sin red), HOME/TMPDIR en scratch",
+   "salida": [
+    "latidos: [True, True, False, True, False, True]",
+    "avisos: ['Error que se repite', 'Error que se repite', 'Error que se repite', 'Error que se repite', 'ATENCION']",
+    "RESULTADO: OK"
+   ]
+  },
+  {
+   "nombre": "paridad independiente eth81.simular sobre CSV 8h verificados (AUD-0006), 2023-01-01 a 2025-12-31",
+   "entorno": "arnes propio en scratch, python3 -I, unshare -n; solo marcas de tiempo, sin metricas de rendimiento",
+   "resultado": {
+    "datos": {
+     "eth_desde": "2023-01-01 00:00 UTC",
+     "eth_hasta": "2025-12-31 16:00 UTC",
+     "velas_eth": 3288,
+     "velas_btc": 3288
+    },
+    "simular_ops_total": 40,
+    "comparacion_huella": {
+     "identicas": true,
+     "texto": "25 operaciones identicas a la estrategia validada (2024-01-01 a 2025-12-31)",
+     "n_bot_csv": 25,
+     "n_huella_en_tramo": 25,
+     "hasta": "2025-12-31 16:00 UTC"
+    },
+    "replica_vs_huella": {
+     "n_replica_total": 107,
+     "n_replica_desde_2024": 45,
+     "n_huella": 45,
+     "identicas": true,
+     "solo_en_replica": [],
+     "solo_en_huella": []
+    },
+    "huella_por_motivo": {
+     "stop": 20,
+     "tendencia": 25
+    },
+    "estado_ultima_vela": {
+     "vela": "2025-12-31 16:00 UTC",
+     "largo": false,
+     "cierre": 2970.4,
+     "ema": 3020.031271838072,
+     "atr": 56.454973335739574
+    }
+   }
+  },
+  {
+   "nombre": "riesgo hasta el stop por operacion (descriptivo, senales 2023-03 a 2024-12, fuera de ventanas protegidas)",
+   "entorno": "arnes propio en scratch, python3 -I, unshare -n",
+   "resultado": {
+    "n_operaciones": 22,
+    "riesgo_mediano_pct": 5.36,
+    "riesgo_min_pct": 3.94,
+    "riesgo_max_pct": 7.22,
+    "ops_sobre_1_5_pct": 22,
+    "nota": "k=1; con k=1,25 se multiplica por 1,25; sin costes ni huecos"
+   }
+  }
+ ],
+ "faltantes": [
+  "zips originales de v6.1, v8, v8.1 y v8.3 (solo BTC_ETH esta en disco)",
+  "Pine original de v6.1 (solo prefijo de sha 497ee72daa157e41)",
+  "modulo common.py (lo importan D_funding, F_funding y 23_final_v8.py)",
+  "toda la raiz de datos del autor: data/bars/*.parquet, raw_btc2019, raw_multi, macro, live_update, out/v61_ajustes/mascara_c3_1d.npy",
+  "DESVIACIONES_V8.md; resultados 03 y 04 de v8; guion de la prueba de truncado y del cotejo chk8 (32 disenos)",
+  "operaciones_v8_todos_los_activos.parquet y operaciones_v8_eth.csv (salidas de 32); _previo_bug_unidades/; 05_EVENT_LEDGER.csv",
+  "lista de operaciones de v8.1 con PnL (solo hay agregados y la lista de senales/salidas de la replica)",
+  "auditoria_v8_3/datos/*.csv, auditor_a/exp/*, crosscheck_pandas.py, inspect_data.py; p2_<esc>.json; auditoria de la revision 5"
+ ],
+ "copias_knowledge": {
+  "destino": "/home/user/ORACLE/knowledge/eth_lineage",
+  "n": 21,
+  "archivos": [
+   {
+    "archivo": "01_rejilla_eth.csv",
+    "sha256": "a371900e2e78acc8fd48e0ae5bd43c8780aaaf33b76c3abdc6db8788ce46e3f0",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_entrega/entrega_v8/resultados/01_rejilla_eth.csv"
+   },
+   {
+    "archivo": "02_walk_forward.csv",
+    "sha256": "186d646201fcc0019d0f23a16f815b4031e487feb19378cc4cfc93d4d16bdb85",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_entrega/entrega_v8/resultados/02_walk_forward.csv"
+   },
+   {
+    "archivo": "05_rejilla_otros_activos.csv",
+    "sha256": "20956519e6e8bcb80226ce444cabcf0db45a29a355db16416e8d98e4c667f924",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_entrega/entrega_v8/resultados/05_rejilla_otros_activos.csv"
+   },
+   {
+    "archivo": "06_rejilla_eth_con_puertas.csv",
+    "sha256": "db9a6d15eca5889de369d7a7e2d821027f9b0a5aafbb327e75803d5652a16cc0",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_entrega/entrega_v8/resultados/06_rejilla_eth_con_puertas.csv"
+   },
+   {
+    "archivo": "07_resumen_validacion.json",
+    "sha256": "d4d349ea7b36b64535033caa7dac6bbc221b3263c7f5f8a02726379112f5087f",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_entrega/entrega_v8/resultados/07_resumen_validacion.json"
+   },
+   {
+    "archivo": "08_final_v8.json",
+    "sha256": "7a20fd650fdcbdcdd9aedb96afaa960b0caae05abf79539d8bef5818665e6181",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_entrega/entrega_v8/resultados/08_final_v8.json"
+   },
+   {
+    "archivo": "09_variantes_tradingview.csv",
+    "sha256": "7fcc974f523182a8c1f9bf7dc15c11ddb84f13a8e58861bd6ad2a0dea24d7867",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_entrega/entrega_v8/resultados/09_variantes_tradingview.csv"
+   },
+   {
+    "archivo": "33_candidatos_A_B.csv",
+    "sha256": "344fbb77b45ed0c3e8764758f719d462f389faef616ac31dfdb7e407bd0c4fec",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia/resultados/33_candidatos_A_B.csv"
+   },
+   {
+    "archivo": "33_detalle_por_activo.json",
+    "sha256": "cc234086c99b7bd550687a8b5bb872390f6715382ad151b7db9f390ea9b0f45d",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia/resultados/33_detalle_por_activo.json"
+   },
+   {
+    "archivo": "34_cribado_exploracion.csv",
+    "sha256": "9d47215634cfac4eca2713824aca1b5055e1df1e8d95f42f49228eb3b149eb4f",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia/resultados/34_cribado_exploracion.csv"
+   },
+   {
+    "archivo": "34_patrones_meta.json",
+    "sha256": "420309a4d8a8d5e9e4cecc0272dbea660d6823d05f4dd463589022e248387c12",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia/resultados/34_patrones_meta.json"
+   },
+   {
+    "archivo": "35_posthoc.json",
+    "sha256": "c717724e31cbf0566e5fd8f08f4903075e36bd271698d6b4b2bd23adb428db09",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia/resultados/35_posthoc.json"
+   },
+   {
+    "archivo": "36_diagnostico.json",
+    "sha256": "b64b6f205251dc5cbc1e1314b0e7577fcf9ffefe3a2d95abe499e68fcec539d4",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia/resultados/36_diagnostico.json"
+   },
+   {
+    "archivo": "37_tradingview_bandas.json",
+    "sha256": "d589f14597abb493e60c35e4b53efd4f93d83fd8f7916190717bf210d0dbff28",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia/resultados/37_tradingview_bandas.json"
+   },
+   {
+    "archivo": "38_posthoc_btc_banda.json",
+    "sha256": "9252f86211b25487cd985b92dd486efd6c5cec5013d023d90de17b274d655b3e",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia/resultados/38_posthoc_btc_banda.json"
+   },
+   {
+    "archivo": "autopsia_resumen.json",
+    "sha256": "fa548f411f5374b4718399d91e8e605f65b211760d042e31661684f4aae913f1",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia/resultados/autopsia_resumen.json"
+   },
+   {
+    "archivo": "operaciones_v8_eth_diagnostico.csv",
+    "sha256": "958078d930ef7fd464a1acb7adc6d8a97525d27d3c47309eed127eb0bef30795",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia/resultados/operaciones_v8_eth_diagnostico.csv"
+   },
+   {
+    "archivo": "p1_resultado.json",
+    "sha256": "dc9e13ad41c10b6a0f6f03ccac0698a81c769fa0cda848238197787250e45101",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_3_binance_directo/entrega_v8_3/pruebas/p1_resultado.json"
+   },
+   {
+    "archivo": "perdedoras_v8_eth_diagnostico.csv",
+    "sha256": "1c8fc142dc124c6226f0e9063c5f7f1f5c9fd0332e2332404168a6ce2da30a2f",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia/resultados/perdedoras_v8_eth_diagnostico.csv"
+   },
+   {
+    "archivo": "top15_perdedoras_contexto.csv",
+    "sha256": "5ff2bd398df1bfc160a6303d302094ef10f128b6410c70dca1b4e4de79187d6d",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_1_autopsia/resultados/top15_perdedoras_contexto.csv"
+   },
+   {
+    "archivo": "trades_replica.csv",
+    "sha256": "f0e24148180bbcbae06750333dc7f061bbf18da0c3044274dddcfc730378ed9b",
+    "origen": "/home/user/m009_pkgs/ETH_TREND_v8_3_binance_directo/auditoria_v8_3/replica/trades_replica.csv"
+   }
+  ]
+ },
+ "nota_auditoria_previa": "M009_STATE dice 'AUD-5'; la evidencia del paquete BTC_ETH es AUD-0006 (audits/README.md:10, audits/evidence/AUD-0006_user_perp_bundle.json)"
+}

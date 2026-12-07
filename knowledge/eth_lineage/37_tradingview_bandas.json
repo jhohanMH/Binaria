@@ -1,0 +1,60 @@
+{
+ "v8 (0 / 0)": {
+  "operaciones": 155,
+  "ganadoras": 55,
+  "perdedoras": 100,
+  "pct_ganadoras": 35.5,
+  "beneficio_neto": 14599.94,
+  "factor_ganancias": 2.84,
+  "posicion_abierta_al_final": 0,
+  "equity_final": 15599.94,
+  "caida_max_intravela_pct": -21.5,
+  "perdida_media": -79.32,
+  "ganancia_media": 409.67
+ },
+ "v8.1 banda 0,25": {
+  "operaciones": 119,
+  "ganadoras": 53,
+  "perdedoras": 66,
+  "pct_ganadoras": 44.5,
+  "beneficio_neto": 17466.05,
+  "factor_ganancias": 3.32,
+  "posicion_abierta_al_final": 0,
+  "equity_final": 18466.05,
+  "caida_max_intravela_pct": -20.1,
+  "perdida_media": -114.31,
+  "ganancia_media": 471.9
+ },
+ "v8.1 banda 0,5 (por defecto)": {
+  "operaciones": 106,
+  "ganadoras": 52,
+  "perdedoras": 54,
+  "pct_ganadoras": 49.1,
+  "beneficio_neto": 16270.88,
+  "factor_ganancias": 3.41,
+  "posicion_abierta_al_final": 0,
+  "equity_final": 17270.88,
+  "caida_max_intravela_pct": -21.5,
+  "perdida_media": -125.14,
+  "ganancia_media": 442.85
+ },
+ "solo entrada 0,5": {
+  "operaciones": 114,
+  "ganadoras": 51,
+  "perdedoras": 63,
+  "pct_ganadoras": 44.7,
+  "beneficio_neto": 15639.43,
+  "factor_ganancias": 3.23,
+  "posicion_abierta_al_final": 0,
+  "equity_final": 16639.43,
+  "caida_max_intravela_pct": -26.1,
+  "perdida_media": -111.15,
+  "ganancia_media": 443.95
+ },
+ "comprobacion_banda": {
+  "operaciones": 106,
+  "violaciones_entrada": 0,
+  "violaciones_salida": 0,
+  "violaciones_rearme": 0
+ }
+}

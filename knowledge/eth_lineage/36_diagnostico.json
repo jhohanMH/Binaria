@@ -1,0 +1,376 @@
+{
+ "a3_vs_v8": {
+  "perdedoras": {
+   "evitada": 37,
+   "misma": 35,
+   "modificada": 28
+  },
+  "ganadoras": {
+   "misma": 39,
+   "modificada": 14
+  },
+  "perdida_evitada": -2681.62,
+  "ganancia_evitada": 0.0
+ },
+ "por_tipo_a3": {
+  "COSTE": {
+   "evitada": 1,
+   "misma": 1,
+   "modificada": 2
+  },
+  "DESGASTE": {
+   "evitada": 0,
+   "misma": 4,
+   "modificada": 7
+  },
+  "DEVOLUCION": {
+   "evitada": 0,
+   "misma": 1,
+   "modificada": 1
+  },
+  "FALLO_INMEDIATO": {
+   "evitada": 34,
+   "misma": 5,
+   "modificada": 8
+  },
+  "GIRO_BTC": {
+   "evitada": 1,
+   "misma": 19,
+   "modificada": 2
+  },
+  "LATIGAZO": {
+   "evitada": 0,
+   "misma": 1,
+   "modificada": 5
+  },
+  "SHOCK": {
+   "evitada": 1,
+   "misma": 4,
+   "modificada": 3
+  }
+ },
+ "eventos": {
+  "comunicados_en_periodo": 140,
+  "perd_con_fomc": 2,
+  "perd_con_ipc": 3,
+  "perd_con_alguno": 5,
+  "gan_con_fomc": 14,
+  "gan_con_ipc": 22,
+  "gan_con_alguno": 27,
+  "horas_en_mercado_perd": 4167.3,
+  "horas_en_mercado_gan": 14232.8,
+  "eventos_por_1000h_perd": 1.2,
+  "stops_total": 50,
+  "stops_perdedores": 13,
+  "stops_tras_evento_8h": 4,
+  "stops_perd_tras_evento_8h": 1,
+  "tasa_azar_stop_tras_evento": 1.91,
+  "perd_con_registro": 2
+ },
+ "salidas_perdedoras": {
+  "senal_eth": 46,
+  "senal_btc": 24,
+  "senal_ambos": 17,
+  "stop": 13
+ },
+ "salidas_ganadoras": {
+  "stop": 37,
+  "senal_btc": 15,
+  "senal_eth": 1
+ },
+ "duracion_mediana_h": {
+  "perd": 16.0,
+  "gan": 216.0
+ },
+ "perd_1_vela": {
+  "n": 41,
+  "perdida": -3566.13
+ },
+ "perd_por_tramo": {
+  "<0,25": 35,
+  ">1": 24,
+  "0,25-0,5": 23,
+  "0,5-1": 18
+ },
+ "gan_por_tramo": {
+  ">1": 25,
+  "0,5-1": 15,
+  "0,25-0,5": 8,
+  "<0,25": 5
+ },
+ "mfe": {
+  "perd_mfe_ge_05": 22,
+  "perd_mfe_ge_1": 6,
+  "peor_R": -1.02,
+  "perd_mfe_lt_025": 68
+ },
+ "bloques": {
+  "perd": {
+   "explora": 36,
+   "valida": 33,
+   "test": 31
+  },
+  "gan": {
+   "explora": 24,
+   "test": 17,
+   "valida": 12
+  }
+ },
+ "top15": [
+  {
+   "n_op": "68",
+   "senal_utc": "2023-04-26 16:00",
+   "entrada_utc": "2023-04-26 16:00",
+   "salida_utc": "2023-04-26 20:01",
+   "horas": "4.017",
+   "why": "stop",
+   "tipo": "SHOCK",
+   "net": "-306.612",
+   "res_R": "-1.018",
+   "mfe_R": "0.031",
+   "x_dist_ema_atr": "1.352",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "misma"
+  },
+  {
+   "n_op": "140",
+   "senal_utc": "2026-05-13 08:00",
+   "entrada_utc": "2026-05-13 08:00",
+   "salida_utc": "2026-05-13 16:00",
+   "horas": "8.0",
+   "why": "senal_eth",
+   "tipo": "FALLO_INMEDIATO",
+   "net": "-299.795",
+   "res_R": "-0.582",
+   "mfe_R": "0.19",
+   "x_dist_ema_atr": "0.143",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "evitada"
+  },
+  {
+   "n_op": "127",
+   "senal_utc": "2025-10-27 00:00",
+   "entrada_utc": "2025-10-27 00:00",
+   "salida_utc": "2025-10-29 00:00",
+   "horas": "48.0",
+   "why": "senal_ambos",
+   "tipo": "LATIGAZO",
+   "net": "-294.036",
+   "res_R": "-0.544",
+   "mfe_R": "0.281",
+   "x_dist_ema_atr": "0.638",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "misma"
+  },
+  {
+   "n_op": "60",
+   "senal_utc": "2022-12-16 08:00",
+   "entrada_utc": "2022-12-16 08:00",
+   "salida_utc": "2022-12-16 09:01",
+   "horas": "1.017",
+   "why": "stop",
+   "tipo": "SHOCK",
+   "net": "-211.097",
+   "res_R": "-1.021",
+   "mfe_R": "0.016",
+   "x_dist_ema_atr": "0.18",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "modificada"
+  },
+  {
+   "n_op": "66",
+   "senal_utc": "2023-03-01 08:00",
+   "entrada_utc": "2023-03-01 08:00",
+   "salida_utc": "2023-03-03 01:33",
+   "horas": "41.55",
+   "why": "stop",
+   "tipo": "SHOCK",
+   "net": "-210.426",
+   "res_R": "-0.864",
+   "mfe_R": "0.232",
+   "x_dist_ema_atr": "1.074",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "modificada"
+  },
+  {
+   "n_op": "91",
+   "senal_utc": "2024-03-21 00:00",
+   "entrada_utc": "2024-03-21 00:00",
+   "salida_utc": "2024-03-22 16:00",
+   "horas": "40.0",
+   "why": "senal_eth",
+   "tipo": "FALLO_INMEDIATO",
+   "net": "-202.326",
+   "res_R": "-0.33",
+   "mfe_R": "0.136",
+   "x_dist_ema_atr": "0.351",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "evitada"
+  },
+  {
+   "n_op": "108",
+   "senal_utc": "2025-01-17 16:00",
+   "entrada_utc": "2025-01-17 16:00",
+   "salida_utc": "2025-01-18 08:00",
+   "horas": "16.0",
+   "why": "senal_eth",
+   "tipo": "LATIGAZO",
+   "net": "-201.952",
+   "res_R": "-0.444",
+   "mfe_R": "0.33",
+   "x_dist_ema_atr": "0.149",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "modificada"
+  },
+  {
+   "n_op": "146",
+   "senal_utc": "2026-07-14 16:00",
+   "entrada_utc": "2026-07-14 16:00",
+   "salida_utc": "2026-07-17 08:00",
+   "horas": "64.0",
+   "why": "senal_btc",
+   "tipo": "GIRO_BTC",
+   "net": "-196.742",
+   "res_R": "-0.398",
+   "mfe_R": "0.569",
+   "x_dist_ema_atr": "2.924",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "misma"
+  },
+  {
+   "n_op": "149",
+   "senal_utc": "2026-07-29 08:00",
+   "entrada_utc": "2026-07-29 08:00",
+   "salida_utc": "2026-07-29 16:00",
+   "horas": "8.0",
+   "why": "senal_btc",
+   "tipo": "GIRO_BTC",
+   "net": "-177.773",
+   "res_R": "-0.297",
+   "mfe_R": "0.002",
+   "x_dist_ema_atr": "2.073",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "misma"
+  },
+  {
+   "n_op": "110",
+   "senal_utc": "2025-01-31 16:00",
+   "entrada_utc": "2025-01-31 16:00",
+   "salida_utc": "2025-02-01 00:00",
+   "horas": "8.0",
+   "why": "senal_eth",
+   "tipo": "FALLO_INMEDIATO",
+   "net": "-170.048",
+   "res_R": "-0.397",
+   "mfe_R": "0.029",
+   "x_dist_ema_atr": "1.016",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "modificada"
+  },
+  {
+   "n_op": "150",
+   "senal_utc": "2026-07-30 16:00",
+   "entrada_utc": "2026-07-30 16:00",
+   "salida_utc": "2026-07-31 08:00",
+   "horas": "16.0",
+   "why": "senal_btc",
+   "tipo": "GIRO_BTC",
+   "net": "-158.431",
+   "res_R": "-0.262",
+   "mfe_R": "0.15",
+   "x_dist_ema_atr": "1.76",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "misma"
+  },
+  {
+   "n_op": "93",
+   "senal_utc": "2024-04-02 00:00",
+   "entrada_utc": "2024-04-02 00:00",
+   "salida_utc": "2024-04-02 08:00",
+   "horas": "8.0",
+   "why": "senal_eth",
+   "tipo": "FALLO_INMEDIATO",
+   "net": "-158.072",
+   "res_R": "-0.494",
+   "mfe_R": "0.004",
+   "x_dist_ema_atr": "0.173",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "modificada"
+  },
+  {
+   "n_op": "54",
+   "senal_utc": "2022-09-09 16:00",
+   "entrada_utc": "2022-09-09 16:00",
+   "salida_utc": "2022-09-13 13:19",
+   "horas": "93.317",
+   "why": "stop",
+   "tipo": "SHOCK",
+   "net": "-144.357",
+   "res_R": "-0.575",
+   "mfe_R": "0.361",
+   "x_dist_ema_atr": "1.538",
+   "fomc_en_op": "False",
+   "ipc_en_op": "True",
+   "stop_tras_evento_8h": "True",
+   "a3_estado": "misma"
+  },
+  {
+   "n_op": "59",
+   "senal_utc": "2022-12-13 16:00",
+   "entrada_utc": "2022-12-13 16:00",
+   "salida_utc": "2022-12-15 16:00",
+   "horas": "48.0",
+   "why": "senal_eth",
+   "tipo": "LATIGAZO",
+   "net": "-137.948",
+   "res_R": "-0.642",
+   "mfe_R": "0.342",
+   "x_dist_ema_atr": "1.935",
+   "fomc_en_op": "True",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "modificada"
+  },
+  {
+   "n_op": "116",
+   "senal_utc": "2025-06-20 08:00",
+   "entrada_utc": "2025-06-20 08:00",
+   "salida_utc": "2025-06-20 16:00",
+   "horas": "8.0",
+   "why": "senal_ambos",
+   "tipo": "FALLO_INMEDIATO",
+   "net": "-135.841",
+   "res_R": "-0.272",
+   "mfe_R": "0.089",
+   "x_dist_ema_atr": "0.325",
+   "fomc_en_op": "False",
+   "ipc_en_op": "False",
+   "stop_tras_evento_8h": "False",
+   "a3_estado": "evitada"
+  }
+ ]
+}

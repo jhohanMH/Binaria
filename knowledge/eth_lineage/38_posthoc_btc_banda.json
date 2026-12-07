@@ -1,0 +1,114 @@
+{
+ "base_eth": {
+  "sharpe": 1.476,
+  "cagr": 46.6,
+  "dd": -23.1,
+  "ops": 153,
+  "perd": 100,
+  "gan": 53,
+  "grandes": 22,
+  "sh_explora": 1.739,
+  "sh_valida": 1.369,
+  "sh_test": 1.14
+ },
+ "a3_eth": {
+  "sharpe": 1.541,
+  "cagr": 48.21,
+  "dd": -22.4,
+  "ops": 106,
+  "perd": 56,
+  "gan": 50,
+  "grandes": 22,
+  "sh_explora": 1.817,
+  "sh_valida": 1.407,
+  "sh_test": 1.211
+ },
+ "a3_mas_btc_0.25": {
+  "eth": {
+   "sharpe": 1.474,
+   "cagr": 45.45,
+   "dd": -23.9,
+   "ops": 95,
+   "perd": 53,
+   "gan": 42,
+   "grandes": 23,
+   "sh_explora": 1.745,
+   "sh_valida": 1.38,
+   "sh_test": 1.096
+  },
+  "replica_mejoran_vs_a3": 1,
+  "replica_mejoran_vs_base": 3,
+  "media_d_sharpe_9_vs_a3": -0.024
+ },
+ "a3_mas_btc_0.5": {
+  "eth": {
+   "sharpe": 1.53,
+   "cagr": 47.7,
+   "dd": -24.5,
+   "ops": 80,
+   "perd": 40,
+   "gan": 40,
+   "grandes": 22,
+   "sh_explora": 1.846,
+   "sh_valida": 1.333,
+   "sh_test": 1.202
+  },
+  "replica_mejoran_vs_a3": 2,
+  "replica_mejoran_vs_base": 4,
+  "media_d_sharpe_9_vs_a3": -0.027
+ },
+ "racha_max_perdidas": {
+  "v8": 8,
+  "v8_1": 6
+ },
+ "perdida_media_usdt": {
+  "v8": -74.71,
+  "v8_1": -109.61
+ },
+ "perdida_total_usdt": {
+  "v8": -7471.5,
+  "v8_1": -6138.01
+ },
+ "ganancia_total_usdt": {
+  "v8": 19678.02,
+  "v8_1": 19354.21
+ },
+ "perdedoras_por_activo": {
+  "ETHUSDT": [
+   100,
+   56
+  ],
+  "BTCUSDT": [
+   132,
+   66
+  ],
+  "BNBUSDT": [
+   143,
+   74
+  ],
+  "SOLUSDT": [
+   106,
+   64
+  ],
+  "XRPUSDT": [
+   169,
+   81
+  ],
+  "ADAUSDT": [
+   120,
+   75
+  ],
+  "DOGEUSDT": [
+   112,
+   55
+  ],
+  "LINKUSDT": [
+   153,
+   92
+  ],
+  "LTCUSDT": [
+   169,
+   80
+  ]
+ }
+}

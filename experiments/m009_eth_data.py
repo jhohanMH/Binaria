@@ -17,6 +17,7 @@ import m007_data as d7
 import m008_data as d8
 
 from oracle.ingestion.pipeline import ingest_binance, ingest_binance_um
+from oracle.storage.raw_store import IntegrityError
 from oracle.workspace import Workspace
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,7 +61,8 @@ def main() -> None:
                 )
                 save(key, man)
         monthly = d8.months_available(sym)
-        for lo, hi in d7.ranges(monthly, a.start, a.end):
+
+        def spot(lo: str, hi: str, sym: str = sym) -> None:
             key = f"{sym}|spot_klines|{lo}|{hi}"
             if key not in done:
                 save(
@@ -77,6 +79,21 @@ def main() -> None:
                         monthly=True,
                     ),
                 )
+
+        for lo, hi in d7.ranges(monthly, a.start, a.end):
+            try:
+                spot(lo, hi)
+            except IntegrityError as e:  # regla M008: mes a mes; los meses defectuosos se excluyen
+                for m in d8._months(lo, hi):
+                    try:
+                        spot(m, m)
+                    except IntegrityError as e2:
+                        done[f"{sym}|spot_klines|{m}|{m}"] = {
+                            "dataset_id": None,
+                            "excluded": str(e2),
+                        }
+                        REG.write_text(json.dumps(done, indent=1, sort_keys=True) + "\n")
+                        print(sym, m, "EXCLUIDO", e2, "(rango:", e, ")", flush=True)
         for m in d8._months(a.start, a.end):
             if m in monthly:
                 continue
