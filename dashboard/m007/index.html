@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORACLE · panel M007</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mesa de riesgos; sobria y exacta; nada promete beneficios.
+   IDEA: hoja de cartera impresa: posiciones largas y cortas en dos columnas de un libro.
+   PICTURE: el libro de la cartera simulada con su PnL en vivo, verde los largos y rojo los cortos.
+   COLOUR y TYPE: blanco/tinta, verde #00a862 LARGO, rojo #c8102e CORTO, ámbar para el veredicto. Space Grotesk + Inter.
+   LAYOUT: una columna en el teléfono: veredicto, cartera, capital, validación, cómo usarla. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef3ef);--mute:light-dark(#5b6168,#9aa8a0);--line:light-dark(#e6e8ea,#1d2a23);--card:light-dark(#f6f8f7,#0d1d15);--long:#00a862;--short:#c8102e;--warn:light-dark(#fff4e5,#2a1f0d);--warnink:light-dark(#7a4b00,#f3c77a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-0.01em}
+h1{font-size:clamp(28px,6.5vw,42px);line-height:1.08;margin:4px 0 8px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 10px}
+.band{padding:clamp(18px,4vw,40px) max(5vw,16px);max-width:1080px;margin:0 auto}
+.eyebrow,.note{color:var(--mute);font-size:14px}
+.verdict{background:var(--warn);color:var(--warnink);border-radius:12px;padding:12px 14px;font-size:15px;margin:12px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
+.tag b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--card);border-radius:12px;padding:10px 12px}.kpi span{display:block;font-size:13px;color:var(--mute)}.kpi strong{font-size:20px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--long)}.neg{color:var(--short)}
+.status{display:grid;grid-template-columns:12px 1fr;gap:8px;align-items:baseline;font-size:14px;color:var(--mute);margin-top:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mute);display:inline-block}.dot.ok{background:var(--long)}.dot.err{background:var(--short)}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);margin-top:10px;cursor:pointer}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band">
+  <div class="eyebrow">ORACLE · Binance USDⓈ-M · Misión 007 · panel de observación</div>
+  <h1>Sin ventaja demostrada: el carry de funding queda en observación</h1>
+  <p class="verdict"><b>Resultado C.</b> Ninguna estrategia de 14 familias (126 variantes, 30 perpetuos) superó el protocolo. La mejor candidata, el carry de funding transversal, no se confirmó con datos nunca vistos (+3,45 pb/día, p = 0,16; −10,7 pb/día en jul-nov 2026). No deposite dinero para ella.</p>
+  <div class="tags">
+    <span class="tag"><b>HISTÓRICO</b> = backtest y validación</span>
+    <span class="tag"><b>SIMULADO</b> = cartera de la regla con precios reales</span>
+    <span class="tag"><b>DEMO</b> = nada todavía</span>
+    <span class="tag"><b>REAL</b> = ninguna operación: esta página no envía órdenes</span>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Cartera simulada actual (SIMULADO)</h2>
+  <p class="note" id="snap-note">—</p>
+  <div class="kpis" id="kpis"></div>
+  <table class="stack" id="book"><thead><tr><th>Activo</th><th>Lado</th><th class="n">Peso</th><th class="n">Funding 72 h</th><th class="n">Precio de referencia</th><th class="n">Precio ahora</th><th class="n">PnL simulado</th><th class="n">Cantidad con 500 USDT</th></tr></thead><tbody></tbody></table>
+  <div class="status"><span class="dot" id="dot"></span><span id="st">Conectando con tu conector de Binance (solo lectura de precios)…</span></div>
+  <button id="approve" type="button" hidden>Permitir que el panel lea precios de Binance</button>
+  <p class="note" id="stop-note"></p>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Capital necesario (si algún día se validara)</h2>
+  <table class="stack" id="cap"><thead><tr><th class="n">Capital</th><th class="n">Posiciones abiertas de 14</th><th class="n">Cartera completa</th><th class="n">Riesgo máx. por posición</th></tr></thead><tbody></tbody></table>
+  <p class="note" id="cap-note"></p>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Validación (HISTÓRICO)</h2>
+  <table class="stack" id="val"><thead><tr><th>Tramo</th><th class="n">pb/día</th><th class="n">p</th><th>Resultado</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Cómo leerla</h2>
+  <details open><summary>La regla en observación</summary><p>Cada 72 h (00:00 UTC, rejilla de 72 h) se suma el funding liquidado de las últimas 72 h de cada perpetuo. LARGO en el tercio con menos funding (cobra o paga poco), CORTO en el tercio con más; pesos iguales, mitad del capital por lado, 1× y margen aislado. Sin objetivo de precio: la salida es el siguiente reequilibrio.</p></details>
+  <details><summary>Qué NO es</summary><p>No es una recomendación ni una promesa. No superó la confirmación. La página solo lee precios con su conector (solo lectura) y no puede operar.</p></details>
+  <details><summary>Cómo se actualiza</summary><p>La cartera se recalcula cada 72 h. Para actualizarla, pida a Claude en Claude Code «actualiza la cartera M007 de ORACLE». Claude leerá el funding con el conector (solo lectura), ejecutará experiments/m007_paper.py y republicará este panel. Los precios y el PnL simulado se actualizan solos cada minuto mientras la página está abierta.</p></details>
+  <details><summary>Datos y licencias</summary><p>La investigación usó Binance Vision (solo investigación). La cartera actual usa la API oficial a través de su conector. Informe completo en el repositorio: docs/research/M007_REPORT.md.</p></details>
+</section>
+
+<script type="application/json" id="data">{"snapshot":{"strategy":"M7_XS_CARRY[H=72,q=1/3,R=72]","status":"SIMULADO — candidata en observación; NO CONFIRMADA (p 0,162); sin dinero real","decision_close_utc":"2026-12-06T00:00:00+00:00","next_decision_utc":"2026-12-09T00:00:00+00:00","data_fetched_utc":"2026-12-07T00:19:19+00:00","source":"Binance MCP (lectura)","positions":[{"symbol":"1000SHIBUSDT","side":"LARGO","weight":0.07142857142857142,"funding_72h":-0.00090327,"ref_price":0.00325},{"symbol":"ADAUSDT","side":"LARGO","weight":0.07142857142857142,"funding_72h":-0.00121688,"ref_price":0.1293},{"symbol":"AXSUSDT","side":"CORTO","weight":-0.07142857142857142,"funding_72h":0.00033202000000000004,"ref_price":0.5234},{"symbol":"DOGEUSDT","side":"CORTO","weight":-0.07142857142857142,"funding_72h":0.00029998,"ref_price":0.04923},{"symbol":"DOTUSDT","side":"LARGO","weight":0.07142857142857142,"funding_72h":-0.00105157,"ref_price":0.5244},{"symbol":"EGLDUSDT","side":"CORTO","weight":-0.07142857142857142,"funding_72h":0.00021191000000000002,"ref_price":1.838},{"symbol":"GALAUSDT","side":"LARGO","weight":0.07142857142857142,"funding_72h":-0.00092659,"ref_price":0.001222},{"symbol":"LINKUSDT","side":"CORTO","weight":-0.07142857142857142,"funding_72h":0.00066385,"ref_price":7.554},{"symbol":"LTCUSDT","side":"CORTO","weight":-0.07142857142857142,"funding_72h":0.00048659,"ref_price":34.93},{"symbol":"MANAUSDT","side":"LARGO","weight":0.07142857142857142,"funding_72h":-0.00140548,"ref_price":0.05094},{"symbol":"SANDUSDT","side":"LARGO","weight":0.07142857142857142,"funding_72h":-0.0009849799999999999,"ref_price":0.02906},{"symbol":"SUSHIUSDT","side":"LARGO","weight":0.07142857142857142,"funding_72h":-0.0009536799999999999,"ref_price":0.1228},{"symbol":"XRPUSDT","side":"CORTO","weight":-0.07142857142857142,"funding_72h":0.00013864,"ref_price":0.7744},{"symbol":"XTZUSDT","side":"CORTO","weight":-0.07142857142857142,"funding_72h":0.00065748,"ref_price":0.1942}],"abstain":[{"symbol":"ALICEUSDT","funding_72h":4.6580000000000005e-05},{"symbol":"ATOMUSDT","funding_72h":-0.000338},{"symbol":"AVAXUSDT","funding_72h":-0.00032063999999999997},{"symbol":"BNBUSDT","funding_72h":3.9229999999999995e-05},{"symbol":"CRVUSDT","funding_72h":-0.00049865},{"symbol":"DYDXUSDT","funding_72h":-0.00035247},{"symbol":"FILUSDT","funding_72h":-0.00042834000000000004},{"symbol":"NEARUSDT","funding_72h":0.00011732000000000001},{"symbol":"SOLUSDT","funding_72h":2.0600000000000108e-06}],"sizing":{"300":{"1000SHIBUSDT":{"qty":"6153","notional":19.99725,"side":1,"outcome":"OK","risk_usdt_at_15pct":3.01958475},"ADAUSDT":{"qty":"154","notional":19.9122,"side":1,"outcome":"OK","risk_usdt_at_15pct":3.0067421999999997},"AXSUSDT":{"qty":"38","notional":19.8892,"side":-1,"outcome":"OK","risk_usdt_at_15pct":3.0032692},"DOGEUSDT":{"qty":"406","notional":19.98738,"side":-1,"outcome":"OK","risk_usdt_at_15pct":3.01809438},"DOTUSDT":{"qty":"38.1","notional":19.97964,"side":1,"outcome":"OK","risk_usdt_at_15pct":3.0169256399999997},"EGLDUSDT":{"qty":"10.8","notional":19.8504,"side":-1,"outcome":"OK","risk_usdt_at_15pct":2.9974104},"GALAUSDT":{"qty":"16366","notional":19.999252,"side":1,"outcome":"OK","risk_usdt_at_15pct":3.0198870519999996},"LINKUSDT":{"qty":"2.65","notional":20.0181,"side":-1,"outcome":"OK_MIN_ORDER","risk_usdt_at_15pct":3.0227331},"LTCUSDT":{"qty":"0.573","notional":20.01489,"side":-1,"outcome":"OK_MIN_ORDER","risk_usdt_at_15pct":3.02224839},"MANAUSDT":{"qty":"392","notional":19.96848,"side":1,"outcome":"OK","risk_usdt_at_15pct":3.01524048},"SANDUSDT":{"qty":"688","notional":19.99328,"side":1,"outcome":"OK","risk_usdt_at_15pct":3.01898528},"SUSHIUSDT":{"qty":"162","notional":19.8936,"side":1,"outcome":"OK","risk_usdt_at_15pct":3.0039336},"XRPUSDT":{"qty":"25.8","notional":19.97952,"side":-1,"outcome":"OK","risk_usdt_at_15pct":3.01690752},"XTZUSDT":{"qty":"102.9","notional":19.98318,"side":-1,"outcome":"OK","risk_usdt_at_15pct":3.01746018},"_summary":{"capital":300.0,"n_target":14,"n_open":14,"n_min_order":2,"abstained":{},"gross_target":1.0,"gross_achieved":0.9315545733333334,"net_target":0.0,"net_achieved":7.010666666662502e-05,"weight_error_l1":0.06844542666666661,"tracking_error_l2":0.018303806176647144,"max_risk_frac":0.010075777,"total_risk_usdt":42.199422172,"total_margin_usdt":279.466372,"entry_fee_usdt":0.13973318599999998,"margin_ok":true,"round_trip_cost_usdt":0.279466372,"round_trip_cost_bps":9.315545733333334}},"500":{"1000SHIBUSDT":{"qty":"10256","notional":33.332,"side":1,"outcome":"OK","risk_usdt_at_15pct":5.033131999999999},"ADAUSDT":{"qty":"257","notional":33.2301,"side":1,"outcome":"OK","risk_usdt_at_15pct":5.0177451},"AXSUSDT":{"qty":"63","notional":32.9742,"side":-1,"outcome":"OK","risk_usdt_at_15pct":4.9791042},"DOGEUSDT":{"qty":"677","notional":33.32871,"side":-1,"outcome":"OK","risk_usdt_at_15pct":5.0326352100000005},"DOTUSDT":{"qty":"63.5","notional":33.2994,"side":1,"outcome":"OK","risk_usdt_at_15pct":5.0282094},"EGLDUSDT":{"qty":"18.1","notional":33.2678,"side":-1,"outcome":"OK","risk_usdt_at_15pct":5.0234378},"GALAUSDT":{"qty":"27277","notional":33.332494,"side":1,"outcome":"OK","risk_usdt_at_15pct":5.033206593999999},"LINKUSDT":{"qty":"4.41","notional":33.31314,"side":-1,"outcome":"OK","risk_usdt_at_15pct":5.030284139999999},"LTCUSDT":{"qty":"0.954","notional":33.32322,"side":-1,"outcome":"OK","risk_usdt_at_15pct":5.031806219999999},"MANAUSDT":{"qty":"654","notional":33.31476,"side":1,"outcome":"OK","risk_usdt_at_15pct":5.030528759999999},"SANDUSDT":{"qty":"1147","notional":33.33182,"side":1,"outcome":"OK","risk_usdt_at_15pct":5.03310482},"SUSHIUSDT":{"qty":"271","notional":33.2788,"side":1,"outcome":"OK","risk_usdt_at_15pct":5.025098799999999},"XRPUSDT":{"qty":"43.0","notional":33.2992,"side":-1,"outcome":"OK","risk_usdt_at_15pct":5.028179199999999},"XTZUSDT":{"qty":"171.6","notional":33.32472,"side":-1,"outcome":"OK","risk_usdt_at_15pct":5.03203272},"_summary":{"capital":500.0,"n_target":14,"n_open":14,"n_min_order":0,"abstained":{},"gross_target":1.0,"gross_achieved":0.931900728,"net_target":0.0,"net_achieved":0.0005767679999999775,"weight_error_l1":0.06809927199999996,"tracking_error_l2":0.018212766811282234,"max_risk_frac":0.010066413187999999,"total_risk_usdt":70.35850496399999,"total_margin_usdt":465.950364,"entry_fee_usdt":0.232975182,"margin_ok":true,"round_trip_cost_usdt":0.465950364,"round_trip_cost_bps":9.319007280000001}}},"stop_note":"Sin stop en la estrategia probada (pérdida máxima = nocional, 1×, aislado). Riesgo mostrado con un stop indicativo del 15 %; con stop 15×ATR el resultado histórico se anula (M007_capital.json)."},"capital_rows":[{"capital":50,"avg_open":0.0,"share_full":0.0,"max_risk":0.0},{"capital":100,"avg_open":11.7,"share_full":0.05,"max_risk":0.014831287448281159},{"capital":150,"avg_open":12.9,"share_full":0.1,"max_risk":0.01402199178015256},{"capital":200,"avg_open":13.15,"share_full":0.25,"max_risk":0.012617395549742666},{"capital":250,"avg_open":13.15,"share_full":0.25,"max_risk":0.010093916439794133},{"capital":300,"avg_open":13.85,"share_full":0.85,"max_risk":0.013687111009843097},{"capital":500,"avg_open":14.0,"share_full":1.0,"max_risk":0.01010138635245325},{"capital":750,"avg_open":14.0,"share_full":1.0,"max_risk":0.010069596315336786},{"capital":1000,"avg_open":14.0,"share_full":1.0,"max_risk":0.010069067838569949},{"capital":1500,"avg_open":14.0,"share_full":1.0,"max_risk":0.010069596315336786},{"capital":2000,"avg_open":14.0,"share_full":1.0,"max_risk":0.010069464196145078}],"capital_min":280.51926864710003,"capital_rec":500,"validation":[{"name":"DEV 2022-2023 · XS_PREMIUM (pasó el cribado)","bps":6.693414619682123,"p":0.0365,"verdict":"Pasa DEV"},{"name":"Selección 2024-01…2025-01 · XS_PREMIUM","bps":-1.8126919287158298,"p":0.69675,"verdict":"No pasa (PBO 0,60)"},{"name":"Ronda 2 2022-07…2025-01 · XS_CARRY (mejor candidata)","bps":3.1794881751218655,"p":0.113,"verdict":"Elegible; Holm 0,34"},{"name":"Confirmación 2025-02-19…2026-12-01 · XS_CARRY","bps":3.4531802786293504,"p":0.162,"verdict":"NO CONFIRMADA"},{"name":"· 2025-02-19…2025-12-31","bps":11.280564013231109,"p":0.007,"verdict":"—"},{"name":"· 2026-01…2026-06","bps":1.7658070815535405,"p":0.40425,"verdict":"—"},{"name":"· 2026-07…2026-11 (tras el corte de conocimiento)","bps":-10.717007377994399,"p":0.94475,"verdict":"—"}]}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let D={};try{D=JSON.parse($("data").textContent)}catch(e){D={}}
+const fmt=(x,d=2)=>x==null||!Number.isFinite(x)?"—":Number(x).toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
+const S=D.snapshot||{positions:[]},live={},errs={};
+function cell(tr,t,c){const td=document.createElement("td");td.textContent=t;if(c)td.className=c;tr.append(td)}
+function kpi(l,v){const d=document.createElement("div");d.className="kpi";const s=document.createElement("span");s.textContent=l;const b=document.createElement("strong");b.textContent=v;d.append(s,b);return d}
+function render(){
+  $("snap-note").textContent="Cartera de la última decisión ("+(S.decision_close_utc||"—").slice(0,16).replace("T"," ")+" UTC); próxima: "+(S.next_decision_utc||"—").slice(0,16).replace("T"," ")+" UTC. Funding leído "+(S.data_fetched_utc||"—").slice(0,16).replace("T"," ")+" UTC.";
+  let pnl=0,n=0;const tb=$("book").tBodies[0];tb.replaceChildren();
+  for(const p of S.positions||[]){const tr=document.createElement("tr");const px=live[p.symbol];
+    const r=px!=null?(px/p.ref_price-1):null;if(r!=null){pnl+=p.weight*r;n++}
+    const q=((S.sizing||{})["500"]||{})[p.symbol]||{};
+    cell(tr,p.symbol.replace("USDT",""));cell(tr,p.side,p.side==="LARGO"?"pos":"neg");cell(tr,fmt(p.weight*100,1)+" %","n");
+    cell(tr,fmt(p.funding_72h*100,4)+" %","n");cell(tr,fmt(p.ref_price,p.ref_price<1?6:3),"n");cell(tr,px!=null?fmt(px,px<1?6:3):"—","n");
+    const pb=r!=null?Math.sign(p.weight)*r*1e4:null;cell(tr,pb!=null?fmt(pb,0)+" pb":"—","n "+(pb==null?"":pb>=0?"pos":"neg"));
+    cell(tr,q.qty?(q.qty+" ≈ "+fmt(q.notional,1)+" USDT"):(q.outcome||"—"),"n");tb.append(tr)}
+  const k=$("kpis");k.replaceChildren(kpi("Posiciones",String((S.positions||[]).length)),kpi("PnL simulado de la cartera",n?fmt(pnl*1e4,0)+" pb ≈ "+fmt(pnl*500,2)+" USDT con 500":"—"),kpi("Capital mínimo técnico",fmt(D.capital_min,0)+" USDT"),kpi("Capital recomendado si se validara",fmt(D.capital_rec,0)+" USDT"),kpi("Expectativa histórica","+3,2 (desarrollo) / +3,45 (confirmación) pb/día, sin significación"));
+  $("stop-note").textContent=S.stop_note||"";
+  const cb=$("cap").tBodies[0];cb.replaceChildren();
+  for(const r of D.capital_rows||[]){const tr=document.createElement("tr");cell(tr,r.capital+" USDT","n");cell(tr,fmt(r.avg_open,1),"n");cell(tr,fmt(r.share_full*100,0)+" %","n");cell(tr,r.max_risk?fmt(r.max_risk*100,2)+" %":"—","n");cb.append(tr)}
+  $("cap-note").textContent="Filtros reales de producción (nocional mínimo 5 USDT; 20 en LINK y LTC), riesgo objetivo 1 % y techo 1,5 % por posición, 1×. Con 50 USDT no se abre ninguna posición.";
+  const vb=$("val").tBodies[0];vb.replaceChildren();
+  for(const v of D.validation||[]){const tr=document.createElement("tr");cell(tr,v.name);cell(tr,fmt(v.bps,2),"n "+(v.bps>=0?"pos":"neg"));cell(tr,v.p==null?"—":fmt(v.p,3),"n");cell(tr,v.verdict);vb.append(tr)}
+}
+const MSG={server_not_connected:"Añade el conector Binance en claude.ai → Ajustes → Conectores.",needs_reauth:"Vuelve a conectar Binance en claude.ai → Ajustes → Conectores.",approval_required:"El panel necesita tu permiso para leer precios (solo lectura).",not_in_manifest:"Desactivaste la lectura de precios para este panel.",blocked_by_policy:"Tu organización bloquea esta herramienta.",server_unavailable:"Binance no responde ahora; se reintentará."};
+function status(){const bad=Object.values(errs);const ok=Object.keys(live).length;
+  $("dot").className="dot "+(bad.length&&!ok?"err":ok?"ok":"");
+  $("st").textContent=ok?`Precios en vivo de tu conector (${ok}/${(S.positions||[]).length}) · ${new Date().toISOString().slice(11,16)} UTC`:(bad.length?"Precios: "+(MSG[bad[0]]||"no disponibles ("+bad[0]+")"):"Conectando…");
+  $("approve").hidden=!bad.includes("approval_required")}
+render();
+(async()=>{
+  if(!window.claude){$("st").textContent="Abra esta página en la app de Claude para ver precios en vivo.";return}
+  const mcp=await claude.use("mcp");if(!mcp){$("st").textContent="El conector no está disponible en esta vista.";return}
+  for(const p of S.positions||[]){
+    mcp.watchTool("Binance MCP","futures_usds_symbolPriceTicker",{symbol:p.symbol},ev=>{
+      if(ev.type==="data"){const v=Number((ev.result.payload||{}).price);if(Number.isFinite(v)){live[p.symbol]=v;delete errs[p.symbol]}}
+      else{errs[p.symbol]=(ev.error||{}).code||"error";if(["needs_reauth","server_not_connected","approval_required","not_in_manifest","blocked_by_policy"].includes(errs[p.symbol]))delete live[p.symbol]}
+      render();status()},{refetchInterval:60000})}
+  $("approve").addEventListener("click",async()=>{const p=(S.positions||[])[0];if(!p)return;
+    try{const r=await mcp.callTool("Binance MCP","futures_usds_symbolPriceTicker",{symbol:p.symbol});const v=Number((r.payload||{}).price);if(Number.isFinite(v)){live[p.symbol]=v;delete errs[p.symbol]}}catch(e){errs[p.symbol]=(e&&e.code)||"error"}render();status()});
+})();
+}
+</script>
+</body>
+</html>

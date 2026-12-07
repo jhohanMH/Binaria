@@ -1,0 +1,389 @@
+{
+ "strategy": "M7_XS_CARRY[H=72,q=1/3,R=72]",
+ "status": "SIMULADO — candidata en observación; NO CONFIRMADA (p 0,162); sin dinero real",
+ "decision_close_utc": "2026-12-06T00:00:00+00:00",
+ "next_decision_utc": "2026-12-09T00:00:00+00:00",
+ "data_fetched_utc": "2026-12-07T00:19:19+00:00",
+ "source": "Binance MCP (lectura)",
+ "positions": [
+  {
+   "symbol": "1000SHIBUSDT",
+   "side": "LARGO",
+   "weight": 0.07142857142857142,
+   "funding_72h": -0.00090327,
+   "ref_price": 0.00325
+  },
+  {
+   "symbol": "ADAUSDT",
+   "side": "LARGO",
+   "weight": 0.07142857142857142,
+   "funding_72h": -0.00121688,
+   "ref_price": 0.1293
+  },
+  {
+   "symbol": "AXSUSDT",
+   "side": "CORTO",
+   "weight": -0.07142857142857142,
+   "funding_72h": 0.00033202000000000004,
+   "ref_price": 0.5234
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "side": "CORTO",
+   "weight": -0.07142857142857142,
+   "funding_72h": 0.00029998,
+   "ref_price": 0.04923
+  },
+  {
+   "symbol": "DOTUSDT",
+   "side": "LARGO",
+   "weight": 0.07142857142857142,
+   "funding_72h": -0.00105157,
+   "ref_price": 0.5244
+  },
+  {
+   "symbol": "EGLDUSDT",
+   "side": "CORTO",
+   "weight": -0.07142857142857142,
+   "funding_72h": 0.00021191000000000002,
+   "ref_price": 1.838
+  },
+  {
+   "symbol": "GALAUSDT",
+   "side": "LARGO",
+   "weight": 0.07142857142857142,
+   "funding_72h": -0.00092659,
+   "ref_price": 0.001222
+  },
+  {
+   "symbol": "LINKUSDT",
+   "side": "CORTO",
+   "weight": -0.07142857142857142,
+   "funding_72h": 0.00066385,
+   "ref_price": 7.554
+  },
+  {
+   "symbol": "LTCUSDT",
+   "side": "CORTO",
+   "weight": -0.07142857142857142,
+   "funding_72h": 0.00048659,
+   "ref_price": 34.93
+  },
+  {
+   "symbol": "MANAUSDT",
+   "side": "LARGO",
+   "weight": 0.07142857142857142,
+   "funding_72h": -0.00140548,
+   "ref_price": 0.05094
+  },
+  {
+   "symbol": "SANDUSDT",
+   "side": "LARGO",
+   "weight": 0.07142857142857142,
+   "funding_72h": -0.0009849799999999999,
+   "ref_price": 0.02906
+  },
+  {
+   "symbol": "SUSHIUSDT",
+   "side": "LARGO",
+   "weight": 0.07142857142857142,
+   "funding_72h": -0.0009536799999999999,
+   "ref_price": 0.1228
+  },
+  {
+   "symbol": "XRPUSDT",
+   "side": "CORTO",
+   "weight": -0.07142857142857142,
+   "funding_72h": 0.00013864,
+   "ref_price": 0.7744
+  },
+  {
+   "symbol": "XTZUSDT",
+   "side": "CORTO",
+   "weight": -0.07142857142857142,
+   "funding_72h": 0.00065748,
+   "ref_price": 0.1942
+  }
+ ],
+ "abstain": [
+  {
+   "symbol": "ALICEUSDT",
+   "funding_72h": 4.6580000000000005e-05
+  },
+  {
+   "symbol": "ATOMUSDT",
+   "funding_72h": -0.000338
+  },
+  {
+   "symbol": "AVAXUSDT",
+   "funding_72h": -0.00032063999999999997
+  },
+  {
+   "symbol": "BNBUSDT",
+   "funding_72h": 3.9229999999999995e-05
+  },
+  {
+   "symbol": "CRVUSDT",
+   "funding_72h": -0.00049865
+  },
+  {
+   "symbol": "DYDXUSDT",
+   "funding_72h": -0.00035247
+  },
+  {
+   "symbol": "FILUSDT",
+   "funding_72h": -0.00042834000000000004
+  },
+  {
+   "symbol": "NEARUSDT",
+   "funding_72h": 0.00011732000000000001
+  },
+  {
+   "symbol": "SOLUSDT",
+   "funding_72h": 2.0600000000000108e-06
+  }
+ ],
+ "sizing": {
+  "300": {
+   "1000SHIBUSDT": {
+    "qty": "6153",
+    "notional": 19.99725,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 3.01958475
+   },
+   "ADAUSDT": {
+    "qty": "154",
+    "notional": 19.9122,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 3.0067421999999997
+   },
+   "AXSUSDT": {
+    "qty": "38",
+    "notional": 19.8892,
+    "side": -1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 3.0032692
+   },
+   "DOGEUSDT": {
+    "qty": "406",
+    "notional": 19.98738,
+    "side": -1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 3.01809438
+   },
+   "DOTUSDT": {
+    "qty": "38.1",
+    "notional": 19.97964,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 3.0169256399999997
+   },
+   "EGLDUSDT": {
+    "qty": "10.8",
+    "notional": 19.8504,
+    "side": -1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 2.9974104
+   },
+   "GALAUSDT": {
+    "qty": "16366",
+    "notional": 19.999252,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 3.0198870519999996
+   },
+   "LINKUSDT": {
+    "qty": "2.65",
+    "notional": 20.0181,
+    "side": -1,
+    "outcome": "OK_MIN_ORDER",
+    "risk_usdt_at_15pct": 3.0227331
+   },
+   "LTCUSDT": {
+    "qty": "0.573",
+    "notional": 20.01489,
+    "side": -1,
+    "outcome": "OK_MIN_ORDER",
+    "risk_usdt_at_15pct": 3.02224839
+   },
+   "MANAUSDT": {
+    "qty": "392",
+    "notional": 19.96848,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 3.01524048
+   },
+   "SANDUSDT": {
+    "qty": "688",
+    "notional": 19.99328,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 3.01898528
+   },
+   "SUSHIUSDT": {
+    "qty": "162",
+    "notional": 19.8936,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 3.0039336
+   },
+   "XRPUSDT": {
+    "qty": "25.8",
+    "notional": 19.97952,
+    "side": -1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 3.01690752
+   },
+   "XTZUSDT": {
+    "qty": "102.9",
+    "notional": 19.98318,
+    "side": -1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 3.01746018
+   },
+   "_summary": {
+    "capital": 300.0,
+    "n_target": 14,
+    "n_open": 14,
+    "n_min_order": 2,
+    "abstained": {},
+    "gross_target": 1.0,
+    "gross_achieved": 0.9315545733333334,
+    "net_target": 0.0,
+    "net_achieved": 7.010666666662502e-05,
+    "weight_error_l1": 0.06844542666666661,
+    "tracking_error_l2": 0.018303806176647144,
+    "max_risk_frac": 0.010075777,
+    "total_risk_usdt": 42.199422172,
+    "total_margin_usdt": 279.466372,
+    "entry_fee_usdt": 0.13973318599999998,
+    "margin_ok": true,
+    "round_trip_cost_usdt": 0.279466372,
+    "round_trip_cost_bps": 9.315545733333334
+   }
+  },
+  "500": {
+   "1000SHIBUSDT": {
+    "qty": "10256",
+    "notional": 33.332,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.033131999999999
+   },
+   "ADAUSDT": {
+    "qty": "257",
+    "notional": 33.2301,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.0177451
+   },
+   "AXSUSDT": {
+    "qty": "63",
+    "notional": 32.9742,
+    "side": -1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 4.9791042
+   },
+   "DOGEUSDT": {
+    "qty": "677",
+    "notional": 33.32871,
+    "side": -1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.0326352100000005
+   },
+   "DOTUSDT": {
+    "qty": "63.5",
+    "notional": 33.2994,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.0282094
+   },
+   "EGLDUSDT": {
+    "qty": "18.1",
+    "notional": 33.2678,
+    "side": -1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.0234378
+   },
+   "GALAUSDT": {
+    "qty": "27277",
+    "notional": 33.332494,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.033206593999999
+   },
+   "LINKUSDT": {
+    "qty": "4.41",
+    "notional": 33.31314,
+    "side": -1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.030284139999999
+   },
+   "LTCUSDT": {
+    "qty": "0.954",
+    "notional": 33.32322,
+    "side": -1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.031806219999999
+   },
+   "MANAUSDT": {
+    "qty": "654",
+    "notional": 33.31476,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.030528759999999
+   },
+   "SANDUSDT": {
+    "qty": "1147",
+    "notional": 33.33182,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.03310482
+   },
+   "SUSHIUSDT": {
+    "qty": "271",
+    "notional": 33.2788,
+    "side": 1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.025098799999999
+   },
+   "XRPUSDT": {
+    "qty": "43.0",
+    "notional": 33.2992,
+    "side": -1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.028179199999999
+   },
+   "XTZUSDT": {
+    "qty": "171.6",
+    "notional": 33.32472,
+    "side": -1,
+    "outcome": "OK",
+    "risk_usdt_at_15pct": 5.03203272
+   },
+   "_summary": {
+    "capital": 500.0,
+    "n_target": 14,
+    "n_open": 14,
+    "n_min_order": 0,
+    "abstained": {},
+    "gross_target": 1.0,
+    "gross_achieved": 0.931900728,
+    "net_target": 0.0,
+    "net_achieved": 0.0005767679999999775,
+    "weight_error_l1": 0.06809927199999996,
+    "tracking_error_l2": 0.018212766811282234,
+    "max_risk_frac": 0.010066413187999999,
+    "total_risk_usdt": 70.35850496399999,
+    "total_margin_usdt": 465.950364,
+    "entry_fee_usdt": 0.232975182,
+    "margin_ok": true,
+    "round_trip_cost_usdt": 0.465950364,
+    "round_trip_cost_bps": 9.319007280000001
+   }
+  }
+ },
+ "stop_note": "Sin stop en la estrategia probada (pérdida máxima = nocional, 1×, aislado). Riesgo mostrado con un stop indicativo del 15 %; con stop 15×ATR el resultado histórico se anula (M007_capital.json)."
+}
