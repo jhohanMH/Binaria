@@ -26,7 +26,10 @@ modo `live` del motor está bloqueado por código y por el hook `.claude/hooks/g
 - Motor de ejecución: `src/oracle/live/` (paper, testnet, simulador; `live` bloqueado).
 - Experimentos: `experiments/`, con resultados en `experiments/results/`.
 - Informes y prerregistros: `docs/research/`; decisiones en `docs/DECISIONS.md`.
-- Panel móvil: `dashboard/m006/index.html`, publicado como artifact (`docs/M006_ANDROID_GUIDE.md`).
+- Panel móvil: `dashboard/m008/index.html`, publicado como artifact 2HGvoMi6VqqHtGu8XNndVq
+  (`docs/M008_ANDROID_GUIDE.md`); los datos se incrustan con `experiments/m008_build_dashboard.py`.
+- Carry cubierto (M008): `src/oracle/futures/carry.py`; estado y continuidad en
+  `docs/research/M008_STATE.md`.
 - Flujo de investigación M007: `docs/research/M007_WORKFLOW.md`. Especialistas en `.claude/agents/`.
 
 ## Comandos

@@ -383,3 +383,17 @@ Las decisiones DEC-001…DEC-013 se conservan sin cambios. Cuando una nueva las 
   USDT no es operable.
 - **Ventanas usadas:** la confirmación 2025-02-19 … 2026-12-01 de los activos distintos de BTC y
   ETH queda usada. Lo limpio que queda es prospectivo.
+
+## DEC-044 — Misión 008: carry cubierto spot–perpetuo sin ventaja demostrada
+- **Protocolo:** `docs/research/PREREGISTRATION_M008.md`, publicado antes de calcular (942039e).
+  Universo de confirmación definido por regla, con 20 activos nunca abiertos.
+- **Resultado:**
+  - en desarrollo solo pasa la cobertura pasiva (+0,81 pb/día, t 7,0, Holm);
+  - las variantes que eligen pares pierden por rotación;
+  - confirmación única: −0,065 pb/día, p 0,768 → **NO CONFIRMADA**.
+- **Decisión:** resultado C. Sin dinero real y sin recomendar depósito. La cobertura pasiva queda en
+  observación prospectiva SIMULADA (`M008_paper_ledger.jsonl`). H-020 pasa a EN_INVESTIGACION.
+- **Ventanas usadas:** la confirmación 2025-02-19…2026-12-01 de los 20 activos de
+  `M008_universe.json`. Queda sin usar el resto de perpetuos elegibles (~170) y todo lo prospectivo.
+- **Panel:** el mismo artifact pasa a «ORACLE · panel M008». Su declaración añade solo
+  `spot_tickerPrice` (lectura) a `futures_usds_symbolPriceTicker`.

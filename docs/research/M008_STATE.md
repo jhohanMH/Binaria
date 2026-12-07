@@ -2,26 +2,18 @@
 
 **Inicio:** 2026-12-07.
 
-**Estado (2026-12-07 01:45 UTC, punto de control 3):**
-- Prerregistro publicado antes de calcular (942039e); H-020 registrada.
-- **Desarrollo (04a001d, ejecución única):**
-  - pasa **M8_ALWAYS_HEDGED** (cobertura pasiva): +0,81 pb/día fuera de muestra, t 7,0, 9/11 pliegues, Holm < 0,05;
-  - las familias con selección no son elegibles: la rotación consume más que el funding cobrado.
-- **Congelamiento publicado antes de abrir la confirmación (229b103):** `config/strategies/m008_frozen.json`.
-- **Confirmación en curso:**
-  - ingesta auditada de los 20 activos en 4 procesos (`m007_data.py` + `m008_data.py`, 2024-11…2026-11, mismo motivo y ventanas);
-  - la simulación se ejecuta UNA vez con `uv run --no-sync python experiments/m008_screen.py --phase confirm`, que salta lo ya ingerido;
-  - la primera llamada se detuvo durante la ingesta, antes de evaluar nada: la ingesta serie tardaba ~3 h.
-- **Hechos, pendientes de publicar:**
-  - capital: `experiments/m008_capital.py` → `M008_capital.json`;
-  - libro SIMULADO: `experiments/m008_paper.py` → `M008_paper_snapshot.json` y registro `M008_paper_ledger.jsonl`;
-  - panel: `dashboard/m008/index.html`, con datos de `experiments/m008_build_dashboard.py`.
-- **Siguiente:**
-  1. confirmación → publicar `M008_confirmation.json`;
-  2. veredicto A/B/C según §8 del prerregistro;
-  3. `m008_build_dashboard.py` → republicar el artifact 2HGvoMi6VqqHtGu8XNndVq (añadir `spot_tickerPrice` a la declaración de capacidades);
-  4. M008_REPORT.md, DECISIONS, PROJECT_STATUS, README, KNOWN_LIMITATIONS y CLAUDE.md (ruta del panel);
-  5. pytest, ruff, mypy y push.
+**Estado (2026-12-07, CIERRE de la misión):** conclusión **C — sin ventaja demostrada**
+(`M008_REPORT.md`, DEC-044).
+- **Desarrollo (04a001d):** solo la cobertura pasiva pasa (+0,81 pb/día).
+- **Confirmación única (7e4980f):** −0,065 pb/día, p 0,768 → NO CONFIRMADA.
+- **H-020:** EN_INVESTIGACION, solo como observación prospectiva simulada.
+- **Panel publicado:** artifact 2HGvoMi6VqqHtGu8XNndVq («ORACLE · panel M008»).
+- **Para retomar:**
+  - actualizar el libro: leer precios y funding con el conector, guardarlos en
+    `data/live/m008/snapshot_input.json`, y ejecutar `experiments/m008_paper.py` y
+    `experiments/m008_build_dashboard.py`; después, republicar con `publish_files`;
+  - revisiones prospectivas: 2027-03-07 y 2027-06-07.
+- **Ideas nuevas** (§9 del informe): requieren un prerregistro propio antes de mirar datos.
 
 ## Decisiones de partida (con evidencia)
 - **Ya probado, no se repite:**

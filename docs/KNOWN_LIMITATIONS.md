@@ -82,3 +82,16 @@ Marcas: **[nueva]** detectada en la auditoría · **[resuelta]** · **[vigente]*
   banda la aplica quien ejecuta (guía de Android).
 - [nueva] **Especialistas interrumpidos:** funding/posicionamiento y ML no terminaron por el límite
   de uso. Las redes secuenciales no se probaron (decisión de coste/beneficio).
+
+## Misión 008 (carry cubierto, DEC-044)
+- [nueva] **Ventana usada:** la de 2025-02-19…2026-12-01 de los 20 activos de
+  `M008_universe.json`, además de las de M007.
+- [nueva] **Fuera de activo, no fuera de tiempo:** la confirmación compartió periodo con la de M007.
+  Lo realmente independiente es lo prospectivo.
+- [nueva] **Margen entre carteras:** el backtest reequilibra spot y perpetuo como si fueran un solo
+  saldo. En Binance son carteras separadas: reponer el margen del corto exige transferencias
+  internas (mediana de 7,4 por par y año en desarrollo) que el sistema no hace.
+- [nueva] **Ticks actuales:** se usan los de hoy, no los históricos; si se desconocen, 1 pb.
+- [nueva] **Spot de 2026-11:** viene de archivos diarios, porque el mensual aún no estaba publicado.
+- [nueva] **Libro SIMULADO:** el funding es el último liquidado y lo actualiza quien ejecuta
+  `m008_paper.py`. El panel solo actualiza precios.

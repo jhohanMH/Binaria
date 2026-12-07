@@ -19,6 +19,12 @@ def _load(name: str) -> dict[str, Any] | None:
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def es(x: float, d: int = 2, sign: bool = False) -> str:
+    """Número con coma decimal (y signo menos tipográfico)."""
+    s = f"{x:+.{d}f}" if sign else f"{x:.{d}f}"
+    return s.replace("-", "−").replace(".", ",")
+
+
 def verdict(dev: dict[str, Any], conf: dict[str, Any] | None) -> dict[str, str]:
     if conf is None:
         return {
@@ -34,7 +40,7 @@ def verdict(dev: dict[str, Any], conf: dict[str, Any] | None) -> dict[str, str]:
             "code": "A",
             "title": "Carry cubierto: ventaja validada para un piloto controlado",
             "text": f"Resultado A. La cobertura pasiva superó el desarrollo (Holm) y la "
-            f"confirmación en 20 activos nuevos ({m:+.2f} pb/día, p = {p:.3f}). Es una prima "
+            f"confirmación en 20 activos nuevos ({es(m, 2, True)} pb/día, p = {es(p, 3)}). Es una prima "
             "de financiación, no un arbitraje sin riesgo; su rendimiento depende del régimen de "
             "funding. Piloto solo en paper/DEMO; el dinero real sigue deshabilitado.",
         }
@@ -42,14 +48,14 @@ def verdict(dev: dict[str, Any], conf: dict[str, Any] | None) -> dict[str, str]:
         return {
             "code": "B",
             "title": "Carry cubierto: candidata prometedora en paper",
-            "text": f"Resultado B. Confirmada ({m:+.2f} pb/día, p = {p:.3f}) sin haber pasado Holm "
+            "text": f"Resultado B. Confirmada ({es(m, 2, True)} pb/día, p = {es(p, 3)}) sin haber pasado Holm "
             "en desarrollo. Queda en paper trading; no deposite dinero.",
         }
     return {
         "code": "C",
         "title": "Carry cubierto: sin ventaja demostrada",
         "text": f"Resultado C. La cobertura pasiva pasó el desarrollo, pero no se confirmó en "
-        f"20 activos nuevos ({m:+.2f} pb/día, p = {p:.3f}). No deposite dinero; queda en "
+        f"20 activos nuevos ({es(m, 2, True)} pb/día, p = {es(p, 3)}). No deposite dinero; queda en "
         "observación prospectiva simulada.",
     }
 
@@ -132,6 +138,7 @@ def payload() -> dict[str, Any]:
         "topups": cap.get("dev_margin_topups"),
         "tail_basis": tail,
         "dev_oos_bps": dev.get("families", {}).get("M8_ALWAYS_HEDGED", {}).get("oof", {}),
+        "conf_bps": (conf or {}).get("full", {}).get("mean_bps_day"),
         "obs_m7": {
             "strategy": m7.get("strategy"),
             "status": m7.get("status"),
